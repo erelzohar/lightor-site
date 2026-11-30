@@ -17,8 +17,18 @@ export interface Seo {
   ogTitle: string;
   ogDescription: string;
   ogLocale: string;
+  /** LT-732: the share picture in the language (public/og-image-<lang>.jpg). */
+  image: string;
   imageAlt: string;
 }
+
+/**
+ * LT-732: one share picture per language, the wizard's background behind the
+ * language's headline and "your website in one conversation". New file names,
+ * so WhatsApp and Facebook fetch them afresh; public/og-image.jpg stays for
+ * the shares already made.
+ */
+const ogImage = (lang: Lang) => `${ORIGIN}/og-image-${lang}.jpg`;
 
 export const SEO: Record<Lang, Seo> = {
   he: {
@@ -28,6 +38,7 @@ export const SEO: Record<Lang, Seo> = {
     ogTitle: 'Lightor | לייטור - האתר שלך, תוך 60 שניות',
     ogDescription: 'Lighty בונה לך אתר משלך מתוך שיחה - לעסק, לאירוע, דף נחיתה או כל רעיון. מתחילים בחינם.',
     ogLocale: 'he_IL',
+    image: ogImage('he'),
     imageAlt: 'Lighty, הדמות של לייטור, ליד הכותרת: האתר שלך, תוך 60 שניות',
   },
   en: {
@@ -37,6 +48,7 @@ export const SEO: Record<Lang, Seo> = {
     ogTitle: 'Lightor - Your website, in 60 seconds',
     ogDescription: 'Lighty builds you a site of your own from a conversation - for a business, an event, a landing page or any idea. Start free.',
     ogLocale: 'en_US',
+    image: ogImage('en'),
     imageAlt: 'Lighty, the Lightor character, next to the headline: your website, in 60 seconds',
   },
   ar: {
@@ -46,6 +58,7 @@ export const SEO: Record<Lang, Seo> = {
     ogTitle: 'Lightor | لايتور - موقعك خلال 60 ثانية',
     ogDescription: 'Lighty يبني لك موقعك الخاص من محادثة - لعملك أو لحدث أو صفحة هبوط أو أي فكرة. ابدأ مجانًا.',
     ogLocale: 'ar_AR',
+    image: ogImage('ar'),
     imageAlt: 'Lighty، شخصية لايتور، بجانب العنوان: موقعك خلال 60 ثانية',
   },
   fr: {
@@ -55,6 +68,7 @@ export const SEO: Record<Lang, Seo> = {
     ogTitle: 'Lightor - Votre site, en 60 secondes',
     ogDescription: "Lighty crée votre propre site à partir d'une conversation - pour une entreprise, un événement ou toute idée. Commencez gratuitement.",
     ogLocale: 'fr_FR',
+    image: ogImage('fr'),
     imageAlt: 'Lighty, le personnage de Lightor, à côté du titre : votre site, en 60 secondes',
   },
   es: {
@@ -64,6 +78,7 @@ export const SEO: Record<Lang, Seo> = {
     ogTitle: 'Lightor - Tu sitio web, en 60 segundos',
     ogDescription: 'Lighty crea tu propio sitio a partir de una conversación - para un negocio, un evento, una landing page o cualquier idea. Empieza gratis.',
     ogLocale: 'es_ES',
+    image: ogImage('es'),
     imageAlt: 'Lighty, el personaje de Lightor, junto al titular: tu sitio web, en 60 segundos',
   },
 };
@@ -341,9 +356,11 @@ export const localizeHtml = (html: string, lang: Lang, blogLangs: readonly strin
   set(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
   set(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(seo.ogTitle)}" />`);
   set(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${esc(seo.ogDescription)}" />`);
+  set(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${seo.image}" />`);
   set(/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${esc(seo.imageAlt)}" />`);
   set(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${esc(seo.ogTitle)}" />`);
   set(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(seo.ogDescription)}" />`);
+  set(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${seo.image}" />`);
   set(/<noscript>[\s\S]*?<\/noscript>/, summaryHtml(lang, blogLangs));
   return html;
 };

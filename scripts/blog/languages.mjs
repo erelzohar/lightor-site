@@ -39,6 +39,8 @@ const lang = (code, fields) => ({
   home: code === 'he' ? '/' : `/${code}/`,
   // LT-710: the wizard opens in the page's language.
   registerUrl: `https://register.lightor.app/?lang=${code}`,
+  /** LT-732: the share picture of a page with no picture of its own, in the language. */
+  ogImage: `${ORIGIN}/og-image-${code}.jpg`,
   ...fields,
 });
 

@@ -191,7 +191,7 @@ cta_text: optional, its sentence
   A link to `/<name>/` must be a landing page; a slug may not take a name
   already at the site's root (blog, sites, the language folders, anything
   in `dist/`).
-- Its head: canonical, share card (`og-image.jpg`), WebPage, BreadcrumbList
+- Its head: canonical, share card (`og-image-he.jpg`), WebPage, BreadcrumbList
   (לייטור > the page) and FAQPage; no hreflang (Hebrew only). It goes into
   the sitemap at priority 0.8, dated by `date` (or `updated`), so IndexNow
   sends it on that day.

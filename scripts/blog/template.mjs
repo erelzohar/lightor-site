@@ -41,7 +41,8 @@ const socialMeta = ({ url, title, description, type, image, imageAlt, L = HE }) 
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${image.url}" />`;
 
-export const DEFAULT_IMAGE = { url: `${ORIGIN}/og-image.jpg`, width: 1200, height: 630 };
+/** LT-732: the share picture of a page with no cover of its own, in the page's language. */
+export const shareImage = (L = HE) => ({ url: L.ogImage, width: 1200, height: 630 });
 
 /**
  * The site's Organization, exactly the node on the home page (LT-619), so the
@@ -105,7 +106,7 @@ const blogCrumbs = (L) => [
 /** An article's <head> lines: title, description, canonical, share card, structured data. */
 export const articleHead = (post, L = HE) => {
   const url = `${ORIGIN}${post.path}`;
-  const image = post.og || DEFAULT_IMAGE;
+  const image = post.og || shareImage(L);
   const article = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -174,7 +175,7 @@ export const landingHead = (page) => {
     publisher: PUBLISHER,
   };
   return `<title>${esc(page.title)} | לייטור</title>
-    <meta name="description" content="${esc(page.description)}" />${socialMeta({ url, title: page.title, description: page.description, type: 'website', image: DEFAULT_IMAGE, imageAlt: HE.imageAlt })}
+    <meta name="description" content="${esc(page.description)}" />${socialMeta({ url, title: page.title, description: page.description, type: 'website', image: shareImage(HE), imageAlt: HE.imageAlt })}
     <script type="application/ld+json">${ld(webPage)}</script>${
       page.faq?.length ? `\n    <script type="application/ld+json">${ld(faqLd(url, page.faq))}</script>` : ''
     }
@@ -213,7 +214,7 @@ export const indexHead = (posts, L = HE, others = []) => {
     })),
   };
   return `<title>${esc(L.indexTitle)}</title>
-    <meta name="description" content="${esc(L.indexDescription)}" />${socialMeta({ url, title: L.indexTitle, description: L.indexDescription, type: 'website', image: DEFAULT_IMAGE, imageAlt: L.imageAlt, L })}${hreflangLinks(others)}
+    <meta name="description" content="${esc(L.indexDescription)}" />${socialMeta({ url, title: L.indexTitle, description: L.indexDescription, type: 'website', image: shareImage(L), imageAlt: L.imageAlt, L })}${hreflangLinks(others)}
     <script type="application/ld+json">${ld(blog)}</script>
     <script type="application/ld+json">${ld(crumbsLd(blogCrumbs(L)))}</script>`;
 };
