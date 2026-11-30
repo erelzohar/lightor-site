@@ -18,10 +18,11 @@ Hebrew posts. Plan: `Projects/lightor-blog-languages-plan.md`, section 5
 - [x] 2026-11-24 · `booking-system-for-small-business` · Booking system for small business: 10 things to check before you pick · "booking system for small business"
 - [x] 2026-11-24 · `appointment-reminder-text-templates` · Appointment reminder text templates: 14 messages to copy and send · "appointment reminder text templates"
 - [x] 2026-11-24 · `free-website-builder-for-small-business` · Free website builder for small business: what free really includes · "free website builder for small business"
+- [x] 2026-11-30 · `how-to-build-a-website-for-your-business` · How to build a website for your business in 7 steps · "how to build a website for my business"
 
 ## Queue
 
-- [ ] `how-to-build-a-website-for-your-business` · How to build a website for your business in 7 steps · "how to build a website for my business"
+- [x] 2026-11-30 `how-to-build-a-website-for-your-business` · How to build a website for your business in 7 steps · "how to build a website for my business"
 - [ ] `booking-system-for-salons` · Booking system for salons · "booking system for salons"
 - [ ] `booking-system-for-pilates-studio` · Booking system for pilates studios · "booking system for pilates studio"
 - [ ] `how-to-reduce-no-shows` · How to reduce no-shows and cancellations: 9 things that work · "how to reduce no shows and cancellations", "how to prevent no shows" · Confirm at booking, remind, make moving easy, a clear policy, follow up. Lightor: the confirmation, the morning reminder (Lightor+) and the hour-before one (Pro), a manage link to move or cancel, a cancel window from 30 minutes to a week; a US customer gets them on WhatsApp until a US text sender exists; no deposits or no-show fees, no no-show tracking, no waitlist: say so.
