@@ -22,10 +22,11 @@ section 4 (approved by Erel on 2026-11-24).
 - [x] 2026-11-24 · `ai-website-builder-ar` · إنشاء موقع إلكتروني بالذكاء الاصطناعي: كيف يعمل وماذا تفحصون · "انشاء موقع الكتروني بالذكاء الاصطناعي", "تصميم موقع بالذكاء الاصطناعي مجانًا"
 - [x] 2026-11-24 · `google-business-profile-ar` · كيف تضيفون عملكم على خرائط Google وتربطونه بموقعكم · "كيف اضيف موقع على جوجل ماب"
 - [x] 2026-11-24 · `salon-booking-ar` · نظام حجز مواعيد للصالون: 10 أشياء تفحصونها قبل أن تختاروا · "نظام حجز مواعيد"
+- [x] 2026-11-30 · `landing-page-ar` · ما هي صفحة الهبوط ومتى يحتاجها عملكم · "صفحة هبوط", "صفحة هبوط مجانية"
 
 ## Queue
 
-- [ ] `landing-page-ar` · ما هي صفحة الهبوط ومتى يحتاجها عملكم · "صفحة هبوط", "صفحة هبوط مجانية"
+- [x] 2026-11-30 `landing-page-ar` · ما هي صفحة الهبوط ومتى يحتاجها عملكم · "صفحة هبوط", "صفحة هبوط مجانية"
 - [ ] `free-website-ar` · تصميم موقع إلكتروني مجاني: ماذا تحصلون فعلًا مجانًا · "تصميم موقع إلكتروني مجاني"
 - [ ] `clinic-website-ar` · موقع إلكتروني للعيادة: ماذا تضعون فيه وكيف يحجز المرضى موعدًا · "تصميم موقع لعيادة اسنان", "تصميم موقع عيادة" · Treatments, the doctor's training, hours, Waze and Google Maps buttons, booking or a call-back form; rules on medical advertising only from a gov.il page read, no medical claims. Lightor: a bookings site with each treatment's length and booking questions; no patient files, online payment, deposits or waitlist; never promise patients Arabic WhatsApp messages.
 - [ ] `home-sweets-business-ar` · مشروع حلويات من البيت: كيف تبدؤون وكيف تعرضون منتجاتكم · "مشروع حلويات من البيت", "كيف ابدأ مشروع حلويات من البيت" · Start small, a menu with prices in shekels, real photos, orders by message; the Health Ministry's rules for food made at home only from a gov.il page read, else leave them out. Lightor: a products site (5 products free, 15 on Lightor+, 100 on Pro) with the interested and WhatsApp buttons; no cart, checkout, online payment, deposits or delivery: an inquiry is not an order.
