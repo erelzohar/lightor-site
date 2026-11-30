@@ -27,11 +27,40 @@ it out. When a feature ships or changes, update this file in the same mission.
   It can also create the services, class places and a booking question from
   the description, and on a products site up to 5 sample products (see
   Products). No technical knowledge, no installation.
-- Signing up: Google, or email with name, phone, password and the terms box;
-  then a 6-digit code to the phone. The dashboard opens with a setup checklist
-  (name, phone, address, hours, services, logo), Lighty's page tours, and a
-  reminder to verify the email (the dashboard locks 2 days after signup until
-  it is verified; the site stays live).
+- Signing up (LT-724, live 2026-11-26, checked 2026-11-30): **no phone is
+  asked for**, on the web or in the phone apps, and no code. On the web the
+  first screen has Google and Facebook, which open the account at once, with
+  a line under them saying that continuing means agreeing to the terms and
+  the privacy policy (both linked); or an email, then name, password, the
+  password again and the terms box, after which the page says a verification
+  link was sent and that the site goes live once it is used
+  (lightor-register `RegistrationForm.tsx`). Inside the phone apps the signup
+  page has the email path only; the dashboard's sign-in screen has its own
+  social buttons (Apple among them in the iPhone app), and a first sign-in
+  there also opens an account, with no phone and no site yet (lightor-back
+  `authController.ts`). The dashboard opens with a setup checklist (name,
+  phone, address, hours, services, logo) and Lighty's page tours, and offers
+  the phone step for the 60 free days (see Plans).
+- When a new site is public (LT-724, checked 2026-11-30): once the owner has
+  proven the email or a phone (lightor-back `utils/liveOwner.ts`). An account
+  opened with Google, Facebook or Apple counts as a proven email, so its site
+  is public at once. An email signup's site is public once the verification
+  link in its email is used, or sooner if the owner proves a phone. Until
+  then the site does not open for visitors, and the AI that builds or edits
+  the whole site answers the signed-in owner "verify your email or phone"
+  (lightor-back `aiRoutes.ts`, 403 `ACCOUNT_NOT_VERIFIED`). An email signup
+  also sees a reminder to verify the email, and 2 days after signup the
+  dashboard locks until it is verified (lightor-dashboard
+  `ProtectedRoute.tsx`; a proven phone keeps the site public but does not
+  lift this lock).
+- A site with no phone (LT-724, checked 2026-11-30): since the signup asks
+  for none, a new site may have no phone. Then it shows no call button, no
+  WhatsApp button and no phone line anywhere (lightor-front). An Israeli
+  landline the owner gave Lighty in the chat stays on the site; any other
+  number does not (a mobile would need its own code, lightor-register
+  `siteForSignup.ts`). The first phone the owner proves fills the
+  site's phone (lightor-back `businessPhone.ts`), or the owner sets one in
+  Settings.
 - A site's sections: the opening, an introduction, highlights, a gallery,
   services and prices, products, a blog (Pro), questions and answers, opening
   hours, the address, a contact form and social links. **No countdown**, no
@@ -433,9 +462,10 @@ post that relies on these two items, before LT-716 is live.**
   `phoneHelper.ts` `isOpenAbroadPhone`). Live: the United States only
   (`GET https://api.lightor.app/api/messaging/phone-countries` answered
   `{"home":"IL","abroad":["US"]}`). An owner, a business phone and a customer
-  may have a US number; the phone fields of the signup, the dashboard and the
-  sites' booking and contact forms offer the country (LT-677: register
-  `usePhoneCountries.ts`, dashboard and front `services/phoneCountries.ts`).
+  may have a US number; the phone fields of the dashboard (the free days'
+  phone step included) and of the sites' booking and contact forms offer the
+  country (LT-677: dashboard and front `services/phoneCountries.ts`). The
+  signup has had no phone field since LT-724 (checked 2026-11-30).
   A business's country is its business phone's country.
 - **Phone codes to a US number** (LT-673, LT-676): the 6-digit code is sent by
   Google's Firebase phone sign-in, not by Lightor's Israeli SMS provider; the
@@ -451,7 +481,9 @@ post that relies on these two items, before LT-716 is live.**
   `plusIncluded` 200, an extra booking 17 cents with a $3 smallest charge).
   The plans hold the same as in Israel (Plans, above): 200 bookings a period
   on Lightor+, 500 on Pro. The 60 free days of Lightor+ are for every new
-  account. Sales tax at checkout was not checked in the code: do not state it.
+  account that proves a phone, a US number included (see Plans; LT-724,
+  checked 2026-11-30). Sales tax at checkout was not checked in the code: do
+  not state it.
 - **Customer messages for a US customer** (LT-694; LT-716, 2026-11-24): the
   6-digit code comes **by text** (Firebase, above); the confirmation, the
   morning reminder, the hour-before reminder (Pro), a move and a cancel go
@@ -536,12 +568,21 @@ post that relies on these two items, before LT-716 is live.**
   answered `local: true` with these four amounts (see "The United States").
   Articles in Hebrew and Arabic, for Israel, keep the shekel prices; English
   articles for the United States use the dollar ones.
-- Every new account: 60 days of Lightor+ free, no credit card, no commitment,
-  up to 200 bookings in each 30-day month. Joining Lightor Pro in the free days
-  is paid at once and opens all of it at once; the free days left end (LT-589,
-  2026-11-05). Once per phone, email, Google or Apple account; it starts once
-  the phone is verified. Joining Lightor+ in the free days charges only at day
-  60.
+- Every new account can have 60 days of Lightor+ free, no credit card, no
+  commitment, up to 200 bookings in each 30-day month. They start on the day
+  the owner proves a phone by a 6-digit code (LT-724, checked 2026-11-30): an
+  account opens on the free plan with its free days waiting, and the first
+  phone it proves starts them, or withholds them when that phone, email,
+  Google, Apple or Facebook account already had them (lightor-back
+  `userController.ts`, `services/freePeriod.ts`). The dashboard offers it to
+  an account with a site and no proven phone: a popup "חודשיים של Lightor+
+  בחינם" ("לאמת עכשיו" / "אחר כך"), then a standing banner with the same
+  button; the Account page offers it too. The popup says that without a phone
+  the site shows no call or WhatsApp buttons (lightor-dashboard
+  `FreeMonthsOffer.tsx`, `FreeMonthsBanner.tsx`). Joining Lightor Pro in the
+  free days is paid at once and opens all of it at once; the free days left
+  end (LT-589, 2026-11-05). Joining Lightor+ in the free days charges only at
+  day 60.
 - In the free days (a card added in them included) the **owner's alerts**
   have no WhatsApp: they come in the app and by email, and the Account page
   offers no WhatsApp (LT-600, Erel 2026-11-06). It is back when the free days
