@@ -89,6 +89,15 @@ it out. When a feature ships or changes, update this file in the same mission.
   once.
 - The owner chooses how far ahead customers can book: 7 to 180 days (60 by
   default).
+  The window binds customers on the site only: the owner can book any date
+  from the dashboard (Settings' tooltip "אתם עצמכם יכולים לקבוע תור לכל
+  תאריך"; lightor-back `appointmentController.ts` checks it for visitors only;
+  checked 2026-11-30, LT-430).
+- Lightor texts a customer only about a booking: the code, the confirmation,
+  the reminders, a move and a cancel. **No message inviting a customer to
+  book again, no marketing or bulk messages** (lightor-back
+  `utils/notificationService.ts`, checked 2026-11-30, LT-430); a follow-up is
+  the owner's own, from the customer card's WhatsApp button.
 - Customers book on the site themselves: pick a service, then a day in a month
   calendar marked free / last places / vacation / closed-full, then a time
   (slots follow the service's length), then name, phone and the booking
@@ -352,7 +361,11 @@ it out. When a feature ships or changes, update this file in the same mission.
   block; visits, cancellations, upcoming, estimated income (from the service
   prices, not payments); last, next and first visit; source; private notes
   (2,000 characters, the customer never sees them); the booking history with
-  the answers. Blocking: the customer can no longer book or change on the
+  the answers. On a bookings site the customers table sorts by a click on a
+  column's heading (the name, visits, "ביקור אחרון"; a second click reverses
+  the order); on a narrow phone screen the last-visit column is hidden
+  (lightor-dashboard `Customers.tsx`, lightor-back `customerController.ts`,
+  checked 2026-11-30, LT-430). Blocking: the customer can no longer book or change on the
   site but can still cancel; the owner may also cancel their upcoming
   bookings (the customer gets one cancellation message for them all, LT-562)
   and note a private reason.
