@@ -280,7 +280,7 @@ export default {
       },
       {
         q: "Y a-t-il une application mobile ?",
-        a: "Oui. L’application Lightor est sur Google Play et l’App Store : le même tableau de bord, avec des alertes pour les nouveaux rendez-vous et les nouvelles demandes.",
+        a: "Oui. L’application Lightor existe pour Android (Google Play) et pour iPhone (App Store) : le même tableau de bord, avec des alertes pour les nouveaux rendez-vous et les nouvelles demandes.",
         links: ["play", "appStore"]
       },
       {

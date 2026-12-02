@@ -3,16 +3,19 @@ import { ChevronDown } from 'lucide-react';
 import { useLocalPrices } from '../hooks/useLocalPrices';
 import { faqItems } from '../lib/faqItems';
 import { priceWords } from '../lib/localPrices';
-import { legalUrl } from '../lib/crossLinks';
+import { GOOGLE_PLAY_URL, appStoreUrl, legalUrl } from '../lib/crossLinks';
 import type { Lang } from '../i18n/languages';
 
-/** LT-618: where an answer can point. Public pages and store listings, nothing secret. */
-export const FAQ_LINKS = {
-  pricing: '/pricing.html',
-  play: 'https://play.google.com/store/apps/details?id=app.lightor.dashboard',
-  appStore: 'https://apps.apple.com/il/app/lightor/id6819305092',
-  mail: 'mailto:support@lightor.app',
-} as const;
+/**
+ * LT-618: where an answer can point, on a page in `lang`. Public pages and
+ * store listings, nothing secret. LT-745: the App Store page of the language.
+ */
+export const FAQ_LINKS: Record<'pricing' | 'play' | 'appStore' | 'mail', (lang: Lang) => string> = {
+  pricing: (lang) => legalUrl('/pricing.html', lang),
+  play: () => GOOGLE_PLAY_URL,
+  appStore: appStoreUrl,
+  mail: () => 'mailto:support@lightor.app',
+};
 
 export type FaqLink = keyof typeof FAQ_LINKS;
 
@@ -64,7 +67,7 @@ const Faq = () => {
                     {item.links.map((key) => (
                       <a
                         key={key}
-                        href={key === 'pricing' ? legalUrl(FAQ_LINKS[key], i18n.language as Lang) : FAQ_LINKS[key]}
+                        href={FAQ_LINKS[key](i18n.language as Lang)}
                         className="font-semibold text-violet-700 underline-offset-4 hover:underline dark:text-violet-300"
                         {...(key === 'play' || key === 'appStore' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       >

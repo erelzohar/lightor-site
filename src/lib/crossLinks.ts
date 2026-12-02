@@ -16,6 +16,19 @@ export const dashboardUrl = (lang: Lang): string => `https://dashboard.lightor.a
  */
 export const legalUrl = (href: string, lang: Lang): string => (lang === 'he' ? href : `${href}#english`);
 
+/** LT-656: Lightor's app on Google Play (the address Erel gave): one page for every country. */
+export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=app.lightor.dashboard';
+
+/**
+ * LT-745: the App Store keeps a page per country. Hebrew and Arabic pages
+ * link Israel's; English, French and Spanish pages the United States' one.
+ */
+const APP_STORE_COUNTRY: Record<Lang, 'il' | 'us'> = { he: 'il', ar: 'il', en: 'us', fr: 'us', es: 'us' };
+
+/** The app's App Store page for a page in `lang`. */
+export const appStoreUrl = (lang: Lang): string =>
+  `https://apps.apple.com/${APP_STORE_COUNTRY[lang] ?? 'il'}/app/lightor/id6819305092`;
+
 /**
  * The person's own pick, the cookie `lt_lang` shared by lightor.app and its
  * subdomains (the wizard, the dashboard, the edge's root redirect read it).

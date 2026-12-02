@@ -1,0 +1,71 @@
+# Lightor
+
+> Lightor is an AI website builder for small businesses, events and landing pages: you describe the business, event or idea to Lighty, its AI assistant, in a conversation, and Lighty writes the texts, picks a design and shows the site in about a minute.
+
+Lightor needs no technical knowledge and no installation, and it is free to start. Every site gets its own address, <name>.lightor.app. A site takes bookings or collects inquiries, and any site can also show products. Owners manage their site in a web dashboard, which is also a phone app for Android and iPhone. Lightor is run by EZ Webs, an Israeli business.
+
+## What Lightor is
+
+- [Lightor home page](https://lightor.app/en/): how a site is built from a conversation with Lighty, the kinds of sites, and answers to common questions.
+- [Build a site free](https://register.lightor.app/?lang=en): the conversation with Lighty that builds the site.
+- Any kind of site: a business, a brochure site, a landing page, an event, a workshop or course, a personal project.
+- Editing: click any text, picture or section of the site and change it, by hand or with Lighty; add, reorder and style sections, and publish in one click.
+- Lighty in the dashboard answers the owner's questions from their own data (bookings, customers, inquiries) and prepares changes, each done only when the owner confirms it.
+- On Lightor+ and Lightor Pro an owner can connect a domain of their own, bought at any registrar. Lightor does not sell domains.
+- Every site carries structured data, has its own sitemap, sends change notices to search engines, is open to AI search crawlers, and is linked from lightor.app/sites. Lightor does not promise any ranking.
+
+## Kinds of sites
+
+- [Booking system](https://lightor.app/booking-system/) (Hebrew): a site that takes bookings. Customers pick a service, a day and a free time from the owner's real hours (group classes included) and confirm with a 6-digit code sent to their phone. They get a confirmation by text message or WhatsApp (a US customer gets it on WhatsApp), and can cancel or move the booking from a link.
+- [Inquiries system](https://lightor.app/leads-system/) (Hebrew): a site that collects inquiries through a form with the owner's own questions (quotes, sign-ups, call-backs). Every inquiry sits in one place with a status: new, contacted or closed. Only the owner is told about an inquiry.
+- Products: any site can show products, each on a page of its own with pictures, a price, a description, colours and sizes. A visitor sends an inquiry or a WhatsApp message about a product. There is no cart, checkout or online payment: an inquiry is a message to the owner, never an order.
+- Not available: online payment or deposits, a shopping cart, orders or delivery, a waitlist, memberships or punch cards, comments, a members' area, a newsletter, ticket sales.
+
+## Plans and prices
+
+- [Pricing](https://lightor.app/pricing.html): the plans in Hebrew, with an English section.
+- Prices follow the visitor's country. In Israel they are in shekels (ILS); in the United States they are in dollars.
+- Lightor+: ILS 89 a month or ILS 890 a year in Israel; $29 a month or $290 a year in the United States. Up to 200 bookings a period and up to 200 inquiries a month, unlimited services, 15 products, a reminder on the morning of each booking, 10 AI pictures a month, the site assistant for visitors, a domain of your own, no Lightor badge.
+- Lightor Pro: ILS 119 a month or ILS 1,190 a year in Israel; $49 a month or $490 a year in the United States. 500 bookings a period included (not unlimited), unlimited inquiries and services, 100 products, a reminder about an hour before a booking as well, a blog on the site with 10 drafts a month written by Lighty, 40 AI pictures a month, a domain of your own. In Israel, extra bookings past 500 cost ILS 0.35 each, only if the owner switches that on.
+
+## The free plan
+
+- Free forever: 15 bookings a month, 3 services, 5 products, 15 inquiries a month, 3 AI site rebuilds a month and 5 AI pictures a month.
+- The booking confirmation only (no reminders), the "Built with Lightor" badge, and no domain of your own. At a monthly limit the site shows call and WhatsApp buttons instead.
+
+## 60 free days of Lightor+
+
+- Every new account can have 60 days of Lightor+ free, with no credit card and no commitment.
+- Signing up asks for no phone. The 60 days start on the day the owner proves a phone with a 6-digit code; until then the account is on the free plan with its free days waiting.
+- One free period per phone, email, Google, Apple or Facebook account.
+
+## The apps
+
+- Lightor has an app for Android and for iPhone: the owner's dashboard as a phone app, with alerts about new bookings and inquiries. Free to download.
+- [Lightor on Google Play (Android)](https://play.google.com/store/apps/details?id=app.lightor.dashboard)
+- [Lightor on the App Store (iPhone)](https://apps.apple.com/app/lightor/id6819305092)
+
+## Languages
+
+- Sites can be built in Hebrew, English, Arabic, French and Spanish, right-to-left included.
+- A visitor's language switch changes the buttons and the booking steps; the owner's own texts are written once, in one language.
+- The home page in each language: [Hebrew](https://lightor.app/), [English](https://lightor.app/en/), [Arabic](https://lightor.app/ar/), [French](https://lightor.app/fr/), [Spanish](https://lightor.app/es/).
+
+## Key pages
+
+- [Home (Hebrew)](https://lightor.app/)
+- [Home (English)](https://lightor.app/en/)
+- [Booking system](https://lightor.app/booking-system/) (Hebrew)
+- [Free website builder](https://lightor.app/free-website-builder/) (Hebrew): building a free site with AI.
+- [Pricing](https://lightor.app/pricing.html)
+- [Blog in Hebrew](https://lightor.app/blog/)
+- [Blog in English](https://lightor.app/en/blog/)
+- [Blog in Arabic](https://lightor.app/ar/blog/)
+- [Sites built with Lightor](https://lightor.app/sites) (also [in English](https://lightor.app/en/sites) and [in Arabic](https://lightor.app/ar/sites))
+- [Support](https://lightor.app/support.html)
+
+## Company
+
+- Lightor is run by EZ Webs, an Israeli business.
+- Contact and support: support@lightor.app
+- [Terms of Service](https://lightor.app/terms.html#english), [Privacy Policy](https://lightor.app/privacy.html#english), [Refund Policy](https://lightor.app/refund.html#english)

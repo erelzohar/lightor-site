@@ -1,12 +1,14 @@
 import { useTranslation } from 'react-i18next';
 import { FaApple, FaGooglePlay } from 'react-icons/fa6';
+import type { Lang } from '../i18n/languages';
+import { GOOGLE_PLAY_URL, appStoreUrl } from '../lib/crossLinks';
 
-/** LT-656: Lightor's apps in the stores (the addresses Erel gave; the FAQ's answer links the same). */
-export const APP_STORE_URL = 'https://apps.apple.com/il/app/lightor/id6819305092';
-export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=app.lightor.dashboard';
-
-const STORES = [
-  { key: 'appStore', name: 'App Store', href: APP_STORE_URL, Icon: FaApple },
+/**
+ * LT-656: Lightor's apps in the stores (the FAQ's answer links the same).
+ * LT-745: the App Store page of the page's language (src/lib/crossLinks.ts).
+ */
+const storesFor = (lang: Lang) => [
+  { key: 'appStore', name: 'App Store', href: appStoreUrl(lang), Icon: FaApple },
   { key: 'googlePlay', name: 'Google Play', href: GOOGLE_PLAY_URL, Icon: FaGooglePlay },
 ] as const;
 
@@ -17,13 +19,13 @@ const STORES = [
  * badges read. `tone` is the surface they sit on.
  */
 const StoreLinks = ({ tone = 'dark', className = '' }: { tone?: 'dark' | 'light'; className?: string }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const look = tone === 'dark'
     ? 'border-white/20 bg-white/5 text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-white'
     : 'border-white/60 bg-black/80 text-white hover:bg-black focus-visible:outline-white';
   return (
     <ul className={`flex flex-wrap gap-3 ${className}`} aria-label={t('stores.label')}>
-      {STORES.map(({ key, name, href, Icon }) => (
+      {storesFor(i18n.language as Lang).map(({ key, name, href, Icon }) => (
         <li key={key}>
           <a
             href={href}

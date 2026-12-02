@@ -280,7 +280,7 @@ export default {
       },
       {
         q: "¿Hay una aplicación para el móvil?",
-        a: "Sí. La aplicación de Lightor está en Google Play y en la App Store: el mismo panel, con avisos de nuevas reservas y consultas.",
+        a: "Sí. La aplicación de Lightor está disponible para Android (Google Play) y para iPhone (App Store): el mismo panel, con avisos de nuevas reservas y consultas.",
         links: ["play", "appStore"]
       },
       {

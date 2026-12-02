@@ -11,6 +11,8 @@ below; Arabic customer texts, LT-719, the same day). An article may only
 describe what is listed here
 as live. Anything not listed: check the code first (and add it here), or leave
 it out. When a feature ships or changes, update this file in the same mission.
+`public/llms.txt` (LT-745) restates the plans, the prices, the free days and
+the apps from here for AI readers: change it together with them.
 
 ## Building the site
 - The owner tells Lighty, the AI assistant, about the business, event or idea

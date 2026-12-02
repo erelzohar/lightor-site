@@ -280,7 +280,7 @@ export default {
       },
       {
         q: "Is there a phone app?",
-        a: "Yes. The Lightor app is on Google Play and the App Store: the same dashboard, with alerts about new bookings and inquiries.",
+        a: "Yes. Lightor has an app for Android (Google Play) and for iPhone (App Store): the same dashboard, with alerts about new bookings and inquiries.",
         links: ["play", "appStore"]
       },
       {
