@@ -201,6 +201,18 @@ the apps from here for AI readers: change it together with them.
   current and the new time and "הלקוח יקבל הודעה על המועד החדש"; "העברה"
   saves ("התור הועבר") and texts the customer like a move, "ביטול" leaves it.
   Outside the opening hours it warns "שימו לב: זה מחוץ לשעות הפתיחה."
+- **One calendar per business** (checked 2026-12-03, LT-430; lightor-back
+  `services/slotConflicts.ts` `findOverlappingAppointments` /
+  `oneToOneConflict`, used by `queue/appointmentWorker.ts` for every new
+  booking, from the site or by the owner, and by `appointmentController.ts`
+  and `services/lightyActions.ts` for a move): a one-to-one booking cannot
+  overlap any other booking of the business, whatever the service, so the
+  business takes one appointment at a time (a group class holds its places in
+  one time). There is no staff member anywhere: no calendar per stylist,
+  barber or therapist, and the customer never chooses one (no staff or
+  employee model in lightor-back, lightor-dashboard or lightor-front). A
+  business where two people take customers at the same hour cannot book them
+  side by side on one site.
 - **Not available**: online payment or deposits ("coming soon"), a waitlist,
   no-show tracking, memberships or punch cards. Blocking a customer exists (a
   blocked customer cannot book online).
