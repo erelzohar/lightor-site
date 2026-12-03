@@ -12,7 +12,7 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 - Editing: click any text, picture or section of the site and change it, by hand or with Lighty; add, reorder and style sections, and publish in one click.
 - Lighty in the dashboard answers the owner's questions from their own data (bookings, customers, inquiries) and prepares changes, each done only when the owner confirms it.
 - On Lightor+ and Lightor Pro an owner can connect a domain of their own, bought at any registrar. Lightor does not sell domains.
-- Every site carries structured data, has its own sitemap, sends change notices to search engines, is open to AI search crawlers, and is linked from lightor.app/sites. Lightor does not promise any ranking.
+- Every site carries structured data, has its own sitemap, sends change notices to search engines, is open to AI search crawlers, and is linked from lightor.app/sites.
 
 ## Kinds of sites
 

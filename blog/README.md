@@ -301,6 +301,9 @@ language has its own posts, written for its own searches, never translated:
   plan).
 - **Never promise results**: no "first page on Google", no "zero
   cancellations". No invented statistics or quotes. No medical claims.
+  Promise nothing, and never write a sentence saying that no one (or
+  Lightor) can promise a ranking or first place on Google (Erel had such
+  lines removed, LT-682).
 - **Hebrew, plural address** ("אתם", "לכם"), short sentences, plain words.
   Product names stay as written: Lighty, Lightor+, SMS.
 - **Plain "-" only, never an em-dash** (LT-350). The build rejects one.

@@ -455,7 +455,9 @@ the apps from here for AI readers: change it together with them.
 - Every site carries structured data (LocalBusiness with the services, and a
   Product on each product page), its own sitemap, change notices to search engines (IndexNow: Bing and others, not
   Google), is open to AI search crawlers, and is linked from lightor.app/sites.
-- Never promise a ranking or "first page on Google".
+- Never promise a ranking or "first page on Google", and never write a
+  sentence saying that no one (or Lightor) can promise a ranking or first
+  place on Google either: Erel had such lines removed (LT-682).
 
 ## The United States (LT-715)
 Checked on 2026-11-24 against `origin/main` of lightor-back (`65f156a`),
