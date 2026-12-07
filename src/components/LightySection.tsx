@@ -124,7 +124,7 @@ const LightySection = () => {
     <section id="lighty" className="relative overflow-hidden bg-[#140b2e] py-20 text-white sm:py-28" aria-labelledby="lighty-title">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -top-40 start-[-14%] h-[32rem] w-[32rem] bg-[radial-gradient(closest-side,rgba(124,58,237,0.38),rgba(124,58,237,0.209)_55%,transparent)]" />
-        <div className="absolute bottom-[-10rem] end-[-10%] h-[30rem] w-[30rem] bg-[radial-gradient(closest-side,rgba(219,39,119,0.26),rgba(219,39,119,0.143)_55%,transparent)]" />
+        <div className="absolute bottom-[-10rem] end-[-10%] h-[30rem] w-[30rem] bg-[radial-gradient(closest-side,rgba(167,139,250,0.24),rgba(167,139,250,0.132)_55%,transparent)]" />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -136,7 +136,7 @@ const LightySection = () => {
             transition={{ duration: 0.6 }}
             className="text-center lg:text-start"
           >
-            <p className="text-sm font-bold tracking-wide text-pink-300">{t('lighty.eyebrow')}</p>
+            <p className="text-sm font-bold tracking-wide text-violet-300">{t('lighty.eyebrow')}</p>
             <h2 id="lighty-title" className="text-balance mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{t('lighty.title')}</h2>
             <p className="mt-4 text-lg text-violet-100/90">{t('lighty.subtitle')}</p>
             <LightyArrival />
@@ -153,7 +153,7 @@ const LightySection = () => {
                 className="rounded-3xl border border-white/10 bg-white/[0.08] p-6 sm:p-7"
               >
                 <div className="flex items-start gap-4">
-                  <span className="inline-flex shrink-0 rounded-2xl bg-gradient-to-br from-violet-500 to-pink-500 p-3" aria-hidden="true">
+                  <span className="inline-flex shrink-0 rounded-2xl bg-violet-600 p-3" aria-hidden="true">
                     <Icon className="h-6 w-6" />
                   </span>
                   <div>

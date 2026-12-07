@@ -98,7 +98,7 @@ const Features = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.4 }}
-          className="mt-4 rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50 to-pink-50 p-7 lg:mt-5 lg:p-9 dark:border-violet-900/60 dark:from-violet-950/40 dark:to-pink-950/20"
+          className="mt-4 rounded-3xl border border-violet-200 bg-violet-50 p-7 lg:mt-5 lg:p-9 dark:border-violet-900/60 dark:bg-violet-950/40"
         >
           {/* LT-354: search and AI answers, with Lighty riding the growth arrow. */}
           <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_14rem] lg:gap-10">

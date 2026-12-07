@@ -19,7 +19,7 @@ section[id] {
 
 /* Accessibility Enhancements */
 :focus {
-  @apply outline-none ring-2 ring-purple-600 dark:ring-pink-600 ring-offset-2 dark:ring-offset-black;
+  @apply outline-none ring-2 ring-violet-700 dark:ring-violet-400 ring-offset-2 dark:ring-offset-black;
 }
 
 :focus:not(:focus-visible) {
@@ -27,12 +27,12 @@ section[id] {
 }
 
 :focus-visible {
-  @apply outline-none ring-2 ring-purple-600 dark:ring-pink-600 ring-offset-2 dark:ring-offset-black;
+  @apply outline-none ring-2 ring-violet-700 dark:ring-violet-400 ring-offset-2 dark:ring-offset-black;
 }
 
 /* High contrast selection */
 ::selection {
-  @apply bg-purple-600 text-white;
+  @apply bg-violet-600 text-white;
 }
 
 /* Reduced motion preferences */
@@ -55,7 +55,7 @@ section[id] {
 /* Improved focus styles for interactive elements */
 button:focus,
 a:focus {
-  @apply outline-none ring-2 ring-purple-600 dark:ring-pink-600 ring-offset-2 dark:ring-offset-black;
+  @apply outline-none ring-2 ring-violet-700 dark:ring-violet-400 ring-offset-2 dark:ring-offset-black;
 }
 
 /* Skip link styles */
@@ -71,17 +71,15 @@ html.a11y-text-2 { font-size: 130% !important; }
 html.a11y-text-3 { font-size: 150% !important; }
 
 /* High contrast: the page has no palette variables to swap, so the muted
-   greys and the light accents it uses go to black (white in dark mode), and
-   the gradient headline to a solid colour. The footer is black in both
-   modes, so its greys go to white. */
+   greys and the light accents it uses go to black (white in dark mode). The
+   footer is black in both modes, so its greys go to white. (LT-756: no
+   gradient text is left, so its rule went.) */
 html.a11y-contrast :is(.text-gray-500, .text-gray-600, .text-gray-700, .text-gray-800, .text-gray-950) { color: #000 !important; }
 html.a11y-contrast :is(.text-violet-600, .text-violet-700) { color: #4c1d95 !important; }
 html.a11y-contrast :is(.text-white\/85, .text-white\/90, .text-violet-100, .text-violet-100\/85, .text-violet-100\/90) { color: #fff !important; }
-html.a11y-contrast .bg-clip-text.text-transparent { background: none !important; color: #4c1d95 !important; }
 html.a11y-contrast :is(.border-gray-200, .border-gray-200\/70, .border-gray-300) { border-color: #4b5563 !important; }
 html.a11y-contrast.dark :is(.dark\:text-white, .dark\:text-gray-100, .dark\:text-gray-200, .dark\:text-gray-300, .dark\:text-gray-400) { color: #fff !important; }
 html.a11y-contrast.dark :is(.dark\:text-violet-200, .dark\:text-violet-300, .dark\:text-violet-400) { color: #ddd6fe !important; }
-html.a11y-contrast.dark .bg-clip-text.text-transparent { color: #fff !important; }
 html.a11y-contrast.dark :is(.dark\:border-gray-700, .dark\:border-gray-800, .dark\:border-white\/15) { border-color: #d1d5db !important; }
 html.a11y-contrast footer :is(.text-gray-400, .text-gray-500) { color: #fff !important; }
 

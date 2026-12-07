@@ -19,7 +19,7 @@ const Contact = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.5 }}
-        className="relative mx-auto grid max-w-6xl items-center gap-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-violet-600 via-purple-600 to-pink-600 px-6 py-12 text-white sm:px-12 md:grid-cols-[1fr_auto]"
+        className="relative mx-auto grid max-w-6xl items-center gap-6 overflow-hidden rounded-[2rem] bg-violet-600 px-6 py-12 text-white sm:px-12 md:grid-cols-[1fr_auto]"
       >
         <div className="text-center md:text-start">
           <h2 id="start-title" className="text-balance text-3xl font-bold tracking-tight sm:text-5xl">{t('contact.title')}</h2>

@@ -1,10 +1,11 @@
 /* LT-605 splash button (splash-button.tsx) on lightor.app, in the brand's
-   violet and pink; the tenant sites' copy draws in each site's own colour
-   (lightor-front SplashButton.css). No color-mix, no container units. */
+   solid violet (LT-756: no violet-to-pink gradient); the tenant sites' copy
+   draws in each site's own colour (lightor-front SplashButton.css). No
+   color-mix, no container units. */
 
 .lt-splash {
   --p: 124 58 237;
-  --p2: 219 39 119;
+  --p-hover: 109 40 217;
   --side: 76 29 149;
   --on: 255 255 255;
   --d: 5px;
@@ -44,12 +45,12 @@
   border-radius: inherit;
   padding: 1rem 2rem;
   font-size: 1.125rem;
-  background-image: linear-gradient(90deg, rgb(var(--p)), rgb(var(--p2)));
+  background-color: rgb(var(--p));
   color: rgb(var(--on));
   font-weight: 700;
   line-height: 1.25;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -2px 0 rgb(0 0 0 / 0.14);
-  transition: transform 0.12s ease;
+  transition: transform 0.12s ease, background-color 0.2s ease;
 }
 .lt-splash:active .lt-splash-face { transform: translateY(calc(var(--d) - 1px)); }
 /* A ring of its own: outlines draw square round corners before Chrome 94. */
@@ -160,6 +161,7 @@
   }
   .lt-splash:not([data-still]):hover .lt-splash-icon { animation: lt-splash-nudge 0.5s ease-in-out 2; }
   .lt-splash:not([data-still]):hover .lt-splash-glow { opacity: 1; }
+  .lt-splash-brand:hover .lt-splash-face { background-color: rgb(var(--p-hover)); }
   .lt-splash:not([data-still]):hover .lt-splash-trace { animation: lt-splash-trace 1.1s linear both; }
   .lt-splash:not([data-still]):hover .lt-splash-trace::before { animation: lt-splash-sweep 1.1s linear both; }
   /* forwards, not both: while each line waits its turn it stays unseen. */
@@ -176,4 +178,4 @@
 .lt-splash-light .lt-splash-face { background-image: none; background-color: #fff; }
 .lt-splash-light .lt-splash-glow { background: radial-gradient(closest-side, rgb(255 255 255 / 0.45), transparent); }
 .lt-splash-light .lt-splash-burst path { stroke: #fff; }
-.lt-splash-light .lt-splash-trace::before { background: conic-gradient(from 0deg, transparent 0 72%, rgb(var(--p2) / 0.9) 88%, transparent 100%); }
+.lt-splash-light .lt-splash-trace::before { background: conic-gradient(from 0deg, transparent 0 72%, rgb(var(--p) / 0.9) 88%, transparent 100%); }

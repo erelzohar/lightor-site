@@ -78,7 +78,7 @@ const SiteKinds = () => {
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 className={
                   lead
-                    ? 'rounded-3xl bg-gradient-to-br from-violet-700 to-fuchsia-800 p-8 text-white shadow-xl shadow-violet-900/20 sm:p-10 md:col-span-2 lg:col-span-3'
+                    ? 'rounded-3xl bg-violet-700 p-8 text-white shadow-xl shadow-violet-900/20 sm:p-10 md:col-span-2 lg:col-span-3'
                     : `rounded-3xl border border-gray-200 bg-gray-50 p-8 sm:p-10 dark:border-gray-800 dark:bg-gray-950 ${last ? 'md:col-span-2 lg:col-span-1' : ''}`
                 }
               >
@@ -93,7 +93,7 @@ const SiteKinds = () => {
                 <ul className={lead ? 'mt-6 grid gap-3 md:grid-cols-2' : 'mt-6 space-y-3'}>
                   {points.map((p) => (
                     <li key={p} className={`flex items-start gap-3 ${lead ? '' : 'text-gray-800 dark:text-gray-200'}`}>
-                      <Check className={`mt-0.5 h-5 w-5 shrink-0 ${lead ? 'text-pink-200' : 'text-violet-600 dark:text-violet-400'}`} aria-hidden="true" />
+                      <Check className={`mt-0.5 h-5 w-5 shrink-0 ${lead ? 'text-violet-200' : 'text-violet-600 dark:text-violet-400'}`} aria-hidden="true" />
                       {p}
                     </li>
                   ))}

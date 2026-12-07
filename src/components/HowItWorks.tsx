@@ -29,7 +29,7 @@ const HowItWorks = () => {
         </motion.div>
 
         <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-          <div aria-hidden="true" className="absolute inset-x-[16%] top-8 hidden h-px bg-gradient-to-r from-violet-200 via-pink-200 to-violet-200 md:block dark:from-violet-900 dark:via-pink-900 dark:to-violet-900" />
+          <div aria-hidden="true" className="absolute inset-x-[16%] top-8 hidden h-px bg-violet-200 md:block dark:bg-violet-900" />
           {steps.map((step, i) => (
             <motion.li
               key={step.title}
@@ -39,7 +39,7 @@ const HowItWorks = () => {
               transition={{ duration: 0.45, delay: i * 0.1 }}
               className="relative text-center"
             >
-              <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-pink-600 text-2xl font-bold text-white shadow-lg shadow-violet-600/25">
+              <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-violet-600 text-2xl font-bold text-white shadow-lg shadow-violet-600/25">
                 {i + 1}
               </span>
               <h3 className="mt-5 text-xl font-bold text-gray-950 dark:text-white">{step.title}</h3>

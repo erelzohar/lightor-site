@@ -99,7 +99,7 @@ const Hero = () => {
           opened over it (LT-328, measured in the simulator). */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -top-56 start-[30%] h-[38rem] w-[38rem] bg-[radial-gradient(closest-side,rgba(167,139,250,0.32),rgba(167,139,250,0.176)_55%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(109,40,217,0.32),rgba(109,40,217,0.176)_55%,transparent)]" />
-        <div className="absolute top-16 -end-48 h-[34rem] w-[34rem] bg-[radial-gradient(closest-side,rgba(249,168,212,0.32),rgba(249,168,212,0.176)_55%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(190,24,93,0.26),rgba(190,24,93,0.143)_55%,transparent)]" />
+        <div className="absolute top-16 -end-48 h-[34rem] w-[34rem] bg-[radial-gradient(closest-side,rgba(221,214,254,0.45),rgba(221,214,254,0.248)_55%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(91,33,182,0.26),rgba(91,33,182,0.143)_55%,transparent)]" />
       </div>
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:px-8">
@@ -125,7 +125,7 @@ const Hero = () => {
             className="mt-6 text-balance text-4xl font-bold leading-[1.1] tracking-tight text-gray-950 sm:text-5xl lg:text-6xl dark:text-white"
           >
             {t('hero.title')}{' '}
-            <span className="inline-block whitespace-nowrap bg-gradient-to-r from-violet-600 to-pink-600 bg-clip-text text-transparent">
+            <span className="inline-block whitespace-nowrap text-violet-600 dark:text-violet-400">
               {t('hero.titleHighlight')}
             </span>
           </motion.h1>
@@ -177,7 +177,7 @@ const Hero = () => {
         </div>
 
         <div onClick={onLightyTap} className="relative order-1 mx-auto h-[230px] w-[230px] sm:h-[320px] sm:w-[320px] lg:order-2 lg:h-[520px] lg:w-[520px]">
-          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(closest-side,rgba(196,181,253,0.4),rgba(249,168,212,0.14)_65%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(124,58,237,0.32),rgba(219,39,119,0.12)_65%,transparent)]" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(closest-side,rgba(196,181,253,0.4),rgba(221,214,254,0.2)_65%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(124,58,237,0.32),rgba(91,33,182,0.12)_65%,transparent)]" />
           <img
             src="/lighty-wave.webp"
             alt={t('hero.lightyAlt')}

@@ -42,7 +42,7 @@ interface SplashButtonProps {
   href: string;
   children: string;
   icon?: ReactNode;
-  /** 'brand': the violet-to-pink face; 'light': a white face, for a coloured band. */
+  /** 'brand': the solid violet face; 'light': a white face, for a coloured band. */
   tone?: 'brand' | 'light';
   /** Joined scripts (Arabic) are never cut into letters. */
   joined?: boolean;

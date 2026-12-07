@@ -85,7 +85,7 @@ interface FeatureCardProps {
   text: string;
   /** Spans two columns from lg up, with the scene beside the words. */
   wide?: boolean;
-  /** The brand gradient block. */
+  /** The block in the solid brand violet (LT-756: no gradient). */
   lead?: boolean;
   /** Cards that enter together start a little apart. */
   delay?: number;
@@ -109,14 +109,14 @@ export const FeatureCard = ({ scene, title, text, wide, lead, delay = 0, classNa
       onClick={replay}
       className={`flex flex-col overflow-hidden rounded-3xl ${wide ? 'lg:flex-row' : ''} ${
         lead
-          ? 'bg-gradient-to-br from-violet-600 to-pink-600 text-white'
+          ? 'bg-violet-600 text-white'
           : 'border border-gray-200 bg-white dark:border-gray-800 dark:bg-black'
       } ${className}`}
     >
       <div
         aria-hidden="true"
         className={`relative h-52 shrink-0 overflow-hidden sm:h-60 ${wide ? 'lg:order-last lg:h-auto lg:min-h-[20rem] lg:w-[62%]' : ''} ${
-          lead ? '' : 'bg-gradient-to-br from-violet-50 to-pink-50 dark:from-violet-950/40 dark:to-pink-950/20'
+          lead ? '' : 'bg-violet-50 dark:bg-violet-950/40'
         }`}
       >
         <Scene step={step} />
@@ -137,13 +137,13 @@ const CELL = { width: `${100 / COLS}%`, height: `${100 / ROWS}%` };
 
 const TINTS = {
   violet: 'border-s-[3px] border-violet-500 bg-violet-100 text-violet-900 dark:bg-violet-900/60 dark:text-violet-100',
-  pink: 'border-s-[3px] border-pink-500 bg-pink-100 text-pink-900 dark:bg-pink-900/50 dark:text-pink-100',
+  lilac: 'border-s-[3px] border-violet-300 bg-violet-50 text-violet-900 dark:border-violet-400 dark:bg-violet-950/70 dark:text-violet-100',
 };
 
 const BOOKINGS = [
   { col: 0, row: 0, tint: TINTS.violet },
-  { col: 1, row: 2, tint: TINTS.pink },
-  { col: 2, row: 0, tint: TINTS.pink },
+  { col: 1, row: 2, tint: TINTS.lilac },
+  { col: 2, row: 0, tint: TINTS.lilac },
   { col: 4, row: 1, tint: TINTS.violet },
 ];
 
@@ -223,7 +223,7 @@ const CalendarScene = ({ step }: { step: number }) => {
             transition={step >= STEP.move ? GLIDE : SOFT}
           >
             <span
-              className={`flex h-full items-center truncate rounded-lg bg-gradient-to-br from-violet-600 to-pink-600 px-1.5 text-xs font-semibold text-white ${
+              className={`flex h-full items-center truncate rounded-lg bg-violet-600 px-1.5 text-xs font-semibold text-white ${
                 lifted ? 'shadow-lg shadow-violet-900/30' : ''
               }`}
             >
@@ -265,7 +265,7 @@ export const calendarScene: FeatureScene = {
 
 const ACCENTS = [
   { solid: '#7c3aed', soft: 'rgba(124, 58, 237, 0.12)' },
-  { solid: '#db2777', soft: 'rgba(219, 39, 119, 0.12)' },
+  { solid: '#2563eb', soft: 'rgba(37, 99, 235, 0.12)' },
   { solid: '#059669', soft: 'rgba(5, 150, 105, 0.12)' },
   { solid: '#d97706', soft: 'rgba(217, 119, 6, 0.12)' },
 ];
@@ -380,8 +380,8 @@ const ART = {
   ),
   plate: (
     <svg viewBox="0 0 40 40" className="h-3/5 w-3/5" aria-hidden="true">
-      <ellipse cx="20" cy="22" rx="16" ry="7" fill="#fb7185" />
-      <ellipse cx="20" cy="21" rx="10" ry="4" fill="#fecdd3" />
+      <ellipse cx="20" cy="22" rx="16" ry="7" fill="#a78bfa" />
+      <ellipse cx="20" cy="21" rx="10" ry="4" fill="#ddd6fe" />
     </svg>
   ),
 };
@@ -410,7 +410,7 @@ const ProductsScene = ({ step }: { step: number }) => {
           {words || t('features.demo.productHint')}
         </span>
         <motion.span
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-pink-600 text-white"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-600 text-white"
           initial={false}
           animate={{ scale: step === PRODUCT.make ? 0.85 : 1 }}
           transition={{ type: 'spring', stiffness: 400, damping: 18 }}
@@ -421,7 +421,7 @@ const ProductsScene = ({ step }: { step: number }) => {
       <div className="grid grid-cols-3 gap-2">
         <ProductCard art="bowl" tint="bg-sky-100" name={t('features.demo.productName')} price={t('features.demo.productPrice')} shown={step >= PRODUCT.make} ready={step >= PRODUCT.made} />
         <ProductCard art="cup" tint="bg-amber-50" name={more[0]?.name ?? ''} price={more[0]?.price ?? ''} shown={step >= PRODUCT.more} ready />
-        <ProductCard art="plate" tint="bg-rose-50" name={more[1]?.name ?? ''} price={more[1]?.price ?? ''} shown={step >= PRODUCT.more} ready />
+        <ProductCard art="plate" tint="bg-violet-50" name={more[1]?.name ?? ''} price={more[1]?.price ?? ''} shown={step >= PRODUCT.more} ready />
       </div>
     </div>
   );
@@ -452,7 +452,7 @@ const VisitorScene = ({ step }: { step: number }) => {
             [
               ['bowl', 'bg-sky-100'],
               ['cup', 'bg-amber-50'],
-              ['plate', 'bg-rose-50'],
+              ['plate', 'bg-violet-50'],
             ] as const
           ).map(([art, tint]) => (
             <span key={art} className={`flex aspect-square items-center justify-center rounded-lg ${tint}`}>
@@ -478,7 +478,7 @@ const VisitorScene = ({ step }: { step: number }) => {
           </span>
         </div>
         {/* Each line keeps its full size from the start, so nothing moves as it fills. */}
-        <span className="ms-auto grid max-w-[88%] rounded-2xl rounded-ee-sm bg-gradient-to-br from-violet-600 to-pink-600 px-2.5 py-1.5 text-xs font-medium leading-snug text-white">
+        <span className="ms-auto grid max-w-[88%] rounded-2xl rounded-ee-sm bg-violet-600 px-2.5 py-1.5 text-xs font-medium leading-snug text-white">
           <span className="invisible [grid-area:1/1]">{visitor.question}</span>
           <span className="[grid-area:1/1]">{question}</span>
         </span>
@@ -553,7 +553,7 @@ const LeadsScene = ({ step }: { step: number }) => {
             {message || t('features.demo.messagePlaceholder')}
           </span>
           <motion.span
-            className="flex h-6 shrink-0 items-center gap-1 rounded-lg bg-gradient-to-br from-violet-600 to-pink-600 px-2.5 text-[11px] font-bold text-white"
+            className="flex h-6 shrink-0 items-center gap-1 rounded-lg bg-violet-600 px-2.5 text-[11px] font-bold text-white"
             initial={false}
             animate={{ scale: step === LEAD.sent ? [1, 0.88, 1] : 1 }}
             transition={{ duration: 0.3 }}
@@ -568,7 +568,7 @@ const LeadsScene = ({ step }: { step: number }) => {
           t('features.demo.leadName'),
           t('features.demo.leadMessage'),
           contacted ? t('features.demo.status.contacted') : t('features.demo.status.new'),
-          contacted ? 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200' : 'bg-pink-100 text-pink-800 dark:bg-pink-900/50 dark:text-pink-200',
+          contacted ? 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200' : 'bg-violet-600 text-white',
         )}
       </motion.div>
       <motion.div className={`flex items-center gap-2 p-2 ${PANEL}`} initial={false} animate={appear(step >= LEAD.form)} transition={SOFT}>
@@ -599,7 +599,7 @@ const LanguagesScene = ({ step }: { step: number }) => {
             key={lang}
             lang={lang}
             dir="auto"
-            className="bg-gradient-to-br from-violet-600 to-pink-600 bg-clip-text p-2 text-6xl font-extrabold text-transparent dark:from-violet-400 dark:to-pink-400"
+            className="p-2 text-6xl font-extrabold text-violet-600 dark:text-violet-400"
             initial={{ opacity: 0, y: 14, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: resting ? 1.15 : 1 }}
             exit={{ opacity: 0, y: -14, scale: 1 }}
@@ -646,7 +646,7 @@ const AddressScene = ({ step }: { step: number }) => {
         </div>
         <div className="h-1 bg-violet-100">
           <motion.div
-            className="h-full bg-gradient-to-r from-violet-600 to-pink-600"
+            className="h-full bg-violet-600"
             initial={false}
             animate={{ width: step >= 2 ? '100%' : '0%' }}
             transition={{ duration: step >= 2 ? 0.7 : 0.2, ease: 'easeInOut' }}
@@ -661,9 +661,9 @@ const AddressScene = ({ step }: { step: number }) => {
           <div className="flex flex-col justify-center gap-2">
             <span className="h-2.5 w-4/5 rounded-full bg-violet-200" />
             <span className="h-2 w-3/5 rounded-full bg-gray-200" />
-            <span className="mt-1 h-5 w-20 rounded-full bg-gradient-to-r from-violet-600 to-pink-600 sm:h-6" />
+            <span className="mt-1 h-5 w-20 rounded-full bg-violet-600 sm:h-6" />
           </div>
-          <span className="rounded-xl bg-gradient-to-br from-violet-100 to-pink-100" />
+          <span className="rounded-xl bg-violet-100" />
         </motion.div>
       </div>
       <motion.p

@@ -39,7 +39,7 @@ const Forward = ({ className }: { className: string }) => {
 const Glows = () => (
   <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
     <div className="absolute -top-56 start-[30%] h-[38rem] w-[38rem] bg-[radial-gradient(closest-side,rgba(167,139,250,0.32),rgba(167,139,250,0.176)_55%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(109,40,217,0.32),rgba(109,40,217,0.176)_55%,transparent)]" />
-    <div className="absolute top-16 -end-48 h-[34rem] w-[34rem] bg-[radial-gradient(closest-side,rgba(249,168,212,0.32),rgba(249,168,212,0.176)_55%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(190,24,93,0.26),rgba(190,24,93,0.143)_55%,transparent)]" />
+    <div className="absolute top-16 -end-48 h-[34rem] w-[34rem] bg-[radial-gradient(closest-side,rgba(221,214,254,0.45),rgba(221,214,254,0.248)_55%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(91,33,182,0.26),rgba(91,33,182,0.143)_55%,transparent)]" />
   </div>
 );
 
@@ -134,7 +134,7 @@ const Chip = ({ children, guide }: { children: string; guide?: boolean }) => (
   <span
     className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
       guide
-        ? 'bg-gradient-to-r from-violet-600 to-pink-600 text-white'
+        ? 'bg-violet-600 text-white'
         : 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300'
     }`}
   >
@@ -214,7 +214,7 @@ const Cta = ({ title, text }: { title?: string; text?: string }) => {
   return (
   <aside
     aria-labelledby="blog-cta-title"
-    className="relative mt-14 grid items-center gap-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-violet-600 via-purple-600 to-pink-600 px-6 py-10 text-white sm:px-10 md:grid-cols-[1fr_auto]"
+    className="relative mt-14 grid items-center gap-6 overflow-hidden rounded-[2rem] bg-violet-600 px-6 py-10 text-white sm:px-10 md:grid-cols-[1fr_auto]"
   >
     <div className="text-center md:text-start">
       <h2 id="blog-cta-title" className="text-balance text-2xl font-bold tracking-tight sm:text-3xl">
@@ -386,7 +386,7 @@ const LandingPage = ({ page, related, html }: { page: Landing; related: PostCard
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href={REGISTER_URL}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-pink-600 px-7 py-3.5 text-lg font-bold text-white shadow-lg shadow-violet-600/25 transition hover:shadow-xl sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-violet-600 px-7 py-3.5 text-lg font-bold text-white shadow-lg shadow-violet-600/25 transition hover:bg-violet-700 hover:shadow-xl sm:w-auto"
             >
               לבניית האתר שלי - בחינם
               <ArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -440,7 +440,7 @@ const Index = ({ posts }: { posts: PostCard[] }) => {
           <div>
             <Crumbs />
             <h1 id="blog-title" className="text-balance mt-6 text-4xl font-bold tracking-tight text-gray-950 sm:text-6xl dark:text-white">
-              <span className="bg-gradient-to-r from-violet-600 to-pink-600 bg-clip-text text-transparent">{w.index.title}</span>
+              <span className="text-violet-600 dark:text-violet-400">{w.index.title}</span>
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-gray-600 sm:text-xl dark:text-gray-400">
               {w.index.intro}
