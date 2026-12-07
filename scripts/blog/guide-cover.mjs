@@ -1,8 +1,8 @@
 /**
  * LT-430: a guide's cover photo from one of its screenshots, framed on the
- * brand gradient: the screenshot rises from the bottom edge like a window,
- * rounded at the top. Writes the 1600x900 jpg the blog build expects at
- * blog/images/<slug>.jpg.
+ * solid brand purple (LT-756, no violet-to-pink gradient): the screenshot
+ * rises from the bottom edge like a window, rounded at the top. Writes the
+ * 1600x900 jpg the blog build expects at blog/images/<slug>.jpg.
  *
  *   node scripts/blog/guide-cover.mjs blog/shots/<slug>/<name>.png blog/images/<slug>.jpg
  */
@@ -23,14 +23,11 @@ const R = 28;
 
 const background = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6d28d9"/><stop offset="0.55" stop-color="#9333ea"/><stop offset="1" stop-color="#db2777"/>
-    </linearGradient>
     <radialGradient id="glow" cx="0.25" cy="0.1" r="0.6">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="${W}" height="${H}" fill="url(#g)"/>
+  <rect width="${W}" height="${H}" fill="#7c3aed"/>
   <rect width="${W}" height="${H}" fill="url(#glow)"/>
 </svg>`);
 
