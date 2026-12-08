@@ -96,7 +96,7 @@ In Lightor the booking system is part of your own website. You describe your bus
 
 **What it costs:** the free plan takes 15 bookings a month with 3 services. Lightor+ is $29 a month for up to 200 bookings a period, and Lightor Pro is $49 a month with 500 included. Every new account gets 60 days of Lightor+ free, without a credit card. Full details are on the [pricing page](/pricing.html#english).
 
-**What it does not do:** take payments or deposits, run a waitlist, or sell memberships and class passes. You can see [sites built with Lightor](/en/sites) to judge for yourself.
+**What it does not do:** run a waitlist or sell memberships and class passes. You can see [sites built with Lightor](/en/sites) to judge for yourself.
 
 [[cta: Want a booking page you can share today? Lighty builds your site with online booking in minutes, free.]]
 

@@ -259,11 +259,11 @@ export default {
       },
       {
         q: "Le site peut-il prendre des rendez-vous en ligne ?",
-        a: "Oui. Les clients choisissent une prestation, un jour et un créneau libre, confirment avec un code envoyé sur leur téléphone et reçoivent une confirmation par SMS ou WhatsApp. Avec Lightor+ et pendant les jours gratuits, un rappel part aussi le matin du rendez-vous. Le paiement et les acomptes sur le site ne sont pas encore disponibles."
+        a: "Oui. Les clients choisissent une prestation, un jour et un créneau libre, confirment avec un code envoyé sur leur téléphone et reçoivent une confirmation par SMS ou WhatsApp. Avec Lightor+ et pendant les jours gratuits, un rappel part aussi le matin du rendez-vous."
       },
       {
         q: "Peut-on vendre des produits sur le site ?",
-        a: "Vous pouvez présenter des produits, chacun sur sa propre page avec photos, prix et détails, et recevoir des demandes à leur sujet par le formulaire ou WhatsApp. Le site n’a ni panier ni paiement : une demande sur un produit est un message pour vous, pas une commande."
+        a: "Vous pouvez présenter des produits, chacun sur sa propre page avec photos, prix et détails, et recevoir des demandes à leur sujet par le formulaire ou WhatsApp."
       },
       {
         q: "Dans quelles langues le site peut-il être ?",

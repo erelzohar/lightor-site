@@ -106,7 +106,7 @@ With Lightor, steps 3 to 6 happen in one conversation. You tell Lighty, Lightor'
 - **Inquiries:** a form with up to 8 questions of your own, and every inquiry in one list with its status. The sender gets no text or email from Lightor, so the reply is yours to send.
 - **Search engines:** every site has structured data and a sitemap.
 
-**What it does not do:** take payments or deposits, sell through a cart or a checkout, or run memberships, punch cards or a waitlist. Look at [sites built with Lightor](/en/sites) to judge the designs yourself.
+**What it does not do:** run memberships, punch cards or a waitlist. Look at [sites built with Lightor](/en/sites) to judge the designs yourself.
 
 **What it costs:** the free plan takes up to 15 bookings a month with 3 services, 15 inquiries a month and 5 products, with the "Built with Lightor" badge and no own domain. Lightor+ is $29 a month ($290 a year) and adds your own domain, no badge, up to 200 bookings a period and a morning reminder to customers. Lightor Pro is $49 a month ($490 a year) with 500 bookings included and a second reminder about an hour before. A new account can start 60 days of Lightor+ free by verifying a phone number, with no credit card. See the [pricing page](/pricing.html#english).
 

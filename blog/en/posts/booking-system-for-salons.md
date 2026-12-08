@@ -104,7 +104,7 @@ In Lightor, the booking system is part of your salon's own website. You describe
 
 **What it costs:** the free plan takes 15 bookings a month with 3 services. Lightor+ is $29 a month for up to 200 bookings a period, with unlimited services, and Lightor Pro is $49 a month with 500 bookings included. Every new account can have 60 days of Lightor+ free, with no credit card, starting when you confirm a phone number with a code. Details are on the [pricing page](/pricing.html#english).
 
-**What it does not do:** Lightor keeps one calendar for the business, and two appointments can't overlap. There is no separate calendar for each stylist, and clients don't choose a stylist, so it fits a stylist who works alone, or a salon that books one appointment at a time. It also doesn't take payments or deposits, charge no-show fees, track no-shows, sell packages or memberships, or run a waitlist. It sends no messages inviting a client to book again: that follow-up is yours, from the WhatsApp button on the client's card. You can see [sites built with Lightor](/en/sites) to judge the result yourself.
+**What it does not do:** Lightor keeps one calendar for the business, and two appointments can't overlap. There is no separate calendar for each stylist, and clients don't choose a stylist, so it fits a stylist who works alone, or a salon that books one appointment at a time. It also doesn't charge no-show fees, track no-shows, sell packages or memberships, or run a waitlist. It sends no messages inviting a client to book again: that follow-up is yours, from the WhatsApp button on the client's card. You can see [sites built with Lightor](/en/sites) to judge the result yourself.
 
 ## Frequently asked questions
 

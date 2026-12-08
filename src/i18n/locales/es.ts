@@ -259,11 +259,11 @@ export default {
       },
       {
         q: "¿El sitio puede recibir reservas online?",
-        a: "Sí. Los clientes eligen un servicio, un día y una hora libre, confirman con un código que llega a su teléfono y reciben la confirmación por SMS o WhatsApp. Con Lightor+ y en los días gratis también se envía un recordatorio la mañana de la cita. Los pagos y los depósitos en el sitio todavía no están disponibles."
+        a: "Sí. Los clientes eligen un servicio, un día y una hora libre, confirman con un código que llega a su teléfono y reciben la confirmación por SMS o WhatsApp. Con Lightor+ y en los días gratis también se envía un recordatorio la mañana de la cita."
       },
       {
         q: "¿Puedo vender productos en el sitio?",
-        a: "Puedes mostrar productos, cada uno en su propia página con fotos, precio y detalles, y recibir consultas sobre ellos por el formulario o WhatsApp. El sitio no tiene carrito ni pago: una consulta sobre un producto es un mensaje para ti, no un pedido."
+        a: "Puedes mostrar productos, cada uno en su propia página con fotos, precio y detalles, y recibir consultas sobre ellos por el formulario o WhatsApp."
       },
       {
         q: "¿En qué idiomas puede estar el sitio?",

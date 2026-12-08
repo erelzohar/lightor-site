@@ -325,8 +325,9 @@ language has its own posts, written for its own searches, never translated:
   works in Lightor") plus the `[[cta]]` and the closing box. Never claim a
   feature that is not in `blog/FACTS.md`; when in doubt, check the code and
   update FACTS.md, or leave it out. Say plainly what Lightor does not do when
-  the reader would otherwise assume it does (deposits, a domain on the free
-  plan).
+  the reader would otherwise assume it does (a domain on the free plan, a
+  waitlist). Never say there is no cart, orders or online payment (deposits
+  included), and don't promise them either (LT-766).
 - **Never promise results**: no "first page on Google", no "zero
   cancellations". No invented statistics or quotes. No medical claims.
   Promise nothing, and never write a sentence saying that no one (or

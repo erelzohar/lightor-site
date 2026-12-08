@@ -263,11 +263,11 @@ export default {
       },
       {
         q: "Can the site take online bookings?",
-        a: "Yes. Customers pick a service, a day and a free time, confirm with a code sent to their phone and get a confirmation by SMS or WhatsApp. On Lightor+ and in the free days a reminder also goes out on the morning of the appointment. Payments and deposits on the site are not available yet."
+        a: "Yes. Customers pick a service, a day and a free time, confirm with a code sent to their phone and get a confirmation by SMS or WhatsApp. On Lightor+ and in the free days a reminder also goes out on the morning of the appointment."
       },
       {
         q: "Can I sell products on the site?",
-        a: "You can show products, each on its own page with pictures, a price and details, and receive inquiries about them through the form or WhatsApp. There is no cart or checkout on the site: an inquiry about a product is a message to you, not an order."
+        a: "You can show products, each on its own page with pictures, a price and details, and receive inquiries about them through the form or WhatsApp."
       },
       {
         q: "Which languages can the site be in?",

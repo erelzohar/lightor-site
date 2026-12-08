@@ -377,8 +377,10 @@ today a product is still an inquiry or a WhatsApp message (see Products).
   removed, no post writes ordering, cart, checkout, online payment or
   deposit claims, and, so the posts never contradict the store pages, no
   post says there are none either. A post about selling online links to the
-  store page in its language. The older posts that say "no payment on the
-  site" stay as they are until Erel decides.
+  store page in its language. Never say there is no cart, orders or
+  online payment (deposits included), and don't promise them either
+  (LT-766): Erel 2026-12-08 had every such line taken out of the posts,
+  the pages, the home FAQ and llms.txt.
 
 ## The blog on the business's site (בלוג)
 - **Lightor Pro only.** Not in the free plan, Lightor+ or the 60 free days

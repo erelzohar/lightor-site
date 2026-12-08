@@ -18,8 +18,8 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 
 - [Booking system](https://lightor.app/booking-system/) (Hebrew): a site that takes bookings. Customers pick a service, a day and a free time from the owner's real hours (group classes included) and confirm with a 6-digit code sent to their phone. They get a confirmation by text message or WhatsApp (a US customer gets it on WhatsApp), and can cancel or move the booking from a link.
 - [Inquiries system](https://lightor.app/leads-system/) (Hebrew): a site that collects inquiries through a form with the owner's own questions (quotes, sign-ups, call-backs). Every inquiry sits in one place with a status: new, contacted or closed. Only the owner is told about an inquiry.
-- Products: any site can show products, each on a page of its own with pictures, a price, a description, colours and sizes. A visitor sends an inquiry or a WhatsApp message about a product. There is no cart, checkout or online payment: an inquiry is a message to the owner, never an order.
-- Not available: online payment or deposits, a shopping cart, orders or delivery, a waitlist, memberships or punch cards, comments, a members' area, a newsletter, ticket sales.
+- Products: any site can show products, each on a page of its own with pictures, a price, a description, colours and sizes. A visitor can send an inquiry or a WhatsApp message about a product.
+- Not available: a waitlist, memberships or punch cards, comments, a members' area, a newsletter, ticket sales.
 
 ## Plans and prices
 
