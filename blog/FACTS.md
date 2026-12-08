@@ -7,7 +7,8 @@ the same day for the guides. Products (sites that show products) checked the
 same way on 2026-11-03 (LT-565), the blog on a business's site on 2026-11-08
 (LT-615), an own domain for a site on 2026-11-15 (LT-661), the United States
 and the customer texts' languages on 2026-11-24 (LT-715, "The United States"
-below; Arabic customer texts, LT-719, the same day). An article may only
+below; Arabic customer texts, LT-719, the same day), Canada written in on
+2026-12-08 (LT-760, "Canada" below, not live yet). An article may only
 describe what is listed here
 as live. Anything not listed: check the code first (and add it here), or leave
 it out. When a feature ships or changes, update this file in the same mission.
@@ -617,6 +618,36 @@ post that relies on these two items, before LT-716 is live.**
   Play, sales tax, a real US number receiving a real code. Do not promise
   them.
 
+## Canada (LT-760)
+Written on 2026-12-08 from the LT-760 plan and branches, **not live yet**:
+Canada is open only once `GET https://api.lightor.app/api/messaging/phone-countries`
+lists `CA` in `abroad` and `/api/paddle/prices?country=CA` answers
+`local: true` in Canadian dollars. **Do not publish an article that relies on
+this section before both are true**, and then mark it live here.
+
+- **Opens like the United States**: a Canadian number is accepted for an
+  owner, a business phone and a customer, its 6-digit code comes by text
+  through Firebase, and a Canadian customer's confirmation, reminders, moves
+  and cancels go on WhatsApp (no SMS sender abroad yet), as in "The United
+  States" above. A business's country is its business phone's country.
+- **Prices in Canadian dollars**: Lightor+ is **39 Canadian dollars a month
+  or 389 Canadian dollars a year**, Lightor Pro **52 Canadian dollars a month
+  or 519 Canadian dollars a year**; an extra booking on Pro is 15 Canadian
+  cents, with a smallest charge of 4.40 Canadian dollars. On lightor.app a
+  Canadian visitor reads them written with a plain "$" ("$39", the way
+  Canadians write them), and pricing.html adds a small line under the paid
+  plans' price saying they are Canadian dollars. An article must name the
+  currency in words ("39 Canadian dollars"), never a bare "$39" that reads as
+  American.
+- **Terms**: the text-message section of the terms (`#en-sms`, `#he-sms`)
+  names United States and Canadian numbers. No Canadian legal wording beyond
+  that.
+- **Time zone by address**: a Canadian business's zone follows the province
+  in its address (a province with several zones gets its main one).
+- **Not checked**: date and time formats for a Canadian business, sales tax
+  (GST/HST), the phone apps in the Canadian stores, a real Canadian number
+  receiving a real code. Do not state them.
+
 ## Plans (lightor.app/pricing.html)
 - Free forever: 15 bookings a month (cancelled ones and the owner's own count),
   3 services, 5 products, 15 inquiries a month, 3 AI site rebuilds a month, 5 AI pictures
@@ -653,6 +684,9 @@ post that relies on these two items, before LT-716 is live.**
   a month or $490 a year; in the stores, a pack of 100 bookings is $16.99.
   Live: on 2026-11-24 `GET https://api.lightor.app/api/paddle/prices?country=US`
   answered `local: true` with these four amounts (see "The United States").
+  Canada (LT-760, **not live yet**, see "Canada"): Lightor+ 39 Canadian
+  dollars a month or 389 a year, Lightor Pro 52 Canadian dollars a month or
+  519 a year.
   Articles in Hebrew and Arabic, for Israel, keep the shekel prices; English
   articles for the United States use the dollar ones.
 - Every new account can have 60 days of Lightor+ free, no credit card, no
