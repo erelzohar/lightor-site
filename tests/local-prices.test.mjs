@@ -306,3 +306,155 @@ test('pricing.html: an answer the home kept is used without asking', async () =>
   assertPricingInDollars(page);
   assert.equal(page.requests(), 0);
 });
+
+/* ---------- LT-760: Canada, in Canadian dollars written "$" ---------- */
+
+const cad = (amount) => ({ amount, currency: 'CAD' });
+const CANADA = {
+  country: 'CA',
+  local: true,
+  plans: { plus: { month: cad(3900), year: cad(38900) }, pro: { month: cad(5200), year: cad(51900) } },
+  extraBooking: cad(15),
+  extraBookingFloor: cad(440),
+  included: 500,
+  plusIncluded: 200,
+};
+const CANADIAN = ['$39', '$389', '$52', '$519'];
+const CAD_NOTES = { he: 'בדולר קנדי', en: 'in Canadian dollars' };
+
+test('Canadian dollars are written with a plain "$", the American way, in every language', () => {
+  for (const lang of LANGS) {
+    assert.equal(formatMoney(cad(3900), lang), '$39');
+    assert.equal(formatMoney(cad(38900), lang), '$389');
+    assert.equal(formatMoney(cad(5200), lang), '$52');
+    assert.equal(formatMoney(cad(51900), lang), '$519');
+    assert.equal(formatMoney(cad(15), lang), '$0.15');
+    assert.equal(formatMoney(cad(440), lang), '$4.40');
+    assert.equal(formatMoney(cad(0), lang), '$0');
+    // The same words as an American amount: Canadian dollars change nothing in how dollars read.
+    for (const amount of [0, 15, 440, 3900, 51900, 119000]) assert.equal(formatMoney(cad(amount), lang), formatMoney(usd(amount), lang));
+  }
+});
+
+test('a visitor from Canada reads "$" prices in all five languages, with no "CA"', async () => {
+  const prices = await loadLocalPrices({ fetch: answer(CANADA), storage: memory() });
+  assert.deepEqual(prices, readLocalPrices(CANADA));
+  for (const lang of LANGS) {
+    const text = await priceAnswer(lang, prices);
+    const expected = SHEKELS[lang].reduce(
+      (words, shekels, at) => words.replace(shekels, RTL.includes(lang) ? `⁦${CANADIAN[at]}⁩` : CANADIAN[at]),
+      TODAY[lang],
+    );
+    assert.equal(text, expected);
+    assert.doesNotMatch(text, /₪|CA\$|C\$|\$\s?CA|CAD|US\$|\{\{|\.00|—/, lang);
+  }
+});
+
+/** The page's two sections with their plan tables, rows and cells, as a browser would hold them. */
+const pricingDom = () => {
+  const made = [];
+  const sections = pricingSections().map((section, at) => {
+    const html = [...PRICING.matchAll(/<section[^>]*\blang="(\w+)"[^>]*>([\s\S]*?)<\/section>/g)][at][2];
+    const tables = [...html.matchAll(/<table class="plans">([\s\S]*?)<\/table>/g)].map(([, table]) => ({
+      rows: [...table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(([, row]) => ({
+        cells: [...row.matchAll(/<t[hd]>([\s\S]*?)<\/t[hd]>/g)].map(([, cell]) => ({
+          text: cell.replace(/<[^>]+>/g, ''),
+          children: [],
+          appendChild(child) {
+            this.children.push(child);
+          },
+        })),
+      })),
+    }));
+    return { ...section, querySelectorAll: (selector) => (assert.equal(selector, 'table.plans'), tables), tables };
+  });
+  const createElement = (tag) => {
+    const element = { tag, style: {} };
+    made.push(element);
+    return element;
+  };
+  return { sections, made, createElement };
+};
+
+/** Runs the page's script over a page with tables, as openPricing does. */
+const openPricingDom = async ({ fetch, storage = memory() }) => {
+  const { sections, made, createElement } = pricingDom();
+  const script = PRICING.match(/<script>\n([\s\S]*?)<\/script>\n<\/body>/)[1];
+  const window = {
+    fetch,
+    Intl,
+    AbortController,
+    sessionStorage: storage,
+    navigator: { userAgent: 'Mozilla/5.0 Chrome/142.0.0.0 Safari/537.36' },
+    location: { hostname: 'lightor.app' },
+    document: {
+      querySelectorAll: (selector) => (assert.equal(selector, 'section[lang]'), sections),
+      createTreeWalker: (section) => {
+        let at = 0;
+        return { nextNode: () => section.texts[at++] ?? null };
+      },
+      createElement,
+    },
+    setTimeout,
+    clearTimeout,
+    isFinite,
+    JSON,
+    Math,
+  };
+  window.window = window;
+  vm.runInNewContext(script, window);
+  await new Promise((resolve) => setTimeout(resolve, 30));
+  return { sections, made, storage };
+};
+
+test('pricing.html: a visitor from Canada reads "$" prices and, under the paid plans\' price only, which dollars', async () => {
+  const page = await openPricingDom({ fetch: answer(CANADA) });
+  const CA = { '₪0': '$0', '₪89': '$39', '₪890': '$389', '₪119': '$52', '₪1,190': '$519', '₪0.35': '$0.15', '₪10': '$4.40' };
+  const [hebrew, english] = pricingSections();
+  const swap = (text, isolate) => text.replace(SHEKEL_PRICE, (shekels) => (isolate ? `⁦${CA[shekels]}⁩` : CA[shekels]));
+  assert.equal(textOf(page.sections[0]), swap(textOf(hebrew), true));
+  assert.equal(textOf(page.sections[1]), swap(textOf(english), false));
+  for (const section of page.sections) {
+    assert.equal(textOf(section).match(SHEKEL_PRICE), null);
+    assert.doesNotMatch(textOf(section), /CA\$|\$\s?CA|CAD/);
+    const [table] = section.tables;
+    table.rows.forEach((row, at) =>
+      row.cells.forEach((cell, column) => {
+        const under = at === 1 && column >= 2;
+        assert.equal(cell.children.length, under ? 1 : 0, `${section.lang}: row ${at}, column ${column}`);
+        if (!under) return;
+        const [line] = cell.children;
+        assert.equal(line.tag, 'small');
+        assert.equal(line.className, 'currency-note');
+        assert.equal(line.textContent, CAD_NOTES[section.lang]);
+        assert.match(line.style.cssText, /display:block/);
+        assert.match(line.style.cssText, /color:var\(--muted\)/);
+        assert.doesNotMatch(line.style.cssText, /nowrap|ellipsis|overflow/);
+      }),
+    );
+    // The line sits under the price cells of Lightor+ and Lightor Pro.
+    assert.match(table.rows[1].cells[2].text, /₪89/);
+    assert.match(table.rows[1].cells[3].text, /₪119/);
+  }
+  assert.equal(page.made.length, 4);
+  // The next page of the visit uses the kept answer and draws the same.
+  const again = await openPricingDom({
+    fetch: async () => {
+      throw new Error('must not ask');
+    },
+    storage: page.storage,
+  });
+  assert.equal(again.made.length, 4);
+});
+
+test('pricing.html: a visitor from the United States or Israel gets no currency line', async () => {
+  for (const [name, data] of [
+    ['United States', US],
+    ['Israel', ISRAEL],
+    ['no plans', NO_PLANS],
+  ]) {
+    const page = await openPricingDom({ fetch: answer(data) });
+    assert.equal(page.made.length, 0, name);
+    for (const section of page.sections) for (const row of section.tables[0].rows) for (const cell of row.cells) assert.equal(cell.children.length, 0, name);
+  }
+});

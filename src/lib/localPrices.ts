@@ -56,14 +56,23 @@ export const readLocalPrices = (data: unknown): LocalPrices | null => {
 };
 
 /**
- * An amount as a price: the currency's short sign (never "US$"), no ".00" on
- * a whole amount. Dollars are always written the American way, sign first;
- * any other currency the way the page's language writes it.
+ * LT-760: the currencies written as a plain "$". A Canadian dollar is written
+ * exactly like an American one ("$39", never "CA$39" or "39 $ CA"); a page
+ * that prints them in its plan prices says once, in a small line, that they
+ * are Canadian dollars.
+ */
+const DOLLARS = ['USD', 'CAD'];
+
+/**
+ * An amount as a price: the currency's short sign (never "US$" or "CA$"), no
+ * ".00" on a whole amount. Dollars, American and Canadian, are always written
+ * the American way, sign first; any other currency the way the page's
+ * language writes it.
  */
 export const formatMoney = ({ amount, currency }: Money, lang: string): string => {
   const digits = new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 2;
   const value = amount / 10 ** digits;
-  return new Intl.NumberFormat(currency === 'USD' ? 'en-US' : lang, {
+  return new Intl.NumberFormat(DOLLARS.includes(currency) ? 'en-US' : lang, {
     style: 'currency',
     currency,
     currencyDisplay: 'narrowSymbol',
