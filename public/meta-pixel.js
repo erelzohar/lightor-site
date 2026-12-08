@@ -7,10 +7,14 @@
  * The id below is filled in at build time from VITE_META_PIXEL_ID
  * (scripts/meta-pixel.mjs). With no id, in a local run, or inside a frame,
  * this file does nothing.
+ *
+ * LT-748: nor for a browser that sends Global Privacy Control (the signal
+ * California asks a site to honour): no pixel loads there at all.
  */
 (function () {
   var id = '%VITE_META_PIXEL_ID%';
   if (!/^\d+$/.test(id) || window.parent !== window || window.fbq) return;
+  if (navigator.globalPrivacyControl === true) return;
 
   var fbq = function () {
     if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
