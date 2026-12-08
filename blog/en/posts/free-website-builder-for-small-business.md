@@ -1,15 +1,16 @@
 ---
-title: "Free website builder for small business: what free really includes"
-description: What a free website builder gives a small business, what free plans usually leave out, and the questions to ask before you build your site on one.
+title: "Free AI website builder for small business: what free really includes"
+description: What a free AI website builder gives a small business, what free plans usually leave out, and the questions to ask before you build your site on one.
 date: 2026-11-24
-keyword: free website builder for small business
+updated: 2026-12-08
+keyword: free ai website builder for small business
 tags: Websites, Small business
 related: booking-system-for-small-business, appointment-reminder-text-templates
 image_alt: A woman with curly hair and glasses types on a laptop at a wooden table, a small plant beside her
 image_credit: AllGo - An App For Plus Size People / Unsplash
 ---
 
-A free website builder for a small business lets you create and publish a site without paying, usually on the builder's own address and with its name on the page. Before you choose one, check what the free plan really includes: the address, the builder's branding, limits on pages and features, whether you can connect your own domain, and what it costs once you need more.
+A free AI website builder for a small business lets you create and publish a site without paying: you describe the business, the AI writes the texts and picks a design, and the site lives on the builder's own address with its name on the page. Before you choose one, check what the free plan really includes: the address, the branding, monthly limits, your own domain, and the price once you need more.
 
 "Free" is a real option for a small business. A plumber who needs a page with services, an area and a phone button, or a nail artist who needs a gallery and a booking link, can run on a free plan for a long time. The trouble starts when the free plan quietly leaves out the one thing the business needed, and you find out after you built everything.
 
@@ -56,7 +57,7 @@ Yes, and it is now the fastest way to get a first version. You describe the busi
 - **Check every fact.** An AI fills gaps with reasonable guesses. Read your hours, prices, address and services line by line before you publish.
 - **Make sure you can edit it afterwards** without asking the AI again for every comma.
 
-Write a good description and you get a much better first draft. Include who you serve, the area you work in, your main services, and what you want visitors to do: book, call or send a request.
+Write a good description and you get a much better first draft. Include who you serve, the area you work in, your main services, and what you want visitors to do: book, call or send a request. Our page on the [free AI website builder](/en/ai-website-builder/) shows how this works in Lightor, step by step.
 
 ## What should a small business website have on day one?
 
