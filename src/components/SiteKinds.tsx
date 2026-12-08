@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CalendarCheck, Check, Inbox, LayoutTemplate, ShoppingBag } from 'lucide-react';
-import { isRtl } from '../i18n/languages';
+import { isRtl, type Lang } from '../i18n/languages';
 
 const CARDS = [
   { id: 'site', Icon: LayoutTemplate },
@@ -10,17 +10,33 @@ const CARDS = [
   { id: 'products', Icon: ShoppingBag },
 ] as const;
 
+type CardId = (typeof CARDS)[number]['id'];
+
 /**
- * LT-698: a card's page about itself, linked under it as `kinds.<id>.more`.
- * The pages are in Hebrew, so only a language that has the text shows it:
- * read without the Hebrew fallback. LT-715: the leads card's page, and the
- * store card's Hebrew article on opening an online store.
+ * LT-698: a card's pages about itself, linked under it as `kinds.<id>.more`
+ * (one text, or a list in the same order as the addresses here). The pages
+ * are written per language, so only a language that has the text shows them:
+ * read without the Hebrew fallback. LT-715: the leads card's page. LT-766:
+ * the landing page and the online store in Hebrew, and the English pages.
  */
-const MORE: Partial<Record<(typeof CARDS)[number]['id'], string>> = {
-  site: '/free-website-builder/',
-  booking: '/booking-system/',
-  leads: '/leads-system/',
-  products: '/blog/open-online-store/',
+const MORE: Partial<Record<Lang, Partial<Record<CardId, readonly string[]>>>> = {
+  he: {
+    site: ['/free-website-builder/', '/landing-page/'],
+    booking: ['/booking-system/'],
+    leads: ['/leads-system/'],
+    products: ['/online-store/'],
+  },
+  en: {
+    site: ['/en/ai-website-builder/', '/en/small-business-website/', '/en/landing-page-builder/'],
+    products: ['/en/free-online-store/'],
+  },
+};
+
+/** A card's links in a language: each address with its text, only where both exist. */
+const moreLinks = (lang: string, id: CardId, text: unknown): { href: string; label: string }[] => {
+  const hrefs = MORE[lang as Lang]?.[id] ?? [];
+  const labels = (Array.isArray(text) ? text : typeof text === 'string' ? [text] : []).filter((l): l is string => typeof l === 'string' && !!l);
+  return hrefs.slice(0, labels.length).map((href, i) => ({ href, label: labels[i] }));
 };
 
 /**
@@ -68,7 +84,7 @@ const SiteKinds = () => {
             // On two columns the last choice would stand alone: it takes the row.
             const last = i === CARDS.length - 1;
             const points = t(`kinds.${id}.points`, { returnObjects: true }) as string[];
-            const more = MORE[id] && (i18n.getResource(i18n.language, 'translation', `kinds.${id}.more`) as string | undefined);
+            const more = moreLinks(i18n.language, id, i18n.getResource(i18n.language, 'translation', `kinds.${id}.more`));
             return (
               <motion.article
                 key={id}
@@ -98,16 +114,22 @@ const SiteKinds = () => {
                     </li>
                   ))}
                 </ul>
-                {more && (
-                  <a
-                    href={MORE[id]}
-                    className={`mt-6 inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline ${
-                      lead ? 'text-white' : 'text-violet-700 dark:text-violet-300'
-                    }`}
-                  >
-                    {more}
-                    <Arrow className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                {more.length > 0 && (
+                  <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                    {more.map(({ href, label }) => (
+                      <li key={href}>
+                        <a
+                          href={href}
+                          className={`inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline ${
+                            lead ? 'text-white' : 'text-violet-700 dark:text-violet-300'
+                          }`}
+                        >
+                          {label}
+                          <Arrow className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </motion.article>
             );

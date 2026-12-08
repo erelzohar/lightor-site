@@ -163,7 +163,9 @@ screenshots carry part of them.
 A landing page answers one search a business owner types ("מערכת תורים
 לעסק", "בניית אתר בחינם") and sits at the site's root, not under /blog/:
 `blog/pages/<slug>.md` becomes `https://lightor.app/<slug>/` (with the
-slash; nginx 301s the bare URL to it). The same script builds it, from the
+slash; nginx 301s the bare URL to it). Since LT-766 there are English ones
+too, for the United States (and Canada): `blog/en/pages/<slug>.md` becomes
+`https://lightor.app/en/<slug>/`. The same script builds them, from the
 same front matter as a post:
 
 ```markdown
@@ -177,28 +179,54 @@ shots: hakise-barbershop, noga-nails, neshima-yoga
 related: booking-system-for-cosmetician, appointment-reminder-message
 cta_title: optional, the closing box's heading
 cta_text: optional, its sentence
+for: optional, shop or booking
+twin: optional, /en/landing-page-builder/
 ---
 ```
 
-- `shots`: 2-3 Hebrew showcase sites (`src/components/showcaseSites.ts`),
-  shown as phones under the heading from `public/showcase/<sub>.webp`.
-- `related`: 1-3 published posts, shown as cards under the text.
+- `shots`: 2-3 showcase sites of the page's language
+  (`src/components/showcaseSites.ts`, `SITES.he` or `SITES.en`), shown as
+  phones under the heading from `public/showcase/<sub>.webp`.
+- `related`: 1-3 published posts of the page's language, shown as cards
+  under the text.
+- `for` (LT-766): every button to the wizard on the page (the top one,
+  `[[cta]]` and the closing box) opens it on that entry,
+  `https://register.lightor.app/?lang=<lang>&for=shop` (lightor-register's
+  ad-matched entries, LT-736): `shop` on a store page, `booking` on a booking
+  page. Without it the buttons carry `?lang=` only.
+- `twin` (LT-766): the path of the page on the same subject in the other
+  language, which must name this one back. Both pages then carry hreflang
+  for the pair (the Hebrew one as x-default), in their heads and in the
+  sitemap. Only for pages that truly match: today `/free-website-builder/` and
+  `/en/ai-website-builder/`, `/landing-page/` and `/en/landing-page-builder/`,
+  `/online-store/` and `/en/free-online-store/`.
 - No photo, byline, date or table of contents. The page shows the heading,
   two buttons (sign up, the sites built), the phones, the text, the related
   posts and the blog's closing box.
-- The same gates as a post (the opening answer, `## שאלות נפוצות` with 3-5
-  questions, no em-dash, safe HTML, links that exist), with 600-1,400 words.
-  A link to `/<name>/` must be a landing page; a slug may not take a name
-  already at the site's root (blog, sites, the language folders, anything
-  in `dist/`).
-- Its head: canonical, share card (`og-image-he.jpg`), WebPage, BreadcrumbList
-  (לייטור > the page) and FAQPage; no hreflang (Hebrew only). It goes into
-  the sitemap at priority 0.8, dated by `date` (or `updated`), so IndexNow
-  sends it on that day.
-- The home page links the pages from its Hebrew cards and footer only
-  (`kinds.<id>.more`, `footer.links.freeSite`, `bookingSystem` and, since
-  LT-715, `leadsSystem` in `he.ts`; the store card links the article
-  `/blog/open-online-store/`); a language without the text shows no link.
+- The same gates as a post (the opening answer, the language's questions
+  section with 3-5 questions, no em-dash, safe HTML, links that exist), with
+  600-1,400 words in Hebrew and 700-1,600 in English. A link to `/<name>/`
+  must be a Hebrew landing page and one to `/en/<name>/` an English one
+  (the blog and the showcase aside); a slug may not take a name already at
+  its folder's root (at the site's root: blog, sites, the language folders,
+  anything in `dist/`; under /en/: blog, sites, anything in `dist/en/`).
+- Its head, in its language: canonical, share card (`og-image-he.jpg` or
+  `og-image-en.jpg`), WebPage, BreadcrumbList (the language's home > the
+  page) and FAQPage; hreflang only with a `twin`. It goes into the sitemap at
+  priority 0.8, dated by `date` (or `updated`), so IndexNow sends it on that
+  day.
+- The home page links the pages from its cards and footer, each language its
+  own (`MORE` in `src/components/SiteKinds.tsx` with `kinds.<id>.more` in the
+  language's locale, a text or a list in the same order; `LINKS` in
+  `src/components/Footer.tsx` with `footer.links.<key>`); a language without
+  the text shows no link. Hebrew: the "כל אתר" card links
+  `/free-website-builder/` and `/landing-page/`, the booking, leads and
+  store cards `/booking-system/`, `/leads-system/` and `/online-store/`.
+  English: the "Every site" card links the three English site pages, the
+  store card `/en/free-online-store/`.
+- The two store pages are a demand test (Erel 2026-12-08, LT-766): read
+  FACTS.md, "Payments on business sites", before touching them or writing
+  about stores.
 - One page per search phrase: a post must not chase a landing page's
   keyword; it links to the page instead.
 

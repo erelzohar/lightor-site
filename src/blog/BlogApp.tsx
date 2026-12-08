@@ -2,8 +2,8 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
 import SiteShell from '../components/SiteShell';
 import { SITES, shotSrc, type ShowcaseSite } from '../components/showcaseSites';
-import { BODY_ATTR, type ArticlePost, type BlogData, type BlogImage, type BlogVideo, type LandingPage as Landing, type PostCard } from './types';
-import { WORDS, type BlogWords } from './words';
+import { BODY_ATTR, type ArticlePost, type BlogData, type BlogImage, type BlogLang, type BlogVideo, type LandingPage as Landing, type PostCard } from './types';
+import { WORDS, withEntry, type BlogWords } from './words';
 
 /**
  * LT-430: the blog, inside the same frame as the home page (navbar, footer,
@@ -15,12 +15,10 @@ import { WORDS, type BlogWords } from './words';
  * its own posts; the words around them come from src/blog/words.ts, by the
  * page's language (`data.lang`, Hebrew when none). LT-698: the landing pages
  * at the site's root (/booking-system/, /free-website-builder/), built by the
- * same script, are Hebrew only.
+ * same script; LT-766: in English too (/en/ai-website-builder/), and their
+ * buttons open the wizard in the page's language on the page's entry
+ * (`?for=shop`, `?for=booking`).
  */
-
-// LT-710: the landing pages are Hebrew, so the wizard opens in Hebrew.
-const REGISTER_URL = 'https://register.lightor.app/?lang=he';
-const SITES_URL = 'https://lightor.app/sites';
 
 /** The page's words (LT-715). */
 const Words = createContext<BlogWords>(WORDS.he);
@@ -208,8 +206,8 @@ const Card = ({ post, layout, headingLevel: H = 'h3' }: { post: PostCard; layout
   );
 };
 
-/** The closing call to action, in the home page's own style. */
-const Cta = ({ title, text }: { title?: string; text?: string }) => {
+/** The closing call to action, in the home page's own style; on a landing page, on its entry (LT-766). */
+const Cta = ({ title, text, entry }: { title?: string; text?: string; entry?: Landing['entry'] }) => {
   const w = useWords();
   return (
   <aside
@@ -225,7 +223,7 @@ const Cta = ({ title, text }: { title?: string; text?: string }) => {
       </p>
       <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row md:justify-start">
         <a
-          href={w.registerUrl}
+          href={withEntry(w.registerUrl, entry)}
           className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-lg font-bold text-violet-700 shadow-lg transition hover:bg-violet-50 sm:w-auto"
         >
           {w.cta.button}
@@ -339,11 +337,13 @@ const Article = ({ post, related, html }: { post: ArticlePost; related: PostCard
 /**
  * LT-698: a landing page's phones, the showcase's own screenshots in the
  * showcase's phone frame (src/components/Showcase.tsx). Each opens its site.
+ * LT-766: the sites of the page's language.
  */
-const Phones = ({ shots }: { shots: string[] }) => {
-  const sites = shots.map((sub) => SITES.he.find((s) => s.sub === sub)).filter((s): s is ShowcaseSite => !!s);
+const Phones = ({ shots, lang }: { shots: string[]; lang: BlogLang }) => {
+  const w = useWords();
+  const sites = shots.map((sub) => SITES[lang].find((s) => s.sub === sub)).filter((s): s is ShowcaseSite => !!s);
   return (
-    <ul aria-label="אתרים שנבנו עם לייטור" className="mx-auto mt-12 flex max-w-3xl items-start justify-center gap-3 px-4 sm:mt-16 sm:gap-8 sm:px-6">
+    <ul aria-label={w.landing.phones} className="mx-auto mt-12 flex max-w-3xl items-start justify-center gap-3 px-4 sm:mt-16 sm:gap-8 sm:px-6">
       {sites.map((site, i) => (
         <li key={site.sub} className={`w-1/3 max-w-[11rem] ${sites.length === 3 && i !== 1 ? 'mt-6 sm:mt-10' : ''}`}>
           <a href={`https://${site.sub}.lightor.app`} className="group block text-center">
@@ -352,7 +352,7 @@ const Phones = ({ shots }: { shots: string[] }) => {
                 src={shotSrc(site.sub)}
                 width={520}
                 height={1125}
-                alt={`האתר של ${site.name} בטלפון`}
+                alt={w.landing.phoneAlt(site.name)}
                 decoding="async"
                 className="block h-auto w-full rounded-[1rem] bg-white sm:rounded-[1.3rem]"
               />
@@ -370,9 +370,12 @@ const Phones = ({ shots }: { shots: string[] }) => {
 /**
  * LT-698: a landing page at the site's root: one subject (a booking system,
  * a free site built with AI), answered first, with the phones of real sites,
- * the posts to read next and the blog's closing box.
+ * the posts to read next and the blog's closing box. LT-766: in the page's
+ * language, every button to the wizard on the page's entry.
  */
-const LandingPage = ({ page, related, html }: { page: Landing; related: PostCard[]; html: string }) => (
+const LandingPage = ({ page, related, html, lang }: { page: Landing; related: PostCard[]; html: string; lang: BlogLang }) => {
+  const w = useWords();
+  return (
   <>
     <article>
       <header className="relative isolate pt-28 sm:pt-36">
@@ -385,32 +388,33 @@ const LandingPage = ({ page, related, html }: { page: Landing; related: PostCard
           <p className="mx-auto mt-5 max-w-2xl text-lg text-gray-600 sm:text-xl dark:text-gray-400">{page.description}</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href={REGISTER_URL}
+              href={withEntry(w.registerUrl, page.entry)}
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-violet-600 px-7 py-3.5 text-lg font-bold text-white shadow-lg shadow-violet-600/25 transition hover:bg-violet-700 hover:shadow-xl sm:w-auto"
             >
-              לבניית האתר שלי - בחינם
-              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+              {w.landing.button}
+              <Forward className="h-5 w-5" />
             </a>
             <a
-              href={SITES_URL}
+              href={w.sitesUrl}
               className="inline-flex w-full items-center justify-center rounded-full border border-gray-300 bg-white/70 px-7 py-3.5 text-lg font-semibold text-gray-800 transition hover:border-gray-400 hover:bg-white sm:w-auto dark:border-gray-700 dark:bg-white/5 dark:text-gray-100 dark:hover:bg-white/10"
             >
-              לראות אתרים שנבנו
+              {w.landing.sites}
             </a>
           </div>
         </div>
-        <Phones shots={page.shots} />
+        <Phones shots={page.shots} lang={lang} />
       </header>
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <div className="blog-prose mt-14 sm:mt-16" {...{ [BODY_ATTR]: '' }} dangerouslySetInnerHTML={{ __html: html }} />
       </div>
     </article>
-    <Related posts={related} title="כתבות שכדאי לקרוא" className="pt-12" />
+    <Related posts={related} title={w.landing.related} className="pt-12" />
     <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
-      <Cta title={page.ctaTitle} text={page.ctaText} />
+      <Cta title={page.ctaTitle} text={page.ctaText} entry={page.entry} />
     </div>
   </>
-);
+  );
+};
 
 /**
  * The top of the blog's page: up to two pinned posts (`featured: true`), or
@@ -489,11 +493,11 @@ const BlogApp = ({ data, html }: { data: BlogData; html: string }) => {
   return (
     <Words.Provider value={words}>
       {/* A landing page is not part of the blog: the navbar marks no page as current. */}
-      <SiteShell home={words.home} current={data.kind === 'landing' ? undefined : 'blog'}>
+      <SiteShell home={words.home} current={data.kind === 'landing' ? undefined : 'blog'} entry={data.kind === 'landing' ? data.page.entry : undefined}>
         {data.kind === 'article' ? (
           <Article post={data.post} related={data.related} html={html} />
         ) : data.kind === 'landing' ? (
-          <LandingPage page={data.page} related={data.related} html={html} />
+          <LandingPage page={data.page} related={data.related} html={html} lang={data.lang ?? 'he'} />
         ) : (
           <Index posts={data.posts} />
         )}

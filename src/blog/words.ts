@@ -1,5 +1,8 @@
 import type { BlogLang } from './types';
 
+/** LT-766: the wizard opened on an entry (`?for=shop`, `?for=booking`, lightor-register LT-736), after the page's `?lang=`. */
+export const withEntry = (registerUrl: string, entry?: 'shop' | 'booking'): string => (entry ? `${registerUrl}&for=${entry}` : registerUrl);
+
 /**
  * LT-715: the blog's own words, in each of its languages. The posts are
  * written in their language (blog/posts, blog/en/posts, blog/ar/posts); these
@@ -34,6 +37,8 @@ export interface BlogWords {
   guideChip: string;
   video: { play: string; pause: string; replay: string; caption: string };
   cta: { title: string; text: string; button: string; sites: string };
+  /** LT-698, LT-766: a landing page's own words around its text. */
+  landing: { button: string; sites: string; phones: string; phoneAlt: (name: string) => string; related: string };
   index: { title: string; intro: string; jump: string; guides: string; guidesIntro: string; articles: string; featured: string };
 }
 
@@ -63,6 +68,13 @@ export const WORDS: Record<BlogLang, BlogWords> = {
       text: 'מספרים ל-Lighty על העסק במילים פשוטות, והוא בונה את האתר - עם קביעת תורים או טופס לידים, תזכורות ללקוחות וכתובת משלכם. ללא אשראי וללא התחייבות.',
       button: 'לבניית האתר שלי - בחינם',
       sites: 'לראות אתרים שנבנו',
+    },
+    landing: {
+      button: 'לבניית האתר שלי - בחינם',
+      sites: 'לראות אתרים שנבנו',
+      phones: 'אתרים שנבנו עם לייטור',
+      phoneAlt: (name) => `האתר של ${name} בטלפון`,
+      related: 'כתבות שכדאי לקרוא',
     },
     index: {
       title: 'בלוג',
@@ -96,6 +108,13 @@ export const WORDS: Record<BlogLang, BlogWords> = {
       button: 'Build my site - free',
       sites: 'See sites we built',
     },
+    landing: {
+      button: 'Build my site - free',
+      sites: 'See sites we built',
+      phones: 'Sites built with Lightor',
+      phoneAlt: (name) => `${name}'s site on a phone`,
+      related: 'Worth reading next',
+    },
     index: {
       title: 'Blog',
       intro: 'Short, practical guides for small businesses: building a website, taking bookings and inquiries online, reminding customers and getting found on Google.',
@@ -127,6 +146,13 @@ export const WORDS: Record<BlogLang, BlogWords> = {
       text: 'أخبروا Lighty عن عملكم بكلمات بسيطة، وهو يبني الموقع - مع حجز المواعيد أو نموذج للاستفسارات، وعنوان خاص بكم. بدون بطاقة ائتمان وبدون التزام.',
       button: 'ابنوا موقعكم مجانًا',
       sites: 'شاهدوا مواقع بنيناها',
+    },
+    landing: {
+      button: 'ابنوا موقعكم مجانًا',
+      sites: 'شاهدوا مواقع بنيناها',
+      phones: 'مواقع بُنيت مع لايتور',
+      phoneAlt: (name) => `موقع ${name} على الهاتف`,
+      related: 'مقالات تستحق القراءة',
     },
     index: {
       title: 'المدونة',

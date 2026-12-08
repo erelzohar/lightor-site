@@ -43,7 +43,9 @@ export default {
         'A gallery, reviews and FAQ',
         'WhatsApp and phone in one tap',
         'Your own address, found on Google, and you can connect your own domain too'
-      ]
+      ],
+      // LT-766: the English pages, in the order of SiteKinds' MORE.en.site.
+      more: ['Free AI website builder', 'Small business website', 'Landing page builder']
     },
     booking: {
       title: 'Booking system',
@@ -73,7 +75,9 @@ export default {
         'Upload a picture or write a short description, and Lighty creates the product with its name and full description',
         'An inquiry about a product reaches you with the product they chose',
         'A whole store in a few seconds'
-      ]
+      ],
+      // LT-766: the English page /en/free-online-store/.
+      more: 'Free online store'
     },
     both: 'Lighty picks what fits from what you tell him, and you can ask him to change it at any time. Products can be added to any site.'
   },
@@ -330,6 +334,11 @@ export default {
       faq: "FAQ",
       sites: 'Sites built with Lightor',
       blog: 'Blog (Hebrew)',
+      // LT-766: English only, like the pages they open.
+      aiWebsiteBuilder: 'Free AI website builder',
+      smallBusinessWebsite: 'Small business website',
+      landingPageBuilder: 'Landing page builder',
+      freeOnlineStore: 'Free online store',
       start: 'Start free',
       signIn: 'Sign in',
       pricing: 'Pricing',

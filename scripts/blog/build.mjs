@@ -12,6 +12,10 @@
  *
  *   dist/<slug>/index.html        https://lightor.app/<slug>/
  *
+ * and, since LT-766, the English ones in blog/en/pages/, under /en/:
+ *
+ *   dist/en/<slug>/index.html     https://lightor.app/en/<slug>/
+ *
  * and, since LT-715, the English and Arabic blogs (blog/en/posts,
  * blog/ar/posts; see scripts/blog/languages.mjs):
  *
@@ -35,12 +39,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { Marked } from 'marked';
 import sharp from 'sharp';
-import { ORIGIN, articleHead, dateLabel, esc, indexHead, inlineCta, landingHead } from './template.mjs';
-import { BLOG_LANG, BLOG_LANGS, postsDir } from './languages.mjs';
+import { ORIGIN, articleHead, dateLabel, esc, indexHead, inlineCta, landingAlternates, landingHead } from './template.mjs';
+import { BLOG_LANG, BLOG_LANGS, ENTRIES, pagesDir, postsDir } from './languages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const HE = BLOG_LANG.he;
-const PAGES_DIR = join(ROOT, 'blog', 'pages');
 const IMAGES_DIR = join(ROOT, 'blog', 'images');
 const SHOTS_DIR = join(ROOT, 'blog', 'shots');
 const VIDEOS_DIR = join(ROOT, 'blog', 'videos');
@@ -54,8 +57,7 @@ const MARKS = ['<!--lt-blog-head-->', '<!--lt-blog-app-->', '<!--lt-blog-data-->
 
 // An article's words: per language (scripts/blog/languages.mjs, `words`).
 const MIN_GUIDE_WORDS = 450;
-// LT-698: a landing page answers one search and sends the reader on; shorter than an article.
-const PAGE_WORDS = [600, 1400];
+// LT-698: a landing page's words: per language (scripts/blog/languages.mjs, `pageWords`).
 const PAGE_SHOTS = [2, 3];
 const PAGE_RELATED = [1, 3];
 const EYEBROW_MAX = 40;
@@ -66,6 +68,8 @@ const EYEBROW_MAX = 40;
  * site reads from the path. Anything else already in dist/ is checked too.
  */
 const RESERVED_ROOT = new Set(['blog', 'sites', 'he', 'en', 'ar', 'fr', 'es', 'assets', 'showcase', 'api', 'app-updates']);
+/** LT-766: the same under a language's folder (/en/): its blog and its showcase (lightor-edge). */
+const RESERVED_IN_LANG = new Set(['blog', 'sites']);
 const TITLE_MAX = 70;
 const DESCRIPTION_RANGE = [70, 165];
 const DASHES = /[—―]/; // em-dash, horizontal bar: never in what a reader sees
@@ -268,7 +272,7 @@ const screenshots = (html, file, slug) => {
   return html;
 };
 
-const render = (body, file, slug, L = HE) => {
+const render = (body, file, slug, L = HE, entry) => {
   let html = screenshots(marked.parse(body), file, slug);
   const used = new Set();
   const headings = [];
@@ -277,7 +281,7 @@ const render = (body, file, slug, L = HE) => {
     if (level === '2') headings.push({ id, html: inner });
     return `<h${level} id="${id}">${inner}</h${level}>`;
   });
-  html = html.replace(/<p>\[\[cta(?::\s*([^\]]+))?\]\]<\/p>/g, (_m, text) => inlineCta(text?.trim(), L));
+  html = html.replace(/<p>\[\[cta(?::\s*([^\]]+))?\]\]<\/p>/g, (_m, text) => inlineCta(text?.trim(), L, entry));
   // "Lightor+" in a right-to-left line: the plus would jump to the word's other side.
   html = html.replace(/>([^<]*)/g, (_m, text) => `>${text.replace(/Lightor\+/g, '<bdi>Lightor+</bdi>')}`);
   html = html.replace(/<table>/g, '<div class="table"><table>').replace(/<\/table>/g, '</table></div>');
@@ -368,21 +372,27 @@ const loadPosts = (L = HE) => {
 };
 
 /**
- * LT-698: the landing pages, blog/pages/<slug>.md, served at /<slug>/. The
- * same front matter and the same gates as a post (the opening answer, the
+ * LT-698: the landing pages, blog/pages/<slug>.md, served at /<slug>/; since
+ * LT-766 also in English, blog/en/pages/<slug>.md at /en/<slug>/. The same
+ * front matter and the same gates as a post (the opening answer, the
  * questions at the end, no em-dash, safe HTML, links that exist), plus their
  * own fields: `eyebrow`, the showcase phones they show (`shots`, from the
- * Hebrew list in src/components/showcaseSites.ts) and the posts they send the
- * reader to (`related`). No photo: the phones are the page's pictures.
+ * language's list in src/components/showcaseSites.ts), the posts they send the
+ * reader to (`related`, of their language) and, optionally, the wizard's entry
+ * their buttons open (`for`: shop or booking, LT-736) and their twin in the
+ * other language (`twin`: its path, named back by it). No photo: the phones
+ * are the page's pictures.
  */
-const loadPages = (showcase) => {
-  if (!existsSync(PAGES_DIR)) return [];
+const loadPages = (L, showcase) => {
+  const dir = pagesDir(ROOT, L);
+  if (!existsSync(dir)) return [];
   const today = todayIL();
   const known = new Set(showcase.map((s) => s.sub));
+  const [MIN_WORDS, MAX_WORDS] = L.pageWords;
   const pages = [];
-  for (const name of readdirSync(PAGES_DIR).filter((f) => f.endsWith('.md')).sort()) {
-    const file = `blog/pages/${name}`;
-    const raw = readFileSync(join(PAGES_DIR, name), 'utf8').replace(/\r\n/g, '\n');
+  for (const name of readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
+    const file = `${L.pagesRel}/${name}`;
+    const raw = readFileSync(join(dir, name), 'utf8').replace(/\r\n/g, '\n');
     const { meta, body } = parseFrontMatter(raw, file);
     const slug = name.replace(/\.md$/, '');
     if (meta.draft === 'true') continue;
@@ -397,23 +407,28 @@ const loadPages = (showcase) => {
     if (meta.date && validDate(meta.date) && meta.date > today) fail(file, `date ${meta.date} is in the future (today is ${today})`);
     if (meta.updated && (!validDate(meta.updated) || meta.updated < (meta.date || ''))) fail(file, `updated "${meta.updated}" must be a YYYY-MM-DD on or after the date`);
     if (DASHES.test(raw)) fail(file, 'contains an em-dash; write a plain "-" (LT-350)');
+    const entry = meta.for || '';
+    if (entry && !ENTRIES.includes(entry)) fail(file, `for "${entry}" is not one of ${ENTRIES.join(', ')} (the wizard's entries, LT-736)`);
+    const twin = meta.twin || '';
+    if (twin && !/^\/(?:[a-z]{2}\/)?[a-z0-9-]+\/$/.test(twin)) fail(file, `twin "${twin}" must be the other page's path, such as /en/landing-page-builder/`);
     const shots = list(meta.shots);
     if (meta.shots && (shots.length < PAGE_SHOTS[0] || shots.length > PAGE_SHOTS[1])) fail(file, `${shots.length} shots; a landing page shows ${PAGE_SHOTS[0]}-${PAGE_SHOTS[1]} phones`);
     if (new Set(shots).size !== shots.length) fail(file, 'the same shot appears twice');
     for (const sub of shots) {
-      if (!known.has(sub)) fail(file, `shot "${sub}" is not a Hebrew showcase site (src/components/showcaseSites.ts)`);
+      if (!known.has(sub)) fail(file, `shot "${sub}" is not a showcase site of this language (src/components/showcaseSites.ts, SITES.${L.code})`);
       else if (!existsSync(join(ROOT, 'public', 'showcase', `${sub}.webp`))) fail(file, `no public/showcase/${sub}.webp for shot "${sub}"`);
     }
     const relatedSlugs = list(meta.related);
     if (meta.related && (relatedSlugs.length < PAGE_RELATED[0] || relatedSlugs.length > PAGE_RELATED[1]))
       fail(file, `${relatedSlugs.length} related posts; a landing page names ${PAGE_RELATED[0]}-${PAGE_RELATED[1]}`);
-    const { html, headings, faq } = render(body, file, slug);
+    const { html, headings, faq } = render(body, file, slug, L, entry);
     const words = textOf(html).split(' ').filter(Boolean).length;
-    if (words < PAGE_WORDS[0] || words > PAGE_WORDS[1]) fail(file, `${words} words; a landing page is ${PAGE_WORDS[0]}-${PAGE_WORDS[1]}`);
+    if (words < MIN_WORDS || words > MAX_WORDS) fail(file, `${words} words; a landing page is ${MIN_WORDS}-${MAX_WORDS}`);
     pages.push({
       file,
       slug,
-      path: `/${slug}/`,
+      lang: L.code,
+      path: `${L.home}${slug}/`,
       title: meta.title || slug,
       description: d,
       date: meta.date || today,
@@ -422,6 +437,8 @@ const loadPages = (showcase) => {
       eyebrow: meta.eyebrow || '',
       shots,
       relatedSlugs,
+      entry,
+      twinPath: twin,
       ctaTitle: meta.cta_title || '',
       ctaText: meta.cta_text || '',
       html,
@@ -433,9 +450,29 @@ const loadPages = (showcase) => {
   return pages;
 };
 
-/** A folder at dist's root that an earlier run of this script wrote for a landing page (`npm run blog` runs again). */
-const ownLanding = (slug) => {
-  const dir = join(DIST, slug);
+/**
+ * LT-766: a page's twin must be a landing page of another language that names
+ * it back, so the two always say the same pair. Returns path -> twin page.
+ */
+const checkTwins = (pages) => {
+  const byPath = new Map(pages.map((p) => [p.path, p]));
+  const twins = new Map();
+  for (const p of pages) {
+    if (!p.twinPath) continue;
+    const t = byPath.get(p.twinPath);
+    if (!t) fail(p.file, `twin ${p.twinPath} is not a landing page`);
+    else if (t.lang === p.lang) fail(p.file, `twin ${p.twinPath} is in the same language; a twin is the page in the other language`);
+    else if (t.twinPath !== p.path) fail(p.file, `twin ${p.twinPath} does not name this page back (its "twin: ${p.path}")`);
+    else twins.set(p.path, t);
+  }
+  return twins;
+};
+
+/** Where a landing page is built: its address without the leading "/". */
+const landingRel = (p) => `${p.path.slice(1)}index.html`;
+
+/** A folder that an earlier run of this script wrote for a landing page (`npm run blog` runs again). */
+const ownLanding = (dir) => {
   try {
     return statSync(dir).isDirectory() && readdirSync(dir).join() === 'index.html' && readFileSync(join(dir, 'index.html'), 'utf8').includes('"kind":"landing"');
   } catch {
@@ -443,13 +480,20 @@ const ownLanding = (slug) => {
   }
 };
 
-/** LT-698: a landing page lives at the site's root, so it must not take a name something else answers on. */
+/**
+ * LT-698: a landing page lives at the site's root (LT-766: an English one in
+ * /en/), so it must not take a name something else answers on there.
+ */
 const checkRoot = (pages) => {
-  const top = new Set(readdirSync(DIST));
   for (const p of pages) {
-    if (RESERVED_ROOT.has(p.slug)) fail(p.file, `/${p.slug}/ is taken at the site's root (${[...RESERVED_ROOT].join(', ')}); choose another file name`);
-    else if (top.has(p.slug) && !ownLanding(p.slug)) fail(p.file, `/${p.slug}/ collides with dist/${p.slug}, already at the site's root; choose another file name`);
-    if (top.has(`${p.slug}.html`)) fail(p.file, `/${p.slug}/ would sit beside dist/${p.slug}.html; choose another file name`);
+    const he = p.lang === 'he';
+    const folder = he ? DIST : join(DIST, p.lang);
+    const reserved = he ? RESERVED_ROOT : RESERVED_IN_LANG;
+    const top = new Set(existsSync(folder) ? readdirSync(folder) : []);
+    const at = he ? 'dist' : `dist/${p.lang}`;
+    if (reserved.has(p.slug)) fail(p.file, `${p.path} is taken (${[...reserved].join(', ')}); choose another file name`);
+    else if (top.has(p.slug) && !ownLanding(join(folder, p.slug))) fail(p.file, `${p.path} collides with ${at}/${p.slug}, already there; choose another file name`);
+    if (top.has(`${p.slug}.html`)) fail(p.file, `${p.path} would sit beside ${at}/${p.slug}.html; choose another file name`);
   }
 };
 
@@ -478,10 +522,13 @@ const BLOG_LINK = /^(?:https:\/\/lightor\.app)?\/(?:(en|ar)\/)?blog\/([^/#?]*)\/
 const checkLinks = (posts, pages = []) => {
   const slugsOf = Object.fromEntries(BLOG_LANGS.map((L) => [L.code, new Set(posts.filter((p) => p.lang === L.code).map((p) => p.slug))]));
   const known = (lang, slug) => slugsOf[lang].has(slug) || drafts[lang].has(slug);
-  const landing = new Set(pages.map((p) => p.slug));
+  const landing = new Set(pages.filter((p) => p.lang === 'he').map((p) => p.slug));
+  // LT-766: the landing pages under a language's folder, as "en/<slug>".
+  const landingIn = new Set(pages.filter((p) => p.lang !== 'he').map((p) => `${p.lang}/${p.slug}`));
   for (const p of posts) for (const s of p.relatedSlugs) if (!known(p.lang, s)) fail(p.file, `related "${s}" is not an article${p.lang === 'he' ? '' : ` of the ${p.lang} blog`}`);
-  // A landing page shows its related posts as cards, so each must be out (Hebrew, like the page).
-  for (const p of pages) for (const s of p.relatedSlugs) if (!slugsOf.he.has(s)) fail(p.file, `related "${s}" is not a published article`);
+  // A landing page shows its related posts as cards, so each must be out, in the page's language.
+  for (const p of pages)
+    for (const s of p.relatedSlugs) if (!slugsOf[p.lang].has(s)) fail(p.file, `related "${s}" is not a published article${p.lang === 'he' ? '' : ` of the ${p.lang} blog`}`);
   for (const p of [...posts, ...pages]) {
     for (const [, href] of p.html.matchAll(/href="([^"]+)"/g)) {
       const blog = href.match(BLOG_LINK);
@@ -491,6 +538,11 @@ const checkLinks = (posts, pages = []) => {
       const root = href.match(/^(?:https:\/\/lightor\.app)?\/([a-z0-9-]+)(\/?)(?:[#?].*)?$/);
       if (root && root[2] && !ROOT_FOLDERS.has(root[1]) && !landing.has(root[1])) fail(p.file, `links to ${href}, which is not a landing page (blog/pages/)`);
       if (root && !root[2] && landing.has(root[1])) fail(p.file, `link ${href} needs the trailing "/" (the landing page's URL)`);
+      // LT-766: /en/<name>/ (any folder but the blog's and the showcase's) must be an English landing page.
+      const inLang = href.match(/^(?:https:\/\/lightor\.app)?\/(en|ar)\/([a-z0-9-]+)(\/?)(?:[#?].*)?$/);
+      if (inLang && inLang[3] && !RESERVED_IN_LANG.has(inLang[2]) && !landingIn.has(`${inLang[1]}/${inLang[2]}`))
+        fail(p.file, `links to ${href}, which is not a landing page (blog/${inLang[1]}/pages/)`);
+      if (inLang && !inLang[3] && landingIn.has(`${inLang[1]}/${inLang[2]}`)) fail(p.file, `link ${href} needs the trailing "/" (the landing page's URL)`);
     }
   }
   const seen = new Map();
@@ -536,7 +588,7 @@ const checkSafeHtml = (posts) => {
  * Hebrew first. A language's index names the other languages' indexes
  * (LT-715, the same hreflang as their pages).
  */
-const sitemapEntries = (blogs, pages = []) => {
+const sitemapEntries = (blogs, pages = [], twins = new Map()) => {
   const live = blogs.filter(([, posts]) => posts.length);
   if (!live.length && !pages.length) return '';
   const url = (loc, lastmod, priority, alternates = '') =>
@@ -552,9 +604,23 @@ const sitemapEntries = (blogs, pages = []) => {
   if (he) out += blog(he);
   // LT-698: the landing pages, dated by their front matter like the posts (so
   // scripts/blog/indexnow.mjs sends one on the day it is dated).
-  if (pages.length) out += `  <!-- LT-698: the landing pages (blog/pages) -->\n` + pages.map((p) => url(`${ORIGIN}${p.path}`, p.updated || p.date, '0.8')).join('');
+  // LT-766: a page with a twin names both, as its head does.
+  const pageAlternates = (p) =>
+    twins.has(p.path)
+      ? landingAlternates(p, twins.get(p.path))
+          .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}" />\n`)
+          .join('')
+      : '';
+  const pageUrls = (list) => list.map((p) => url(`${ORIGIN}${p.path}`, p.updated || p.date, '0.8', pageAlternates(p))).join('');
+  const hePages = pages.filter((p) => p.lang === 'he');
+  if (hePages.length) out += `  <!-- LT-698: the landing pages (blog/pages) -->\n` + pageUrls(hePages);
   // LT-715: the other languages' blogs, dated the same way.
   for (const entry of live.filter(([L]) => L !== HE)) out += `  <!-- LT-715: the ${entry[0].code} blog (${entry[0].postsRel}) -->\n` + blog(entry);
+  // LT-766: the other languages' landing pages.
+  for (const L of BLOG_LANGS.filter((O) => O !== HE)) {
+    const own = pages.filter((p) => p.lang === L.code);
+    if (own.length) out += `  <!-- LT-766: the ${L.code} landing pages (${L.pagesRel}) -->\n` + pageUrls(own);
+  }
   return out;
 };
 
@@ -658,11 +724,12 @@ const card = (p) => ({
   ...(p.tags[0] ? { tag: p.tags[0] } : {}),
 });
 
-/** LT-698: what a landing page's React code gets: its own fields and its related posts as cards. */
-const landingData = (lp, posts) => {
+/** LT-698: what a landing page's React code gets: its own fields and its related posts as cards (LT-766: in its language). */
+const landingData = (lp, posts, L = HE) => {
   const bySlug = new Map(posts.map((p) => [p.slug, p]));
   return {
     kind: 'landing',
+    ...langOf(L),
     page: {
       slug: lp.slug,
       path: lp.path,
@@ -670,6 +737,7 @@ const landingData = (lp, posts) => {
       description: lp.description,
       eyebrow: lp.eyebrow,
       shots: lp.shots,
+      ...(lp.entry ? { entry: lp.entry } : {}),
       ...(lp.ctaTitle ? { ctaTitle: lp.ctaTitle } : {}),
       ...(lp.ctaText ? { ctaText: lp.ctaText } : {}),
     },
@@ -716,12 +784,14 @@ const main = async () => {
   const shell = readFileSync(SHELL_COPY, 'utf8');
   for (const mark of MARKS) if (!shell.includes(mark)) fail('blog.html', `the built shell lost its ${mark} marker`);
   const { render, showcaseSites } = await import(pathToFileURL(entry).href);
+  // LT-766: a language's showcase sites (the page's phones); an older entry knew Hebrew only.
+  const showcaseOf = (L) => (typeof showcaseSites === 'function' ? showcaseSites(L.code) : []);
 
   // LT-715: each language's posts, Hebrew first; `posts` is all of them.
   const blogs = BLOG_LANGS.map((L) => [L, loadPosts(L)]);
   const posts = blogs.flatMap(([, list]) => list);
-  const hePosts = blogs[0][1];
-  const landing = loadPages(typeof showcaseSites === 'function' ? showcaseSites() : []);
+  const landing = BLOG_LANGS.flatMap((L) => loadPages(L, showcaseOf(L)));
+  const twins = checkTwins(landing);
   checkLinks(posts, landing);
   checkSafeHtml([...posts, ...landing]);
   checkRoot(landing);
@@ -753,7 +823,11 @@ const main = async () => {
       for (const post of list) pages.push([relOf(post), await page(articleHead(post, L), articleData(post, relatedFor(post, list), L), post.html, L)]);
       if (list.length) pages.push([`${L.base.slice(1)}index.html`, await page(indexHead(list, L, withIndex), { kind: 'index', ...langOf(L), posts: list.map(card) }, '', L)]);
     }
-    for (const lp of landing) pages.push([`${lp.slug}/index.html`, await page(landingHead(lp), landingData(lp, hePosts), lp.html)]);
+    for (const lp of landing) {
+      const L = BLOG_LANG[lp.lang];
+      const own = blogs.find(([O]) => O === L)[1];
+      pages.push([landingRel(lp), await page(landingHead(lp, L, twins.get(lp.path) || null), landingData(lp, own, L), lp.html, L)]);
+    }
   }
 
   for (const [rel, html] of pages) {
@@ -761,7 +835,7 @@ const main = async () => {
     if (!html.includes('id="main-content"') || !html.includes('<nav')) fail(rel, 'the rendered page has no navbar or main content');
   }
   for (const post of [...posts, ...landing]) {
-    const rel = landing.includes(post) ? `${post.slug}/index.html` : relOf(post);
+    const rel = landing.includes(post) ? landingRel(post) : relOf(post);
     const built = pages.find(([r]) => r === rel)?.[1] || '';
     const firstWords = textOf(post.html).split(' ').slice(0, 8).join(' ');
     if (built && !textOf(built).includes(firstWords)) fail(post.file, 'the text is missing from its built page');
@@ -772,7 +846,7 @@ const main = async () => {
   // A second run (`npm run blog`) replaces the blog's entries, never doubles them.
   sitemap = sitemap.replace(/ {2}<!-- LT-430:[\s\S]*?(?=<\/urlset>)/, '');
   if (!sitemap.includes('</urlset>')) fail('dist/sitemap.xml', 'missing or has no </urlset> (public/sitemap.xml is the base)');
-  else sitemap = sitemap.replace('</urlset>', `${sitemapEntries(blogs, landing)}</urlset>`);
+  else sitemap = sitemap.replace('</urlset>', `${sitemapEntries(blogs, landing, twins)}</urlset>`);
 
   if (errors.length) {
     console.error(`✗ blog: ${errors.length} problem(s), nothing written:\n  - ${errors.join('\n  - ')}`);

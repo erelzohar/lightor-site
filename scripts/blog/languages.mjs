@@ -37,6 +37,11 @@ const lang = (code, fields) => ({
   base: code === 'he' ? '/blog/' : `/${code}/blog/`,
   /** The language's home page, the breadcrumbs' first step. */
   home: code === 'he' ? '/' : `/${code}/`,
+  /**
+   * LT-698, LT-766: the landing pages' folder, from the repository's root; a
+   * page is `${home}<slug>/` (Hebrew at the site's root, English under /en/).
+   */
+  pagesRel: code === 'he' ? 'blog/pages' : `blog/${code}/pages`,
   // LT-710: the wizard opens in the page's language.
   registerUrl: `https://register.lightor.app/?lang=${code}`,
   /** LT-732: the share picture of a page with no picture of its own, in the language. */
@@ -54,6 +59,8 @@ export const BLOG_LANGS = [
     faqTitle: 'שאלות נפוצות',
     // Hebrew is compact: 800 words read like 1,100 in English.
     words: [800, 1600],
+    // LT-698: a landing page answers one search and sends the reader on; shorter than an article.
+    pageWords: [600, 1400],
     titleSuffix: ' | לייטור',
     blogName: 'הבלוג של לייטור',
     crumbHome: 'לייטור',
@@ -74,6 +81,7 @@ export const BLOG_LANGS = [
     faqTitle: 'Frequently asked questions',
     // English takes more words than Hebrew to say the same.
     words: [1000, 1800],
+    pageWords: [700, 1600],
     titleSuffix: ' | Lightor',
     blogName: 'The Lightor blog',
     crumbHome: 'Lightor',
@@ -94,6 +102,7 @@ export const BLOG_LANGS = [
     dateLocale: 'ar-u-nu-latn',
     faqTitle: 'الأسئلة الشائعة',
     words: [800, 1600],
+    pageWords: [600, 1400],
     titleSuffix: ' | لايتور',
     blogName: 'مدونة لايتور',
     crumbHome: 'لايتور',
@@ -111,6 +120,19 @@ export const BLOG_LANG = Object.fromEntries(BLOG_LANGS.map((L) => [L.code, L]));
 
 /** The posts' folder on disk. */
 export const postsDir = (root, L) => join(root, ...L.postsRel.split('/'));
+
+/** LT-766: the landing pages' folder on disk. */
+export const pagesDir = (root, L) => join(root, ...L.pagesRel.split('/'));
+
+/**
+ * LT-766: the ways into the wizard a page may name (`for:` in its front
+ * matter): the register's ad-matched entries (LT-736, lightor-register
+ * src/lib/entry.ts), `shop` for a store page, `booking` for a booking page.
+ */
+export const ENTRIES = ['shop', 'booking'];
+
+/** The wizard in the page's language (LT-710), opened on its entry when the page names one (LT-766). */
+export const registerUrlFor = (L, entry) => `${L.registerUrl}${entry ? `&for=${entry}` : ''}`;
 
 /**
  * The languages whose blog the site's navbar and footer link (vite.config.ts):

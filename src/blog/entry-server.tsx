@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import i18n from '../i18n';
 import BlogApp from './BlogApp';
-import type { BlogData } from './types';
+import type { BlogData, BlogLang } from './types';
 import { SITES } from '../components/showcaseSites';
 
 /**
@@ -22,7 +22,9 @@ export const render = async (data: BlogData, html: string): Promise<string> => {
 };
 
 /**
- * LT-698: the Hebrew showcase sites a landing page may show (its `shots`),
- * so scripts/blog/build.mjs refuses one the page could not draw.
+ * LT-698: the showcase sites a landing page may show (its `shots`), so
+ * scripts/blog/build.mjs refuses one the page could not draw. LT-766: of the
+ * page's language (Hebrew when none is named).
  */
-export const showcaseSites = (): { sub: string; name: string }[] => SITES.he.map(({ sub, name }) => ({ sub, name }));
+export const showcaseSites = (lang: BlogLang = 'he'): { sub: string; name: string }[] =>
+  SITES[lang].map(({ sub, name }) => ({ sub, name }));

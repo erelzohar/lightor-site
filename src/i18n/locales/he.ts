@@ -44,8 +44,8 @@ export default {
         'וואטסאפ וטלפון בלחיצה',
         'כתובת משלכם שמופיעה בגוגל, ואפשר לחבר גם דומיין משלכם'
       ],
-      // LT-698: Hebrew only; the other languages have no such page, so no link.
-      more: 'בניית אתר בחינם עם AI'
+      // LT-698, LT-766: the Hebrew pages, in the order of SiteKinds' MORE.he.site.
+      more: ['בניית אתר בחינם עם AI', 'בניית דף נחיתה בחינם']
     },
     booking: {
       title: 'מערכת תורים',
@@ -79,8 +79,8 @@ export default {
         'פנייה על מוצר מגיעה אליכם עם המוצר שבחרו',
         'חנות שלמה בכמה שניות'
       ],
-      // LT-715: a Hebrew article (/blog/open-online-store/).
-      more: 'איך פותחים חנות אונליין'
+      // LT-766: the Hebrew page /online-store/.
+      more: 'בניית חנות אינטרנטית'
     },
     both: 'Lighty בוחר מה מתאים לפי מה שתספרו לו, ואפשר לבקש ממנו לשנות בכל רגע. מוצרים אפשר להוסיף לכל אתר.'
   },
@@ -339,8 +339,10 @@ export default {
       blog: 'בלוג',
       // LT-698: Hebrew only, like the pages they open.
       freeSite: 'בניית אתר בחינם',
+      landingPage: 'בניית דף נחיתה',
       bookingSystem: 'מערכת תורים לעסק',
       leadsSystem: 'מערכת לידים לעסק',
+      onlineStore: 'בניית חנות אינטרנטית',
       start: 'התחלה בחינם',
       signIn: 'כניסה',
       pricing: 'מחירים',

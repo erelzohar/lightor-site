@@ -15,7 +15,8 @@ export const PROFILES = [
 
 /**
  * `own`: shown only in a language that has its text (LT-698: the landing
- * pages are in Hebrew, so the other languages show no link to them).
+ * pages are written per language, so each language shows its own: the Hebrew
+ * ones in Hebrew, since LT-766 the English ones in English).
  */
 type FooterLink = { key: string; href: string; own?: boolean };
 
@@ -26,8 +27,15 @@ const LINKS: Record<'product' | 'account' | 'legal', readonly FooterLink[]> = {
     { key: 'features', href: '#features' },
     { key: 'faq', href: '#faq' },
     { key: 'freeSite', href: 'https://lightor.app/free-website-builder/', own: true },
+    { key: 'landingPage', href: 'https://lightor.app/landing-page/', own: true },
     { key: 'bookingSystem', href: 'https://lightor.app/booking-system/', own: true },
     { key: 'leadsSystem', href: 'https://lightor.app/leads-system/', own: true },
+    { key: 'onlineStore', href: 'https://lightor.app/online-store/', own: true },
+    // LT-766: the English landing pages, in English only.
+    { key: 'aiWebsiteBuilder', href: 'https://lightor.app/en/ai-website-builder/', own: true },
+    { key: 'smallBusinessWebsite', href: 'https://lightor.app/en/small-business-website/', own: true },
+    { key: 'landingPageBuilder', href: 'https://lightor.app/en/landing-page-builder/', own: true },
+    { key: 'freeOnlineStore', href: 'https://lightor.app/en/free-online-store/', own: true },
     { key: 'sites', href: 'https://lightor.app/sites' },
     { key: 'blog', href: 'https://lightor.app/blog/' },
   ],

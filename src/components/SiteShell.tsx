@@ -16,6 +16,8 @@ interface SiteShellProps {
   home?: string;
   /** The page the navbar marks as current. */
   current?: 'blog';
+  /** LT-766: a landing page's entry into the wizard, for the navbar's start buttons. */
+  entry?: 'shop' | 'booking';
 }
 
 /**
@@ -23,7 +25,7 @@ interface SiteShellProps {
  * mode, the visitor's motion choice. The home page (App) and the blog
  * (src/blog) both render inside it.
  */
-const SiteShell = ({ children, home = '', current }: SiteShellProps) => {
+const SiteShell = ({ children, home = '', current, entry }: SiteShellProps) => {
   const { t, i18n } = useTranslation();
   const still = useStill();
   const [darkMode, setDarkMode] = React.useState(false);
@@ -52,7 +54,7 @@ const SiteShell = ({ children, home = '', current }: SiteShellProps) => {
           <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white dark:focus:bg-black focus:text-black dark:focus:text-white">
             {t('a11y.skip')}
           </a>
-          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} home={home} current={current} />
+          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} home={home} current={current} entry={entry} />
           <main id="main-content" tabIndex={-1}>
             {children}
           </main>

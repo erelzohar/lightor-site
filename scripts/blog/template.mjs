@@ -6,11 +6,12 @@
  * src/blog/entry-server.tsx.
  *
  * LT-715: in the post's language (`L`, one of scripts/blog/languages.mjs):
- * Hebrew, English or Arabic. The landing pages are Hebrew only.
+ * Hebrew, English or Arabic. LT-766: the landing pages too (Hebrew and
+ * English), and a page with a twin in the other language names it (hreflang).
  *
  * Plain "-" only, never an em-dash, in anything a reader sees (LT-350).
  */
-import { BLOG_LANG, ORIGIN, dateIn } from './languages.mjs';
+import { BLOG_LANG, ORIGIN, dateIn, registerUrlFor } from './languages.mjs';
 
 export { ORIGIN };
 const HE = BLOG_LANG.he;
@@ -90,11 +91,15 @@ const crumbsLd = (items) => ({
   itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
 });
 
-/** `[[cta]]` on its own line in an article: a short invitation mid-way, in the post's language. */
-export const inlineCta = (text, L = HE) => `
+/**
+ * `[[cta]]` on its own line in an article: a short invitation mid-way, in the
+ * post's language; on a landing page that names an entry (LT-766, `for:`), the
+ * wizard opens on it.
+ */
+export const inlineCta = (text, L = HE, entry) => `
 <div class="cta-inline">
   <p>${esc(text || L.ctaText)}</p>
-  <a class="btn" href="${L.registerUrl}">${L.ctaButton}</a>
+  <a class="btn" href="${esc(registerUrlFor(L, entry))}">${L.ctaButton}</a>
 </div>`;
 
 /** The breadcrumbs' first two steps in a language: its home page, its blog. */
@@ -154,11 +159,14 @@ export const articleHead = (post, L = HE) => {
 };
 
 /**
- * LT-698: a landing page's <head> lines (/booking-system/, /free-website-builder/):
- * a WebPage published by the site's Organization, its place under the home
- * page, and its questions word for word. Hebrew only, so no hreflang.
+ * LT-698: a landing page's <head> lines (/booking-system/, /en/ai-website-builder/):
+ * a WebPage published by the site's Organization, its place under the
+ * language's home page, and its questions word for word. LT-766: in the
+ * page's language; a page with a twin in the other language (`twin`, the same
+ * subject written for that language's searches) names both with hreflang, the
+ * Hebrew one as x-default, as the home pages do (LT-717).
  */
-export const landingHead = (page) => {
+export const landingHead = (page, L = HE, twin = null) => {
   const url = `${ORIGIN}${page.path}`;
   const webPage = {
     '@context': 'https://schema.org',
@@ -167,19 +175,33 @@ export const landingHead = (page) => {
     url,
     name: page.title,
     description: page.description,
-    inLanguage: 'he',
+    inLanguage: L.inLanguage,
     datePublished: page.date,
     dateModified: page.updated || page.date,
     ...(page.keyword ? { keywords: page.keyword } : {}),
     isPartOf: { '@type': 'WebSite', name: 'Lightor', url: `${ORIGIN}/` },
     publisher: PUBLISHER,
   };
-  return `<title>${esc(page.title)} | לייטור</title>
-    <meta name="description" content="${esc(page.description)}" />${socialMeta({ url, title: page.title, description: page.description, type: 'website', image: shareImage(HE), imageAlt: HE.imageAlt })}
+  const alternates = twin ? landingAlternates(page, twin) : [];
+  return `<title>${esc(page.title)}${L.titleSuffix}</title>
+    <meta name="description" content="${esc(page.description)}" />${socialMeta({ url, title: page.title, description: page.description, type: 'website', image: shareImage(L), imageAlt: L.imageAlt, L })}${alternates
+      .map(([lang, href]) => `\n    <link rel="alternate" hreflang="${lang}" href="${href}" />`)
+      .join('')}
     <script type="application/ld+json">${ld(webPage)}</script>${
-      page.faq?.length ? `\n    <script type="application/ld+json">${ld(faqLd(url, page.faq))}</script>` : ''
+      page.faq?.length ? `\n    <script type="application/ld+json">${ld(faqLd(url, page.faq, L))}</script>` : ''
     }
-    <script type="application/ld+json">${ld(crumbsLd([['לייטור', `${ORIGIN}/`], [page.title, url]]))}</script>`;
+    <script type="application/ld+json">${ld(crumbsLd([[L.crumbHome, `${ORIGIN}${L.home}`], [page.title, url]]))}</script>`;
+};
+
+/**
+ * LT-766: a landing page and its twin as [hreflang, URL] pairs, Hebrew first
+ * and x-default last (the Hebrew page): the same list on both pages and in the
+ * sitemap.
+ */
+export const landingAlternates = (page, twin) => {
+  const pair = [page, twin].sort((a, b) => (a.lang === 'he' ? -1 : b.lang === 'he' ? 1 : a.lang.localeCompare(b.lang)));
+  const he = pair.find((p) => p.lang === 'he') || pair[0];
+  return [...pair.map((p) => [BLOG_LANG[p.lang].inLanguage, `${ORIGIN}${p.path}`]), ['x-default', `${ORIGIN}${he.path}`]];
 };
 
 /**

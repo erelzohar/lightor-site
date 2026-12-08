@@ -71,8 +71,10 @@ export interface LandingPage {
   description: string;
   /** The short line above the heading. */
   eyebrow: string;
-  /** Showcase sites (src/components/showcaseSites, Hebrew) whose phones it shows. */
+  /** Showcase sites (src/components/showcaseSites, of the page's language) whose phones it shows. */
   shots: string[];
+  /** LT-766: the wizard's entry its buttons open (`for:`, lightor-register LT-736). */
+  entry?: 'shop' | 'booking';
   ctaTitle?: string;
   ctaText?: string;
 }
@@ -80,7 +82,8 @@ export interface LandingPage {
 /**
  * LT-715: the blog's languages. A page in English or Arabic carries its
  * `lang`; a Hebrew page has none (the blog was Hebrew before LT-715, and its
- * pages' data stays as it was). The landing pages are Hebrew only.
+ * pages' data stays as it was). LT-766: the landing pages too (Hebrew and
+ * English).
  */
 export type BlogLang = 'he' | 'en' | 'ar';
 

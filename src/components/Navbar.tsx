@@ -13,12 +13,14 @@ interface NavbarProps {
   /** LT-430: "" on the home page, "/" elsewhere, before the section anchors. */
   home?: string;
   current?: 'blog';
+  /** LT-766: a landing page's entry into the wizard (`?for=shop|booking`), for its start buttons too. */
+  entry?: 'shop' | 'booking';
 }
 
-const Navbar = ({ darkMode, toggleDarkMode, home = '', current }: NavbarProps) => {
+const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry }: NavbarProps) => {
   const { t, i18n } = useTranslation();
   // LT-710: the wizard and the dashboard open in the page's language.
-  const REGISTER_URL = registerUrl(i18n.language as Lang);
+  const REGISTER_URL = `${registerUrl(i18n.language as Lang)}${entry ? `&for=${entry}` : ''}`;
   const DASHBOARD_URL = dashboardUrl(i18n.language as Lang);
   const blog = blogPath(i18n.language as Lang);
   const [scrolled, setScrolled] = useState(false);
