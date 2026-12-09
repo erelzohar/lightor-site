@@ -20,6 +20,7 @@ Hebrew posts. Plan: `Projects/lightor-blog-languages-plan.md`, section 5
 - [x] 2026-11-24 · `free-website-builder-for-small-business` · Free AI website builder for small business: what free really includes · "free ai website builder for small business" (re-aimed 2026-12-08, LT-766; was "free website builder for small business", difficulty 100)
 - [x] 2026-11-30 · `how-to-build-a-website-for-your-business` · How to build a website for your business in 7 steps · "how to build a website for my business"
 - [x] 2026-12-03 · `booking-system-for-salons` · Booking system for salons: how to choose one and set it up right · "booking system for salons"
+- [x] 2026-12-09 · `how-to-choose-an-ai-website-builder` · Best AI website builder: 9 things to check before you choose · "best ai website builder"
 
 ## Queue
 
@@ -35,7 +36,7 @@ checkout, online payment or deposits, either way.
 
 - [x] 2026-11-30 `how-to-build-a-website-for-your-business` · How to build a website for your business in 7 steps · "how to build a website for my business"
 - [x] 2026-12-03 `booking-system-for-salons` · Booking system for salons · "booking system for salons"
-- [ ] `how-to-choose-an-ai-website-builder` · How to choose an AI website builder: what to check before you build · "best ai website builder" 3,600/34, "best free ai website builder" 720/37, "which ai is best for creating website for free" 320/35 (Canada 590/31) · What to check (editing after the draft, the free plan's limits, your own domain, booking and forms, search engines), never a comparison or a competitor's name. Lightor in one section; links to /en/ai-website-builder/.
+- [x] 2026-12-09 `how-to-choose-an-ai-website-builder` · How to choose an AI website builder: what to check before you build · "best ai website builder" 3,600/34, "best free ai website builder" 720/37, "which ai is best for creating website for free" 320/35 (Canada 590/31) · What to check (editing after the draft, the free plan's limits, your own domain, booking and forms, search engines), never a comparison or a competitor's name. Lightor in one section; links to /en/ai-website-builder/.
 - [ ] `landing-page-examples` · Landing page examples: what the good ones have in common · "landing page examples" 3,600/28 (Canada 590/51) · Built around our own example sites (/en/sites), what each part does. Links to /en/landing-page-builder/.
 - [ ] `landing-page-design` · Landing page design: what works on a phone · "landing page design" 1,900/29 (Canada 320/42) · Headline, proof, one button, a short form, the phone first. Links to /en/landing-page-builder/.
 - [ ] `best-website-builder-for-small-business` · Best website builder for small business: what to look for · "best website builder for small business" 4,400/45, "top website builder for small business" 4,400/45 (Canada 390/41) · A checklist, no names or rankings. Links to /en/small-business-website/.
