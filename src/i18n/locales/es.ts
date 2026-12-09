@@ -282,11 +282,6 @@ export default {
         q: "¿Hay una aplicación para el móvil?",
         a: "Sí. La aplicación de Lightor está disponible para Android (Google Play) y para iPhone (App Store): el mismo panel, con avisos de nuevas reservas y consultas.",
         links: ["play", "appStore"]
-      },
-      {
-        q: "¿Quién está detrás de Lightor?",
-        a: "Lightor lo gestiona EZ Webs, un negocio israelí. Para preguntas y soporte, escríbenos a support@lightor.app.",
-        links: ["mail"]
       }
     ]
   },
