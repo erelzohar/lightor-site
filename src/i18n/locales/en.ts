@@ -286,11 +286,6 @@ export default {
         q: "Is there a phone app?",
         a: "Yes. Lightor has an app for Android (Google Play) and for iPhone (App Store): the same dashboard, with alerts about new bookings and inquiries.",
         links: ["play", "appStore"]
-      },
-      {
-        q: "Who is behind Lightor?",
-        a: "Lightor is run by EZ Webs, an Israeli business. For questions and support, write to us at support@lightor.app.",
-        links: ["mail"]
       }
     ]
   },
