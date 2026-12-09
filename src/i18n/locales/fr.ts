@@ -282,11 +282,6 @@ export default {
         q: "Y a-t-il une application mobile ?",
         a: "Oui. L’application Lightor existe pour Android (Google Play) et pour iPhone (App Store) : le même tableau de bord, avec des alertes pour les nouveaux rendez-vous et les nouvelles demandes.",
         links: ["play", "appStore"]
-      },
-      {
-        q: "Qui est derrière Lightor ?",
-        a: "Lightor est exploité par EZ Webs, une entreprise israélienne. Pour toute question ou assistance, écrivez-nous à support@lightor.app.",
-        links: ["mail"]
       }
     ]
   },
