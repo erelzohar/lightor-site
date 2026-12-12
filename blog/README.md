@@ -199,7 +199,8 @@ twin: optional, /en/landing-page-builder/
   for the pair (the Hebrew one as x-default), in their heads and in the
   sitemap. Only for pages that truly match: today `/free-website-builder/` and
   `/en/ai-website-builder/`, `/landing-page/` and `/en/landing-page-builder/`,
-  `/online-store/` and `/en/free-online-store/`.
+  `/online-store/` and `/en/free-online-store/`, `/booking-system/` and
+  `/en/booking-system/` (LT-780).
 - No photo, byline, date or table of contents. The page shows the heading,
   two buttons (sign up, the sites built), the phones, the text, the related
   posts and the blog's closing box.
@@ -223,7 +224,9 @@ twin: optional, /en/landing-page-builder/
   `/free-website-builder/` and `/landing-page/`, the booking, leads and
   store cards `/booking-system/`, `/leads-system/` and `/online-store/`.
   English: the "Every site" card links the three English site pages, the
-  store card `/en/free-online-store/`.
+  booking card `/en/booking-system/` (LT-780), the store card
+  `/en/free-online-store/`. The English footer's and home FAQ's "Pricing" open
+  `/en/pricing/` (LT-780, `pricingUrl` in `src/lib/crossLinks.ts`).
 - The two store pages are a demand test (Erel 2026-12-08, LT-766): read
   FACTS.md, "Payments on business sites", before touching them or writing
   about stores.

@@ -16,6 +16,13 @@ export const dashboardUrl = (lang: Lang): string => `https://dashboard.lightor.a
  */
 export const legalUrl = (href: string, lang: Lang): string => (lang === 'he' ? href : `${href}#english`);
 
+/**
+ * LT-780: the plans page of a page in `lang`. English has its own, /en/pricing/
+ * (blog/en/pages/pricing.md); every other language pricing.html, as legalUrl.
+ */
+export const pricingUrl = (lang: Lang, origin = ''): string =>
+  lang === 'en' ? `${origin}/en/pricing/` : legalUrl(`${origin}/pricing.html`, lang);
+
 /** LT-656: Lightor's app on Google Play (the address Erel gave): one page for every country. */
 export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=app.lightor.dashboard';
 

@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { useLocalPrices } from '../hooks/useLocalPrices';
 import { faqItems } from '../lib/faqItems';
 import { priceWords } from '../lib/localPrices';
-import { GOOGLE_PLAY_URL, appStoreUrl, legalUrl } from '../lib/crossLinks';
+import { GOOGLE_PLAY_URL, appStoreUrl, pricingUrl } from '../lib/crossLinks';
 import type { Lang } from '../i18n/languages';
 
 /**
@@ -11,7 +11,7 @@ import type { Lang } from '../i18n/languages';
  * store listings, nothing secret. LT-745: the App Store page of the language.
  */
 export const FAQ_LINKS: Record<'pricing' | 'play' | 'appStore' | 'mail', (lang: Lang) => string> = {
-  pricing: (lang) => legalUrl('/pricing.html', lang),
+  pricing: (lang) => pricingUrl(lang),
   play: () => GOOGLE_PLAY_URL,
   appStore: appStoreUrl,
   mail: () => 'mailto:support@lightor.app',

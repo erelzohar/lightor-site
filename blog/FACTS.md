@@ -14,6 +14,8 @@ as live. Anything not listed: check the code first (and add it here), or leave
 it out. When a feature ships or changes, update this file in the same mission.
 `public/llms.txt` (LT-745) restates the plans, the prices, the free days and
 the apps from here for AI readers: change it together with them.
+`blog/en/pages/pricing.md` (`/en/pricing/`, LT-780) states every plan price
+(US, Canada, Israel), limit and extra in plain text: change it with them too.
 
 ## Building the site
 - The owner tells Lighty, the AI assistant, about the business, event or idea

@@ -16,13 +16,14 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 
 ## Kinds of sites
 
-- [Booking system](https://lightor.app/booking-system/) (Hebrew): a site that takes bookings. Customers pick a service, a day and a free time from the owner's real hours (group classes included) and confirm with a 6-digit code sent to their phone. They get a confirmation by text message or WhatsApp (a customer in the United States or Canada gets it on WhatsApp), and can cancel or move the booking from a link.
+- [Online booking system](https://lightor.app/en/booking-system/) (English, for the United States and Canada) and [Booking system](https://lightor.app/booking-system/) (Hebrew): a site that takes bookings. Customers pick a service, a day and a free time from the owner's real hours (group classes included) and confirm with a 6-digit code sent to their phone. They get a confirmation by text message or WhatsApp (a customer in the United States or Canada gets it on WhatsApp), and can cancel or move the booking from a link.
 - [Inquiries system](https://lightor.app/leads-system/) (Hebrew): a site that collects inquiries through a form with the owner's own questions (quotes, sign-ups, call-backs). Every inquiry sits in one place with a status: new, contacted or closed. Only the owner is told about an inquiry.
 - Products: any site can show products, each on a page of its own with pictures, a price, a description, colours and sizes. A visitor can send an inquiry or a WhatsApp message about a product.
 - Not available: a waitlist, memberships or punch cards, comments, a members' area, a newsletter, ticket sales.
 
 ## Plans and prices
 
+- [Lightor pricing](https://lightor.app/en/pricing/) (English): every plan, its price in the United States, Canada and Israel, its limits, and the 60 free days.
 - [Pricing](https://lightor.app/pricing.html): the plans in Hebrew, with an English section.
 - Prices follow the visitor's country. In Israel they are in shekels (ILS); in the United States they are in dollars; in Canada they are in Canadian dollars (CAD).
 - Lightor+: ILS 89 a month or ILS 890 a year in Israel; $29 a month or $290 a year in the United States; 39 Canadian dollars (CAD 39) a month or CAD 389 a year in Canada. Up to 200 bookings a period and up to 200 inquiries a month, unlimited services, 15 products, a reminder on the morning of each booking, 10 AI pictures a month, the site assistant for visitors, a domain of your own, no Lightor badge.
@@ -56,8 +57,14 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 - [Home (Hebrew)](https://lightor.app/)
 - [Home (English)](https://lightor.app/en/)
 - [Booking system](https://lightor.app/booking-system/) (Hebrew)
+- [Online booking system](https://lightor.app/en/booking-system/) (English)
 - [Free website builder](https://lightor.app/free-website-builder/) (Hebrew): building a free site with AI.
-- [Pricing](https://lightor.app/pricing.html)
+- [Free AI website builder](https://lightor.app/en/ai-website-builder/) (English)
+- [Small business website](https://lightor.app/en/small-business-website/) (English)
+- [Landing page builder](https://lightor.app/en/landing-page-builder/) (English)
+- [Free online store](https://lightor.app/en/free-online-store/) (English)
+- [Lightor pricing](https://lightor.app/en/pricing/) (English)
+- [Pricing](https://lightor.app/pricing.html) (Hebrew, with an English section)
 - [Blog in Hebrew](https://lightor.app/blog/)
 - [Blog in English](https://lightor.app/en/blog/)
 - [Blog in Arabic](https://lightor.app/ar/blog/)

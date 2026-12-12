@@ -1,5 +1,5 @@
 import { LANGS, DEFAULT_LANG, NATIVE_NAME, isRtl, pathFor, type Lang } from './languages';
-import { dashboardUrl, legalUrl, registerUrl } from '../lib/crossLinks';
+import { dashboardUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
 import { blogPath, sitesUrl } from '../lib/siteLinks';
 import { profileUrls } from '../lib/socialProfiles.mjs';
 
@@ -302,7 +302,7 @@ export const summaryHtml = (lang: Lang, blogLangs: readonly string[] = ['he']): 
     [sitesUrl(lang), sum.links.sites],
     [`${ORIGIN}${blogPath(lang, blogLangs) ?? '/blog/'}`, sum.links.blog],
     [dashboardUrl(lang), sum.links.signIn],
-    [legalUrl(`${ORIGIN}/pricing.html`, lang), sum.links.pricing],
+    [pricingUrl(lang, ORIGIN), sum.links.pricing],
     [legalUrl(`${ORIGIN}/support.html`, lang), sum.links.support],
     [legalUrl(`${ORIGIN}/privacy.html`, lang), sum.links.privacy],
     [legalUrl(`${ORIGIN}/terms.html`, lang), sum.links.terms],

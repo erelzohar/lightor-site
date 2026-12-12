@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { FaFacebook, FaInstagram, FaLinkedin, FaTiktok } from 'react-icons/fa6';
 import StoreLinks from './StoreLinks';
 import type { Lang } from '../i18n/languages';
-import { dashboardUrl, legalUrl, registerUrl } from '../lib/crossLinks';
+import { dashboardUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
 import { blogPath, sitesUrl } from '../lib/siteLinks';
 import { profilesFor } from '../lib/socialProfiles.mjs';
 
@@ -41,6 +41,8 @@ const LINKS: Record<'product' | 'account' | 'legal', readonly FooterLink[]> = {
     { key: 'smallBusinessWebsite', href: 'https://lightor.app/en/small-business-website/', own: true },
     { key: 'landingPageBuilder', href: 'https://lightor.app/en/landing-page-builder/', own: true },
     { key: 'freeOnlineStore', href: 'https://lightor.app/en/free-online-store/', own: true },
+    // LT-780: the English booking page.
+    { key: 'onlineBookingSystem', href: 'https://lightor.app/en/booking-system/', own: true },
     { key: 'sites', href: 'https://lightor.app/sites' },
     { key: 'blog', href: 'https://lightor.app/blog/' },
   ],
@@ -73,6 +75,7 @@ const Footer = ({ home = '' }: { home?: string }) => {
     if (key === 'signIn') return dashboardUrl(lang);
     if (key === 'blog' && ownBlog) return `https://lightor.app${ownBlog}`;
     if (key === 'sites') return sitesUrl(lang);
+    if (key === 'pricing') return pricingUrl(lang, 'https://lightor.app');
     return group === 'legal' ? legalUrl(href, lang) : href;
   };
   const labelFor = ({ key }: FooterLink): string => (key === 'blog' && ownBlog && lang !== 'he' ? t('nav.blog') : t(`footer.links.${key}`));

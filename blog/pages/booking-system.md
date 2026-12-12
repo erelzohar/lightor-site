@@ -5,6 +5,7 @@ keyword: מערכת תורים לעסק, קביעת תורים, מערכת קב�
 date: 2026-11-19
 updated: 2026-12-08
 for: booking
+twin: /en/booking-system/
 eyebrow: מערכת תורים
 shots: hakise-barbershop, noga-nails, neshima-yoga
 related: booking-system-for-cosmetician, appointment-reminder-message, pilates-studio-class-booking

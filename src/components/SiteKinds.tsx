@@ -28,6 +28,7 @@ const MORE: Partial<Record<Lang, Partial<Record<CardId, readonly string[]>>>> = 
   },
   en: {
     site: ['/en/ai-website-builder/', '/en/small-business-website/', '/en/landing-page-builder/'],
+    booking: ['/en/booking-system/'],
     products: ['/en/free-online-store/'],
   },
 };

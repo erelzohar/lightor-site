@@ -55,7 +55,9 @@ export default {
         'Classes and groups with a set number of places',
         'Your own questions on the booking form',
         'Confirmation and reminder by text or WhatsApp'
-      ]
+      ],
+      // LT-780: the English booking page (SiteKinds' MORE.en.booking).
+      more: 'Online booking system'
     },
     leads: {
       title: 'Lead management',
@@ -334,6 +336,7 @@ export default {
       smallBusinessWebsite: 'Small business website',
       landingPageBuilder: 'Landing page builder',
       freeOnlineStore: 'Free online store',
+      onlineBookingSystem: 'Online booking system',
       start: 'Start free',
       signIn: 'Sign in',
       pricing: 'Pricing',
