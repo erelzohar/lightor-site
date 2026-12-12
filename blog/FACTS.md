@@ -513,7 +513,10 @@ today a product is still an inquiry or a WhatsApp message (see Products).
   (checked 2026-11-08, LT-618): **Google Play**
   https://play.google.com/store/apps/details?id=app.lightor.dashboard and the
   **App Store** https://apps.apple.com/app/lightor/id6819305092 (Israel).
-  Nothing is bought in the app.
+  The plans are sold in the app too (LT-580). The US App Store listing on
+  2026-12-12 (LT-780): Lightor Plus $29.00 a month / $290.00 a year, Lightor
+  Pro $49.00 / $490.00, 100 Extra Bookings $16.99. Google Play's prices were
+  not read: do not state them.
 - A private calendar link for the owner's own calendar app (Apple Calendar,
   Google Calendar or Outlook), and, on every plan, a direct Google Calendar
   connection (Settings, "תורים", "סנכרון ל-Google Calendar"; LT-045): every
@@ -621,6 +624,10 @@ post that relies on these two items, before LT-716 is live.**
   them.
 
 ## Canada (LT-760)
+**Live** (checked 2026-12-12, LT-780: `/api/paddle/prices?country=CA` answers
+`local: true`, 3900 / 38900 / 5200 / 51900 Canadian cents, an extra booking 15
+with a 440 floor, and `phone-countries` lists `CA`). The paragraph below is
+the rule it was written under on 2026-12-08, kept for the record:
 Written on 2026-12-08 from the LT-760 plan and branches, **not live yet**:
 Canada is open only once `GET https://api.lightor.app/api/messaging/phone-countries`
 lists `CA` in `abroad` and `/api/paddle/prices?country=CA` answers
@@ -677,6 +684,10 @@ this section before both are true**, and then mark it live here.
   20 rebuilds a month, 40 AI pictures, insights + CSV, no badge, priority support, site
   Lighty, an own domain. A failed payment keeps the site live but closes bookings, inquiries
   and reminders.
+- Every country other than Israel, the United States and Canada is sold the
+  US dollar prices (LT-770, live 2026-12-09; checked 2026-12-12:
+  `/api/paddle/prices?country=DE` and `GB` answer `pricedAs: US`, 2900 / 29000
+  / 4900 / 49000 US cents).
 - Outside Israel the prices follow the visitor's country (LT-695, 2026-11-19).
   The shekel prices above are Israel's, and what lightor.app and its pricing
   page are written in. A visitor from a country that has prices of its own
@@ -686,7 +697,7 @@ this section before both are true**, and then mark it live here.
   a month or $490 a year; in the stores, a pack of 100 bookings is $16.99.
   Live: on 2026-11-24 `GET https://api.lightor.app/api/paddle/prices?country=US`
   answered `local: true` with these four amounts (see "The United States").
-  Canada (LT-760, **not live yet**, see "Canada"): Lightor+ 39 Canadian
+  Canada (LT-760, live, see "Canada"): Lightor+ 39 Canadian
   dollars a month or 389 a year, Lightor Pro 52 Canadian dollars a month or
   519 a year.
   Articles in Hebrew and Arabic, for Israel, keep the shekel prices; English

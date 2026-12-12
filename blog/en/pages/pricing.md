@@ -14,13 +14,14 @@ Lightor has a free plan that costs nothing for as long as you use it, and two pa
 
 ## How much does Lightor cost in each country?
 
-The price follows your country: US dollars in the United States, Canadian dollars in Canada and shekels in Israel. The free plan is free everywhere.
+The price follows your country: US dollars in the United States, Canadian dollars in Canada and shekels in Israel. In every other country the plans are sold at the US dollar prices. The free plan is free everywhere.
 
 | | Lightor+ | Lightor Pro |
 |---|---|---|
 | United States | $29 a month or $290 a year | $49 a month or $490 a year |
 | Canada | 39 Canadian dollars a month or 389 Canadian dollars a year | 52 Canadian dollars a month or 519 Canadian dollars a year |
 | Israel | ₪89 a month or ₪890 a year | ₪119 a month or ₪1,190 a year |
+| Every other country | $29 a month or $290 a year, in US dollars | $49 a month or $490 a year, in US dollars |
 
 On both paid plans, a year costs the same as 10 months. Payments are processed by Paddle.com, the Merchant of Record for Lightor's orders. The subscription renews every month or every year, and you can cancel at any time from the dashboard; the plan stays active until the end of the period you paid for. An account's first charge is refunded in full if you ask within 14 days, once per account.
 
@@ -35,7 +36,7 @@ Every plan builds the same kind of site: Lighty, the AI assistant, writes it fro
 | Services | 3 | unlimited | unlimited |
 | Products, each with its own page | 5 | 15 | 100 |
 | AI site rebuilds | 3 a month | 20 a month | 20 a month |
-| AI pictures | 5 a month, for the site build and products | 10 a month | 40 a month |
+| AI pictures | 5 a month | 10 a month | 40 a month |
 | Booking confirmation to the customer | yes | yes | yes |
 | Reminder on the morning of the booking | no | yes | yes |
 | Reminder about an hour before | no | no | yes |
@@ -52,6 +53,7 @@ Every plan builds the same kind of site: Lighty, the AI assistant, writes it fro
 - **$0, forever**, with no time limit.
 - **15 bookings a month**: cancelled bookings and the ones you make yourself count too.
 - **15 inquiries a month**, 3 services and 5 products.
+- **5 AI pictures a month**, for the site build and products.
 - **A confirmation** to each customer who books, and no reminders.
 - **Owner alerts** in the app and by email; on WhatsApp, only the morning summary.
 - **The "Built with Lightor" badge**, and no own domain: the site lives at yourname.lightor.app.
@@ -109,7 +111,7 @@ Extra bookings past 500 are charged only if you switch them on, at the end of ea
 
 ## Is there a Lightor app?
 
-Yes. Lightor's app for [Android](https://play.google.com/store/apps/details?id=app.lightor.dashboard) and [iPhone](https://apps.apple.com/app/lightor/id6819305092) is your dashboard on your phone, with alerts, and it is free to download. Your customers don't need it: they book on your site, in the browser.
+Yes. Lightor's app for [Android](https://play.google.com/store/apps/details?id=app.lightor.dashboard) and [iPhone](https://apps.apple.com/app/lightor/id6819305092) is your dashboard on your phone, with alerts, and it is free to download. Your customers don't need it: they book on your site, in the browser. The plans are sold in the app too. In the United States the App Store lists the same prices as the website: Lightor+ at $29 a month or $290 a year and Lightor Pro at $49 a month or $490 a year, and a pack of 100 extra bookings at $16.99.
 
 To see what a site looks like before you choose, browse [sites built with Lightor](/en/sites). For the booking side in detail, read about Lightor's [online booking system](/en/booking-system/). The plans in Hebrew are on the [Hebrew pricing page](/pricing.html).
 

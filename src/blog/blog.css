@@ -17,10 +17,17 @@
 .blog-prose a:hover { color: #5b21b6; }
 .blog-prose blockquote { margin: 1.5rem 0; padding: 1rem 1.25rem; border-radius: 1rem; border-inline-start: 4px solid #7c3aed; background: #f5f3ff; }
 .blog-prose blockquote p:last-child { margin-bottom: 0; }
-.blog-prose .table { margin: 1.5rem 0; overflow-x: auto; }
+/* LT-780: `display: block` because the wrapper's class name is also Tailwind's
+   `table` utility, which made it a table box that ignores overflow-x: a wide
+   table then ran off a phone's screen instead of scrolling. */
+.blog-prose .table { display: block; margin: 1.5rem 0; overflow-x: auto; }
 .blog-prose table { width: 100%; border-collapse: collapse; font-size: 1rem; }
 .blog-prose th, .blog-prose td { border: 1px solid #e5e7eb; padding: 0.6rem 0.75rem; text-align: start; vertical-align: top; }
 .blog-prose th { background: #f9fafb; font-weight: 700; color: #030712; }
+@media (max-width: 480px) {
+  .blog-prose table { font-size: 0.9rem; }
+  .blog-prose th, .blog-prose td { padding: 0.5rem; }
+}
 .blog-prose hr { margin: 2rem 0; border: 0; border-top: 1px solid #e5e7eb; }
 
 /* A guide's screenshot (`![...](shots/x.png "caption")`). */
