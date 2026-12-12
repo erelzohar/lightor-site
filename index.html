@@ -136,7 +136,9 @@
     </script>
     <!-- LT-618: who is behind Lightor, for search and answer engines: the
          operator (as the terms name it), the logo, the store listings and the
-         way to reach us. The blog's pages carry the same @id as publisher. -->
+         way to reach us. The blog's pages carry the same @id as publisher.
+         LT-773: the build puts the page language's social profiles at the
+         head of sameAs (localizeHtml, from src/lib/socialProfiles.mjs). -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -157,10 +159,6 @@
         },
         "areaServed": "IL",
         "sameAs": [
-          "https://www.instagram.com/lightor.ai/",
-          "https://www.facebook.com/profile.php?id=61590494095586",
-          "https://www.linkedin.com/company/lightor/",
-          "https://www.tiktok.com/@lightor.ai",
           "https://play.google.com/store/apps/details?id=app.lightor.dashboard",
           "https://apps.apple.com/app/lightor/id6819305092"
         ]

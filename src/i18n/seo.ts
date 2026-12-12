@@ -1,6 +1,7 @@
 import { LANGS, DEFAULT_LANG, NATIVE_NAME, isRtl, pathFor, type Lang } from './languages';
 import { dashboardUrl, legalUrl, registerUrl } from '../lib/crossLinks';
 import { blogPath, sitesUrl } from '../lib/siteLinks';
+import { profileUrls } from '../lib/socialProfiles.mjs';
 
 /**
  * LT-349: what each language's HTML carries before any script runs: the
@@ -335,8 +336,8 @@ export const summaryHtml = (lang: Lang, blogLangs: readonly string[] = ['he']): 
 
 /**
  * The built page in `lang`: the <html> lang/dir, the title, the description,
- * the canonical URL, the share card, the hreflang links and the crawlable
- * summary: everything a crawler reads before scripts. `html` is the Hebrew build (index.html).
+ * the canonical URL, the share card, the hreflang links, the crawlable
+ * summary and the social profiles (LT-773): everything a crawler reads before scripts. `html` is the Hebrew build (index.html).
  */
 export const localizeHtml = (html: string, lang: Lang, blogLangs: readonly string[] = ['he']): string => {
   const seo = SEO[lang];
@@ -362,5 +363,7 @@ export const localizeHtml = (html: string, lang: Lang, blogLangs: readonly strin
   set(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(seo.ogDescription)}" />`);
   set(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${seo.image}" />`);
   set(/<noscript>[\s\S]*?<\/noscript>/, summaryHtml(lang, blogLangs));
+  // LT-773: the Organization's social profiles, Hebrew or English by the page's language.
+  set(/"sameAs": \[\n/, `"sameAs": [\n${profileUrls(lang).map((href) => `          ${JSON.stringify(href)},\n`).join('')}`);
   return html;
 };

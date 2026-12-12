@@ -12,6 +12,7 @@
  * Plain "-" only, never an em-dash, in anything a reader sees (LT-350).
  */
 import { BLOG_LANG, ORIGIN, dateIn, registerUrlFor } from './languages.mjs';
+import { profileUrls } from '../../src/lib/socialProfiles.mjs';
 
 export { ORIGIN };
 const HE = BLOG_LANG.he;
@@ -48,25 +49,23 @@ export const shareImage = (L = HE) => ({ url: L.ogImage, width: 1200, height: 63
 /**
  * The site's Organization, exactly the node on the home page (LT-619), so the
  * engines merge the two by its @id. Author and publisher of every post: a
- * named person is Erel's decision.
+ * named person is Erel's decision. LT-773: with the social profiles of the
+ * page's language (src/lib/socialProfiles.mjs), Hebrew or English, as the
+ * home in that language lists them.
  */
-const PUBLISHER = {
+export const publisherFor = (L = HE) => ({
   '@type': 'Organization',
   '@id': `${ORIGIN}/#organization`,
   name: 'Lightor',
   alternateName: ['לייטור', 'لايتور'],
   url: `${ORIGIN}/`,
   logo: { '@type': 'ImageObject', url: `${ORIGIN}/lightor192.png`, width: 192, height: 192 },
-  // LT-652: the same profiles as the home's Organization (index.html) and the footer.
   sameAs: [
-    'https://www.instagram.com/lightor.ai/',
-    'https://www.facebook.com/profile.php?id=61590494095586',
-    'https://www.linkedin.com/company/lightor/',
-    'https://www.tiktok.com/@lightor.ai',
+    ...profileUrls(L.code),
     'https://play.google.com/store/apps/details?id=app.lightor.dashboard',
     'https://apps.apple.com/app/lightor/id6819305092',
   ],
-};
+});
 
 /**
  * LT-619: the post's "## שאלות נפוצות", word for word as the page shows it
@@ -122,8 +121,8 @@ export const articleHead = (post, L = HE) => {
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     datePublished: post.date,
     dateModified: post.updated || post.date,
-    author: PUBLISHER,
-    publisher: PUBLISHER,
+    author: publisherFor(L),
+    publisher: publisherFor(L),
     image: [image.url, ...(post.image ? [`${ORIGIN}${post.image.src1200}`] : [])],
     wordCount: post.words,
     ...(post.keyword ? { keywords: post.keyword } : {}),
@@ -180,7 +179,7 @@ export const landingHead = (page, L = HE, twin = null) => {
     dateModified: page.updated || page.date,
     ...(page.keyword ? { keywords: page.keyword } : {}),
     isPartOf: { '@type': 'WebSite', name: 'Lightor', url: `${ORIGIN}/` },
-    publisher: PUBLISHER,
+    publisher: publisherFor(L),
   };
   const alternates = twin ? landingAlternates(page, twin) : [];
   return `<title>${esc(page.title)}${L.titleSuffix}</title>
@@ -226,7 +225,7 @@ export const indexHead = (posts, L = HE, others = []) => {
     description: L.indexDescription,
     url,
     inLanguage: L.inLanguage,
-    publisher: PUBLISHER,
+    publisher: publisherFor(L),
     blogPost: posts.map((p) => ({
       '@type': 'BlogPosting',
       headline: p.title,

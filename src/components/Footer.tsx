@@ -4,13 +4,18 @@ import StoreLinks from './StoreLinks';
 import type { Lang } from '../i18n/languages';
 import { dashboardUrl, legalUrl, registerUrl } from '../lib/crossLinks';
 import { blogPath, sitesUrl } from '../lib/siteLinks';
+import { profilesFor } from '../lib/socialProfiles.mjs';
 
-/** LT-652: Lightor's own profiles; the same list as the Organization's sameAs in index.html and the blog's. */
-export const PROFILES = [
-  { name: 'Instagram', href: 'https://www.instagram.com/lightor.ai/', Icon: FaInstagram },
-  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61590494095586', Icon: FaFacebook },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/lightor/', Icon: FaLinkedin },
-  { name: 'TikTok', href: 'https://www.tiktok.com/@lightor.ai', Icon: FaTiktok },
+/**
+ * LT-652: Lightor's own profiles, as icons. LT-773: the URLs come from
+ * src/lib/socialProfiles.mjs (also the home's and the blog's sameAs): Hebrew
+ * accounts on a Hebrew page, English ones in every other language.
+ */
+const PROFILES = [
+  { network: 'instagram', name: 'Instagram', Icon: FaInstagram },
+  { network: 'facebook', name: 'Facebook', Icon: FaFacebook },
+  { network: 'linkedin', name: 'LinkedIn', Icon: FaLinkedin },
+  { network: 'tiktok', name: 'TikTok', Icon: FaTiktok },
 ] as const;
 
 /**
@@ -61,6 +66,7 @@ const Footer = ({ home = '' }: { home?: string }) => {
   const lang = i18n.language as Lang;
   // LT-715: a language with a blog of its own links it, named as in the navbar; the rest link the Hebrew one, marked as Hebrew.
   const ownBlog = blogPath(lang);
+  const profiles = profilesFor(lang);
   const hrefFor = (group: keyof typeof LINKS, { key, href }: FooterLink): string => {
     if (href.startsWith('#')) return `${home}${href}`;
     if (key === 'start') return registerUrl(lang);
@@ -82,10 +88,10 @@ const Footer = ({ home = '' }: { home?: string }) => {
             </a>
             <p className="mt-4 max-w-xs text-gray-400">{t('footer.tagline')}</p>
             <ul className="mt-5 flex gap-3" aria-label={t('footer.profiles')}>
-              {PROFILES.map(({ name, href, Icon }) => (
+              {PROFILES.map(({ network, name, Icon }) => (
                 <li key={name}>
                   <a
-                    href={href}
+                    href={profiles[network]}
                     target="_blank"
                     rel="me noopener noreferrer"
                     aria-label={t('footer.profile', { network: name })}

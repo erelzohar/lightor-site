@@ -12,6 +12,8 @@ const server = await createServer({
   logLevel: 'error',
   server: { middlewareMode: true, hmr: false, watch: null },
   optimizeDeps: { noDiscovery: true, include: [] },
+  // LT-773: a test can render a component (the build's React plugin does this there).
+  esbuild: { jsx: 'automatic' },
 });
 try {
   const files = readdirSync('tests').filter((name) => name.endsWith('.test.mjs')).sort();
