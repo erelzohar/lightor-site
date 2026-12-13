@@ -1,7 +1,6 @@
 # lightor-site
 
-The public marketing page for **Lightor** — booking websites and appointment
-management for small service businesses — served at `lightor.app`.
+The public marketing site of **Lightor**, an AI website builder: you describe a business, an event or an idea to Lighty, and the site is built in about a minute. Sites take bookings and inquiries and show products. Served at `lightor.app`.
 
 It is deliberately separate from the three product apps:
 
@@ -9,7 +8,7 @@ It is deliberately separate from the three product apps:
 |---|---|---|
 | **this repo** | `lightor.app` | public marketing page, no login |
 | `lightor-register` | `register.lightor.app` | AI onboarding wizard and signup |
-| `lightor-front` | `<business>.lightor.app` | the generated booking sites |
+| `lightor-front` | `<business>.lightor.app` | the generated sites |
 | `lightor-dashboard` | `dashboard.lightor.app` | the owner portal |
 
 ## Why it exists
