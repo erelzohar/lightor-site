@@ -31,9 +31,11 @@ difficulty; Canada where measured). The landing pages own their phrases: a post
 never chases "free ai website builder", "landing page builder", "small business
 website" or "free online store", it links to `/en/ai-website-builder/`,
 `/en/landing-page-builder/`, `/en/small-business-website/` or
-`/en/free-online-store/`. Until FACTS.md's demand-test note (section "Payments
-on business sites") is removed, a post says nothing about ordering, a cart,
-checkout, online payment or deposits, either way.
+`/en/free-online-store/`. Payments (LT-789): a post may say that Lightor sites
+take payments on the site, deposits, booking payments and product payments,
+for businesses in Israel for now. It never says there is no cart, no orders or
+no payment, and never describes a cart or checkout step by step (FACTS.md,
+"Payments on business sites").
 
 - [x] 2026-11-30 `how-to-build-a-website-for-your-business` · How to build a website for your business in 7 steps · "how to build a website for my business"
 - [x] 2026-12-03 `booking-system-for-salons` · Booking system for salons · "booking system for salons"

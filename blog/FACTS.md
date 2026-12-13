@@ -219,8 +219,8 @@ the apps from here for AI readers: change it together with them.
 - **Not available**: a waitlist, no-show tracking, memberships or punch
   cards. Blocking a customer exists (a blocked customer cannot book online).
   A deposit or payment at booking is the payments add-on: see "Payments on
-  business sites" below (treated as live for the landing pages, LT-766; not
-  on main yet).
+  business sites" below (live for Israeli businesses since 2026-12-13,
+  LT-784).
 
 ## Leads (לידים / פניות)
 - An inquiry form with the owner's own questions (quotes, sign-ups,
@@ -307,43 +307,48 @@ the apps from here for AI readers: change it together with them.
 - The build makes up to 5 sample products for a products site. They show on
   the site like any other and are marked "דוגמה, כדאי להחליף" in the
   dashboard until the owner edits them.
-- **Not built** (the code on main, 2026-12-08): buying on the site (no cart,
-  checkout or online payment), orders, delivery, coupons, stock counts,
-  importing from Instagram or a file, a Google Shopping feed, product
-  reviews. An inquiry or a WhatsApp tap is a message to the owner, never an
-  order. **But** the two store pages describe a full store as a demand test
-  (see "Payments on business sites", LT-766), so a post says nothing about
-  ordering or paying for products either way; it links to the store page.
+- **Not built** (the code on main, 2026-12-13): a cart, checkout and orders,
+  delivery, coupons, stock counts, importing from Instagram or a file, a
+  Google Shopping feed, product reviews. In the product today an inquiry or a
+  WhatsApp tap is a message to the owner. **But** marketing says customers
+  can pay for products on the site (Erel 2026-12-13, LT-789, a demand test:
+  see "Payments on business sites"), and the two store pages describe a full
+  store (LT-766). A post may say a Lightor site takes payment for products;
+  it never says there is no cart, no orders or no payment, and for a full
+  store it links to the store page.
 - The Products page is in the web dashboard; the phone apps get it with their
   next version, so do not promise it in the apps yet.
 
-## Payments on business sites (סליקה באתר; LT-574, LT-766)
-**Treated as live per Erel 2026-12-08 (LT-766)**: "התשלומים לקראת עלייה
-תתייחס כאילו זה כבר באוויר". The code is on the payment branches, not on
-main and not in production: lightor-back `lt-700-payments-addon` (on top of
-`lt-689-payments-owner`, `lt-685-refunds`, `lt-681-deposits`,
-`lt-678-payments`; LT-678, 681, 685, 689, 700, 725, 743),
-lightor-dashboard `lt-700-payments-addon-dash`, lightor-front
-`lt-689-class-payments-front`, lightor-edge `lt-681-pay-return`. Read on
-2026-12-08 (`services/payments/registry.ts`, `gate.ts`, `servicePayment.ts`,
-`models/paymentModel.ts`) and from the build plan
-(`Projects/lightor-payments-build-plan.md`). What the branches do:
+## Payments on business sites (סליקה באתר; LT-574, LT-766, LT-784, LT-789)
+**Live for Israeli businesses since 2026-12-13 (LT-784)**: Erel "תעלה את
+האופציה לסליקה עם תקבול רק בארץ". The LT-678…743 branches were merged to
+main (BE `1056cc1`, EDGE `3e43eda`, DASH `4a5b9a7`, CLI `c25d051`) and
+switched on in production for every business in Israel. What it does:
 - **A separate add-on**, "סליקה באתר": **₪39 a month on every plan, the free
   plan included, plus a one-time ₪149 setup fee** (Erel 2026-11-13 and
-  2026-11-19), bought on the web; not sold inside the apps.
-- **Israel only, in shekels.** The provider table has one row (Israel ->
-  Takbull, an Israeli terminal, clearing by Upay); a site in another
-  currency or a business outside Israel has no payments. **A US business
-  cannot take payments.**
+  2026-11-19), bought on the web through Paddle; not sold inside the apps.
+- **Israel only, in shekels.** The gate is the business's country (its
+  business phone): Israel -> Takbull, an Israeli terminal, clearing by Upay.
+  A business outside Israel, in another currency or with no business phone
+  sees no payments anywhere. **A US or Canadian business cannot take
+  payments.** In plain facts (a post, an English page, llms.txt) never say
+  payments work outside Israel; the home page says payments without the
+  country (Erel 2026-12-13), the terms and the pricing page say Israel only.
 - **Each business gets its own terminal**, opened under Lightor's dealer
   account after a details form (business type, ID, bank account) and the
   provider's verification call; a ₪1 check charge, refunded at once, proves
   it. The money goes to the business's terminal, never through Lightor.
-- **What a customer pays for: a booking only.** Per service and per group
-  class the owner chooses no payment, a deposit or the full price: a whole
-  amount of ₪1 to ₪5,000 (no percentage: a service's price is free text). In
-  a class each attendee pays for their own seat. The owner's own bookings
-  (dashboard, Lighty) take no payment.
+- **What a customer pays for in the product today: a booking.** Per service
+  and per group class the owner chooses no payment, a deposit or the full
+  price: a whole amount of ₪1 to ₪5,000 (no percentage: a service's price is
+  free text). In a class each attendee pays for their own seat. The owner's
+  own bookings (dashboard, Lighty) take no payment.
+- **Product payments: say them, a demand test (Erel 2026-12-13, LT-789):**
+  "תוסיף ... שיש סליקה דרך האתר גם למקדמות גם לתורים וגם למוצרים".
+  Marketing (the home page, the landing pages, the posts) may say that
+  customers pay on the site for deposits, bookings and products. The product
+  has no product payment yet (no cart, checkout or orders): say it in one
+  line, never describe a product checkout flow, and never say there is none.
 - **The flow**: the site says it before booking ("בקביעת התור משלמים
   ₪50"); after the time and the phone code the customer goes to the
   provider's secure payment page (a full redirect) and the time is held for
@@ -359,13 +364,20 @@ lightor-dashboard `lt-700-payments-addon-dash`, lightor-front
   refund all or part from the dashboard's payments page; a failed refund
   emails the owner. Lighty answers "is there a deposit?" on the site and can
   propose a refund in the dashboard, done only when the owner confirms.
-- **Not built**: payment for products (no cart, checkout or orders), payment
+- **Not built**: a cart, checkout or orders for products (see above), payment
   links, saved cards or no-show fees, payments outside Israel or in another
   currency. Which wallets the provider's page offers (Bit, Apple Pay, Google
-  Pay) was not tested: do not name them.
-- **Where the site says it**: `/booking-system/` and `/landing-page/`
-  describe the add-on as above (deposit or full price at booking, ₪39 a month
-  plus ₪149 once, Israel).
+  Pay) was not tested: do not name them, nor card brands, nor the provider.
+- **Where the site says it** (LT-789): the home page in all five languages
+  (a feature card "סליקה באתר" and the FAQ "אפשר לקבל תשלומים דרך
+  האתר?"), `pricing.html` (the add-on line, Israel only),
+  `/free-website-builder/`, `/landing-page/`, `/booking-system/`, the
+  English `/en/ai-website-builder/`, `/en/landing-page-builder/` and
+  `/en/small-business-website/` (each "for businesses in Israel for now"),
+  `/en/pricing/`, llms.txt, and the terms (the payments clause: the money
+  goes to the business's terminal through a payment provider, Lightor is no
+  party to the deal, the business answers for prices, receipts and refunds,
+  ₪39 + ₪149, and "available only to businesses in Israel, in shekels").
 
 **The store pages are a demand test (Erel 2026-12-08, LT-766):** "אל תכתוב
 שאין הזמנות ואל תכתוב שזה רק פניות בוואטסאפ אני רוצה לבדוק היתכנות אפילו
@@ -374,16 +386,14 @@ lightor-dashboard `lt-700-payments-addon-dash`, lightor-front
 yet**: product pages, a cart, orders that reach the dashboard, and online
 payment. They name no payment provider or card brands, no fees or
 percentages, no delivery, shipping, stock or tax, and no dates, and they
-keep the real plan prices and product caps (5 / 15 / 100). On a real site
-today a product is still an inquiry or a WhatsApp message (see Products).
-- **The automatic blog tasks (all three languages)**: until this note is
-  removed, no post writes ordering, cart, checkout, online payment or
-  deposit claims, and, so the posts never contradict the store pages, no
-  post says there are none either. A post about selling online links to the
-  store page in its language. Never say there is no cart, orders or
-  online payment (deposits included), and don't promise them either
-  (LT-766): Erel 2026-12-08 had every such line taken out of the posts,
-  the pages, the home FAQ and llms.txt.
+keep the real plan prices and product caps (5 / 15 / 100).
+- **The automatic blog tasks (all three languages)**, since LT-789: a post
+  may say that Lightor sites take payments on the site: deposits, booking
+  payments and product payments (the add-on, ₪39 a month plus ₪149 once;
+  in an English or Arabic post add "for businesses in Israel for now"). A
+  post about selling online links to the store page in its language. Never
+  write that there is no cart, no orders or no online payment (LT-766), and
+  never describe a cart or checkout step by step.
 
 ## The blog on the business's site (בלוג)
 - **Lightor Pro only.** Not in the free plan, Lightor+ or the 60 free days

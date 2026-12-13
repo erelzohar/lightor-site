@@ -94,9 +94,10 @@ the landing-page posts first, by measured demand (searches a month /
 difficulty), topics with no measured demand at the end. The landing pages
 own their phrases: a post links to `/landing-page/`, `/online-store/`,
 `/booking-system/`, `/free-website-builder/` or `/leads-system/` instead of
-chasing their keywords. Until FACTS.md's demand-test note (section "Payments
-on business sites") is removed, a post says nothing about ordering, a cart,
-online payment or deposits, either way.
+chasing their keywords. Payments (LT-789): a post may say that Lightor sites
+take payments on the site: deposits, booking payments and product payments.
+It never says there is no cart, no orders or no payment, and never describes
+a cart or checkout step by step (FACTS.md, "Payments on business sites").
 
 1. [x] 2026-11-01 `google-business-profile` · פרופיל עסק בגוגל: איך פותחים, ממלאים ומחברים לאתר · "הפרופיל העסקי שלי בגוגל", "פתיחת עמוד עסקי בגוגל" · שלבים, קטגוריה, שעות, תמונות, קישור לאתר. לייטור לא מחובר לגוגל: רק "שימו שם את הקישור לאתר".
 2. [x] 2026-11-03 `workshop-registration-form` · טופס הרשמה לסדנה: מה לשאול ואיך מקבלים יותר נרשמים · "טופס הרשמה לסדנה", "הרשמה לסדנה" · שדות, אישור, תזכורות. לייטור: טופס לידים ("להרשמה") או שיעור עם מקומות.

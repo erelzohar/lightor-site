@@ -16,10 +16,11 @@ section 4 (approved by Erel on 2026-11-24).
   who runs Lightor in Arabic has customers who get the confirmation and the
   reminders in Arabic, by SMS; never promise them on WhatsApp in Arabic until
   blog/FACTS.md (Bookings) says Meta approved those templates.
-- **LT-766 (Erel 2026-12-08)**: until FACTS.md's demand-test note (section
-  "Payments on business sites") is removed, a post says nothing about
-  ordering, a cart, checkout, online payment or deposits, either way. The
-  notes below follow it.
+- **Payments (LT-766, LT-789)**: a post may say that Lightor sites take
+  payments on the site, deposits, booking payments and product payments,
+  for businesses in Israel for now. It never says there is no cart, no
+  orders or no payment, and never describes a cart or checkout step by step
+  (FACTS.md, "Payments on business sites"). The notes below follow it.
 
 ## Published
 

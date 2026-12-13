@@ -130,6 +130,10 @@ export default {
         title: 'Lighty answers your visitors',
         text: 'Visitors ask on your site and Lighty answers at once, from what the site says: products and prices, services, hours and FAQs. Even in the middle of the night.'
       },
+      payments: {
+        title: 'Payments on your site',
+        text: 'A deposit or the full price when customers book, and payment for products. Customers pay on a secure payment page, and the money goes straight to you.'
+      },
       dashboard: {
         title: 'One dashboard',
         text: 'Your site, products, inquiries, bookings and customers - all in one place.'
@@ -269,7 +273,11 @@ export default {
       },
       {
         q: "Can I sell products on the site?",
-        a: "You can show products, each on its own page with pictures, a price and details, and receive inquiries about them through the form or WhatsApp."
+        a: "Yes. Every product gets its own page with pictures, a price and details. Customers can pay for it through the site, or ask about it through the form or WhatsApp."
+      },
+      {
+        q: "Can I take payments through the site?",
+        a: "Yes. When customers book, they can pay a deposit or the full price, and they can pay for products through the site too. They pay on a secure payment page, and the money goes straight to the business."
       },
       {
         q: "Which languages can the site be in?",

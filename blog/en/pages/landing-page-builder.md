@@ -46,6 +46,7 @@ A Lightor landing page either takes bookings or collects inquiries, and you choo
 - **Bookings**: customers pick a service, a day and a free time from your real hours, and confirm with a 6-digit code sent to their phone. A customer with a US number gets the confirmation on WhatsApp.
 - **Group classes and workshops**: a number of places and fixed weekly times. Booking stops when a session is full.
 - **Products**: a page for each product, with pictures, a price and details. For a full store, see our [free online store](/en/free-online-store/).
+- **Payments on the page**, for businesses in Israel for now: customers pay a deposit or the full price when they book, and pay for products.
 
 You get an alert about every new inquiry and booking in the dashboard and by email.
 

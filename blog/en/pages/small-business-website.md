@@ -56,6 +56,7 @@ It works for the customer, not only for the look:
 - **Online booking**: customers pick a service, a day and a free time from your real hours, and confirm with a 6-digit code sent to their phone. A customer with a US number gets the confirmation and reminders on WhatsApp. Before you choose any booking tool, read our [booking system checklist](/en/blog/booking-system-for-small-business/).
 - **An inquiry form** with up to 8 questions of your own, for quotes and call-backs. You see every inquiry in one place with a status.
 - **Products**, each on a page of its own. To sell online, see our [free online store](/en/free-online-store/).
+- **Payments on your site**, for businesses in Israel for now: customers pay a deposit or the full price when they book, and pay for products.
 - **Call and WhatsApp buttons**, and your address with Google Maps and Waze buttons.
 - **An accessibility menu** on every site.
 

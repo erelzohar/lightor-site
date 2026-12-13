@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Accessibility, Check, ImagePlus, LayoutDashboard, Smartphone, TrendingUp } from 'lucide-react';
+import { Accessibility, Check, CreditCard, ImagePlus, LayoutDashboard, Smartphone, TrendingUp } from 'lucide-react';
 import {
   FeatureCard,
   addressScene,
@@ -27,7 +27,11 @@ const CARDS = [
   { id: 'visitors', scene: visitorScene, wide: true, className: 'lg:col-span-2' },
 ] as const;
 
+// LT-789: payments on the site (a deposit or the full price at booking, and
+// products) come first and wide: two columns from sm, so the row reads
+// [payments payments dashboard] [pictures access mobile] at lg.
 const EXTRAS = [
+  { id: 'payments', Icon: CreditCard, className: 'sm:col-span-2' },
   { id: 'dashboard', Icon: LayoutDashboard },
   { id: 'pictures', Icon: ImagePlus },
   { id: 'access', Icon: Accessibility },
@@ -72,15 +76,15 @@ const Features = () => {
           ))}
         </div>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:grid-cols-4 lg:gap-5">
-          {EXTRAS.map(({ id, Icon }, i) => (
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:grid-cols-3 lg:gap-5">
+          {EXTRAS.map(({ id, Icon, ...extra }, i) => (
             <motion.article
               key={id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="flex items-start gap-4 rounded-3xl border border-gray-200 bg-white p-5 sm:block sm:p-6 dark:border-gray-800 dark:bg-black"
+              className={`flex items-start gap-4 rounded-3xl border border-gray-200 bg-white p-5 sm:block sm:p-6 dark:border-gray-800 dark:bg-black ${'className' in extra ? extra.className : ''}`}
             >
               <span className="inline-flex shrink-0 rounded-2xl bg-violet-50 p-3 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300" aria-hidden="true">
                 <Icon className="h-6 w-6" />

@@ -188,6 +188,12 @@ const PRICING = readFileSync('public/pricing.html', 'utf8');
 /** What the page's script swaps for what, in the page's English and (isolated) in its Hebrew. */
 const PRICING_US = { '₪0': '$0', '₪89': '$29', '₪890': '$290', '₪119': '$49', '₪1,190': '$490', '₪0.35': '$0.17', '₪10': '$3' };
 const SHEKEL_PRICE = /₪[\d,.]*\d/g;
+/**
+ * LT-789: the payments add-on (₪39 a month, ₪149 setup) is for businesses in
+ * Israel only, in shekels, so the script leaves it in shekels for every
+ * visitor: it is not in the page's PRICES.
+ */
+const ISRAEL_ONLY = ['₪39', '₪149'];
 
 /** The page's two sections (Hebrew, then English) as the text a browser would hold. */
 const pricingSections = () =>
@@ -239,8 +245,9 @@ const assertPricingInDollars = ({ sections }) => {
   assert.equal(textOf(sections[0]), swap(textOf(hebrew), true));
   assert.equal(textOf(sections[1]), swap(textOf(english), false));
   for (const section of sections) {
-    // No shekel amount is left: the smallest extras charge (₪10) comes in the answer too.
-    assert.equal(textOf(section).match(SHEKEL_PRICE), null);
+    // No plan price is left in shekels (the smallest extras charge, ₪10, comes
+    // in the answer too); only the Israel-only payments add-on stays.
+    assert.deepEqual(textOf(section).match(SHEKEL_PRICE), ISRAEL_ONLY);
     assert.deepEqual(textOf(section).match(/\$[\d,.]*\d/g), ['$0', '$29', '$290', '$49', '$490', '$0.17', '$29', '$290', '$49', '$490', '$0.17', '$3']);
   }
 };
@@ -253,7 +260,7 @@ test('pricing.html: the page itself holds shekels only, and its script knows eve
   assert.equal(hebrew.lang, 'he');
   assert.equal(english.lang, 'en');
   for (const section of [hebrew, english]) {
-    assert.deepEqual(textOf(section).match(SHEKEL_PRICE), ['₪0', '₪89', '₪890', '₪119', '₪1,190', '₪0.35', '₪89', '₪890', '₪119', '₪1,190', '₪0.35', '₪10']);
+    assert.deepEqual(textOf(section).match(SHEKEL_PRICE), ['₪0', '₪89', '₪890', '₪119', '₪1,190', '₪0.35', ...ISRAEL_ONLY, '₪89', '₪890', '₪119', '₪1,190', '₪0.35', '₪10']);
     for (const text of section.texts) assert.doesNotMatch(text.nodeValue, /₪$/, 'a price cut in two by a tag would not be swapped');
   }
   assert.ok(PRICING.includes(`'${STORAGE_KEY}'`), 'the page and the home keep the answer under one name');
@@ -411,11 +418,11 @@ test('pricing.html: a visitor from Canada reads "$" prices and, under the paid p
   const page = await openPricingDom({ fetch: answer(CANADA) });
   const CA = { '₪0': '$0', '₪89': '$39', '₪890': '$389', '₪119': '$52', '₪1,190': '$519', '₪0.35': '$0.15', '₪10': '$4.40' };
   const [hebrew, english] = pricingSections();
-  const swap = (text, isolate) => text.replace(SHEKEL_PRICE, (shekels) => (isolate ? `⁦${CA[shekels]}⁩` : CA[shekels]));
+  const swap = (text, isolate) => text.replace(SHEKEL_PRICE, (shekels) => (!CA[shekels] ? shekels : isolate ? `⁦${CA[shekels]}⁩` : CA[shekels]));
   assert.equal(textOf(page.sections[0]), swap(textOf(hebrew), true));
   assert.equal(textOf(page.sections[1]), swap(textOf(english), false));
   for (const section of page.sections) {
-    assert.equal(textOf(section).match(SHEKEL_PRICE), null);
+    assert.deepEqual(textOf(section).match(SHEKEL_PRICE), ISRAEL_ONLY);
     assert.doesNotMatch(textOf(section), /CA\$|\$\s?CA|CAD/);
     const [table] = section.tables;
     table.rows.forEach((row, at) =>

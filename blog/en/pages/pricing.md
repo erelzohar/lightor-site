@@ -25,6 +25,8 @@ The price follows your country: US dollars in the United States, Canadian dollar
 
 On both paid plans, a year costs the same as 10 months. Payments are processed by Paddle.com, the Merchant of Record for Lightor's orders. The subscription renews every month or every year, and you can cancel at any time from the dashboard; the plan stays active until the end of the period you paid for. An account's first charge is refunded in full if you ask within 14 days, once per account.
 
+Payments on your site are an add-on for businesses in Israel for now: ₪39 a month on any plan, the free plan included, plus a one-time ₪149 setup fee. Customers pay a deposit or the full price when they book, and pay for products, and the money goes straight to the business.
+
 ## What does each plan include?
 
 Every plan builds the same kind of site: Lighty, the AI assistant, writes it from your description, and it can take bookings, collect inquiries and show products. The plans differ in how much of each you get.

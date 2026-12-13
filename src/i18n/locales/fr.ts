@@ -124,6 +124,10 @@ export default {
         title: 'Lighty répond à vos visiteurs',
         text: 'Les visiteurs posent leurs questions sur votre site et Lighty répond aussitôt, à partir de ce qu\'il contient : produits et prix, services, horaires et questions fréquentes. Même en pleine nuit.'
       },
+      payments: {
+        title: 'Paiement sur le site',
+        text: 'Un acompte ou le prix complet à la réservation, et le paiement des produits. Vos clients paient sur une page de paiement sécurisée, et l\'argent vous arrive directement.'
+      },
       dashboard: {
         title: 'Un seul tableau de bord',
         text: 'Votre site, vos produits, vos demandes, vos rendez-vous et vos clients - au même endroit.'
@@ -263,7 +267,11 @@ export default {
       },
       {
         q: "Peut-on vendre des produits sur le site ?",
-        a: "Vous pouvez présenter des produits, chacun sur sa propre page avec photos, prix et détails, et recevoir des demandes à leur sujet par le formulaire ou WhatsApp."
+        a: "Oui. Chaque produit a sa propre page avec photos, prix et détails. Vos clients peuvent le payer sur le site, ou vous poser une question à son sujet par le formulaire ou WhatsApp."
+      },
+      {
+        q: "Peut-on encaisser des paiements sur le site ?",
+        a: "Oui. À la réservation, vos clients peuvent payer un acompte ou le prix complet, et ils peuvent aussi payer vos produits sur le site. Le paiement se fait sur une page sécurisée, et l’argent vous est versé directement."
       },
       {
         q: "Dans quelles langues le site peut-il être ?",

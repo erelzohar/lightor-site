@@ -330,7 +330,9 @@ language has its own posts, written for its own searches, never translated:
   update FACTS.md, or leave it out. Say plainly what Lightor does not do when
   the reader would otherwise assume it does (a domain on the free plan, a
   waitlist). Never say there is no cart, orders or online payment (deposits
-  included), and don't promise them either (LT-766).
+  included) (LT-766). A post may say that Lightor sites take payments on the
+  site: deposits, booking payments and product payments (LT-789; FACTS.md,
+  "Payments on business sites").
 - **Never promise results**: no "first page on Google", no "zero
   cancellations". No invented statistics or quotes. No medical claims.
   Promise nothing, and never write a sentence saying that no one (or
