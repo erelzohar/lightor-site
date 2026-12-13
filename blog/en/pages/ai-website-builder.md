@@ -1,5 +1,5 @@
 ---
-title: "Free AI website builder: your business site in about a minute"
+title: "Free AI website builder: your site in about a minute"
 description: Describe your business to Lighty in plain words and get a full site in about a minute, with booking, a contact form and your own address. Free to start.
 keyword: free ai website builder, ai powered website builder, ai web design, ai website builder
 date: 2026-12-08
@@ -51,7 +51,7 @@ Yes, every part of it, by hand or with Lighty. AI web design gives you a strong 
 
 Always read the facts before you publish. An AI fills gaps with reasonable guesses, so check your hours, prices, address and services line by line.
 
-## What can the site do for your business?
+## What can the site do for you?
 
 An AI-built site in Lightor is a working site for customers, not only a page to look at:
 
