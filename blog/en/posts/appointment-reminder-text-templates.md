@@ -1,7 +1,8 @@
 ---
-title: "Appointment reminder text templates: 14 messages to copy and send"
+title: "Appointment reminder and confirmation text templates: 16 to copy"
 description: Ready-to-copy appointment reminder and confirmation texts for small businesses, with when to send each one, what to include and how to ask for consent.
 date: 2026-11-24
+updated: 2026-12-13
 keyword: appointment reminder text templates
 tags: Reminders, Bookings
 related: booking-system-for-small-business, free-website-builder-for-small-business
@@ -9,7 +10,7 @@ image_alt: A smiling man in a beige sweater reads a message on his phone at a de
 image_credit: Vitaly Gariev / Unsplash
 ---
 
-An appointment reminder text names your business, the day and time, the address and a way to cancel or reschedule. Send a confirmation as soon as the appointment is booked and one reminder while there is still time to change plans, usually the day before or the morning of the visit. Below are 14 templates you can copy.
+An appointment reminder text names your business, the day and time, the address and a way to cancel or reschedule. Send a confirmation as soon as the appointment is booked and one reminder while there is still time to change plans, usually the day before or the morning of the visit. Below are 16 templates you can copy, confirmations first.
 
 Most customers who miss an appointment did not plan to. They forgot, their day changed and calling felt awkward, or they mixed up the time. A short, friendly text at the right moment fixes most of those. A long one, or five of them, gets ignored.
 
@@ -50,9 +51,9 @@ Yes, get it when they book. According to the [FCC's guide to unwanted robocalls 
 
 This is general information, not legal advice. If you send marketing texts as well, read the rules that apply to them or ask a lawyer.
 
-## Appointment reminder text templates
+## Appointment confirmation text templates
 
-### Booking confirmations
+Send the confirmation the moment the booking is made. It puts the details in writing and tells the customer how to change them.
 
 **1. Standard confirmation**
 
@@ -66,53 +67,63 @@ This is general information, not legal advice. If you send marketing texts as we
 
 > You're in! [Class name] at [Business], [Day] at [Time]. One spot is saved for you. Can't make it? Free it up here so someone else can join: [link]
 
+**4. Confirmation for a first visit**
+
+> Welcome, [Name]! Your first visit to [Business] is on [Day, Month Date] at [Time]. We're at [Address]. [One line on parking or the entrance.] Need to change it? [link]
+
+**5. Confirmation after a phone booking**
+
+> Hi [Name], thanks for calling [Business]. As we agreed: [service] on [Day, Month Date] at [Time], [Address]. If anything looks off, just reply to this text.
+
+## Appointment reminder text templates
+
 ### Reminders before the appointment
 
-**4. The day before**
+**6. The day before**
 
 > Hi [Name], a reminder from [Business]: see you tomorrow, [Day], at [Time] at [Address]. Plans changed? Reschedule or cancel here: [link]
 
-**5. The morning of**
+**7. The morning of**
 
 > Good morning [Name]! [Business] is looking forward to seeing you today at [Time]. Address: [Address]. If something came up, let us know here: [link]
 
-**6. About an hour before**
+**8. About an hour before**
 
 > Hi [Name], your appointment at [Business] is in about an hour, at [Time]. See you soon!
 
-**7. With one preparation step**
+**9. With one preparation step**
 
 > Hi [Name], before your [service] tomorrow at [Time]: [one instruction, e.g. "please arrive with clean, dry hair"]. Questions? Just reply. To reschedule: [link]
 
-**8. For a home visit**
+**10. For a home visit**
 
 > Hi [Name], [Business] here. [Technician] will arrive tomorrow between [Time] and [Time] at [Address]. Please make sure someone is home. To change the time: [link]
 
 ### When plans change
 
-**9. Asking the customer to confirm**
+**11. Asking the customer to confirm**
 
 > Hi [Name], are we still on for [Day] at [Time] at [Business]? Reply YES to confirm, or reschedule here: [link]
 
-**10. You moved the appointment**
+**12. You moved the appointment**
 
 > Hi [Name], your appointment at [Business] has moved to [Day, Month Date] at [Time]. Sorry for the change. If the new time doesn't work, pick another: [link]
 
-**11. You had to cancel**
+**13. You had to cancel**
 
 > Hi [Name], we're sorry, but [Business] has to cancel your appointment on [Day] at [Time]. Please book a new time here: [link]
 
 ### After the appointment
 
-**12. After a no-show**
+**14. After a no-show**
 
 > Hi [Name], we missed you today at [Time]. Hope everything is OK! Whenever you're ready, you can book a new time here: [link]
 
-**13. Thank you and next visit**
+**15. Thank you and next visit**
 
 > Thanks for coming in today, [Name]! When you're ready for your next [service], book here: [link]
 
-**14. A slot just opened (for your status or stories, not a text to everyone)**
+**16. A slot just opened (for your status or stories, not a text to everyone)**
 
 > A spot just opened at [Business]: [Day] at [Time] for [service]. First to book gets it: [link]
 

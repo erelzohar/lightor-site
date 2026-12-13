@@ -16,7 +16,7 @@ Hebrew posts. Plan: `Projects/lightor-blog-languages-plan.md`, section 5
 ## Published
 
 - [x] 2026-11-24 · `booking-system-for-small-business` · Booking system for small business: 10 things to check before you pick · "booking system for small business"
-- [x] 2026-11-24 · `appointment-reminder-text-templates` · Appointment reminder text templates: 14 messages to copy and send · "appointment reminder text templates"
+- [x] 2026-11-24 · `appointment-reminder-text-templates` · Appointment reminder and confirmation text templates: 16 to copy · "appointment reminder text templates", "appointment confirmation text"
 - [x] 2026-11-24 · `free-website-builder-for-small-business` · Free AI website builder for small business: what free really includes · "free ai website builder for small business" (re-aimed 2026-12-08, LT-766; was "free website builder for small business", difficulty 100)
 - [x] 2026-11-30 · `how-to-build-a-website-for-your-business` · How to build a website for your business in 7 steps · "how to build a website for my business"
 - [x] 2026-12-03 · `booking-system-for-salons` · Booking system for salons: how to choose one and set it up right · "booking system for salons"
