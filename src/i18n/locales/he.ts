@@ -346,6 +346,7 @@ export default {
       bookingSystem: 'מערכת תורים לעסק',
       leadsSystem: 'מערכת לידים לעסק',
       onlineStore: 'בניית חנות אינטרנטית',
+      websiteWithPayments: 'בניית אתר עם סליקה',
       start: 'התחלה בחינם',
       signIn: 'כניסה',
       pricing: 'מחירים',

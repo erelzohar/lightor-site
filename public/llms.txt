@@ -60,6 +60,7 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 - [Booking system](https://lightor.app/booking-system/) (Hebrew)
 - [Online booking system](https://lightor.app/en/booking-system/) (English)
 - [Free website builder](https://lightor.app/free-website-builder/) (Hebrew): building a free site with AI.
+- [Website with payments](https://lightor.app/website-with-payments/) (Hebrew): a site that takes payments, for businesses in Israel.
 - [Free AI website builder](https://lightor.app/en/ai-website-builder/) (English)
 - [Small business website](https://lightor.app/en/small-business-website/) (English)
 - [Landing page builder](https://lightor.app/en/landing-page-builder/) (English)

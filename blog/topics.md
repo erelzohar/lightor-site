@@ -93,7 +93,8 @@ LT-766 (Erel 2026-12-08, `Projects/lightor-seo-plan-us-ca-il.md`, section 4):
 the landing-page posts first, by measured demand (searches a month /
 difficulty), topics with no measured demand at the end. The landing pages
 own their phrases: a post links to `/landing-page/`, `/online-store/`,
-`/booking-system/`, `/free-website-builder/` or `/leads-system/` instead of
+`/booking-system/`, `/free-website-builder/`, `/leads-system/` or
+`/website-with-payments/` instead of
 chasing their keywords. Payments (LT-789): a post may say that Lightor sites
 take payments on the site: deposits, booking payments and product payments.
 It never says there is no cart, no orders or no payment, and never describes

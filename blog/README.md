@@ -223,6 +223,7 @@ twin: optional, /en/landing-page-builder/
   the text shows no link. Hebrew: the "כל אתר" card links
   `/free-website-builder/` and `/landing-page/`, the booking, leads and
   store cards `/booking-system/`, `/leads-system/` and `/online-store/`.
+  The Hebrew footer also links `/website-with-payments/` (LT-790).
   English: the "Every site" card links the three English site pages, the
   booking card `/en/booking-system/` (LT-780), the store card
   `/en/free-online-store/`. The English footer's and home FAQ's "Pricing" open

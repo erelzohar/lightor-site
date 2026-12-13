@@ -36,6 +36,8 @@ const LINKS: Record<'product' | 'account' | 'legal', readonly FooterLink[]> = {
     { key: 'bookingSystem', href: 'https://lightor.app/booking-system/', own: true },
     { key: 'leadsSystem', href: 'https://lightor.app/leads-system/', own: true },
     { key: 'onlineStore', href: 'https://lightor.app/online-store/', own: true },
+    // LT-790: the Hebrew page for "בניית אתר עם סליקה".
+    { key: 'websiteWithPayments', href: 'https://lightor.app/website-with-payments/', own: true },
     // LT-766: the English landing pages, in English only.
     { key: 'aiWebsiteBuilder', href: 'https://lightor.app/en/ai-website-builder/', own: true },
     { key: 'smallBusinessWebsite', href: 'https://lightor.app/en/small-business-website/', own: true },

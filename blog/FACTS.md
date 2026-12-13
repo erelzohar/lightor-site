@@ -319,7 +319,7 @@ the apps from here for AI readers: change it together with them.
 - The Products page is in the web dashboard; the phone apps get it with their
   next version, so do not promise it in the apps yet.
 
-## Payments on business sites (סליקה באתר; LT-574, LT-766, LT-784, LT-789)
+## Payments on business sites (סליקה באתר; LT-574, LT-766, LT-784, LT-789, LT-790)
 **Live for Israeli businesses since 2026-12-13 (LT-784)**: Erel "תעלה את
 האופציה לסליקה עם תקבול רק בארץ". The LT-678…743 branches were merged to
 main (BE `1056cc1`, EDGE `3e43eda`, DASH `4a5b9a7`, CLI `c25d051`) and
@@ -371,7 +371,9 @@ switched on in production for every business in Israel. What it does:
 - **Where the site says it** (LT-789): the home page in all five languages
   (a feature card "סליקה באתר" and the FAQ "אפשר לקבל תשלומים דרך
   האתר?"), `pricing.html` (the add-on line, Israel only),
-  `/free-website-builder/`, `/landing-page/`, `/booking-system/`, the
+  `/free-website-builder/`, `/landing-page/`, `/booking-system/`,
+  `/website-with-payments/` (LT-790, the page for the search "בניית אתר עם
+  סליקה"), the
   English `/en/ai-website-builder/`, `/en/landing-page-builder/` and
   `/en/small-business-website/` (each "for businesses in Israel for now"),
   `/en/pricing/`, llms.txt, and the terms (the payments clause: the money
