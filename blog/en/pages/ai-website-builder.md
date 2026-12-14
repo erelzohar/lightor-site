@@ -61,7 +61,7 @@ An AI-built site in Lightor is a working site for customers, not only a page to 
 - **Payments on your site**, for businesses in Israel for now: customers pay a deposit or the full price when they book, and pay for products.
 - **Call and WhatsApp buttons**, opening hours, and your address with Google Maps and Waze buttons.
 - **An accessibility menu** on every site, which you can switch off.
-- **Five languages**: English, Spanish, French, Hebrew and Arabic, right to left included.
+- **Six languages**: English, Hebrew, Arabic, French, Spanish and Russian, right to left included.
 
 Need a single page with one goal instead of a full site? See the [landing page builder](/en/landing-page-builder/).
 

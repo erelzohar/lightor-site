@@ -89,7 +89,7 @@ the apps from here for AI readers: change it together with them.
   one click. AI pictures in the editor: 10 a month on Lightor+, 40 on Lightor
   Pro; the free plan's 5 are for the site build and for products made from a
   few words (LT-568).
-- Languages: Hebrew, English, Arabic, French, Spanish, right-to-left included.
+- Languages (six, LT-793): English, Hebrew, Arabic, French, Spanish and Russian, right-to-left included.
   A visitor's language switch changes the buttons and the booking flow, **not
   the owner's own texts** (they exist once, in one language).
 - Currency per business: ₪, $, € or £ (chosen by the AI from the country,
@@ -368,7 +368,7 @@ switched on in production for every business in Israel. What it does:
   links, saved cards or no-show fees, payments outside Israel or in another
   currency. Which wallets the provider's page offers (Bit, Apple Pay, Google
   Pay) was not tested: do not name them, nor card brands, nor the provider.
-- **Where the site says it** (LT-789): the home page in all five languages
+- **Where the site says it** (LT-789): the home page in all six languages
   (a feature card "סליקה באתר" and the FAQ "אפשר לקבל תשלומים דרך
   האתר?"), `pricing.html` (the add-on line, Israel only),
   `/free-website-builder/`, `/landing-page/`, `/booking-system/`,

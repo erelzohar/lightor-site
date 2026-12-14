@@ -266,7 +266,8 @@ language has its own posts, written for its own searches, never translated:
 - **The navbar and the footer** of a language link its blog once it has at
   least three published posts (`linkedBlogLanguages` in
   `scripts/blog/languages.mjs`, read by `vite.config.ts`); until then French
-  and Spanish keep "Blog (Hebrew)" in the footer.
+  and Spanish keep "Blog (Hebrew)" in the footer, and Russian (LT-793, no
+  Russian blog) links the English blog there, marked as English.
 - **Facts**: `blog/FACTS.md` as for Hebrew. English articles use its section
   "The United States" and dollar prices; Arabic ones shekels and Israeli
   towns, and the dashboard's own Arabic words (lightor-dashboard
