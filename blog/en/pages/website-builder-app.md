@@ -11,7 +11,7 @@ cta_title: Build your site from your phone, free
 cta_text: Tell Lighty about your business in plain words and see your site in about a minute. No computer, no credit card.
 ---
 
-Yes, you can build and run a whole website from your phone. With Lightor you describe your business to Lighty, our AI assistant, and he builds the site in about a minute, in the Lightor app or in your phone's browser. Then you run it from the free Lightor app for iPhone and Android: your calendar, your customers, your inquiries, the site editor and alerts when someone books.
+Yes, you can build and run a whole website from your phone. With Lightor you describe your business, event or idea to Lighty, our AI assistant, and he builds the site in about a minute, in the Lightor app or in your phone's browser. Then you run it from the free Lightor app for iPhone and Android: your calendar, your customers, your inquiries, the site editor and alerts when someone books.
 
 ## Can you build a website on your phone?
 
