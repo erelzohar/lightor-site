@@ -25,7 +25,7 @@ export default {
     trust: {
       card: 'No credit card, no commitment',
       plus: '60 days of Lightor+ on us',
-      languages: 'In 5 languages',
+      languages: 'In 6 languages',
       search: 'Found on Google and AI'
     },
     lightyAlt: 'Lighty, the Lightor character, waving hello',
@@ -147,8 +147,8 @@ export default {
         text: 'An accessibility menu and an accessibility statement on every site, with no outside plugin.'
       },
       languages: {
-        title: 'Five languages',
-        text: 'Hebrew, English, Arabic, French and Spanish.'
+        title: 'Six languages',
+        text: 'English, Hebrew, Arabic, French, Spanish and Russian.'
       },
       mobile: {
         title: 'All on your phone',
@@ -281,7 +281,7 @@ export default {
       },
       {
         q: "Which languages can the site be in?",
-        a: "Hebrew, English, Arabic, French and Spanish, right-to-left included. Your own texts are written in one language, and a visitor’s language choice changes the buttons and the booking steps."
+        a: "English, Hebrew, Arabic, French, Spanish and Russian, right-to-left included. Your own texts are written in one language, and a visitor’s language choice changes the buttons and the booking steps."
       },
       {
         q: "Can I connect my own domain?",

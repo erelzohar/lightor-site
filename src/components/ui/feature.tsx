@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Check, Lock, Moon, MousePointer2, Pencil, Sparkles } from 'lucide-react';
 import { useStill } from '../../hooks/useA11yPrefs';
 import { LANGS, NATIVE_NAME, isRtl, type Lang } from '../../i18n/languages';
+import { greetingBeats, greetingOrder } from '../../lib/greetings';
 
 /* ── Feature cards ───────────────────────────────────────────────
  * A card shows a small scene from the product instead of a picture. A
@@ -33,7 +34,8 @@ const PANEL = 'rounded-2xl bg-white shadow-sm ring-1 ring-black/5 dark:bg-gray-9
 
 export interface FeatureScene {
   Scene: ComponentType<{ step: number }>;
-  beats: readonly number[];
+  /** How long each step holds; a function of the page's language where the scene's length depends on it (LT-794). */
+  beats: readonly number[] | ((lang: Lang) => readonly number[]);
 }
 
 const useStory = (ref: RefObject<HTMLElement>, beats: readonly number[], delay: number) => {
@@ -94,7 +96,9 @@ interface FeatureCardProps {
 
 export const FeatureCard = ({ scene, title, text, wide, lead, delay = 0, className = '' }: FeatureCardProps) => {
   const ref = useRef<HTMLElement>(null);
-  const { step, replay } = useStory(ref, scene.beats, delay);
+  const { i18n } = useTranslation();
+  const beats = typeof scene.beats === 'function' ? scene.beats(i18n.language as Lang) : scene.beats;
+  const { step, replay } = useStory(ref, beats, delay);
   const { Scene } = scene;
 
   return (
@@ -166,6 +170,7 @@ const WEEKDAYS: Record<Lang, string[]> = {
   ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'],
   fr: ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.'],
   es: ['lun', 'mar', 'mié', 'jue', 'vie'],
+  ru: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'],
 };
 
 const weekdays = (lang: string) => WEEKDAYS[lang as Lang] ?? WEEKDAYS.he;
@@ -580,14 +585,14 @@ const LeadsScene = ({ step }: { step: number }) => {
 
 export const leadsScene: FeatureScene = { Scene: LeadsScene, beats: [250, 700, 1050, 450, 800] };
 
-/* ── Languages: one greeting after another, ending on the visitor's own ── */
+/* ── Languages: one greeting after another, English first, ending on the visitor's own (LT-794, lib/greetings) ── */
 
-const HELLO: Record<Lang, string> = { he: 'שלום', en: 'Hello', ar: 'مرحبا', fr: 'Bonjour', es: 'Hola' };
+const HELLO: Record<Lang, string> = { en: 'Hello', he: 'שלום', ar: 'مرحبا', fr: 'Bonjour', es: 'Hola', ru: 'Привет' };
 
 const LanguagesScene = ({ step }: { step: number }) => {
   const { i18n } = useTranslation();
   const own = i18n.language as Lang;
-  const order = [...LANGS.filter((lang) => lang !== own), own];
+  const order = greetingOrder(own);
   const lang = order[step];
   const resting = step === order.length - 1;
 
@@ -626,7 +631,8 @@ const LanguagesScene = ({ step }: { step: number }) => {
   );
 };
 
-export const languagesScene: FeatureScene = { Scene: LanguagesScene, beats: [600, 600, 600, 600] };
+// LT-794: as many beats as the order has steps after its first (was four, for five languages).
+export const languagesScene: FeatureScene = { Scene: LanguagesScene, beats: greetingBeats };
 
 /* ── The address: typed in the browser's bar, and the site is live ─── */
 

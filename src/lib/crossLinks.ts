@@ -29,8 +29,9 @@ export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=ap
 /**
  * LT-745: the App Store keeps a page per country. Hebrew and Arabic pages
  * link Israel's; English, French and Spanish pages the United States' one.
+ * LT-793: Russian Israel's, like its shekel prices (D10).
  */
-const APP_STORE_COUNTRY: Record<Lang, 'il' | 'us'> = { he: 'il', ar: 'il', en: 'us', fr: 'us', es: 'us' };
+const APP_STORE_COUNTRY: Record<Lang, 'il' | 'us'> = { he: 'il', ar: 'il', en: 'us', fr: 'us', es: 'us', ru: 'il' };
 
 /** The app's App Store page for a page in `lang`. */
 export const appStoreUrl = (lang: Lang): string =>

@@ -28,6 +28,7 @@ const SOURCES = {
   '/ar/': HOME,
   '/fr/': HOME,
   '/es/': HOME,
+  '/ru/': HOME,
   '/pricing.html': ['public/pricing.html'],
   '/support.html': ['public/support.html'],
   '/privacy.html': ['public/privacy.html'],

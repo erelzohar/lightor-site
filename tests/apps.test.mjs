@@ -50,6 +50,7 @@ const SYSTEMS = {
   ar: ['أندرويد', 'آيفون'],
   fr: ['Android', 'iPhone'],
   es: ['Android', 'iPhone'],
+  ru: ['Android', 'iPhone'],
 };
 
 test('the answer about the apps names Android and iPhone in every language', async () => {
@@ -63,9 +64,10 @@ test('the answer about the apps names Android and iPhone in every language', asy
   assert.doesNotMatch(faqItems(i18n.t).find((item) => item.links?.includes('appStore')).a, /\bUS\b|United States|America/);
 });
 
-test('the App Store page follows the page language: Israel for Hebrew and Arabic, the US for the rest', () => {
+test('the App Store page follows the page language: Israel for Hebrew, Arabic and Russian, the US for the rest', () => {
   const country = Object.fromEntries(LANGS.map((lang) => [lang, appStoreUrl(lang).split('/')[3]]));
-  assert.deepEqual(country, { he: 'il', en: 'us', ar: 'il', fr: 'us', es: 'us' });
+  // LT-793 (D10): Russian links Israel's page, as its prices are shekels.
+  assert.deepEqual(country, { he: 'il', en: 'us', ar: 'il', fr: 'us', es: 'us', ru: 'il' });
   for (const lang of LANGS) assert.match(appStoreUrl(lang), /^https:\/\/apps\.apple\.com\/(il|us)\/app\/lightor\/id6819305092$/);
 });
 

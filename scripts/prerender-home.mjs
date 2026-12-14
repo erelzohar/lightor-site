@@ -18,8 +18,12 @@ const DIST = join(ROOT, 'dist');
 const ENTRY = join(ROOT, 'dist-ssr-home', 'entry-server.js');
 const EMPTY_ROOT = '<div id="root"></div>';
 const DASHES = /[—―]/; // em-dash, horizontal bar: never in what a reader sees
-/** The languages with a sites page of their own (src/lib/siteLinks.ts `sitesUrl`). */
-const OWN_SITES_PAGE = ['en', 'ar'];
+/**
+ * The languages whose sites page is not the Hebrew one, and the page each
+ * links (src/lib/siteLinks.ts `sitesUrl`): English and Arabic their own,
+ * LT-793 Russian the English one.
+ */
+const SITES_PAGE_OF = { en: 'en', ar: 'ar', ru: 'en' };
 /** As React writes text into HTML. */
 const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
 
@@ -59,11 +63,13 @@ for (const lang of LANGS) {
   const url = `https://lightor.app/${lang === DEFAULT_LANG ? '' : `${lang}/`}`;
   const withFaq = page.replace('</head>', () => `    <script type="application/ld+json">${faqData(faq, url)}</script>\n  </head>`);
   // LT-717: English and Arabic have their own sites page (lightor-edge); no
-  // link on those pages may send a reader to the Hebrew one.
+  // link on those pages may send a reader to the Hebrew one (LT-793: nor on
+  // the Russian page, which links the English one).
   const html = withFaq.replace(EMPTY_ROOT, () => `<div id="root">${body}</div>`);
-  if (OWN_SITES_PAGE.includes(lang)) {
+  const sitesPage = SITES_PAGE_OF[lang];
+  if (sitesPage) {
     if (html.includes('href="https://lightor.app/sites"')) fail(`the ${lang} page links the Hebrew sites page (https://lightor.app/sites)`);
-    if (!html.includes(`href="https://lightor.app/${lang}/sites"`)) fail(`the ${lang} page has no link to https://lightor.app/${lang}/sites`);
+    if (!html.includes(`href="https://lightor.app/${sitesPage}/sites"`)) fail(`the ${lang} page has no link to https://lightor.app/${sitesPage}/sites`);
   }
   pages.push([file, html, rel, words]);
 }

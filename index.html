@@ -30,7 +30,8 @@
     <meta name="twitter:image" content="https://lightor.app/og-image-he.jpg" />
 
     <link rel="preload" as="image" href="/lighty-wave.webp" fetchpriority="high" />
-    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- LT-793: Assistant has no Cyrillic; Russian letters fall to Source Sans 3, its Latin twin (fetched only for Cyrillic text). -->
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="manifest" href="/manifest.json" />
     <title>Lightor | לייטור | אתר לכל עסק, אירוע או רעיון - עם AI</title>
     <script type="application/ld+json">
@@ -40,7 +41,7 @@
         "@id": "https://lightor.app/#app",
         "name": "Lightor",
         "publisher": { "@id": "https://lightor.app/#organization" },
-        "alternateName": ["לייטור", "لايتور"],
+        "alternateName": ["לייטור", "لايتور", "Лайтор"],
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web, Android, iOS",
         "hasPart": [
@@ -60,7 +61,7 @@
           "Organic search promotion: structured data, sitemaps and change notices to search engines",
           "Click-to-edit site editor with AI",
           "AI assistant that answers questions about bookings, customers and inquiries",
-          "Hebrew, English, Arabic, French and Spanish"
+          "English, Hebrew, Arabic, French, Spanish and Russian"
         ],
         "offers": [
           {
@@ -145,7 +146,7 @@
         "@type": "Organization",
         "@id": "https://lightor.app/#organization",
         "name": "Lightor",
-        "alternateName": ["לייטור", "لايتور"],
+        "alternateName": ["לייטור", "لايتور", "Лайтор"],
         "legalName": "EZ Webs",
         "url": "https://lightor.app/",
         "logo": { "@type": "ImageObject", "url": "https://lightor.app/lightor192.png", "width": 192, "height": 192 },
@@ -155,7 +156,7 @@
           "contactType": "customer support",
           "email": "support@lightor.app",
           "url": "https://lightor.app/support.html",
-          "availableLanguage": ["he", "en", "ar", "fr", "es"]
+          "availableLanguage": ["en", "he", "ar", "fr", "es", "ru"]
         },
         "areaServed": "IL",
         "sameAs": [
@@ -165,16 +166,16 @@
       }
     </script>
     <!-- LT-349: the site's name for Google, with the brand as written in
-         Hebrew and Arabic, so a search for either finds it. -->
+         Hebrew, Arabic and (LT-793) Russian, so a search for any finds it. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "Lightor",
-        "alternateName": ["לייטור", "لايتور"],
+        "alternateName": ["לייטור", "لايتور", "Лайтор"],
         "url": "https://lightor.app/",
         "publisher": { "@id": "https://lightor.app/#organization" },
-        "inLanguage": ["he", "en", "ar", "fr", "es"]
+        "inLanguage": ["en", "he", "ar", "fr", "es", "ru"]
       }
     </script>
     <!-- LT-674: Meta's pixel, a page view only (public/meta-pixel.js). -->
@@ -219,8 +220,8 @@
         <p>
           Every site is promoted organically: search engines are updated on every change, the content
           is marked up so search engines understand it, and each site is linked from lightor.app/sites.
-          Lightor works for businesses, events, landing pages and any idea. It is free to start, needs no installation, and is available in Hebrew,
-          English, Arabic, French and Spanish.
+          Lightor works for businesses, events, landing pages and any idea. It is free to start, needs no installation, and is available in English,
+          Hebrew, Arabic, French, Spanish and Russian.
         </p>
         <p>
           <a href="https://register.lightor.app/?lang=he">Build your site free</a> &middot;

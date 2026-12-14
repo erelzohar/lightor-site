@@ -17,6 +17,14 @@ import type { Lang } from '../i18n/languages';
  */
 export type ShowcaseSite = { sub: string; name: string; kind: 'booking' | 'leads' };
 
+// LT-717: four of the eight US demo businesses (lightor-edge EXAMPLE_SITES.en).
+const ENGLISH_SITES: readonly ShowcaseSite[] = [
+  { sub: 'tin-lantern-barber', name: 'Tin Lantern Barbershop', kind: 'booking' },
+  { sub: 'confetti-comet', name: 'Confetti Comet Parties', kind: 'leads' },
+  { sub: 'coral-lacquer', name: 'Coral Lacquer', kind: 'booking' },
+  { sub: 'larkspur-yoga-loft', name: 'Larkspur Yoga Loft', kind: 'booking' },
+];
+
 export const SITES: Record<Lang, readonly ShowcaseSite[]> = {
   he: [
     { sub: 'zoharsweets', name: 'Zohar Sweets', kind: 'leads' },
@@ -29,13 +37,7 @@ export const SITES: Record<Lang, readonly ShowcaseSite[]> = {
     { sub: 'neshima-yoga', name: 'נשימה', kind: 'booking' },
     { sub: 'dyo-tattoo', name: 'דיו', kind: 'booking' },
   ],
-  // LT-717: four of the eight US demo businesses (lightor-edge EXAMPLE_SITES.en).
-  en: [
-    { sub: 'tin-lantern-barber', name: 'Tin Lantern Barbershop', kind: 'booking' },
-    { sub: 'confetti-comet', name: 'Confetti Comet Parties', kind: 'leads' },
-    { sub: 'coral-lacquer', name: 'Coral Lacquer', kind: 'booking' },
-    { sub: 'larkspur-yoga-loft', name: 'Larkspur Yoga Loft', kind: 'booking' },
-  ],
+  en: ENGLISH_SITES,
   ar: [
     { sub: 'layan-beauty-salon', name: 'صالون ليان للتجميل', kind: 'booking' },
     { sub: 'halawiyat-albahr', name: 'حلويات البحر', kind: 'leads' },
@@ -54,6 +56,8 @@ export const SITES: Record<Lang, readonly ShowcaseSite[]> = {
     { sub: 'tinta-negra', name: 'Tinta Negra', kind: 'booking' },
     { sub: 'prana-yoga-telaviv', name: 'Prana Yoga', kind: 'booking' },
   ],
+  // LT-793 (D4): the English ring until there are Russian demo sites.
+  ru: ENGLISH_SITES,
 };
 
 /** The screenshots' date: a new set gets a new address, past the 4 h cache (LT-372). */

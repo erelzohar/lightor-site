@@ -67,7 +67,7 @@ const EYEBROW_MAX = 40;
  * (sites: the edge Worker; the language folders) and the language codes the
  * site reads from the path. Anything else already in dist/ is checked too.
  */
-const RESERVED_ROOT = new Set(['blog', 'sites', 'he', 'en', 'ar', 'fr', 'es', 'assets', 'showcase', 'api', 'app-updates']);
+const RESERVED_ROOT = new Set(['blog', 'sites', 'he', 'en', 'ar', 'fr', 'es', 'ru', 'assets', 'showcase', 'api', 'app-updates']);
 /** LT-766: the same under a language's folder (/en/): its blog and its showcase (lightor-edge). */
 const RESERVED_IN_LANG = new Set(['blog', 'sites']);
 const TITLE_MAX = 70;
@@ -510,7 +510,7 @@ const relatedFor = (post, posts) => {
 };
 
 /** LT-698: a link to a folder at the site's root (`/<name>/`) other than these must be a landing page. */
-const ROOT_FOLDERS = new Set(['blog', 'en', 'ar', 'fr', 'es']);
+const ROOT_FOLDERS = new Set(['blog', 'en', 'ar', 'fr', 'es', 'ru']);
 
 /**
  * A link to an article of any language's blog: `/blog/<slug>/` (Hebrew) or

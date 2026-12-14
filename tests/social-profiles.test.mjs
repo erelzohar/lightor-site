@@ -79,3 +79,12 @@ test("the blog's publisher carries the profiles of the post's language", () => {
     for (const url of others(L.code)) assert.ok(!head.includes(url), `${L.code}: no ${url}`);
   }
 });
+
+test('LT-793: the Russian page links the English profiles, in its footer and in its data', async () => {
+  assert.ok(LANGS.includes('ru'));
+  assert.deepEqual(profileUrls('ru'), EN);
+  await i18n.changeLanguage('ru');
+  const html = renderToString(createElement(Footer)).replace(/&amp;/g, '&');
+  for (const url of EN) assert.ok(html.includes(url), url);
+  for (const url of HE_ONLY) assert.ok(!html.includes(url), `no ${url}`);
+});

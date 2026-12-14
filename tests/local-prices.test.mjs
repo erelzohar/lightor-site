@@ -21,6 +21,8 @@ const TODAY = {
   ar: "يمكنك البدء مجانًا والبقاء مجانًا: تشمل الخطة المجانية حتى 15 حجزًا و15 استفسارًا في الشهر. يحصل كل حساب جديد على 60 يومًا من Lightor+ بدون بطاقة ائتمان. بعد ذلك يكلف Lightor+ مبلغ 89 ₪ في الشهر أو 890 ₪ في السنة، ويكلف Lightor Pro مبلغ 119 ₪ في الشهر أو 1,190 ₪ في السنة.",
   fr: "Vous pouvez commencer gratuitement et rester gratuit : le forfait gratuit comprend jusqu’à 15 rendez-vous et 15 demandes par mois. Chaque nouveau compte reçoit 60 jours de Lightor+ sans carte bancaire. Ensuite, Lightor+ coûte 89 ₪ par mois ou 890 ₪ par an, et Lightor Pro 119 ₪ par mois ou 1 190 ₪ par an.",
   es: "Puedes empezar gratis y seguir gratis: el plan gratuito incluye hasta 15 reservas y 15 consultas al mes. Cada cuenta nueva recibe 60 días de Lightor+ sin tarjeta de crédito. Después, Lightor+ cuesta 89 ₪ al mes o 890 ₪ al año, y Lightor Pro 119 ₪ al mes o 1.190 ₪ al año.",
+  // LT-793: shekels by default, like Hebrew and Arabic (D10).
+  ru: "Начать можно бесплатно и оставаться на бесплатном тарифе: он включает до 15 записей и 15 заявок в месяц. Каждый новый аккаунт получает 60 дней Lightor+ без банковской карты. После этого Lightor+ стоит 89 ₪ в месяц или 890 ₪ в год, а Lightor Pro - 119 ₪ в месяц или 1 190 ₪ в год.",
 };
 
 /** The shekel words of each language, in the order the answer prints them. */
@@ -30,6 +32,7 @@ const SHEKELS = {
   ar: ['89 ₪', '890 ₪', '119 ₪', '1,190 ₪'],
   fr: ['89 ₪', '890 ₪', '119 ₪', '1 190 ₪'],
   es: ['89 ₪', '890 ₪', '119 ₪', '1.190 ₪'],
+  ru: ['89 ₪', '890 ₪', '119 ₪', '1 190 ₪'],
 };
 const DOLLARS = ['$29', '$290', '$49', '$490'];
 const RTL = ['he', 'ar'];
@@ -101,7 +104,7 @@ test('with no local prices every language prints its answer exactly as before', 
   }
 });
 
-test('a visitor from the United States reads dollars in all five languages', async () => {
+test('a visitor from the United States reads dollars in all six languages', async () => {
   const prices = await loadLocalPrices({ fetch: answer(US), storage: memory() });
   for (const lang of LANGS) {
     const text = await priceAnswer(lang, prices);
@@ -343,7 +346,7 @@ test('Canadian dollars are written with a plain "$", the American way, in every 
   }
 });
 
-test('a visitor from Canada reads "$" prices in all five languages, with no "CA"', async () => {
+test('a visitor from Canada reads "$" prices in all six languages, with no "CA"', async () => {
   const prices = await loadLocalPrices({ fetch: answer(CANADA), storage: memory() });
   assert.deepEqual(prices, readLocalPrices(CANADA));
   for (const lang of LANGS) {

@@ -5,9 +5,10 @@ import he from './locales/he';
 import ar from './locales/ar';
 import fr from './locales/fr';
 import es from './locales/es';
+import ru from './locales/ru';
 import { LANGS, DEFAULT_LANG, langFromPath } from './languages';
 
-// LT-349: the language is the address (/ is Hebrew, /en/, /ar/, /fr/, /es/),
+// LT-349: the language is the address (/ is Hebrew, /en/, /ar/, /fr/, /es/, /ru/),
 // never the browser's setting: the HTML at each address is already in its
 // language (title, description, lang/dir), and a page that switched to the
 // visitor's language after loading would show a crawler one language and a
@@ -21,11 +22,14 @@ i18n
       en: { translation: en },
       ar: { translation: ar },
       fr: { translation: fr },
-      es: { translation: es }
+      es: { translation: es },
+      ru: { translation: ru }
     },
     lng: typeof window === 'undefined' ? DEFAULT_LANG : langFromPath(window.location.pathname),
     supportedLngs: [...LANGS],
-    fallbackLng: DEFAULT_LANG,
+    // LT-793: a key missing in Russian reads English, never Hebrew; the
+    // other languages keep Hebrew as before.
+    fallbackLng: { ru: ['en'], default: [DEFAULT_LANG] },
     interpolation: {
       escapeValue: false
     }

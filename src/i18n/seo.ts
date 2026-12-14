@@ -1,6 +1,6 @@
 import { LANGS, DEFAULT_LANG, NATIVE_NAME, isRtl, pathFor, type Lang } from './languages';
 import { dashboardUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
-import { blogPath, sitesUrl } from '../lib/siteLinks';
+import { blogPath, otherBlogPath, sitesUrl } from '../lib/siteLinks';
 import { profileUrls } from '../lib/socialProfiles.mjs';
 
 /**
@@ -82,6 +82,17 @@ export const SEO: Record<Lang, Seo> = {
     image: ogImage('es'),
     imageAlt: 'Lighty, el personaje de Lightor, junto al titular: tu sitio web, en 60 segundos',
   },
+  // LT-793: the brand in Latin letters, and as it is written in Russian in the title.
+  ru: {
+    title: 'Lightor | Лайтор | Сайт для любого бизнеса, мероприятия или идеи - с ИИ',
+    description:
+      'Lightor создаёт ваш сайт из разговора с Lighty: для бизнеса, мероприятия или лендинга. Онлайн-запись, заявки и товары. Начните бесплатно.',
+    ogTitle: 'Lightor | Лайтор - ваш сайт за 60 секунд',
+    ogDescription: 'Lighty создаст вам собственный сайт из разговора - для бизнеса, мероприятия, лендинга или любой идеи. Начните бесплатно.',
+    ogLocale: 'ru_RU',
+    image: ogImage('ru'),
+    imageAlt: 'Lighty, персонаж Lightor, рядом с заголовком: ваш сайт за 60 секунд',
+  },
 };
 
 /**
@@ -132,7 +143,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       'עונה למבקרים באתר שלכם מתוך מה שכתוב בו: מוצרים ומחירים, שירותים, שעות ושאלות נפוצות.',
     ],
     promo:
-      'כל אתר מקודם אורגנית: מנועי החיפוש מתעדכנים בכל שינוי, התוכן מסומן כך שמנועי חיפוש מבינים אותו, וכל אתר מקושר מ-lightor.app/sites. לייטור מתאים לעסקים, לאירועים, לדפי נחיתה ולכל רעיון. מתחילים בחינם, בלי התקנה, בעברית, אנגלית, ערבית, צרפתית וספרדית.',
+      'כל אתר מקודם אורגנית: מנועי החיפוש מתעדכנים בכל שינוי, התוכן מסומן כך שמנועי חיפוש מבינים אותו, וכל אתר מקושר מ-lightor.app/sites. לייטור מתאים לעסקים, לאירועים, לדפי נחיתה ולכל רעיון. מתחילים בחינם, בלי התקנה, באנגלית, עברית, ערבית, צרפתית, ספרדית ורוסית.',
     links: {
       build: 'בונים אתר בחינם',
       sites: 'אתרים שנבנו עם לייטור',
@@ -164,7 +175,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       'Answers the visitors on your site from what it says: products and prices, services, hours and FAQs.',
     ],
     promo:
-      'Every site is promoted organically: search engines are updated on every change, the content is marked up so search engines understand it, and each site is linked from lightor.app/en/sites. Lightor works for businesses, events, landing pages and any idea. It is free to start, needs no installation, and is available in Hebrew, English, Arabic, French and Spanish.',
+      'Every site is promoted organically: search engines are updated on every change, the content is marked up so search engines understand it, and each site is linked from lightor.app/en/sites. Lightor works for businesses, events, landing pages and any idea. It is free to start, needs no installation, and is available in English, Hebrew, Arabic, French, Spanish and Russian.',
     links: {
       build: 'Build your site free',
       sites: 'Sites built with Lightor',
@@ -196,7 +207,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       'يجيب زوار موقعك مما هو مكتوب فيه: المنتجات والأسعار والخدمات والساعات والأسئلة الشائعة.',
     ],
     promo:
-      'كل موقع يحظى بترويج طبيعي: تُحدَّث محركات البحث مع كل تغيير، ويُوسَم المحتوى بحيث تفهمه محركات البحث، وكل موقع مرتبط من lightor.app/ar/sites. لايتور يناسب الأعمال والأحداث وصفحات الهبوط وأي فكرة. البدء مجاني، بلا تثبيت، ومتوفر بالعبرية والإنجليزية والعربية والفرنسية والإسبانية.',
+      'كل موقع يحظى بترويج طبيعي: تُحدَّث محركات البحث مع كل تغيير، ويُوسَم المحتوى بحيث تفهمه محركات البحث، وكل موقع مرتبط من lightor.app/ar/sites. لايتور يناسب الأعمال والأحداث وصفحات الهبوط وأي فكرة. البدء مجاني، بلا تثبيت، ومتوفر بالإنجليزية والعبرية والعربية والفرنسية والإسبانية والروسية.',
     links: {
       build: 'أنشئ موقعك مجانًا',
       sites: 'مواقع بُنيت مع لايتور',
@@ -228,7 +239,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       "Répond aux visiteurs de votre site à partir de ce qu'il contient : produits et prix, services, horaires et questions fréquentes.",
     ],
     promo:
-      "Chaque site est promu de façon organique : les moteurs de recherche sont informés de chaque modification, le contenu est balisé pour que les moteurs le comprennent, et chaque site est lié depuis lightor.app/sites. Lightor convient aux entreprises, aux événements, aux pages d'atterrissage et à toute idée. Le démarrage est gratuit, sans installation, en hébreu, anglais, arabe, français et espagnol.",
+      "Chaque site est promu de façon organique : les moteurs de recherche sont informés de chaque modification, le contenu est balisé pour que les moteurs le comprennent, et chaque site est lié depuis lightor.app/sites. Lightor convient aux entreprises, aux événements, aux pages d'atterrissage et à toute idée. Le démarrage est gratuit, sans installation, en anglais, hébreu, arabe, français, espagnol et russe.",
     links: {
       build: 'Créez votre site gratuitement',
       sites: 'Sites créés avec Lightor',
@@ -260,7 +271,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       'Responde a los visitantes de tu sitio con lo que dice: productos y precios, servicios, horario y preguntas frecuentes.',
     ],
     promo:
-      'Cada sitio se promociona de forma orgánica: los buscadores se actualizan con cada cambio, el contenido está marcado para que los buscadores lo entiendan, y cada sitio está enlazado desde lightor.app/sites. Lightor sirve para negocios, eventos, landing pages y cualquier idea. Empezar es gratis, sin instalación, en hebreo, inglés, árabe, francés y español.',
+      'Cada sitio se promociona de forma orgánica: los buscadores se actualizan con cada cambio, el contenido está marcado para que los buscadores lo entiendan, y cada sitio está enlazado desde lightor.app/sites. Lightor sirve para negocios, eventos, landing pages y cualquier idea. Empezar es gratis, sin instalación, en inglés, hebreo, árabe, francés, español y ruso.',
     links: {
       build: 'Crea tu sitio gratis',
       sites: 'Sitios creados con Lightor',
@@ -273,10 +284,42 @@ export const SUMMARY: Record<Lang, Summary> = {
       refund: 'Política de reembolso',
     },
   },
+  ru: {
+    h1: 'Lightor - ваш сайт за 60 секунд, вместе с Lighty',
+    intro:
+      'Lightor даёт каждому собственный сайт - для бизнеса, мероприятия, лендинга или любой идеи. Вы рассказываете Lighty, ИИ-помощнику, о чём сайт, а Lighty пишет тексты, подбирает дизайн и публикует сайт по вашему собственному адресу на lightor.app.',
+    canTitle: 'Что умеет сайт',
+    can: [
+      'Любой сайт: страница о том, кто вы и что предлагаете, галерея, отзывы и частые вопросы, кнопки WhatsApp и звонка и собственный адрес в Google.',
+      'Онлайн-запись: клиенты сами выбирают услугу и свободное время по вашему реальному графику - включая занятия и группы - и получают подтверждение и напоминание по SMS или в WhatsApp.',
+      'Заявки: форма с вашими вопросами - для расчёта стоимости, регистраций или обратных звонков - все заявки в одном месте со статусом и мгновенное уведомление.',
+      'Товары: страница для каждого товара с фото, ценой и описанием. Загрузите фото или напишите пару слов, и Lighty создаст товар, а заявка по товару придёт вместе с выбранным товаром.',
+    ],
+    lightyTitle: 'Lighty, ИИ-помощник',
+    lighty: [
+      'Создаёт сайт из разговора.',
+      'Любую часть сайта можно изменить в один клик - самостоятельно или с Lighty.',
+      'Отвечает на вопросы по вашим данным: сайт, товары, заявки и записи, и предлагает сделать изменение за вас.',
+      'Отвечает посетителям вашего сайта по тому, что на нём написано: товары и цены, услуги, часы работы и частые вопросы.',
+    ],
+    promo:
+      'Каждый сайт продвигается органически: поисковые системы узнают о каждом изменении, содержание размечено так, чтобы поисковики его понимали, и на каждый сайт ведёт ссылка с lightor.app/en/sites. Lightor подходит для бизнеса, мероприятий, лендингов и любой идеи. Начать можно бесплатно, без установки, на английском, иврите, арабском, французском, испанском и русском.',
+    links: {
+      build: 'Создать сайт бесплатно',
+      sites: 'Сайты, созданные на Lightor',
+      blog: 'Блог (на английском)',
+      signIn: 'Войти',
+      pricing: 'Цены',
+      support: 'Поддержка',
+      privacy: 'Политика конфиденциальности',
+      terms: 'Условия использования',
+      refund: 'Политика возврата',
+    },
+  },
 };
 
 /** The brand as written in the scripts we speak, for structured data. */
-export const BRAND_ALTERNATE_NAMES = ['לייטור', 'لايتور'];
+export const BRAND_ALTERNATE_NAMES = ['לייטור', 'لايتور', 'Лайтор'];
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -290,7 +333,7 @@ export const hreflangLinks = (): string =>
 /**
  * The <noscript> block in `lang`, with links to the page in every other
  * language. `blogLangs`: the languages whose blog the build links (LT-715,
- * vite.config.ts); the others link the Hebrew blog.
+ * vite.config.ts); the others link the Hebrew blog (LT-793: Russian the English one).
  */
 export const summaryHtml = (lang: Lang, blogLangs: readonly string[] = ['he']): string => {
   const sum = SUMMARY[lang];
@@ -300,7 +343,7 @@ export const summaryHtml = (lang: Lang, blogLangs: readonly string[] = ['he']): 
     // two-language pages at their English part for every language but Hebrew.
     [registerUrl(lang), sum.links.build],
     [sitesUrl(lang), sum.links.sites],
-    [`${ORIGIN}${blogPath(lang, blogLangs) ?? '/blog/'}`, sum.links.blog],
+    [`${ORIGIN}${blogPath(lang, blogLangs) ?? otherBlogPath(lang, blogLangs)}`, sum.links.blog],
     [dashboardUrl(lang), sum.links.signIn],
     [pricingUrl(lang, ORIGIN), sum.links.pricing],
     [legalUrl(`${ORIGIN}/support.html`, lang), sum.links.support],

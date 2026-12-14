@@ -3,7 +3,7 @@ import { FaFacebook, FaInstagram, FaLinkedin, FaTiktok } from 'react-icons/fa6';
 import StoreLinks from './StoreLinks';
 import type { Lang } from '../i18n/languages';
 import { dashboardUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
-import { blogPath, sitesUrl } from '../lib/siteLinks';
+import { blogPath, otherBlogPath, sitesUrl } from '../lib/siteLinks';
 import { profilesFor } from '../lib/socialProfiles.mjs';
 
 /**
@@ -68,14 +68,15 @@ const Footer = ({ home = '' }: { home?: string }) => {
   const { t, i18n } = useTranslation();
   const shown = ({ key, own }: FooterLink) => !own || !!i18n.getResource(i18n.language, 'translation', `footer.links.${key}`);
   const lang = i18n.language as Lang;
-  // LT-715: a language with a blog of its own links it, named as in the navbar; the rest link the Hebrew one, marked as Hebrew.
+  // LT-715: a language with a blog of its own links it, named as in the navbar; the rest link the Hebrew one, marked as Hebrew
+  // (LT-793: Russian the English one, marked as English).
   const ownBlog = blogPath(lang);
   const profiles = profilesFor(lang);
   const hrefFor = (group: keyof typeof LINKS, { key, href }: FooterLink): string => {
     if (href.startsWith('#')) return `${home}${href}`;
     if (key === 'start') return registerUrl(lang);
     if (key === 'signIn') return dashboardUrl(lang);
-    if (key === 'blog' && ownBlog) return `https://lightor.app${ownBlog}`;
+    if (key === 'blog') return `https://lightor.app${ownBlog ?? otherBlogPath(lang)}`;
     if (key === 'sites') return sitesUrl(lang);
     if (key === 'pricing') return pricingUrl(lang, 'https://lightor.app');
     return group === 'legal' ? legalUrl(href, lang) : href;

@@ -4,8 +4,13 @@
  * language in the browser is indexed in one language only. Hebrew is the
  * root; the others live under their own folder, and every version names the
  * rest with hreflang (see `seo.ts` and the build step in vite.config.ts).
+ *
+ * LT-794: also the order every list of languages shows a person (the switch,
+ * the languages card, the summary's links): English first. Display only:
+ * Hebrew stays the root and the default (`DEFAULT_LANG`). LT-793: Russian,
+ * the sixth, last.
  */
-export const LANGS = ['he', 'en', 'ar', 'fr', 'es'] as const;
+export const LANGS = ['en', 'he', 'ar', 'fr', 'es', 'ru'] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'he';
 
@@ -14,11 +19,12 @@ export const isRtl = (lang: string): boolean => RTL.has(lang as Lang);
 
 /** Each language's name in its own language, for the switcher. */
 export const NATIVE_NAME: Record<Lang, string> = {
-  he: 'עברית',
   en: 'English',
+  he: 'עברית',
   ar: 'العربية',
   fr: 'Français',
   es: 'Español',
+  ru: 'Русский',
 };
 
 /** The path a language lives at: "/" for Hebrew, "/en/" and so on. */

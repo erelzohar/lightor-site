@@ -16,7 +16,18 @@ export const blogPath = (lang: Lang, langs: readonly string[] = BUILT_BLOG_LANGS
   !langs.includes(lang) ? null : lang === 'he' ? '/blog/' : `/${lang}/blog/`;
 
 /**
+ * The blog a language with none of its own links (the footer, the crawlable
+ * summary): the Hebrew one, marked as Hebrew. LT-793 (D6): Russian links the
+ * English one instead, and never a Russian blog that does not exist.
+ */
+const READS_BLOG_OF: Partial<Record<Lang, Lang>> = { ru: 'en' };
+export const otherBlogPath = (lang: Lang, langs: readonly string[] = BUILT_BLOG_LANGS): string =>
+  blogPath(READS_BLOG_OF[lang] ?? 'he', langs) ?? '/blog/';
+
+/**
  * The sites built with Lightor (LT-715): English and Arabic have their own
  * page, served by lightor-edge like /sites; the others the Hebrew one.
+ * LT-793: Russian the English one (D10), until Russian sites are shown.
  */
-export const sitesUrl = (lang: Lang): string => `https://lightor.app${lang === 'en' || lang === 'ar' ? `/${lang}` : ''}/sites`;
+const SITES_PAGE: Partial<Record<Lang, string>> = { en: '/en', ar: '/ar', ru: '/en' };
+export const sitesUrl = (lang: Lang): string => `https://lightor.app${SITES_PAGE[lang] ?? ''}/sites`;

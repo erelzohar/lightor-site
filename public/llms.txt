@@ -49,9 +49,9 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 
 ## Languages
 
-- Sites can be built in Hebrew, English, Arabic, French and Spanish, right-to-left included.
+- Sites can be built in English, Hebrew, Arabic, French, Spanish and Russian, right-to-left included.
 - A visitor's language switch changes the buttons and the booking steps; the owner's own texts are written once, in one language.
-- The home page in each language: [Hebrew](https://lightor.app/), [English](https://lightor.app/en/), [Arabic](https://lightor.app/ar/), [French](https://lightor.app/fr/), [Spanish](https://lightor.app/es/).
+- The home page in each language: [English](https://lightor.app/en/), [Hebrew](https://lightor.app/), [Arabic](https://lightor.app/ar/), [French](https://lightor.app/fr/), [Spanish](https://lightor.app/es/), [Russian](https://lightor.app/ru/).
 
 ## Key pages
 
