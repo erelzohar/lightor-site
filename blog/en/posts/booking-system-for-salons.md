@@ -1,5 +1,6 @@
 ---
 title: "Booking system for salons: how to choose one and set it up right"
+seo_title: "Booking system for salons: how to choose one and set it up"
 description: What a salon booking system should handle - real service times, booking questions, a clear policy, reminders and walk-ins - with a sample menu and policy.
 date: 2026-12-03
 keyword: booking system for salons

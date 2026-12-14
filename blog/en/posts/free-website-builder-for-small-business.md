@@ -1,5 +1,6 @@
 ---
 title: "Free AI website builder for small business: what free really includes"
+seo_title: "Free AI website builder for small business: what you get"
 description: What a free AI website builder gives a small business, what free plans usually leave out, and the questions to ask before you build your site on one.
 date: 2026-11-24
 updated: 2026-12-08

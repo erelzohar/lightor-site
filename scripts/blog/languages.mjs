@@ -86,7 +86,8 @@ export const BLOG_LANGS = [
     blogName: 'The Lightor blog',
     crumbHome: 'Lightor',
     crumbBlog: 'Blog',
-    indexTitle: 'The Lightor blog - websites, booking and reminders for small business',
+    // LT-800: at most 60 characters (Google cuts longer titles).
+    indexTitle: 'Lightor blog: small business websites, booking, reminders',
     indexDescription:
       'Short, practical guides for small business owners: building a website, taking bookings and inquiries online, sending reminders and getting found on Google.',
     imageAlt: 'Lighty, the Lightor character, next to the headline: your website, in 60 seconds',

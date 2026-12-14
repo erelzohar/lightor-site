@@ -20,6 +20,22 @@ const HE = BLOG_LANG.he;
 export const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** LT-800: Google cuts a title past about 60 characters (counted as characters, not bytes). */
+export const TITLE_LIMIT = 60;
+export const charCount = (s) => [...String(s)].length;
+
+/**
+ * LT-800: a post's or landing page's <title>: its `seo_title` when the front
+ * matter has one; otherwise the headline with the brand after it, or the
+ * headline alone when the brand would take it past TITLE_LIMIT. The page's
+ * h1, the share card and the structured data keep the full headline.
+ */
+export const docTitle = (item, L = HE) => {
+  if (item.seoTitle) return item.seoTitle;
+  const full = `${item.title}${L.titleSuffix}`;
+  return charCount(full) <= TITLE_LIMIT ? full : item.title;
+};
+
 /** JSON for a <script type="application/ld+json">: no "</script>" can close it early. */
 const ld = (data) => JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
 
@@ -141,7 +157,7 @@ export const articleHead = (post, L = HE) => {
         }
       : {}),
   };
-  return `<title>${esc(post.title)}${L.titleSuffix}</title>
+  return `<title>${esc(docTitle(post, L))}</title>
     <meta name="description" content="${esc(post.description)}" />${socialMeta({ url, title: post.title, description: post.description, type: 'article', image, imageAlt: post.imageAlt || L.imageAlt, L })}${
       post.video
         ? `\n    <link rel="preload" as="image" href="${post.video.poster}" fetchpriority="high" />`
@@ -182,7 +198,7 @@ export const landingHead = (page, L = HE, twin = null) => {
     publisher: publisherFor(L),
   };
   const alternates = twin ? landingAlternates(page, twin) : [];
-  return `<title>${esc(page.title)}${L.titleSuffix}</title>
+  return `<title>${esc(docTitle(page, L))}</title>
     <meta name="description" content="${esc(page.description)}" />${socialMeta({ url, title: page.title, description: page.description, type: 'website', image: shareImage(L), imageAlt: L.imageAlt, L })}${alternates
       .map(([lang, href]) => `\n    <link rel="alternate" hreflang="${lang}" href="${href}" />`)
       .join('')}

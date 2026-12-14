@@ -39,7 +39,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { Marked } from 'marked';
 import sharp from 'sharp';
-import { ORIGIN, articleHead, dateLabel, esc, indexHead, inlineCta, landingAlternates, landingHead } from './template.mjs';
+import { ORIGIN, TITLE_LIMIT, articleHead, charCount, dateLabel, docTitle, esc, indexHead, inlineCta, landingAlternates, landingHead } from './template.mjs';
 import { BLOG_LANG, BLOG_LANGS, ENTRIES, pagesDir, postsDir } from './languages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -71,6 +71,19 @@ const RESERVED_ROOT = new Set(['blog', 'sites', 'he', 'en', 'ar', 'fr', 'es', 'r
 /** LT-766: the same under a language's folder (/en/): its blog and its showcase (lightor-edge). */
 const RESERVED_IN_LANG = new Set(['blog', 'sites']);
 const TITLE_MAX = 70;
+/**
+ * LT-800: the <title> a search engine shows (docTitle: the headline, with the
+ * brand when it fits) must be at most TITLE_LIMIT characters; a longer
+ * headline needs `seo_title:`, a shorter one with the main keyword first.
+ */
+const seoTitleOf = (meta, file, L) => {
+  const seoTitle = meta.seo_title || '';
+  if (seoTitle && charCount(seoTitle) > TITLE_LIMIT) fail(file, `seo_title is ${charCount(seoTitle)} characters, at most ${TITLE_LIMIT}`);
+  const shown = docTitle({ title: meta.title || '', seoTitle }, L);
+  if (!seoTitle && charCount(shown) > TITLE_LIMIT)
+    fail(file, `the page title is ${charCount(shown)} characters and Google cuts it past ${TITLE_LIMIT}: add "seo_title:", a shorter title with the main keyword first`);
+  return seoTitle;
+};
 const DESCRIPTION_RANGE = [70, 165];
 const DASHES = /[—―]/; // em-dash, horizontal bar: never in what a reader sees
 // LT-619: answer-shaped posts. The opening paragraph is the direct answer
@@ -346,6 +359,7 @@ const loadPosts = (L = HE) => {
       lang: L.code,
       path: `${L.base}${slug}/`,
       title: meta.title || slug,
+      seoTitle: seoTitleOf(meta, file, L),
       description: d,
       date: meta.date || today,
       updated: meta.updated || '',
@@ -430,6 +444,7 @@ const loadPages = (L, showcase) => {
       lang: L.code,
       path: `${L.home}${slug}/`,
       title: meta.title || slug,
+      seoTitle: seoTitleOf(meta, file, L),
       description: d,
       date: meta.date || today,
       updated: meta.updated || '',

@@ -8,6 +8,7 @@ import { profileUrls } from '../lib/socialProfiles.mjs';
  * title and description a search engine shows, the share card, and the links
  * between the versions. The title starts "Lightor | <the name as written in
  * that language>" (Erel), so a search for "לייטור" or "لايتور" finds it.
+ * LT-800: at most 60 characters, so Google shows it whole (tests/seo-health).
  * Plain hyphens only: no em-dash anywhere users read (LT-350).
  */
 export const ORIGIN = 'https://lightor.app';
@@ -43,7 +44,7 @@ export const SEO: Record<Lang, Seo> = {
     imageAlt: 'Lighty, הדמות של לייטור, ליד הכותרת: האתר שלך, תוך 60 שניות',
   },
   en: {
-    title: 'Lightor | A website for any business, event or idea - with AI',
+    title: 'Lightor | An AI website for any business, event or idea',
     description:
       'Lightor builds your website from a conversation with Lighty: for a business, an event or a landing page. Take bookings and inquiries, show products. Start free.',
     ogTitle: 'Lightor - Your website, in 60 seconds',
@@ -53,7 +54,7 @@ export const SEO: Record<Lang, Seo> = {
     imageAlt: 'Lighty, the Lightor character, next to the headline: your website, in 60 seconds',
   },
   ar: {
-    title: 'Lightor | لايتور | موقع لأي عمل أو حدث أو فكرة - بالذكاء الاصطناعي',
+    title: 'Lightor | لايتور | موقع بالذكاء الاصطناعي لكل عمل وحدث وفكرة',
     description:
       'لايتور يبني لك موقعًا من محادثة مع Lighty: لعملك أو لحدث أو صفحة هبوط. يستقبل الحجوزات والاستفسارات ويعرض المنتجات. ابدأ مجانًا.',
     ogTitle: 'Lightor | لايتور - موقعك خلال 60 ثانية',
@@ -63,7 +64,7 @@ export const SEO: Record<Lang, Seo> = {
     imageAlt: 'Lighty، شخصية لايتور، بجانب العنوان: موقعك خلال 60 ثانية',
   },
   fr: {
-    title: "Lightor | Un site pour toute entreprise, tout événement ou toute idée - avec l'IA",
+    title: "Lightor | Votre site avec l'IA : entreprise, événement, idée",
     description:
       "Lightor crée votre site à partir d'une conversation avec Lighty : entreprise, événement ou page d'atterrissage. Rendez-vous, demandes, produits. Gratuit.",
     ogTitle: 'Lightor - Votre site, en 60 secondes',
@@ -73,7 +74,7 @@ export const SEO: Record<Lang, Seo> = {
     imageAlt: 'Lighty, le personnage de Lightor, à côté du titre : votre site, en 60 secondes',
   },
   es: {
-    title: 'Lightor | Un sitio web para cualquier negocio, evento o idea - con IA',
+    title: 'Lightor | Sitio web con IA para todo negocio, evento o idea',
     description:
       'Lightor crea tu sitio a partir de una conversación con Lighty: para un negocio, un evento o una landing page. Reservas, consultas y productos. Empieza gratis.',
     ogTitle: 'Lightor - Tu sitio web, en 60 segundos',
@@ -84,7 +85,7 @@ export const SEO: Record<Lang, Seo> = {
   },
   // LT-793: the brand in Latin letters, and as it is written in Russian in the title.
   ru: {
-    title: 'Lightor | Лайтор | Сайт для любого бизнеса, мероприятия или идеи - с ИИ',
+    title: 'Lightor | Лайтор | Сайт с ИИ для бизнеса, события или идеи',
     description:
       'Lightor создаёт ваш сайт из разговора с Lighty: для бизнеса, мероприятия или лендинга. Онлайн-запись, заявки и товары. Начните бесплатно.',
     ogTitle: 'Lightor | Лайтор - ваш сайт за 60 секунд',
@@ -102,6 +103,7 @@ export const SEO: Record<Lang, Seo> = {
  * features copy.
  */
 interface Summary {
+  /** LT-800: drawn as an h2: the prerendered hero holds the page's one h1. */
   h1: string;
   intro: string;
   canTitle: string;
@@ -356,7 +358,7 @@ export const summaryHtml = (lang: Lang, blogLangs: readonly string[] = ['he']): 
   );
   return `<noscript>
       <main>
-        <h1>${esc(sum.h1)}</h1>
+        <h2>${esc(sum.h1)}</h2>
         <p>${esc(sum.intro)}</p>
         <h2>${esc(sum.canTitle)}</h2>
         <ul>

@@ -35,7 +35,7 @@ sitemap.
 
 ```markdown
 ---
-title: The H1 and the <title>, at most 70 characters, the search phrase near the start
+title: The H1, at most 70 characters, the search phrase near the start
 description: 70-165 characters, what the reader gets; Google shows it under the title
 date: 2026-10-20
 keyword: the search phrase this article answers
@@ -66,7 +66,14 @@ A short answer, one to three sentences.
 ...
 ```
 
-Optional fields: `kind: guide` (see "Guides"), `updated: YYYY-MM-DD` (after a real revision), `cta_title`
+The <title> (LT-800): Google cuts it past about 60 characters, so the build
+writes the title with " | לייטור" (" | Lightor", " | لايتور") after it when
+that fits in 60 characters, and the title alone when it does not. A title
+that is still over 60 needs `seo_title:`, a shorter one (at most 60) with
+the main keyword first; the H1, the share card and the structured data keep
+the full title. The build fails on a <title> over 60 characters.
+
+Optional fields: `seo_title` (see above), `kind: guide` (see "Guides"), `updated: YYYY-MM-DD` (after a real revision), `cta_title`
 and `cta_text` (the closing box), `draft: true` (left out of the build),
 `featured: true` (pinned to the top of /blog/; the first two pins by date
 show there, and with no pins the top shows the newest guide and the newest
@@ -170,7 +177,8 @@ same front matter as a post:
 
 ```markdown
 ---
-title: The H1 and the <title>, at most 70 characters
+title: The H1, at most 70 characters
+seo_title: optional, the <title> when the H1 is too long for it (see "The <title>")
 description: 70-165 characters, the subtitle under the heading
 keyword: the search phrase the page answers
 date: 2026-11-19
