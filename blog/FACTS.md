@@ -641,8 +641,10 @@ post that relies on these two items, before LT-716 is live.**
   12-hour clock and the month before the day in its dashboard, on its site and
   in the owner's own texts. Display only.
 - **The phone apps** (checked 2026-12-14, LT-807): the US App Store lists
-  the iPhone app (version 1.2.1, iOS 15.0 or later). The Google Play listing
-  exists, but its country list was not checked: name no countries for it.
+  the iPhone app (version 1.2.1, iOS 15.0 or later), and the Android app is
+  on Google Play in the United States and Canada (the product owner's word,
+  2026-12-14, LT-807; a Google Play page answers 200 for every country code,
+  so the page itself proves nothing).
 - **Not checked**: sales tax, a real US number receiving a real code. Do not
   promise them.
 
@@ -677,8 +679,10 @@ this section before both are true**, and then mark it live here.
 - **Time zone by address**: a Canadian business's zone follows the province
   in its address (a province with several zones gets its main one).
 - **The phone apps** (checked 2026-12-14, LT-807): the Canadian App Store
-  lists the iPhone app (version 1.2.1); Google Play's country list was not
-  checked.
+  lists the iPhone app (version 1.2.1), and the Android app is on Google Play
+  in the United States and Canada (the product owner's word, 2026-12-14,
+  LT-807; a Google Play page answers 200 for every country code, so the page
+  itself proves nothing).
 - **Not checked**: date and time formats for a Canadian business, sales tax
   (GST/HST), a real Canadian number receiving a real code. Do not state them.
 

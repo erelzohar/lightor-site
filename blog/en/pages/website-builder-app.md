@@ -88,7 +88,7 @@ Every new account can have 60 days of Lightor+ free, with no credit card. All th
 
 ### Is there a website builder app for iPhone and Android?
 
-Yes. Lightor has a free app for iPhone, on the App Store, and for Android, on Google Play. You can build your site in the app by describing your business to Lighty, then run it from the same app: calendar, customers, inquiries, the site editor and alerts.
+Yes. Lightor has a free app for iPhone, on the App Store, and for Android, on Google Play. Both are available in the United States and Canada. You can build your site in the app by describing your business to Lighty, then run it from the same app: calendar, customers, inquiries, the site editor and alerts.
 
 ### Can I build a whole website from my phone?
 
