@@ -345,6 +345,7 @@ export default {
       landingPageBuilder: 'Landing page builder',
       freeOnlineStore: 'Free online store',
       onlineBookingSystem: 'Online booking system',
+      websiteBuilderApp: 'Website builder app',
       start: 'Start free',
       signIn: 'Sign in',
       pricing: 'Pricing',

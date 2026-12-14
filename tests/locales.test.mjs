@@ -22,6 +22,7 @@ const LOCALES = { he, en, ar, fr, es, ru };
 const OWN_PAGE_LINKS = new Set([
   'freeSite', 'landingPage', 'bookingSystem', 'leadsSystem', 'onlineStore', 'websiteWithPayments',
   'aiWebsiteBuilder', 'smallBusinessWebsite', 'landingPageBuilder', 'freeOnlineStore', 'onlineBookingSystem',
+  'websiteBuilderApp',
 ]);
 const isOwnPageLink = (path) => /^kinds\.\w+\.more(\.|\[|$)/.test(path) || (path.startsWith('footer.links.') && OWN_PAGE_LINKS.has(path.split('.')[2]));
 

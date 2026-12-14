@@ -316,8 +316,10 @@ the apps from here for AI readers: change it together with them.
   store (LT-766). A post may say a Lightor site takes payment for products;
   it never says there is no cart, no orders or no payment, and for a full
   store it links to the store page.
-- The Products page is in the web dashboard; the phone apps get it with their
-  next version, so do not promise it in the apps yet.
+- The Products page is in the dashboard on the web and in the phone apps
+  (checked 2026-12-14, LT-807: the apps load the same dashboard code and get
+  its updates over the air, LT-608; lightor-dashboard `pages/Products.tsx`
+  hides only its upgrade link in the apps).
 
 ## Payments on business sites (סליקה באתר; LT-574, LT-766, LT-784, LT-789, LT-790)
 **Live for Israeli businesses since 2026-12-13 (LT-784)**: Erel "תעלה את
@@ -511,9 +513,10 @@ keep the real plan prices and product caps (5 / 15 / 100).
   alerts and the business's name, address and social links; since LT-567 an
   answer to a lead (drafted, sent from the owner's own phone by WhatsApp or
   SMS) and several appointments moved together. Never deletes,
-  never the phone, the email, the plan or payments. The web dashboard has it;
-  the phone apps only from their next version, so do not promise it in the
-  apps yet. Requests to change the site open the editor.
+  never the phone, the email, the plan or payments. The web dashboard and the
+  phone apps both have it, confirm cards included (checked 2026-12-14,
+  LT-807: the same dashboard code, no app-only gate in lightor-dashboard
+  `pages/Lighty.tsx`). Requests to change the site open the editor.
   The percentage beside "שיחה חדשה" is the share of the month's AI quota
   already used.
 - Site Lighty (Lightor+ and the free days): answers visitors' questions on the
@@ -524,7 +527,13 @@ keep the real plan prices and product caps (5 / 15 / 100).
 - The phone app is the dashboard with push alerts, public in both stores
   (checked 2026-11-08, LT-618): **Google Play**
   https://play.google.com/store/apps/details?id=app.lightor.dashboard and the
-  **App Store** https://apps.apple.com/app/lightor/id6819305092 (Israel).
+  **App Store** https://apps.apple.com/app/lightor/id6819305092 (Israel; the
+  US and Canadian App Stores too, checked 2026-12-14, LT-807). The apps load
+  the same dashboard code as the web and get its updates over the air
+  (LT-608); no page or feature is hidden in them. Only push permission, the
+  Face ID / fingerprint lock (off by default, offered once), sign-in details,
+  haptics and purchases differ (lightor-dashboard `lib/platform.ts`, checked
+  2026-12-14, LT-807).
   The plans are sold in the app too (LT-580). The US App Store listing on
   2026-12-12 (LT-780): Lightor Plus $29.00 a month / $290.00 a year, Lightor
   Pro $49.00 / $490.00, 100 Extra Bookings $16.99. Google Play's prices were
@@ -631,9 +640,11 @@ post that relies on these two items, before LT-716 is live.**
   `utils/siteFormats.ts`, all `usesAmericanFormats`): a US business reads the
   12-hour clock and the month before the day in its dashboard, on its site and
   in the owner's own texts. Display only.
-- **Not checked**: whether the phone apps are in the US App Store and Google
-  Play, sales tax, a real US number receiving a real code. Do not promise
-  them.
+- **The phone apps** (checked 2026-12-14, LT-807): the US App Store lists
+  the iPhone app (version 1.2.1, iOS 15.0 or later). The Google Play listing
+  exists, but its country list was not checked: name no countries for it.
+- **Not checked**: sales tax, a real US number receiving a real code. Do not
+  promise them.
 
 ## Canada (LT-760)
 **Live** (checked 2026-12-12, LT-780: `/api/paddle/prices?country=CA` answers
@@ -665,9 +676,11 @@ this section before both are true**, and then mark it live here.
   that.
 - **Time zone by address**: a Canadian business's zone follows the province
   in its address (a province with several zones gets its main one).
+- **The phone apps** (checked 2026-12-14, LT-807): the Canadian App Store
+  lists the iPhone app (version 1.2.1); Google Play's country list was not
+  checked.
 - **Not checked**: date and time formats for a Canadian business, sales tax
-  (GST/HST), the phone apps in the Canadian stores, a real Canadian number
-  receiving a real code. Do not state them.
+  (GST/HST), a real Canadian number receiving a real code. Do not state them.
 
 ## Plans (lightor.app/pricing.html)
 - Free forever: 15 bookings a month (cancelled ones and the owner's own count),

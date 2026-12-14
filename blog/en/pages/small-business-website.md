@@ -61,7 +61,7 @@ It works for the customer, not only for the look:
 - **Call and WhatsApp buttons**, and your address with Google Maps and Waze buttons.
 - **An accessibility menu** on every site.
 
-Behind the site you get a dashboard with your calendar, your customers' visit history and private notes, and Lighty, who answers questions like "what do I have tomorrow?" from your own data.
+Behind the site you get a dashboard, on the web and in the [Lightor phone app](/en/website-builder-app/), with your calendar, your customers' visit history and private notes, and Lighty, who answers questions like "what do I have tomorrow?" from your own data.
 
 [[cta: Want to see your business's site before you decide? Lighty builds it in about a minute, free.]]
 

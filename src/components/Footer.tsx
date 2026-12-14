@@ -45,6 +45,8 @@ const LINKS: Record<'product' | 'account' | 'legal', readonly FooterLink[]> = {
     { key: 'freeOnlineStore', href: 'https://lightor.app/en/free-online-store/', own: true },
     // LT-780: the English booking page.
     { key: 'onlineBookingSystem', href: 'https://lightor.app/en/booking-system/', own: true },
+    // LT-807: the English page on building and running a site from the phone.
+    { key: 'websiteBuilderApp', href: 'https://lightor.app/en/website-builder-app/', own: true },
     { key: 'sites', href: 'https://lightor.app/sites' },
     { key: 'blog', href: 'https://lightor.app/blog/' },
   ],

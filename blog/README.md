@@ -234,7 +234,8 @@ twin: optional, /en/landing-page-builder/
   The Hebrew footer also links `/website-with-payments/` (LT-790).
   English: the "Every site" card links the three English site pages, the
   booking card `/en/booking-system/` (LT-780), the store card
-  `/en/free-online-store/`. The English footer's and home FAQ's "Pricing" open
+  `/en/free-online-store/`. The English footer also links
+  `/en/website-builder-app/`, the phone app page (LT-807). The English footer's and home FAQ's "Pricing" open
   `/en/pricing/` (LT-780, `pricingUrl` in `src/lib/crossLinks.ts`).
 - The two store pages are a demand test (Erel 2026-12-08, LT-766): read
   FACTS.md, "Payments on business sites", before touching them or writing
