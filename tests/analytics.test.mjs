@@ -71,7 +71,7 @@ test("Google Analytics waits for the page to finish loading, then fetches Google
   assert.deepEqual(added(), [], 'nothing fetched while the page is still loading');
   ready();
   assert.deepEqual(added(), [GA_SRC]);
-  assert.deepEqual(queued(page).map((call) => call[0]), ['js', 'config']);
+  assert.deepEqual(queued(page).map((call) => call[0]), ['set', 'js', 'config']);
 });
 
 test('Google Analytics on a page that has already loaded still waits for an idle moment', () => {
@@ -85,6 +85,10 @@ test('Google signals and ad personalisation are off, and no user id is sent', ()
   const { page } = runPage('google-analytics.js', { id: GA_ID });
   const config = queued(page).find((call) => call[0] === 'config');
   assert.deepEqual(config, ['config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false }]);
+  // LT-818: ad personalisation is set BEFORE 'js'. As a config field alone it
+  // never reached a hit, and after 'js' it missed the first page view.
+  assert.deepEqual(queued(page)[0], ['set', 'allow_ad_personalization_signals', false]);
+  assert.equal(queued(page)[1][0], 'js');
   assert.ok(queued(page).every((call) => !JSON.stringify(call.slice(1)).includes('user_id')));
 });
 

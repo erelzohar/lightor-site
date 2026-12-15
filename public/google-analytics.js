@@ -24,6 +24,10 @@
   window.gtag = function () {
     window.dataLayer.push(arguments);
   };
+  // LT-818: ad personalisation off. It must be set before the 'js' line: as a
+  // config field alone it never reached a hit (every one went out npa=0), and
+  // set after 'js' it missed the first page view. Checked on the hits: npa=1.
+  window.gtag('set', 'allow_ad_personalization_signals', false);
   window.gtag('js', new Date());
   window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
 
