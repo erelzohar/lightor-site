@@ -8,7 +8,9 @@ same way on 2026-11-03 (LT-565), the blog on a business's site on 2026-11-08
 (LT-615), an own domain for a site on 2026-11-15 (LT-661), the United States
 and the customer texts' languages on 2026-11-24 (LT-715, "The United States"
 below; Arabic customer texts, LT-719, the same day), Canada written in on
-2026-12-08 (LT-760, "Canada" below, not live yet). An article may only
+2026-12-08 (LT-760, "Canada" below, not live yet), selling products on the
+site (cart, checkout, orders; LT-802, "Selling products on the site" below)
+read from the code on 2026-12-15, the day it opened. An article may only
 describe what is listed here
 as live. Anything not listed: check the code first (and add it here), or leave
 it out. When a feature ships or changes, update this file in the same mission.
@@ -69,13 +71,19 @@ the apps from here for AI readers: change it together with them.
 - A site's sections: the opening, an introduction, highlights, a gallery,
   services and prices, products, a blog (Pro), questions and answers, opening
   hours, the address, a contact form and social links. **No countdown**, no
-  forum or comments, no members' area, no newsletter, no ticket sales or store
-  checkout (lightor-back `aiController.ts`, the build's and the editor's
-  instructions, checked 2026-11-17).
+  forum or comments, no members' area, no newsletter, no ticket sales
+  (lightor-back `aiController.ts`, the build's and the editor's
+  instructions, checked 2026-11-17). The cart and the checkout are no
+  section: an Israeli business with the payments add-on switches them on
+  for its products (see "Selling products on the site", live since
+  2026-12-15). The build's and the editor's AI still answer that a store
+  checkout does not exist (`aiController.ts`, checked 2026-12-15): a post
+  never says to ask Lighty for one.
 - Any kind of site: a business, a brochure site (אתר תדמית), a landing page, an
   event, a workshop or course, a personal project. A site either takes
   bookings (calendar plus a contact form) or collects inquiries (form only),
-  and any site can also show products. A products site (the build's
+  and any site can also show products; an Israeli business with the payments
+  add-on can also sell them on the site (LT-802). A products site (the build's
   "אתר מוצרים") is an inquiries site whose products sit high on the page.
 - Address: every site gets `<name>.lightor.app`. Lighty picks the name from
   the business name; the owner can change it at any time in Settings
@@ -260,15 +268,21 @@ the apps from here for AI readers: change it together with them.
   name, a short summary, a description, a category, a price (optional: with
   none, no price is shown), up to 6 pictures and short details (bullet
   points); it is shown or a draft, and can be marked sold out ("אזל
-  מהמלאי"). The owner drags them into order.
+  מהמלאי"). The owner drags them into order. Where the site sells (LT-802,
+  below) the form also has a stock count: empty means not counted; when it
+  reaches 0 the product shows sold out.
 - Colours and sizes (LT-587/588, 2026-11-05): on the product's form the owner
   adds colours ("צבעים": a name and a swatch, up to 12) and sizes ("מידות":
   short words, up to 16). The product page shows them to pick; the visitor's
   pick goes with the "מעוניין/ת" inquiry (the lead shows it beside the
-  product's name) and into the ready WhatsApp message. A pick is not an order,
-  and there is no stock count per colour or size (lightor-dashboard
-  `ProductOptionsField.tsx`, lightor-front `ProductParts.tsx` `ProductOptions`,
-  lightor-back `messagingController.ts` `pickedOptions`, checked 2026-11-23).
+  product's name) and into the ready WhatsApp message. A pick in an inquiry
+  is not an order; on a site that sells, the customer must pick before
+  "הוספה לסל" and the pick goes with the cart line. There is no stock count
+  per colour or size: a counted product has one number for all of them
+  (lightor-dashboard `ProductOptionsField.tsx`, lightor-front
+  `ProductParts.tsx` `ProductOptions`, lightor-back `messagingController.ts`
+  `pickedOptions`, checked 2026-11-23; the stock, lightor-back
+  `services/payments/orders.ts`, checked 2026-12-15).
 - Adding them: one by one, "כמה תמונות בבת אחת" (a draft product for each
   picture), "לייטי ימלא מהתמונה" (Lighty writes the name, summary,
   description and category from the first picture - never the price), and a
@@ -294,7 +308,10 @@ the apps from here for AI readers: change it together with them.
   chips, and each product has its own page: pictures, price, category,
   description, details, a "מעוניין/ת" button that opens the contact form
   with the product, "בוואטסאפ" beside it (with a ready message naming the
-  product), a share button and "עוד מוצרים" (the same category first).
+  product), a share button and "עוד מוצרים" (the same category first). On
+  a site that sells, a product with a price that is not sold out has
+  "הוספה לסל" instead of "מעוניין/ת" (lightor-front `services/shop.ts`
+  `productAction`); a product with no price stays an inquiry.
 - Google: each product page has its own title, description and structured
   data (a Product, with its price when it has one), and is in the site's
   sitemap.
@@ -307,21 +324,24 @@ the apps from here for AI readers: change it together with them.
 - The build makes up to 5 sample products for a products site. They show on
   the site like any other and are marked "דוגמה, כדאי להחליף" in the
   dashboard until the owner edits them.
-- **Not built** (the code on main, 2026-12-13): a cart, checkout and orders,
-  delivery, coupons, stock counts, importing from Instagram or a file, a
-  Google Shopping feed, product reviews. In the product today an inquiry or a
-  WhatsApp tap is a message to the owner. **But** marketing says customers
-  can pay for products on the site (Erel 2026-12-13, LT-789, a demand test:
-  see "Payments on business sites"), and the two store pages describe a full
-  store (LT-766). A post may say a Lightor site takes payment for products;
-  it never says there is no cart, no orders or no payment, and for a full
-  store it links to the store page.
+- **A cart, checkout and orders are live since 2026-12-15** (LT-802) for
+  every Israeli business with the payments add-on: see "Selling products on
+  the site" below. A business without the add-on, outside Israel or with
+  the switch off keeps the inquiry and WhatsApp buttons, as before.
+- **Not built** (the code on main, 2026-12-15): coupons and discounts,
+  importing from Instagram or a file, a Google Shopping feed, product
+  reviews, and the shop's own gaps listed under "Selling products on the
+  site". (Until 2026-12-15 this line also listed a cart, checkout, orders,
+  delivery and stock counts, and marketing's product payments were a demand
+  test, Erel 2026-12-13, LT-789: superseded on 2026-12-15, they are built.)
+  A post never says there is no cart, no orders or no payment, and for a
+  full store it links to the store page.
 - The Products page is in the dashboard on the web and in the phone apps
   (checked 2026-12-14, LT-807: the apps load the same dashboard code and get
   its updates over the air, LT-608; lightor-dashboard `pages/Products.tsx`
   hides only its upgrade link in the apps).
 
-## Payments on business sites (סליקה באתר; LT-574, LT-766, LT-784, LT-789, LT-790)
+## Payments on business sites (סליקה באתר; LT-574, LT-766, LT-784, LT-789, LT-790, LT-802)
 **Live for Israeli businesses since 2026-12-13 (LT-784)**: Erel "תעלה את
 האופציה לסליקה עם תקבול רק בארץ". The LT-678…743 branches were merged to
 main (BE `1056cc1`, EDGE `3e43eda`, DASH `4a5b9a7`, CLI `c25d051`) and
@@ -340,17 +360,21 @@ switched on in production for every business in Israel. What it does:
   account after a details form (business type, ID, bank account) and the
   provider's verification call; a ₪1 check charge, refunded at once, proves
   it. The money goes to the business's terminal, never through Lightor.
-- **What a customer pays for in the product today: a booking.** Per service
+- **What a customer pays for in the product today: a booking, and since
+  2026-12-15 an order of products** (see "Selling products on the site"
+  below; the same add-on covers both). For a booking: per service
   and per group class the owner chooses no payment, a deposit or the full
   price: a whole amount of ₪1 to ₪5,000 (no percentage: a service's price is
   free text). In a class each attendee pays for their own seat. The owner's
   own bookings (dashboard, Lighty) take no payment.
-- **Product payments: say them, a demand test (Erel 2026-12-13, LT-789):**
-  "תוסיף ... שיש סליקה דרך האתר גם למקדמות גם לתורים וגם למוצרים".
-  Marketing (the home page, the landing pages, the posts) may say that
-  customers pay on the site for deposits, bookings and products. The product
-  has no product payment yet (no cart, checkout or orders): say it in one
-  line, never describe a product checkout flow, and never say there is none.
+- **Product payments (Erel 2026-12-13, LT-789):** "תוסיף ... שיש סליקה
+  דרך האתר גם למקדמות גם לתורים וגם למוצרים". Marketing (the home page, the
+  landing pages, the posts) may say that customers pay on the site for
+  deposits, bookings and products. Until 2026-12-15 this was a demand test
+  (no cart, checkout or orders yet; say it in one line, never describe a
+  product checkout flow). **Superseded on 2026-12-15**: the shop is built
+  and open (LT-802), so a post may describe it, only as "Selling products
+  on the site" says.
 - **The flow**: the site says it before booking ("בקביעת התור משלמים
   ₪50"); after the time and the phone code the customer goes to the
   provider's secure payment page (a full redirect) and the time is held for
@@ -366,9 +390,10 @@ switched on in production for every business in Israel. What it does:
   refund all or part from the dashboard's payments page; a failed refund
   emails the owner. Lighty answers "is there a deposit?" on the site and can
   propose a refund in the dashboard, done only when the owner confirms.
-- **Not built**: a cart, checkout or orders for products (see above), payment
-  links, saved cards or no-show fees, payments outside Israel or in another
-  currency. Which wallets the provider's page offers (Bit, Apple Pay, Google
+- **Not built**: payment links, saved cards, installments or no-show fees,
+  payments outside Israel or in another currency. (A cart, checkout and
+  orders for products were on this line until 2026-12-15: built since,
+  LT-802.) Which wallets the provider's page offers (Bit, Apple Pay, Google
   Pay) was not tested: do not name them, nor card brands, nor the provider.
 - **Where the site says it** (LT-789): the home page in all six languages
   (a feature card "סליקה באתר" and the FAQ "אפשר לקבל תשלומים דרך
@@ -382,22 +407,117 @@ switched on in production for every business in Israel. What it does:
   goes to the business's terminal through a payment provider, Lightor is no
   party to the deal, the business answers for prices, receipts and refunds,
   ₪39 + ₪149, and "available only to businesses in Israel, in shekels").
+  Since 2026-12-15 (LT-802) the terms also have the orders clauses (the
+  seller is the business, the customer cancels alone while the order is new,
+  the order messages) and the privacy page the product orders' data.
 
-**The store pages are a demand test (Erel 2026-12-08, LT-766):** "אל תכתוב
-שאין הזמנות ואל תכתוב שזה רק פניות בוואטסאפ אני רוצה לבדוק היתכנות אפילו
-שזה לא מוכן". `/online-store/` (Hebrew) and `/en/free-online-store/`
-(English, for the US too) describe a **full online store that is not built
-yet**: product pages, a cart, orders that reach the dashboard, and online
-payment. They name no payment provider or card brands, no fees or
-percentages, no delivery, shipping, stock or tax, and no dates, and they
-keep the real plan prices and product caps (5 / 15 / 100).
-- **The automatic blog tasks (all three languages)**, since LT-789: a post
-  may say that Lightor sites take payments on the site: deposits, booking
-  payments and product payments (the add-on, ₪39 a month plus ₪149 once;
-  in an English or Arabic post add "for businesses in Israel for now"). A
-  post about selling online links to the store page in its language. Never
-  write that there is no cart, no orders or no online payment (LT-766), and
-  never describe a cart or checkout step by step.
+**The store pages were a demand test (Erel 2026-12-08, LT-766):** "אל
+תכתוב שאין הזמנות ואל תכתוב שזה רק פניות בוואטסאפ אני רוצה לבדוק היתכנות
+אפילו שזה לא מוכן". `/online-store/` (Hebrew) and `/en/free-online-store/`
+(English, for the US too) describe a full online store: product pages, a
+cart, orders that reach the dashboard, and online payment. They name no
+payment provider or card brands, no fees or percentages, no delivery,
+shipping, stock or tax, and no dates, and they keep the real plan prices
+and product caps (5 / 15 / 100). Erel 2026-12-14 (LT-802, decision 9):
+the pages stay as they are. **Superseded in Israel on 2026-12-15**: for an
+Israeli business with the payments add-on that store is built. Still not
+true for a business in the US or Canada (the English page is read there),
+and neither page says that selling needs the add-on (₪39 a month plus
+₪149 once): for those readers the pages stay the demand test.
+- **The automatic blog tasks (all three languages)**, since LT-789, updated
+  2026-12-15 (LT-802): a post may say that Lightor sites take payments on
+  the site: deposits, booking payments and product orders (the add-on, ₪39
+  a month plus ₪149 once; in an English or Arabic post add "for businesses
+  in Israel for now"). A post may now describe the shop step by step (the
+  cart, the checkout, pickup or delivery, stock, the order page, the
+  customer's cancel, the owner's orders page), only as "Selling products on
+  the site" below says, and only for Israeli businesses with the add-on:
+  never that it works in the US or Canada, in another currency or without
+  the add-on, and none of its "Not there" items. (Until 2026-12-15 the rule
+  was "never describe a cart or checkout step by step": superseded.) Never
+  name the payment provider, wallets or card brands. A post about selling
+  online links to the store page in its language. Never write that there is
+  no cart, no orders or no online payment (LT-766).
+
+## Selling products on the site (מכירה באתר; LT-802)
+**Open since 2026-12-15** to every Israeli business with the payments add-on
+("סליקה באתר", above) and its own Takbull terminal (Erel 2026-12-14,
+decision 8: open to every Israeli business with payments once every check
+passed, no separate pilot). The same add-on covers bookings and products:
+no other price and no commission on orders (decision 1). The plan:
+`Projects/lightor-products-checkout-plan.md`. Read from the code on main on
+2026-12-15: lightor-back `services/payments/orders.ts`, `orderCancel.ts`,
+`ownerOrders.ts`, `orderMessages.ts`, `models/orderModel.ts`,
+`models/shopSettingsModel.ts`; lightor-front `components/shop/`;
+lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
+`components/orders/ShopSettingsPanel.tsx`.
+- **Who sells**: a business whose payments work (Israel, shekels, an active
+  terminal, the add-on) and whose owner switched on "מכירה באתר" on the
+  Products page, with at least one way to hand the order over (pickup or
+  delivery). The plan's product caps stay (see Products): only products the
+  site shows can be bought. Everyone else keeps the inquiry button.
+- **The owner's settings** ("מכירה באתר" on the Products page): pickup (an
+  address and notes); delivery at one flat fee (₪0 is free), with an
+  optional "free delivery over" amount, an estimated delivery time and the
+  delivery areas (free text); the seller's details the law asks the site to
+  show (name, business number, address); and the cancellation policy (a
+  default text in the site's language until the owner writes their own).
+- **Stock**: optional, one count per product (see Products). The checkout
+  holds the items while the customer pays; a hold that ends unpaid gives
+  them back. When a counted product runs out, the owner gets an email.
+- **The cart and the checkout** on the business's site: "הוספה לסל" (a
+  colour and a size picked first when the product has them), a cart page
+  and a checkout page. Prices, the delivery fee and the total always come
+  from the server. The checkout asks a full name and a phone (required), an
+  email (optional, decision 7), pickup or delivery (a street and a city, an
+  optional zip and courier note), an optional note to the business, and a
+  tick that the customer accepts the purchase terms and the cancellation
+  policy. Before paying it shows the items, the delivery, the final total,
+  the seller's details and the policy. An order has a minimum and a maximum
+  amount: never give the numbers. No phone code at the checkout (decision
+  6).
+- **Paying**: by card on the provider's secure payment page (a full
+  redirect), with the items held for a few minutes (the checkout says how
+  many). The order is confirmed only after the server checks the payment
+  with the provider. Paid after the hold: the order still goes through if
+  the items are still there; if not, all the money goes back automatically.
+- **After paying**: the customer's own order page (a private link): the
+  order number, the items, the amount, the receipt's number, pickup or
+  delivery, the business's details and the cancel button. A confirmation
+  SMS with that link always goes (it is the written record of the sale),
+  and a full confirmation email when the customer gave an email. Later
+  messages, by SMS (and email when given): ready for pickup, shipped,
+  cancelled, refunded, a cancel request received or closed. The provider
+  issues the receipt, as for bookings.
+- **The customer cancels** (decision 5, changed by Erel on 2026-12-15):
+  while the order is new, alone on the order page: the order is cancelled,
+  the items go back to stock and all the money goes back automatically,
+  with no fee. From the moment the owner marks it ready, only a request to
+  the business (after shipping or pickup, within 14 days of it): the owner
+  refunds by button once the item is back, or closes the request, and the
+  customer is told. The dashboard shows the days left and emails a
+  reminder.
+- **The owner's "הזמנות" page** (dashboard, web and apps): paid orders only;
+  this month's sums, filters (new, ready, handed over, cancel requests,
+  cancelled), a search by the order's number, the customer's name or phone.
+  An order's card: the items, the customer, the address, the note, the
+  receipt's number, the history; the steps new -> ready -> shipped or picked
+  up, a cancel (with or without a refund, the items back to stock or not),
+  a full or partial refund. A new paid order reaches the owner by app
+  notification and email (the new-order alert, on by default; never by
+  phone).
+- **Lighty in the dashboard** reads the orders (the ones waiting, the cancel
+  requests, one by its number, the last 7 days' sales; the customer's name,
+  never a phone, email or street) and proposes an order's next step or a
+  refund on a card, done only when the owner confirms.
+- **Not there** (the code on main, 2026-12-15): order messages by WhatsApp
+  (built, waiting for Meta's templates: SMS and email until then); shipping
+  companies, tracking, a fee by area or weight; coupons and discounts;
+  installments and saved cards; digital products and subscriptions; stock
+  per colour or size; a cart without payment (no add-on: the inquiry
+  stays); selling outside Israel or in another currency (a US or Canadian
+  business cannot sell); buying the add-on inside the apps; the build's AI
+  setting up the shop (the owner switches it on).
 
 ## The blog on the business's site (בלוג)
 - **Lightor Pro only.** Not in the free plan, Lightor+ or the 60 free days
@@ -473,10 +593,12 @@ keep the real plan prices and product caps (5 / 15 / 100).
 ## The owner
 - Dashboard (web, phone or computer): home with the setup checklist, Lighty,
   site design, calendar, customers, leads, hours and vacations, services,
-  products, gallery, settings, account.
+  products, gallery, settings, account; and "הזמנות" (orders) on a site that
+  sells (since 2026-12-15, see "Selling products on the site").
 - Alerts (Account page): each event has its own channels - **the app**,
   **email**, and **the phone (WhatsApp, with SMS only as a fallback)**.
-  Events: new booking, cancellation, change, morning summary, new inquiry.
+  Events: new booking, cancellation, change, morning summary, new inquiry;
+  and a new order on a site that sells (app and email only, LT-802).
   Defaults: app and email on, phone off. **A new booking never goes by
   phone**; the phone carries only the morning summary, inquiries, and
   cancellations or changes within the next 24 hours - and on the free plan
@@ -512,8 +634,11 @@ keep the real plan prices and product caps (5 / 15 / 100).
   shown or a draft, sold out; pictures on the products page), the owner's
   alerts and the business's name, address and social links; since LT-567 an
   answer to a lead (drafted, sent from the owner's own phone by WhatsApp or
-  SMS) and several appointments moved together. Never deletes,
-  never the phone, the email, the plan or payments. The web dashboard and the
+  SMS) and several appointments moved together; since 2026-12-15 (LT-802)
+  on a site that sells, reading the orders and an order's next step or a
+  refund, on a card. Never deletes,
+  never the phone, the email, the plan or the payments set-up (a refund only
+  on a card, as above). The web dashboard and the
   phone apps both have it, confirm cards included (checked 2026-12-14,
   LT-807: the same dashboard code, no app-only gate in lightor-dashboard
   `pages/Lighty.tsx`). Requests to change the site open the editor.
