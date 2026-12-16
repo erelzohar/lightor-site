@@ -19,6 +19,13 @@ the apps from here for AI readers: change it together with them.
 `blog/en/pages/pricing.md` (`/en/pricing/`, LT-780) states every plan price
 (US, Canada, Israel), limit and extra in plain text: change it with them too.
 
+**Who Lightor is for (Erel, 2026-12-16, LT-838).** Lightor is for anyone who
+needs a website, a booking system or an online store, not a product for small
+businesses. No sentence that says what Lightor is, or who it or the blog is
+for, may say "small business(es)" / "עסקים קטנים" / "الأعمال الصغيرة". An
+article may address a small business when that is its topic, but never
+describes Lightor as a product for small businesses.
+
 ## Building the site
 - The owner tells Lighty, the AI assistant, about the business, event or idea
   in plain words (register.lightor.app), or taps a starting chip (מספרה,

@@ -245,7 +245,7 @@ twin: optional, /en/landing-page-builder/
 
 ## Other languages (LT-715)
 
-The blog is also written in English, for small businesses in the United
+The blog is also written in English, for readers in the United
 States, and in Arabic, for businesses in Israel that read Arabic. Each
 language has its own posts, written for its own searches, never translated:
 

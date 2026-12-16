@@ -117,7 +117,7 @@ export const WORDS: Record<BlogLang, BlogWords> = {
     },
     index: {
       title: 'Blog',
-      intro: 'Short, practical guides for small businesses: building a website, taking bookings and inquiries online, reminding customers and getting found on Google.',
+      intro: 'Short, practical guides: building a website, taking bookings and inquiries online, reminding customers and getting found on Google.',
       jump: 'In the blog',
       guides: 'Lightor guides',
       guidesIntro: 'Step by step, with screenshots from Lightor itself.',
@@ -156,7 +156,7 @@ export const WORDS: Record<BlogLang, BlogWords> = {
     },
     index: {
       title: 'المدونة',
-      intro: 'أدلة قصيرة وعملية لأصحاب الأعمال الصغيرة: كيف تبنون موقعًا، وتستقبلون الحجوزات والاستفسارات عبر الإنترنت، وتظهرون في Google.',
+      intro: 'أدلة قصيرة وعملية: كيف تبنون موقعًا، وتستقبلون الحجوزات والاستفسارات عبر الإنترنت، وتظهرون في Google.',
       jump: 'في المدونة',
       guides: 'أدلة لايتور',
       guidesIntro: 'خطوة بخطوة، مع صور شاشة من لايتور نفسه.',

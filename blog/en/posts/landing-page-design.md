@@ -121,7 +121,7 @@ Then hand the phone to someone who does not know your business. Let them look fo
 
 ## How does this work in Lightor?
 
-Lightor is an AI website builder for small businesses that can also build a single landing page. You tell Lighty, the AI assistant, what you offer and what visitors should do. He writes the texts, picks a design and shows you the page in about a minute. "Redesign" shows the same page in another of the ten designs.
+Lightor is an AI website builder for anyone who needs a website, a booking system or an online store, and it can also build a single landing page. You tell Lighty, the AI assistant, what you offer and what visitors should do. He writes the texts, picks a design and shows you the page in about a minute. "Redesign" shows the same page in another of the ten designs.
 
 After you sign up, you can change any text, picture or section, reorder the sections, and choose the main color, fonts and button style. The main button says what you want it to say, and it leads to a booking calendar or to a form with up to 8 of your own questions. You can see finished pages in the [showcase](/en/sites), and the steps on our [landing page builder](/en/landing-page-builder/) page.
 

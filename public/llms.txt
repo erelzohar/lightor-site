@@ -1,6 +1,6 @@
 # Lightor
 
-> Lightor is an AI website builder for small businesses, events and landing pages: you describe the business, event or idea to Lighty, its AI assistant, in a conversation, and Lighty writes the texts, picks a design and shows the site in about a minute.
+> Lightor is an AI website builder for anyone who needs a website, a booking system or an online store: you describe the business, event or idea to Lighty, its AI assistant, in a conversation, and Lighty writes the texts, picks a design and shows the site in about a minute.
 
 Lightor needs no technical knowledge and no installation, and it is free to start. Every site gets its own address, <name>.lightor.app. A site takes bookings or collects inquiries, and any site can also show products. Owners manage their site in a web dashboard, which is also a phone app for Android and iPhone. Lightor is run by EZ Webs, an Israeli business.
 

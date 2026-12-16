@@ -86,7 +86,7 @@ If the page is where your ads will lead, match its headline to the ad. Google Ad
 
 ## How were these examples built?
 
-All four were built with Lightor, an AI website builder for small businesses. You tell Lighty, the AI assistant, about your business in plain words, and he writes the texts, picks a design and shows the page in about a minute. After that you click any text, picture or section and change it, by hand or by asking Lighty, and you can try the same page in another of the ten designs.
+All four were built with Lightor, an AI website builder for anyone who needs a website, a booking system or an online store. You tell Lighty, the AI assistant, about your business in plain words, and he writes the texts, picks a design and shows the page in about a minute. After that you click any text, picture or section and change it, by hand or by asking Lighty, and you can try the same page in another of the ten designs.
 
 The parts you saw in the examples are the parts a Lightor page has: the opening, an introduction, highlights, a gallery, services and prices, questions and answers, opening hours, the address and a contact form. A page either takes bookings in a calendar or collects inquiries through a form with up to 8 of your own questions, and a group class has a number of places and fixed weekly times. Our [landing page builder](/en/landing-page-builder/) page walks through the build.
 

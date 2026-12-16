@@ -67,7 +67,7 @@ export const BLOG_LANGS = [
     crumbBlog: 'בלוג',
     indexTitle: 'הבלוג של לייטור - מדריכים לבניית אתר, תורים ולידים',
     indexDescription:
-      'מדריכים קצרים ומעשיים לבעלי עסקים קטנים: איך בונים אתר, מקבלים תורים ולידים אונליין, שולחים תזכורות ללקוחות ומופיעים בגוגל.',
+      'מדריכים קצרים ומעשיים: איך בונים אתר, מקבלים תורים ולידים אונליין, שולחים תזכורות ללקוחות ומופיעים בגוגל.',
     imageAlt: 'Lighty, הדמות של לייטור, ליד הכותרת: האתר שלך, תוך 60 שניות',
     ctaText: 'רוצים לראות איך זה נראה אצלכם? Lighty בונה לכם אתר בכמה דקות, בחינם.',
     ctaButton: 'לבניית האתר שלי - בחינם',
@@ -76,7 +76,7 @@ export const BLOG_LANGS = [
     dir: 'ltr',
     inLanguage: 'en',
     ogLocale: 'en_US',
-    // Written for small businesses in the United States.
+    // Written for readers in the United States.
     dateLocale: 'en-US',
     faqTitle: 'Frequently asked questions',
     // English takes more words than Hebrew to say the same.
@@ -87,9 +87,9 @@ export const BLOG_LANGS = [
     crumbHome: 'Lightor',
     crumbBlog: 'Blog',
     // LT-800: at most 60 characters (Google cuts longer titles).
-    indexTitle: 'Lightor blog: small business websites, booking, reminders',
+    indexTitle: 'Lightor blog: websites, online booking, reminders',
     indexDescription:
-      'Short, practical guides for small business owners: building a website, taking bookings and inquiries online, sending reminders and getting found on Google.',
+      'Short, practical guides: building a website, taking bookings and inquiries online, sending reminders and getting found on Google.',
     imageAlt: 'Lighty, the Lightor character, next to the headline: your website, in 60 seconds',
     ctaText: 'Want to see how it would look for your business? Lighty builds you a website in minutes, free.',
     ctaButton: 'Build my site - free',
@@ -108,9 +108,9 @@ export const BLOG_LANGS = [
     blogName: 'مدونة لايتور',
     crumbHome: 'لايتور',
     crumbBlog: 'المدونة',
-    indexTitle: 'مدونة لايتور - مواقع وحجز مواعيد واستفسارات للأعمال الصغيرة',
+    indexTitle: 'مدونة لايتور - مواقع وحجز مواعيد واستفسارات',
     indexDescription:
-      'أدلة قصيرة وعملية لأصحاب الأعمال الصغيرة: كيف تبنون موقعًا، وتستقبلون الحجوزات والاستفسارات عبر الإنترنت، وتظهرون في Google.',
+      'أدلة قصيرة وعملية: كيف تبنون موقعًا، وتستقبلون الحجوزات والاستفسارات عبر الإنترنت، وتظهرون في Google.',
     imageAlt: 'Lighty، شخصية لايتور، بجانب العنوان: موقعك خلال 60 ثانية',
     ctaText: 'هل تريدون أن تروا كيف سيبدو موقعكم؟ Lighty يبني لكم موقعًا خلال دقائق، مجانًا.',
     ctaButton: 'ابنوا موقعكم مجانًا',

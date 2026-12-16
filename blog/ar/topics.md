@@ -1,6 +1,6 @@
 # قائمة مواضيع المدونة بالعربية (LT-715)
 
-The queue for https://lightor.app/ar/blog/, for small businesses in Israel
+The queue for https://lightor.app/ar/blog/, for readers in Israel
 that prefer to read Arabic: Israeli towns, prices in shekels. Written in
 Arabic for Arabic searches (فصحى مبسطة, plural address), never translated
 from the Hebrew posts. Plan: `Projects/lightor-blog-languages-plan.md`,

@@ -1,6 +1,6 @@
 # English blog topics (LT-715)
 
-The queue for https://lightor.app/en/blog/, for small businesses in the United
+The queue for https://lightor.app/en/blog/, for readers in the United
 States. Written in English for American searches, never translated from the
 Hebrew posts. Plan: `Projects/lightor-blog-languages-plan.md`, section 5
 (approved by Erel on 2026-11-24, after the US opened on 2026-11-18).
