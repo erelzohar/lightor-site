@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
 import SiteShell from '../components/SiteShell';
-import { SITES, shotSrc, type ShowcaseSite } from '../components/showcaseSites';
+import { SITES, shotBlurSrc, shotSrc, type ShowcaseSite } from '../components/showcaseSites';
 import { BODY_ATTR, type ArticlePost, type BlogData, type BlogImage, type BlogLang, type BlogVideo, type LandingPage as Landing, type PostCard } from './types';
 import { WORDS, withEntry, type BlogWords } from './words';
 
@@ -52,6 +52,10 @@ const Picture = ({ image, sizes, eager, className }: { image: BlogImage; sizes: 
     loading={eager ? 'eager' : 'lazy'}
     decoding="async"
     {...(eager ? { fetchpriority: 'high' } : {})}
+    // LT-898: the photo's tiny blurred copy shows until it arrives (the head script in blog.html drops it).
+    {...(image.blur
+      ? { 'data-lt-blur': 'wait', style: { backgroundImage: `url(${image.blur})`, backgroundSize: 'cover', backgroundPosition: 'center' } }
+      : {})}
     className={className}
   />
 );
@@ -354,6 +358,8 @@ const Phones = ({ shots, lang }: { shots: string[]; lang: BlogLang }) => {
                 height={1125}
                 alt={w.landing.phoneAlt(site.name)}
                 decoding="async"
+                data-lt-blur="wait"
+                style={{ backgroundImage: `url(${shotBlurSrc(site.sub)})`, backgroundSize: 'cover' }}
                 className="block h-auto w-full rounded-[1rem] bg-white sm:rounded-[1.3rem]"
               />
             </span>

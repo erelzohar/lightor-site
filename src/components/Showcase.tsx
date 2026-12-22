@@ -4,7 +4,7 @@ import { isRtl, LANGS, DEFAULT_LANG, type Lang } from '../i18n/languages';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { HaloReel } from './ui/halo-reel';
-import { SITES, shotSrc } from './showcaseSites';
+import { SITES, shotBlurSrc, shotSrc } from './showcaseSites';
 import { sitesUrl } from '../lib/siteLinks';
 
 /**
@@ -76,7 +76,7 @@ const Showcase = () => {
       {/* LT-330: the phones ride a turning ring (HaloReel); the site at the
           front is named beside it on wide screens and under it on phones. */}
       <HaloReel
-        items={sites.map(({ sub, name }) => ({ src: shotSrc(sub), alt: t('showcase.alt', { name }) }))}
+        items={sites.map(({ sub, name }) => ({ src: shotSrc(sub), blur: shotBlurSrc(sub), alt: t('showcase.alt', { name }) }))}
         aria-label={t('showcase.title')}
         onActiveChange={setActive}
         cardWidth={150}

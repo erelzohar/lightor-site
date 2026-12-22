@@ -178,6 +178,8 @@
         "inLanguage": ["en", "he", "ar", "fr", "es", "ru"]
       }
     </script>
+    <!-- LT-898: a picture drawn blurred (data-lt-blur="wait") sharpens when it arrives; scripts/blur.mjs BLUR_SCRIPT. -->
+    <script>(function(d){function f(e){var i=e.target;if(!i||i.tagName!=='IMG'||i.getAttribute('data-lt-blur')!=='wait')return;i.style.backgroundImage='';var p=window.performance,t=e.type==='load'&&p&&p.getEntriesByName&&p.getEntriesByName(i.currentSrc||i.src)[0];if(t&&t.duration>120)i.setAttribute('data-lt-blur','in');else i.removeAttribute('data-lt-blur')}d.addEventListener('load',f,true);d.addEventListener('error',f,true)})(document)</script>
     <!-- LT-674: Meta's pixel, a page view only (public/meta-pixel.js). -->
     <script src="/meta-pixel.js" defer></script>
     <!-- LT-748: Google Analytics, after the page has loaded (public/google-analytics.js). -->

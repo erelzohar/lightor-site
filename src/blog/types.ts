@@ -13,6 +13,8 @@ export interface BlogImage {
   width: number;
   height: number;
   alt: string;
+  /** LT-898: a tiny blurred copy (a data:image/webp address), drawn until the photo arrives. */
+  blur?: string;
 }
 
 export interface PostCard {

@@ -15,6 +15,8 @@
     <link rel="manifest" href="/manifest.json" />
     <!-- LT-357: a stored accessibility choice is on <html> before the first paint. -->
     <script>try{var j=JSON.parse(localStorage.getItem('lt-a11y')||'null');if(j){var c=document.documentElement.classList;if([1,2,3].indexOf(j.text)>-1)c.add('a11y-text-'+j.text);['contrast','links','font','spacing','still'].forEach(function(k){if(j[k]===true)c.add('a11y-'+k)})}}catch(e){}</script>
+    <!-- LT-898: a picture drawn blurred (data-lt-blur="wait") sharpens when it arrives; scripts/blur.mjs BLUR_SCRIPT. -->
+    <script>(function(d){function f(e){var i=e.target;if(!i||i.tagName!=='IMG'||i.getAttribute('data-lt-blur')!=='wait')return;i.style.backgroundImage='';var p=window.performance,t=e.type==='load'&&p&&p.getEntriesByName&&p.getEntriesByName(i.currentSrc||i.src)[0];if(t&&t.duration>120)i.setAttribute('data-lt-blur','in');else i.removeAttribute('data-lt-blur')}d.addEventListener('load',f,true);d.addEventListener('error',f,true)})(document)</script>
     <!-- LT-674: Meta's pixel, a page view only (public/meta-pixel.js). -->
     <script src="/meta-pixel.js" defer></script>
     <!-- LT-748: Google Analytics, after the page has loaded (public/google-analytics.js). -->

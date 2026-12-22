@@ -27,6 +27,8 @@ import { useStill } from '../../hooks/useA11yPrefs';
 
 export type HaloReelItem = {
   src: string;
+  /** LT-898: a tiny blurred copy, the picture's background until it arrives. */
+  blur?: string;
   alt?: string;
 };
 
@@ -421,6 +423,9 @@ function WheelCard({
         alt={decorative ? '' : (item.alt ?? '')}
         draggable={false}
         decoding="async"
+        // LT-898: placed as the picture is (cover, from the top) until it arrives.
+        data-lt-blur={item.blur ? 'wait' : undefined}
+        style={item.blur ? { backgroundImage: `url(${item.blur})`, backgroundSize: 'cover', backgroundPosition: 'top' } : undefined}
         className={cx('pointer-events-none h-full w-full select-none object-cover object-top', imageClassName)}
       />
     </motion.div>
