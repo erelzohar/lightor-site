@@ -66,5 +66,5 @@ export const SHOTS = '2026-11-17';
 /** A site's phone screenshot, at the current set's address. */
 export const shotSrc = (sub: string): string => `/showcase/${sub}.webp?v=${SHOTS}`;
 
-/** LT-898: its tiny blurred copy, written beside it by scripts/showcase-blur.mjs at build time. */
+/** LT-898: its small blurred copy, written beside it by scripts/showcase-blur.mjs at build time. */
 export const shotBlurSrc = (sub: string): string => `/showcase/${sub}.blur.webp?v=${SHOTS}`;

@@ -1,7 +1,7 @@
 /**
  * LT-898: the showcase phones' blur previews. For every public/showcase/<sub>.webp
- * it writes <sub>.blur.webp beside it (scripts/blur.mjs: about 24 pixels wide,
- * blurred, a few hundred bytes), which the ring on the home page and the
+ * it writes <sub>.blur.webp beside it (scripts/blur.mjs: 128 pixels on its long
+ * side, strongly blurred, a few hundred bytes), which the ring on the home page and the
  * landing pages' phones draw until the screenshot arrives (shotBlurSrc in
  * src/components/showcaseSites.ts). Run by `npm run build` before `vite build`,
  * which copies public/ into dist/; the files are not committed (.gitignore).

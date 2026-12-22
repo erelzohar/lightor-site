@@ -13,7 +13,7 @@ export interface BlogImage {
   width: number;
   height: number;
   alt: string;
-  /** LT-898: a tiny blurred copy (a data:image/webp address), drawn until the photo arrives. */
+  /** LT-898: its blurred copy's address (a small webp beside the photo), drawn until the photo arrives. */
   blur?: string;
 }
 

@@ -168,7 +168,7 @@ html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-spacing) .grid > * { min
 @keyframes lt-slash { 0% { opacity: 0; transform: scale(0.6); } 20% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0; transform: scale(1.15); } }
 
 /* ─── LT-898: blur-up pictures ───────────────────────────────────────
-   A content picture is drawn first as its tiny blurred copy (its own inline
+   A content picture is drawn first as its small blurred copy (its own inline
    background, data-lt-blur="wait"); the head script drops the copy when the
    picture arrives and, if that took a while, marks it "in": it sharpens from
    a blur instead of popping in. The accessibility menu's "stop animations"

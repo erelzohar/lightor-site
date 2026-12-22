@@ -52,7 +52,7 @@ const Picture = ({ image, sizes, eager, className }: { image: BlogImage; sizes: 
     loading={eager ? 'eager' : 'lazy'}
     decoding="async"
     {...(eager ? { fetchpriority: 'high' } : {})}
-    // LT-898: the photo's tiny blurred copy shows until it arrives (the head script in blog.html drops it).
+    // LT-898: the photo's small blurred copy shows until it arrives (the head script in blog.html drops it).
     {...(image.blur
       ? { 'data-lt-blur': 'wait', style: { backgroundImage: `url(${image.blur})`, backgroundSize: 'cover', backgroundPosition: 'center' } }
       : {})}

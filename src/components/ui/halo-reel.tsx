@@ -27,7 +27,7 @@ import { useStill } from '../../hooks/useA11yPrefs';
 
 export type HaloReelItem = {
   src: string;
-  /** LT-898: a tiny blurred copy, the picture's background until it arrives. */
+  /** LT-898: a small blurred copy, the picture's background until it arrives. */
   blur?: string;
   alt?: string;
 };

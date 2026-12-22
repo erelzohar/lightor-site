@@ -41,7 +41,7 @@ import { Marked } from 'marked';
 import sharp from 'sharp';
 import { ORIGIN, TITLE_LIMIT, articleHead, charCount, dateLabel, docTitle, esc, indexHead, inlineCta, landingAlternates, landingHead } from './template.mjs';
 import { BLOG_LANG, BLOG_LANGS, ENTRIES, pagesDir, postsDir } from './languages.mjs';
-import { blurDataUrl, blurStyle } from '../blur.mjs';
+import { blurStyle, blurWebp } from '../blur.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const HE = BLOG_LANG.he;
@@ -242,16 +242,8 @@ const hash8 = (buf) => createHash('sha1').update(buf).digest('hex').slice(0, 8);
 const pngSize = (buf) =>
   buf.length > 24 && buf.toString('ascii', 1, 4) === 'PNG' ? { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) } : null;
 
-/** Screenshots waiting to be written: [png, width, height, published path, blur placeholder]. */
+/** Screenshots waiting to be written: [png, width, height, published path, its blur preview's path]. */
 const shotJobs = [];
-
-/**
- * LT-898: a screenshot's blur preview is made with sharp, which is async, and
- * the Markdown is rendered synchronously: the <img> first carries a
- * placeholder, filled in by fillShotBlurs once the safety checks have run.
- */
-const shotBlurMark = (n) => `__LT_SHOT_BLUR_${n}__`;
-const SHOT_BLUR_MARK = /__LT_SHOT_BLUR_\d+__/;
 
 /**
  * A guide's screenshot: `![what it shows](shots/<name>.png "caption")` on a
@@ -283,11 +275,11 @@ const screenshots = (html, file, slug) => {
     const width = Math.min(1600, size.width);
     const height = Math.round((size.height * width) / size.width);
     const out = `/blog/shots/${slug}-${hash8(buf)}/${name}.webp`;
-    const mark = shotBlurMark(shotJobs.length);
-    shotJobs.push([buf, width, height, out, mark]);
+    // LT-898: its blurred copy, a file beside it, drawn until the screenshot arrives.
+    const blur = out.replace(/\.webp$/, '.blur.webp');
+    shotJobs.push([buf, width, height, out, blur]);
     // A tap opens it full size: on a phone a wide screenshot is small.
-    // LT-898: drawn blurred (its tiny copy, the placeholder) until the file arrives.
-    return `<figure class="shot"><a href="${out}" target="_blank" rel="noopener"><img src="${out}" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async" data-lt-blur="wait" style="${blurStyle(mark)}" /></a>${
+    return `<figure class="shot"><a href="${out}" target="_blank" rel="noopener"><img src="${out}" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async" data-lt-blur="wait" style="${blurStyle(blur)}" /></a>${
       caption ? `<figcaption>${caption}</figcaption>` : ''
     }</figure>`;
   });
@@ -606,6 +598,10 @@ const checkSafeHtml = (posts) => {
       const scheme = (src.match(SCHEME) || [])[1]?.toLowerCase();
       if (scheme && scheme !== 'https') fail(p.file, `picture ${src}: only https or a path`);
     }
+    // LT-898: a style may draw only a screenshot's own blur preview (a path the build made), nothing fetched from elsewhere.
+    for (const [, style] of p.html.matchAll(/\sstyle="([^"]*)"/gi))
+      for (const [, url] of style.matchAll(/url\(\s*([^)]*)\)/gi))
+        if (!/^\/blog\/shots\/[a-z0-9-]+\/[a-z0-9-]+\.blur\.webp$/.test(url)) fail(p.file, `url(${url}) in a style: only a screenshot's blur preview`);
   }
 };
 
@@ -676,14 +672,14 @@ const preparePhotos = async (posts) => {
     if (width < 1200 || height < 630) fail(`blog/images/${post.slug}.jpg`, `${width}x${height}; the photo must be at least 1200x630`);
     else if (width / height < 1.3) fail(`blog/images/${post.slug}.jpg`, `${width}x${height} is not landscape (at least 4:3)`);
     const base = `/blog/img/${post.slug}-${createHash('sha1').update(buf).digest('hex').slice(0, 8)}`;
-    // LT-898: the blur preview, cut as the page's 16:9 sizes are (cover, centre).
-    const blur = await blurDataUrl(buf, { width: 1200, height: 675 });
-    post.image = { src640: `${base}-640.webp`, src1200: `${base}-1200.webp`, width: 1200, height: 675, alt: post.imageAlt, blur };
+    // LT-898: the blur preview, a file cut as the page's 16:9 sizes are (cover, centre), written by writePhotos.
+    post.image = { src640: `${base}-640.webp`, src1200: `${base}-1200.webp`, width: 1200, height: 675, alt: post.imageAlt, blur: `${base}-blur.webp` };
     post.og = { url: `${ORIGIN}${base}-og.jpg`, width: 1200, height: 630, alt: post.imageAlt };
     jobs.push(
       [buf, 640, 360, `${base}-640.webp`],
       [buf, 1200, 675, `${base}-1200.webp`],
       [buf, 1200, 630, `${base}-og.jpg`],
+      [buf, 1200, 675, `${base}-blur.webp`],
     );
   }
   return jobs;
@@ -710,20 +706,6 @@ const prepareVideos = async (posts) => {
   return jobs;
 };
 
-/**
- * LT-898: each screenshot's blur preview, a data address in its <img>'s style
- * (a few hundred characters), in place of its placeholder. A placeholder left
- * anywhere fails the build.
- */
-const fillShotBlurs = async (pages) => {
-  const urls = new Map();
-  for (const [buf, , , , mark] of shotJobs) urls.set(mark, await blurDataUrl(buf));
-  for (const p of pages) {
-    p.html = p.html.replace(/__LT_SHOT_BLUR_\d+__/g, (mark) => urls.get(mark) || mark);
-    if (SHOT_BLUR_MARK.test(p.html)) fail(p.file, 'a screenshot lost its blur preview (LT-898)');
-  }
-};
-
 const writeVideos = (jobs) =>
   Promise.all(
     jobs.map(([src, path]) => {
@@ -737,9 +719,11 @@ const writeVideos = (jobs) =>
 
 const writePhotos = (jobs) =>
   Promise.all([
-    ...jobs.map(([buf, w, h, path]) => {
+    ...jobs.map(async ([buf, w, h, path]) => {
       const out = join(DIST, path);
       mkdirSync(dirname(out), { recursive: true });
+      // LT-898: the blur preview (scripts/blur.mjs), cut as the 16:9 sizes are.
+      if (path.endsWith('-blur.webp')) return writeFileSync(out, await blurWebp(buf, { width: w, height: h }));
       const img = sharp(buf).resize(w, h, { fit: 'cover', position: path.endsWith('-og.jpg') ? 'attention' : 'centre' });
       return (path.endsWith('.jpg') ? img.jpeg({ quality: 82, mozjpeg: true }) : img.webp({ quality: 78 })).toFile(out);
     }),
@@ -748,6 +732,12 @@ const writePhotos = (jobs) =>
       const out = join(DIST, path);
       mkdirSync(dirname(out), { recursive: true });
       return sharp(buf).resize(w, h).webp({ quality: 88 }).toFile(out);
+    }),
+    // LT-898: each screenshot's blur preview beside it.
+    ...shotJobs.map(async ([buf, , , , blur]) => {
+      const out = join(DIST, blur);
+      mkdirSync(dirname(out), { recursive: true });
+      writeFileSync(out, await blurWebp(buf));
     }),
   ]);
 
@@ -839,8 +829,6 @@ const main = async () => {
   checkRoot(landing);
   const photoJobs = await preparePhotos(posts);
   const videoJobs = await prepareVideos(posts);
-  // LT-898: after checkSafeHtml, which reads only the src and href addresses (a preview sits in the style).
-  await fillShotBlurs([...posts, ...landing]);
   // A link to an article that is not out yet keeps its words and loses the link.
   for (const p of [...posts, ...landing])
     p.html = p.html.replace(/<a href="\/(?:(en|ar)\/)?blog\/([a-z0-9-]+)\/[^"]*"[^>]*>([\s\S]*?)<\/a>/g, (m, lang, slug, text) => (drafts[lang || 'he'].has(slug) ? text : m));
