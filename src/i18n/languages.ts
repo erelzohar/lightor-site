@@ -13,6 +13,12 @@
 export const LANGS = ['en', 'he', 'ar', 'fr', 'es', 'ru'] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'he';
+/**
+ * LT-921: the hreflang x-default, the version for a searcher whose language
+ * we have no page in: English, the main market's (US and Canada). Search only;
+ * the root, the routes and the default language above do not change.
+ */
+export const X_DEFAULT_LANG: Lang = 'en';
 
 const RTL = new Set<Lang>(['he', 'ar']);
 export const isRtl = (lang: string): boolean => RTL.has(lang as Lang);

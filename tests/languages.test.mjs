@@ -12,11 +12,13 @@ import { SITES } from '../src/components/showcaseSites.ts';
 import { languagesScene } from '../src/components/ui/feature.tsx';
 import { greetingBeats, greetingOrder } from '../src/lib/greetings.ts';
 import tailwind from '../tailwind.config.js';
+import { BLOG_LANGS } from '../scripts/blog/languages.mjs';
+import { indexHead, landingAlternates } from '../scripts/blog/template.mjs';
 
 /**
  * LT-793: Russian, the sixth language, at /ru/. LT-794: English first in
  * every list of languages a person sees, the rules unchanged (Hebrew is still
- * the root and the default, x-default still /).
+ * the root and the default). LT-921: x-default is English (/en/).
  */
 
 const ORDER = ['en', 'he', 'ar', 'fr', 'es', 'ru'];
@@ -30,7 +32,45 @@ test('one order everywhere: English first, Russian last; Hebrew stays the root',
   assert.equal(langFromPath('/ru/'), 'ru');
   assert.equal(langFromPath('/'), 'he');
   assert.equal(NATIVE_NAME.ru, 'Русский');
-  assert.match(hreflangLinks(), /hreflang="x-default" href="https:\/\/lightor\.app\/"/);
+  assert.match(hreflangLinks(), /hreflang="x-default" href="https:\/\/lightor\.app\/en\/"/);
+});
+
+/** [hreflang, href] pairs of every alternate link in `text` (HTML or sitemap). */
+const alternatesOf = (text) =>
+  [...text.matchAll(/<(?:xhtml:)?link rel="alternate" hreflang="([\w-]+)" href="([^"]+)" \/>/g)].map(([, l, h]) => [l, h]);
+
+/** LT-921: x-default is the English version wherever there is one; Hebrew keeps "he". */
+const assertEnglishDefault = (pairs, where) => {
+  const map = new Map(pairs);
+  assert.equal(map.size, pairs.length, `${where}: no hreflang twice`);
+  assert.ok(map.has('x-default'), `${where}: has x-default`);
+  if (map.has('en')) assert.equal(map.get('x-default'), map.get('en'), `${where}: x-default is the English page`);
+  else if (map.has('he')) assert.equal(map.get('x-default'), map.get('he'), `${where}: no English page, x-default stays Hebrew`);
+};
+
+test('LT-921: x-default is English on the home pages, the landing twins, the blog indexes and the sitemap', () => {
+  const src = readFileSync('index.html', 'utf8');
+  const sets = LANGS.map((lang) => alternatesOf(localizeHtml(src, lang, BUILT_BLOGS)));
+  for (const [i, pairs] of sets.entries()) {
+    assertEnglishDefault(pairs, `home ${LANGS[i]}`);
+    assert.equal(new Map(pairs).get('he'), 'https://lightor.app/', 'Hebrew stays the root');
+    assert.deepEqual(pairs, sets[0], 'every version names the same set (reciprocal)');
+  }
+  const he = { lang: 'he', path: '/booking-system/' };
+  const en = { lang: 'en', path: '/en/booking-system/' };
+  const pair = landingAlternates(he, en);
+  assert.deepEqual(pair, landingAlternates(en, he), 'both twins carry the same list');
+  assertEnglishDefault(pair, 'landing twins');
+  assert.equal(new Map(pair).get('he'), 'https://lightor.app/booking-system/');
+  const ar = { lang: 'ar', path: '/ar/x/' };
+  assert.equal(new Map(landingAlternates(he, ar)).get('x-default'), 'https://lightor.app/booking-system/', 'no English twin: Hebrew');
+  const blogs = BLOG_LANGS.filter((L) => BUILT_BLOGS.includes(L.code));
+  for (const L of blogs) assertEnglishDefault(alternatesOf(indexHead([], L, blogs)), `blog index ${L.code}`);
+  const sitemap = readFileSync('public/sitemap.xml', 'utf8');
+  for (const [, body] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const pairs = alternatesOf(body);
+    if (pairs.length) assertEnglishDefault(pairs, body.match(/<loc>([^<]+)/)[1]);
+  }
 });
 
 test('the /ru/ page: Russian, left to right, its own title, share card and summary', () => {

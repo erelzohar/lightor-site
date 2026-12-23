@@ -179,7 +179,7 @@ export const articleHead = (post, L = HE) => {
  * language's home page, and its questions word for word. LT-766: in the
  * page's language; a page with a twin in the other language (`twin`, the same
  * subject written for that language's searches) names both with hreflang, the
- * Hebrew one as x-default, as the home pages do (LT-717).
+ * English one as x-default, as the home pages do (LT-717, LT-921).
  */
 export const landingHead = (page, L = HE, twin = null) => {
   const url = `${ORIGIN}${page.path}`;
@@ -210,25 +210,26 @@ export const landingHead = (page, L = HE, twin = null) => {
 
 /**
  * LT-766: a landing page and its twin as [hreflang, URL] pairs, Hebrew first
- * and x-default last (the Hebrew page): the same list on both pages and in the
- * sitemap.
+ * and x-default last: the same list on both pages and in the sitemap.
+ * LT-921: x-default is the English page of the pair (the Hebrew one only if
+ * neither is English).
  */
 export const landingAlternates = (page, twin) => {
   const pair = [page, twin].sort((a, b) => (a.lang === 'he' ? -1 : b.lang === 'he' ? 1 : a.lang.localeCompare(b.lang)));
-  const he = pair.find((p) => p.lang === 'he') || pair[0];
-  return [...pair.map((p) => [BLOG_LANG[p.lang].inLanguage, `${ORIGIN}${p.path}`]), ['x-default', `${ORIGIN}${he.path}`]];
+  const def = pair.find((p) => p.lang === 'en') || pair.find((p) => p.lang === 'he') || pair[0];
+  return [...pair.map((p) => [BLOG_LANG[p.lang].inLanguage, `${ORIGIN}${p.path}`]), ['x-default', `${ORIGIN}${def.path}`]];
 };
 
 /**
  * LT-715: the blog index pages of every language that has one name each
  * other, and only they do: the posts are written in their own language, with
- * no twin elsewhere. LT-717: the Hebrew blog is their x-default, as the
- * Hebrew home is the home pages'.
+ * no twin elsewhere. LT-717, LT-921: the English blog is their x-default, as
+ * the English home is the home pages' (the Hebrew blog if there is no English one).
  */
 const hreflangLinks = (others) =>
   others.length > 1
     ? others.map((O) => `\n    <link rel="alternate" hreflang="${O.inLanguage}" href="${ORIGIN}${O.base}" />`).join('') +
-      `\n    <link rel="alternate" hreflang="x-default" href="${ORIGIN}${HE.base}" />`
+      `\n    <link rel="alternate" hreflang="x-default" href="${ORIGIN}${(others.find((O) => O.code === 'en') || HE).base}" />`
     : '';
 
 /** The blog index's <head> lines; `others` are the languages whose blog index exists, this one included. */

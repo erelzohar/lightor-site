@@ -1,4 +1,4 @@
-import { LANGS, DEFAULT_LANG, NATIVE_NAME, isRtl, pathFor, type Lang } from './languages';
+import { LANGS, X_DEFAULT_LANG, NATIVE_NAME, isRtl, pathFor, type Lang } from './languages';
 import { dashboardUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
 import { blogPath, otherBlogPath, sitesUrl } from '../lib/siteLinks';
 import { profileUrls } from '../lib/socialProfiles.mjs';
@@ -325,11 +325,15 @@ export const BRAND_ALTERNATE_NAMES = ['לייטור', 'لايتور', 'Лайт�
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/** The hreflang links every version carries: itself, the rest, and x-default (Hebrew, the root). */
+/**
+ * The hreflang links every version carries: itself, the rest, and x-default.
+ * LT-921: x-default is English (/en/), the main market's language; Hebrew
+ * stays the root (/) under hreflang="he".
+ */
 export const hreflangLinks = (): string =>
   [
     ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN}${pathFor(l)}" />`),
-    `<link rel="alternate" hreflang="x-default" href="${ORIGIN}${pathFor(DEFAULT_LANG)}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${ORIGIN}${pathFor(X_DEFAULT_LANG)}" />`,
   ].join('\n    ');
 
 /**

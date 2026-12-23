@@ -204,7 +204,7 @@ twin: optional, /en/landing-page-builder/
   page. Without it the buttons carry `?lang=` only.
 - `twin` (LT-766): the path of the page on the same subject in the other
   language, which must name this one back. Both pages then carry hreflang
-  for the pair (the Hebrew one as x-default), in their heads and in the
+  for the pair (the English one as x-default, LT-921), in their heads and in the
   sitemap. Only for pages that truly match: today `/free-website-builder/` and
   `/en/ai-website-builder/`, `/landing-page/` and `/en/landing-page-builder/`,
   `/online-store/` and `/en/free-online-store/`, `/booking-system/` and

@@ -11,7 +11,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://lightor.app/fr/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://lightor.app/es/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/" />
   </url>
   <url>
     <loc>https://lightor.app/en/</loc>
@@ -24,7 +24,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://lightor.app/fr/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://lightor.app/es/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/" />
   </url>
   <url>
     <loc>https://lightor.app/ar/</loc>
@@ -37,7 +37,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://lightor.app/fr/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://lightor.app/es/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/" />
   </url>
   <url>
     <loc>https://lightor.app/fr/</loc>
@@ -50,7 +50,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://lightor.app/fr/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://lightor.app/es/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/" />
   </url>
   <url>
     <loc>https://lightor.app/es/</loc>
@@ -63,7 +63,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://lightor.app/fr/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://lightor.app/es/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/" />
   </url>
   <url>
     <loc>https://lightor.app/ru/</loc>
@@ -76,7 +76,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://lightor.app/fr/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://lightor.app/es/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/" />
   </url>
   <url>
     <loc>https://lightor.app/sites</loc>
