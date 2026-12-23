@@ -24,6 +24,7 @@ Hebrew posts. Plan: `Projects/lightor-blog-languages-plan.md`, section 5
 - [x] 2026-12-13 · `landing-page-examples` · Landing page examples: 4 real pages and what each part does · "landing page examples"
 - [x] 2026-12-16 · `landing-page-design` · Landing page design: what works on a phone · "landing page design"
 - [x] 2026-12-20 · `best-website-builder-for-small-business` · Best website builder for small business: what to look for · "best website builder for small business"
+- [x] 2026-12-23 · `website-provider-for-small-business` · Best website provider for small business: 7 things to check · "best website provider for small business"
 
 ## Queue
 
@@ -45,7 +46,7 @@ no payment, and never describes a cart or checkout step by step (FACTS.md,
 - [x] 2026-12-13 `landing-page-examples` · Landing page examples: what the good ones have in common · "landing page examples" 3,600/28 (Canada 590/51) · Built around our own example sites (/en/sites), what each part does. Links to /en/landing-page-builder/.
 - [x] 2026-12-16 `landing-page-design` · Landing page design: what works on a phone · "landing page design" 1,900/29 (Canada 320/42) · Headline, proof, one button, a short form, the phone first. Links to /en/landing-page-builder/.
 - [x] 2026-12-20 `best-website-builder-for-small-business` · Best website builder for small business: what to look for · "best website builder for small business" 4,400/45, "top website builder for small business" 4,400/45 (Canada 390/41) · A checklist, no names or rankings. Links to /en/small-business-website/.
-- [ ] `website-provider-for-small-business` · Choosing a website provider for a small business · "best website provider for small business" 1,600/8, "best website host for small business" 1,600/8 (Canada 110/41) · Hosting, the domain, the security certificate, support, leaving; what a builder includes. Lightor: hosting and the certificate included, your own domain on the paid plans.
+- [x] 2026-12-23 `website-provider-for-small-business` · Choosing a website provider for a small business · "best website provider for small business" 1,600/8, "best website host for small business" 1,600/8 (Canada 110/41) · Hosting, the domain, the security certificate, support, leaving; what a builder includes. Lightor: hosting and the certificate included, your own domain on the paid plans.
 - [ ] `how-to-start-an-online-store` · How to start an online store · "how to start an online store" 1,300/33, "how to create an online store for free" 590/50 · **Hold**: the plan has it go up with payments; until FACTS.md's demand-test note is removed the recurring task skips it.
 - [ ] `online-catalog` · Online catalog: how to show your products online · "online catalog" 1,300/32, "online catalog maker" 140/25 · Photos, categories, prices, details. Lightor: a page for each product, category chips, colors and sizes, Lighty writes a product from a photo; nothing about ordering or payment (FACTS demand-test note); links to /en/free-online-store/.
 - [ ] `how-to-sell-products-online` · How to sell products online · "how to sell products online" 590/27 · **Hold**, like `how-to-start-an-online-store`.
