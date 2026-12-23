@@ -688,9 +688,9 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
 - LT-913: lightor.app/sites is in six languages (/sites Hebrew, /en/sites,
   /ar/sites, /fr/sites, /es/sites, /ru/sites); the Hebrew, French, Spanish
   and Russian pages list every site, the English and Arabic ones the sites
-  written in their language. Sites are shown in groups by trade. An owner can
-  take the site off these pages (Settings, next to the category: "Show my
-  site in the Lightor directory"); it stays in Google.
+  written in their language. An owner can take the site off these pages
+  (Settings, next to the category: "Show my site in the Lightor directory");
+  it stays in Google.
 - LT-913 (opened 2026-12-23): a sites directory by country, trade and city:
   lightor.app/sites/il/... in Hebrew, /en/sites/us/... and /en/sites/ca/...
   in English (for example /sites/il/tel-aviv/beauty, /en/sites/us/austin-tx).
@@ -700,6 +700,12 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
   description, up to 5 services and whether it takes bookings, inquiries or
   orders; never phone, email or prices. Owners leave it with the same switch
   as the sites pages. All pages are in lightor.app/sitemap-directory.xml.
+- LT-925 (December 2026): lightor.app/sites shows a phone picture of the top
+  of each site, a search, a filter by trade, and a map with the businesses
+  that published a city or an address (the exact place when the address was
+  found, the city otherwise). No phone, email or price is shown. A business
+  that switches the listing off leaves the page, its picture and its point
+  too.
 - Never promise a ranking or "first page on Google", and never write a
   sentence saying that no one (or Lightor) can promise a ranking or first
   place on Google either: Erel had such lines removed (LT-682).
