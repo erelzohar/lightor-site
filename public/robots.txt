@@ -4,3 +4,7 @@ User-agent: *
 Allow: /
 Sitemap: https://lightor.app/sitemap.xml
 Sitemap: https://lightor.app/sitemap-tenants.xml
+# LT-913: the sites directory by country, trade and city (lightor-edge). It
+# answers 404 until the directory opens; a sitemap that is not there yet is
+# skipped by the engines and read once it is.
+Sitemap: https://lightor.app/sitemap-directory.xml

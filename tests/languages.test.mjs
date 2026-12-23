@@ -109,10 +109,14 @@ test('D6: no Russian blog - the bar links none, the footer and the summary the E
   assert.ok(!html.includes('/ru/blog/'));
 });
 
-test('D4, D10: /ru/ shows the English ring and links the English sites page and Israel`s App Store page', () => {
+test('D4: /ru/ shows the English ring and links Israel`s App Store page; LT-913: every language links its own sites page', () => {
   assert.deepEqual(SITES.ru, SITES.en);
-  assert.equal(sitesUrl('ru'), 'https://lightor.app/en/sites');
-  assert.equal(sitesUrl('fr'), 'https://lightor.app/sites');
+  assert.equal(sitesUrl('ru'), 'https://lightor.app/ru/sites');
+  assert.equal(sitesUrl('fr'), 'https://lightor.app/fr/sites');
+  assert.equal(sitesUrl('es'), 'https://lightor.app/es/sites');
+  assert.equal(sitesUrl('en'), 'https://lightor.app/en/sites');
+  assert.equal(sitesUrl('ar'), 'https://lightor.app/ar/sites');
+  assert.equal(sitesUrl('he'), 'https://lightor.app/sites');
   assert.equal(appStoreUrl('ru'), 'https://apps.apple.com/il/app/lightor/id6819305092');
 });
 

@@ -241,7 +241,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       "Répond aux visiteurs de votre site à partir de ce qu'il contient : produits et prix, services, horaires et questions fréquentes.",
     ],
     promo:
-      "Chaque site est promu de façon organique : les moteurs de recherche sont informés de chaque modification, le contenu est balisé pour que les moteurs le comprennent, et chaque site est lié depuis lightor.app/sites. Lightor convient aux entreprises, aux événements, aux pages d'atterrissage et à toute idée. Le démarrage est gratuit, sans installation, en anglais, hébreu, arabe, français, espagnol et russe.",
+      "Chaque site est promu de façon organique : les moteurs de recherche sont informés de chaque modification, le contenu est balisé pour que les moteurs le comprennent, et chaque site est lié depuis lightor.app/fr/sites. Lightor convient aux entreprises, aux événements, aux pages d'atterrissage et à toute idée. Le démarrage est gratuit, sans installation, en anglais, hébreu, arabe, français, espagnol et russe.",
     links: {
       build: 'Créez votre site gratuitement',
       sites: 'Sites créés avec Lightor',
@@ -273,7 +273,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       'Responde a los visitantes de tu sitio con lo que dice: productos y precios, servicios, horario y preguntas frecuentes.',
     ],
     promo:
-      'Cada sitio se promociona de forma orgánica: los buscadores se actualizan con cada cambio, el contenido está marcado para que los buscadores lo entiendan, y cada sitio está enlazado desde lightor.app/sites. Lightor sirve para negocios, eventos, landing pages y cualquier idea. Empezar es gratis, sin instalación, en inglés, hebreo, árabe, francés, español y ruso.',
+      'Cada sitio se promociona de forma orgánica: los buscadores se actualizan con cada cambio, el contenido está marcado para que los buscadores lo entiendan, y cada sitio está enlazado desde lightor.app/es/sites. Lightor sirve para negocios, eventos, landing pages y cualquier idea. Empezar es gratis, sin instalación, en inglés, hebreo, árabe, francés, español y ruso.',
     links: {
       build: 'Crea tu sitio gratis',
       sites: 'Sitios creados con Lightor',
@@ -305,7 +305,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       'Отвечает посетителям вашего сайта по тому, что на нём написано: товары и цены, услуги, часы работы и частые вопросы.',
     ],
     promo:
-      'Каждый сайт продвигается органически: поисковые системы узнают о каждом изменении, содержание размечено так, чтобы поисковики его понимали, и на каждый сайт ведёт ссылка с lightor.app/en/sites. Lightor подходит для бизнеса, мероприятий, лендингов и любой идеи. Начать можно бесплатно, без установки, на английском, иврите, арабском, французском, испанском и русском.',
+      'Каждый сайт продвигается органически: поисковые системы узнают о каждом изменении, содержание размечено так, чтобы поисковики его понимали, и на каждый сайт ведёт ссылка с lightor.app/ru/sites. Lightor подходит для бизнеса, мероприятий, лендингов и любой идеи. Начать можно бесплатно, без установки, на английском, иврите, арабском, французском, испанском и русском.',
     links: {
       build: 'Создать сайт бесплатно',
       sites: 'Сайты, созданные на Lightor',

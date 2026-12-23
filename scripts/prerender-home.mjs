@@ -20,10 +20,9 @@ const EMPTY_ROOT = '<div id="root"></div>';
 const DASHES = /[—―]/; // em-dash, horizontal bar: never in what a reader sees
 /**
  * The languages whose sites page is not the Hebrew one, and the page each
- * links (src/lib/siteLinks.ts `sitesUrl`): English and Arabic their own,
- * LT-793 Russian the English one.
+ * links (src/lib/siteLinks.ts `sitesUrl`): since LT-913 every language its own.
  */
-const SITES_PAGE_OF = { en: 'en', ar: 'ar', ru: 'en' };
+const SITES_PAGE_OF = { en: 'en', ar: 'ar', fr: 'fr', es: 'es', ru: 'ru' };
 /** As React writes text into HTML. */
 const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
 
@@ -63,8 +62,8 @@ for (const lang of LANGS) {
   const url = `https://lightor.app/${lang === DEFAULT_LANG ? '' : `${lang}/`}`;
   const withFaq = page.replace('</head>', () => `    <script type="application/ld+json">${faqData(faq, url)}</script>\n  </head>`);
   // LT-717: English and Arabic have their own sites page (lightor-edge); no
-  // link on those pages may send a reader to the Hebrew one (LT-793: nor on
-  // the Russian page, which links the English one).
+  // link on those pages may send a reader to the Hebrew one (LT-913: nor on
+  // the French, Spanish and Russian pages, each with its own).
   const html = withFaq.replace(EMPTY_ROOT, () => `<div id="root">${body}</div>`);
   const sitesPage = SITES_PAGE_OF[lang];
   if (sitesPage) {

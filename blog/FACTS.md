@@ -685,6 +685,16 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
 - Every site carries structured data (LocalBusiness with the services, and a
   Product on each product page), its own sitemap, change notices to search engines (IndexNow: Bing and others, not
   Google), is open to AI search crawlers, and is linked from lightor.app/sites.
+- LT-913: lightor.app/sites is in six languages (/sites Hebrew, /en/sites,
+  /ar/sites, /fr/sites, /es/sites, /ru/sites); the Hebrew, French, Spanish
+  and Russian pages list every site, the English and Arabic ones the sites
+  written in their language. Sites are shown in groups by trade. An owner can
+  take the site off these pages (Settings, next to the category: "Show my
+  site in the Lightor directory"); it stays in Google.
+- LT-913: a sites directory by country, trade and city (lightor.app/sites/il/...
+  in Hebrew, /en/sites/us/... and /en/sites/ca/... in English) is built but
+  NOT open yet. Do not mention it, link it or promise it until FACTS.md says
+  it is open.
 - Never promise a ranking or "first page on Google", and never write a
   sentence saying that no one (or Lightor) can promise a ranking or first
   place on Google either: Erel had such lines removed (LT-682).

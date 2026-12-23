@@ -26,8 +26,9 @@ export const otherBlogPath = (lang: Lang, langs: readonly string[] = BUILT_BLOG_
 
 /**
  * The sites built with Lightor (LT-715): English and Arabic have their own
- * page, served by lightor-edge like /sites; the others the Hebrew one.
- * LT-793: Russian the English one (D10), until Russian sites are shown.
+ * page, served by lightor-edge like /sites. LT-913: French, Spanish and
+ * Russian too (/fr/sites, /es/sites, /ru/sites), each listing every site
+ * like the Hebrew one; until then they linked the Hebrew or English one.
  */
-const SITES_PAGE: Partial<Record<Lang, string>> = { en: '/en', ar: '/ar', ru: '/en' };
+const SITES_PAGE: Partial<Record<Lang, string>> = { en: '/en', ar: '/ar', fr: '/fr', es: '/es', ru: '/ru' };
 export const sitesUrl = (lang: Lang): string => `https://lightor.app${SITES_PAGE[lang] ?? ''}/sites`;

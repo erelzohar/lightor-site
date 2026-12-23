@@ -94,6 +94,22 @@
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
+  <!-- LT-913: the same page in French, Spanish and Russian (lightor-edge). -->
+  <url>
+    <loc>https://lightor.app/fr/sites</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lightor.app/es/sites</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lightor.app/ru/sites</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://lightor.app/pricing.html</loc>
     <lastmod>2026-10-29</lastmod>

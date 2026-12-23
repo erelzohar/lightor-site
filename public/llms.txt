@@ -71,7 +71,7 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 - [Blog in Hebrew](https://lightor.app/blog/)
 - [Blog in English](https://lightor.app/en/blog/)
 - [Blog in Arabic](https://lightor.app/ar/blog/)
-- [Sites built with Lightor](https://lightor.app/sites) (also [in English](https://lightor.app/en/sites) and [in Arabic](https://lightor.app/ar/sites))
+- [Sites built with Lightor](https://lightor.app/sites) (also [in English](https://lightor.app/en/sites), [in Arabic](https://lightor.app/ar/sites), [in French](https://lightor.app/fr/sites), [in Spanish](https://lightor.app/es/sites) and [in Russian](https://lightor.app/ru/sites)): real sites, in groups by trade
 - [Support](https://lightor.app/support.html)
 
 ## Company
