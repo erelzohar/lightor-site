@@ -691,10 +691,15 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
   written in their language. Sites are shown in groups by trade. An owner can
   take the site off these pages (Settings, next to the category: "Show my
   site in the Lightor directory"); it stays in Google.
-- LT-913: a sites directory by country, trade and city (lightor.app/sites/il/...
-  in Hebrew, /en/sites/us/... and /en/sites/ca/... in English) is built but
-  NOT open yet. Do not mention it, link it or promise it until FACTS.md says
-  it is open.
+- LT-913 (opened 2026-12-23): a sites directory by country, trade and city:
+  lightor.app/sites/il/... in Hebrew, /en/sites/us/... and /en/sites/ca/...
+  in English (for example /sites/il/tel-aviv/beauty, /en/sites/us/austin-tx).
+  A page exists only when it has at least 3 sites, so most trades and cities
+  have none yet: never link a page without checking it answers. Each listing
+  shows the site's name, logo, trade, city and street, its line of
+  description, up to 5 services and whether it takes bookings, inquiries or
+  orders; never phone, email or prices. Owners leave it with the same switch
+  as the sites pages. All pages are in lightor.app/sitemap-directory.xml.
 - Never promise a ranking or "first page on Google", and never write a
   sentence saying that no one (or Lightor) can promise a ranking or first
   place on Google either: Erel had such lines removed (LT-682).

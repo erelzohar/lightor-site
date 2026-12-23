@@ -72,6 +72,7 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 - [Blog in English](https://lightor.app/en/blog/)
 - [Blog in Arabic](https://lightor.app/ar/blog/)
 - [Sites built with Lightor](https://lightor.app/sites) (also [in English](https://lightor.app/en/sites), [in Arabic](https://lightor.app/ar/sites), [in French](https://lightor.app/fr/sites), [in Spanish](https://lightor.app/es/sites) and [in Russian](https://lightor.app/ru/sites)): real sites, in groups by trade
+- The sites directory, by country, trade and city: [Israel](https://lightor.app/sites/il) (in Hebrew), [the United States](https://lightor.app/en/sites/us) and [Canada](https://lightor.app/en/sites/ca) (in English), each page listing the sites of one trade, one city or both, with what each site offers; every page is in the [directory sitemap](https://lightor.app/sitemap-directory.xml)
 - [Support](https://lightor.app/support.html)
 
 ## Company
