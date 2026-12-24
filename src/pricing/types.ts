@@ -5,7 +5,7 @@
  */
 
 /** Every plan, in the order the cards and the table show them. */
-export const PLAN_IDS = ['free', 'plus', 'pro'] as const;
+export const PLAN_IDS = ['free', 'plus', 'pro', 'max'] as const;
 export type PlanId = (typeof PLAN_IDS)[number];
 export type PaidPlanId = Exclude<PlanId, 'free'>;
 export const PAID_PLAN_IDS = PLAN_IDS.filter((id): id is PaidPlanId => id !== 'free');

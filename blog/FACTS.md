@@ -21,6 +21,9 @@ The pricing page (LT-944: `/pricing.html` in Hebrew, `/en/pricing/`,
 plan price (US, Canada, Israel), limit and extra in its six languages: the
 amounts are in `src/pricing/prices.ts`, the words in `src/pricing/text/`.
 Change it with them too.
+**Lightor Max, the fourth plan (LT-886)**, was written in here on 2026-12-24,
+on the branch that goes to main the day it goes on sale: once this line is on
+`main`, Max is live and may be named.
 
 **Who Lightor is for (Erel, 2026-12-16, LT-838).** Lightor is for anyone who
 needs a website, a booking system or an online store, not a product for small
@@ -93,7 +96,7 @@ describes Lightor as a product for small businesses.
   site's phone (lightor-back `businessPhone.ts`), or the owner sets one in
   Settings.
 - A site's sections: the opening, an introduction, highlights, a gallery,
-  services and prices, products, a blog (Pro), questions and answers, opening
+  services and prices, products, a blog (Pro and Max), questions and answers, opening
   hours, the address, a contact form and social links. **No countdown**, no
   forum or comments, no members' area, no newsletter, no ticket sales
   (lightor-back `aiController.ts`, the build's and the editor's
@@ -113,13 +116,13 @@ describes Lightor as a product for small businesses.
   the business name; the owner can change it at any time in Settings
   ("הלינק שלך"): 2 to 20 English letters, digits and hyphens, with a live
   availability check. The previous link stops working, and Settings warns
-  about that first. On Lightor+ and Lightor Pro the owner can also connect an
-  own domain (see "An own domain").
+  about that first. On every paid plan the owner can also connect an own domain
+  (see "An own domain").
 - Editing (dashboard, "עיצוב האתר"): click any text, picture or section and
   change it, by hand or with Lighty; add sections, reorder them, choose one of
   ten styles, the main colour, fonts, buttons and corners; save and publish in
   one click. AI pictures in the editor: 10 a month on Lightor+, 40 on Lightor
-  Pro; the free plan's 5 are for the site build and for products made from a
+  Pro, 100 on Lightor Max; the free plan's 5 are for the site build and for products made from a
   few words (LT-568).
 - Languages (six, LT-793): English, Hebrew, Arabic, French, Spanish and Russian, right-to-left included.
   A visitor's language switch changes the buttons and the booking flow, **not
@@ -204,10 +207,11 @@ describes Lightor as a product for small businesses.
   The confirmation carries the manage link and says until when it can be used,
   e.g. "לינק לניהול התור עד שעה לפני התור".
 - Reminders to customers:
-  - **07:00 (Israel time) on the day of the appointment**, Lightor+, Lightor
-    Pro and the free days, with the manage link. The free plan sends no
+  - **07:00 (Israel time) on the day of the appointment**, every paid plan
+    and the free days, with the manage link. The free plan sends no
     reminders.
-  - **About an hour before** (45-75 minutes), **Lightor Pro only** (LT-504,
+  - **About an hour before** (45-75 minutes), **Lightor Pro and Lightor Max
+    only** (LT-504,
     `hourlyReminder` in lightor-back `src/utils/entitlements.ts`, checked
     2026-11-08 in LT-619; Lightor+ and the free days get the morning one only),
     between 07:00 and 21:45, no link. Not for a booking before noon whose
@@ -220,7 +224,8 @@ describes Lightor as a product for small businesses.
   that the page asks to call the business. The customer gets no text for their
   own move; a reschedule by the owner re-sends the confirmation.
 - Bookings the owner makes, moves or cancels text the customer up to 40 a day
-  (Lightor+ and the free days) or 10 a day (free); past that the change is
+  (Lightor+, Lightor Pro and the free days), 80 a day on Lightor Max, or 10 a
+  day (free); past that the change is
   saved and the customer is not told.
 - The owner's calendar ("יומן"): week or day view and a list of upcoming
   bookings, a month picker, a filter per service ("היומנים שלי"). "תור חדש":
@@ -286,7 +291,7 @@ describes Lightor as a product for small businesses.
 - The site's main button can say what the owner wants ("להרשמה", "לקבלת
   הצעת מחיר").
 - Free plan: 15 inquiries a month, Lightor+ 200 (the free days too), Lightor
-  Pro unlimited. At the limit the form gives way to call and WhatsApp buttons
+  Pro and Lightor Max unlimited. At the limit the form gives way to call and WhatsApp buttons
   until the next month. Closed while a payment has failed.
 
 ## Products (מוצרים)
@@ -319,7 +324,8 @@ describes Lightor as a product for small businesses.
   description and category from the owner's words (never a material, size,
   brand, origin or price they did not write), and, when the product has no
   picture yet, makes one with AI. That picture is one of the plan's monthly AI
-  pictures (the free plan 5, Lightor+ and the free days 10, Lightor Pro 40);
+  pictures (the free plan 5, Lightor+ and the free days 10, Lightor Pro 40,
+  Lightor Max 100);
   once the month's are used, Lighty writes the texts and the owner adds a
   picture. Everything stays editable until the owner saves.
 - From pictures in Lighty's chat (LT-568): the owner attaches up to 6
@@ -344,7 +350,7 @@ describes Lightor as a product for small businesses.
 - On a products site the dashboard's menu has "מוצרים" in its first section
   ("ראשי"), and "סוגי שירותים" only when there are services.
 - Plans: free 5 products (with their pages), Lightor+ 15 (the free days too),
-  Lightor Pro 100. Past the plan's number the rest are kept and hidden: the
+  Lightor Pro 100, Lightor Max 1,000. Past the plan's number the rest are kept and hidden: the
   site shows the first ones in the owner's order, and an upgrade shows the
   rest again. On the free plan adding stops at 5.
 - The build makes up to 5 sample products for a products site. They show on
@@ -374,8 +380,8 @@ main (BE `1056cc1`, EDGE `3e43eda`, DASH `4a5b9a7`, CLI `c25d051`) and
 switched on in production for every business in Israel. What it does:
 - **A separate add-on**, "סליקה באתר": **₪39 a month on every plan, the free
   plan included, plus a one-time ₪149 setup fee** (Erel 2026-11-13 and
-  2026-11-19), bought on the web through Paddle. Since 2026-12-24 it is sold
-  inside the phone apps too, through the App Store or Google Play, dearer
+  2026-11-19; none on a yearly Lightor Max subscription, LT-886), bought on
+  the web through Paddle. Since 2026-12-24 it is sold inside the phone apps too, through the App Store or Google Play, dearer
   there (LT-901, version 1.2.2, Israel; checked 2026-12-25 in
   lightor-dashboard `pages/Payments.tsx` and on both store pages; see "The
   plans are sold in the app too").
@@ -449,7 +455,7 @@ switched on in production for every business in Israel. What it does:
 cart, orders that reach the dashboard, and online payment. They name no
 payment provider or card brands, no fees or percentages, no delivery,
 shipping, stock or tax, and no dates, and they keep the real plan prices
-and product caps (5 / 15 / 100). Erel 2026-12-14 (LT-802, decision 9):
+and product caps (5 / 15 / 100 / 1,000). Erel 2026-12-14 (LT-802, decision 9):
 the pages stay as they are. **Superseded in Israel on 2026-12-15**: for an
 Israeli business with the payments add-on that store is built. Still not
 true for a business in the US or Canada (the English page is read there),
@@ -551,7 +557,7 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
   switches it on).
 
 ## The blog on the business's site (בלוג)
-- **Lightor Pro only.** Not in the free plan, Lightor+ or the 60 free days
+- **Lightor Pro and Lightor Max only.** Not in the free plan, Lightor+ or the 60 free days
   (which are Lightor+). On those the dashboard menu shows "בלוג" locked, and
   the site has no blog.
 - The dashboard's "בלוג" page: the owner writes a post ("אני כותב") or asks
@@ -565,11 +571,11 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
   numbers about the business that the site and the owner did not give are
   taken out; a health or therapy business's post ends with a line that it is
   not personal advice. A draft takes up to a minute. **10 Lighty drafts a
-  month** on Pro; a failed one is not counted.
+  month** on Lightor Pro, **30** on Lightor Max; a failed one is not counted.
 - Every Lighty draft gets a main picture and two pictures inside. Lighty first
   looks at the site's own pictures and uses one only when it really shows that
-  part of the post; where none fits it makes one with AI, from the plan's 40
-  AI pictures a month.
+  part of the post; where none fits it makes one with AI, from the plan's
+  AI pictures (40 a month on Lightor Pro, 100 on Lightor Max).
 - **Nothing is published on its own**: the owner reads, corrects and
   publishes. Posts the owner writes are unlimited; up to 30 first
   publications a month (an anti-spam ceiling).
@@ -582,15 +588,16 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
   looks for the blog page, three for the home section, two for the post page.
 - Google: each post has its own title, description and sharing picture,
   structured data (a blog post), and is in the site's sitemap.
-- Moving off Pro hides the posts and never deletes them; they show again with
-  Pro.
+- Moving to a plan without a blog hides the posts and never deletes them; they
+  show again on Lightor Pro or Lightor Max.
 - **Not available**: comments, scheduled publishing, an email newsletter,
   importing posts from another blog, several authors. Lighty never
   publishes a post by itself.
 
 ## An own domain (דומיין משלך)
-- **Lightor+ and Lightor Pro only** (LT-661, live 2026-11-15), the 60 free
-  days included (they are Lightor+). **Not on the free plan.**
+- **Every paid plan** (Lightor+, Lightor Pro and Lightor Max; LT-661, live
+  2026-11-15), the 60 free days included (they are Lightor+). **Not on the free
+  plan.**
 - **The owner buys the domain** at any registrar and renews it there. Lightor
   does not sell, register or renew domains.
 - Connecting (dashboard, Settings, the "האתר" tab, the own-domain card): the
@@ -638,7 +645,7 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
   owner, the alert goes by email anyway. The first time the app connects,
   booking emails are switched off unless the owner already chose.
 - Customers: list, visit history, private notes, blocking (every plan).
-  Lightor+ only: customer insights (top customers) and CSV export.
+  Every paid plan: customer insights (top customers) and CSV export.
   Customers enter by phone from every booking (site or owner), by hand
   ("הוספת לקוח") or from a lead. Top of the page: customers, new this month,
   returning (2 bookings or more), blocked. The card: call, WhatsApp, book,
@@ -675,7 +682,8 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
   `pages/Lighty.tsx`). Requests to change the site open the editor.
   The percentage beside "שיחה חדשה" is the share of the month's AI quota
   already used.
-- Site Lighty (Lightor+ and the free days): answers visitors' questions on the
+- Site Lighty (every paid plan and the free days; on Lightor Max with twice the
+  room for chats): answers visitors' questions on the
   site ("יש לכם שאלה? אני כאן") from the site's public information, and
   since LT-563 tells the free times the booking calendar shows ("מה פנוי
   מחר?"), times only, never who booked. It cannot book. It is on
@@ -772,18 +780,19 @@ post that relies on these two items, before LT-716 is live.**
 - **Prices** (LT-695, back `billingMoney.ts` `planPricesFor`, site
   `src/pricing/prices.ts` and `src/lib/localPrices.ts`): a US business is offered
   Lightor+ at **$29 a month or $290 a year** and Lightor Pro at **$49 a month
-  or $490 a year**; lightor.app's pricing page and the home's answer about
+  or $490 a year**, and Lightor Max at **$89 a month or $890 a year** (from the
+  day it goes on sale, LT-886); lightor.app's pricing page and the home's answer about
   prices show a US visitor these. Live on 2026-11-24 (`/api/paddle/prices?country=US`:
   `local: true`, 2900 / 29000 / 4900 / 49000 cents, `included` 500,
   `plusIncluded` 200, an extra booking 17 cents with a $3 smallest charge).
   The plans hold the same as in Israel (Plans, above): 200 bookings a period
-  on Lightor+, 500 on Pro. The 60 free days of Lightor+ are for every new
+  on Lightor+, 500 on Lightor Pro, 800 on Lightor Max. The 60 free days of Lightor+ are for every new
   account that proves a phone, a US number included (see Plans; LT-724,
   checked 2026-11-30). Sales tax at checkout was not checked in the code: do
   not state it.
 - **Customer messages for a US customer** (LT-694; LT-716, 2026-11-24): the
   6-digit code comes **by text** (Firebase, above); the confirmation, the
-  morning reminder, the hour-before reminder (Pro), a move and a cancel go
+  morning reminder, the hour-before reminder (Pro and Max), a move and a cancel go
   **on WhatsApp**, automatically. Lightor has **no SMS sender for the United
   States yet** (back `SMS_REGIONS` empty). The booking form has
   the usual SMS / WhatsApp switch for a US number, starting on WhatsApp while
@@ -853,8 +862,9 @@ this section before both are true**, and then mark it live here.
   text-message box (LT-968), as in "The United States" above. A business's country is its business phone's country.
 - **Prices in Canadian dollars**: Lightor+ is **39 Canadian dollars a month
   or 389 Canadian dollars a year**, Lightor Pro **52 Canadian dollars a month
-  or 519 Canadian dollars a year**; an extra booking on Pro is 15 Canadian
-  cents, with a smallest charge of 4.40 Canadian dollars. On lightor.app a
+  or 519 Canadian dollars a year**, Lightor Max **92 Canadian dollars a month
+  or 919 Canadian dollars a year** (from the day it goes on sale, LT-886); an
+  extra booking on Pro or Max is 15 Canadian cents, with a smallest charge of 4.40 Canadian dollars. On lightor.app a
   Canadian visitor reads them written with a plain "$" ("$39", the way
   Canadians write them), and the pricing page adds a small line under the
   paid plans' price saying they are Canadian dollars. An article must name the
@@ -891,7 +901,7 @@ this section before both are true**, and then mark it live here.
   until next month. The morning reminder only, 20 rebuilds a month, 10 AI pictures,
   insights + CSV, no badge, priority support, site Lighty, an own domain.
 - History (bookings and inquiries) shown: 2 months on free, 1 year on Lightor+,
-  2 years on Lightor Pro. Older is hidden, and an upgrade brings it back; past
+  2 years on Lightor Pro and Lightor Max. Older is hidden, and an upgrade brings it back; past
   2 years it is deleted on every plan. Customers stay.
 - Lightor Pro: ₪119 a month or ₪1,190 a year. **500 bookings a period included**
   (a cancelled booking and each class attendee count) - **not unlimited**.
@@ -901,10 +911,22 @@ this section before both are true**, and then mark it live here.
   20 rebuilds a month, 40 AI pictures, insights + CSV, no badge, priority support, site
   Lighty, an own domain. A failed payment keeps the site live but closes bookings, inquiries
   and reminders.
+- Lightor Max (LT-886): ₪209 a month or ₪2,090 a year. Everything in Lightor
+  Pro, and **800 bookings a period included** - **not unlimited**: past 800,
+  extras by the same rule and price as Lightor Pro's (off by default).
+  Unlimited services and inquiries, **1,000 products**, both reminders, a blog
+  with **30 Lighty drafts a month**, **100 AI pictures a month**, 20 rebuilds a
+  month, a monthly AI budget 10 times the free plan's (Lightor+ 2 times,
+  Lightor Pro 5 times), site Lighty with twice the room for chats, 2 years of
+  history, insights + CSV, no badge, an own domain, support first in line.
+  **On a yearly subscription, once per account**: Lightor moves the customer
+  list and the future bookings over from a previous system, from data the
+  owner gives and has the right to give, and an Israeli business pays no setup
+  fee for payments on its site. **Paid from day one**: no free days on it.
 - Every country other than Israel, the United States and Canada is sold the
   US dollar prices (LT-770, live 2026-12-09; checked 2026-12-12:
   `/api/paddle/prices?country=DE` and `GB` answer `pricedAs: US`, 2900 / 29000
-  / 4900 / 49000 US cents).
+  / 4900 / 49000 US cents). Lightor Max is $89 / $890 there too.
 - The prices follow the visitor's country (LT-695, 2026-11-19). The shekel
   prices above are Israel's. lightor.app's home (its answer about prices and
   its data for search engines, since 2026-12-25) and the pricing page
@@ -913,13 +935,15 @@ this section before both are true**, and then mark it live here.
   page's cards then show the prices of the visitor's own country, Israel's
   included, and the pricing page's answers name the prices of all three.
   The United States, as Erel decided on 2026-11-15: Lightor+ $29 a month or
-  $290 a year, Lightor Pro $49 a month or $490 a year. In the app stores the
+  $290 a year, Lightor Pro $49 a month or $490 a year; and on 2026-12-22
+  (LT-886) Lightor Max $89 a month or $890 a year. In the app stores the
   plans cost more (see "The plans are sold in the app too").
   Live: on 2026-11-24 `GET https://api.lightor.app/api/paddle/prices?country=US`
-  answered `local: true` with these four amounts (see "The United States").
+  answered `local: true` with the Lightor+ and Lightor Pro amounts (see "The
+  United States"); it carries `plans.max` only while Max is on sale.
   Canada (LT-760, live, see "Canada"): Lightor+ 39 Canadian
   dollars a month or 389 a year, Lightor Pro 52 Canadian dollars a month or
-  519 a year.
+  519 a year, Lightor Max 92 Canadian dollars a month or 919 a year.
   Articles in Hebrew and Arabic, for Israel, keep the shekel prices; English
   articles for the United States use the dollar ones.
 - Every new account can have 60 days of Lightor+ free, no credit card, no
@@ -933,9 +957,9 @@ this section before both are true**, and then mark it live here.
   בחינם" ("לאמת עכשיו" / "אחר כך"), then a standing banner with the same
   button; the Account page offers it too. The popup says that without a phone
   the site shows no call or WhatsApp buttons (lightor-dashboard
-  `FreeMonthsOffer.tsx`, `FreeMonthsBanner.tsx`). Joining Lightor Pro in the
-  free days is paid at once and opens all of it at once; the free days left
-  end (LT-589, 2026-11-05). Joining Lightor+ in the free days charges only at
+  `FreeMonthsOffer.tsx`, `FreeMonthsBanner.tsx`). Joining Lightor Pro or Lightor
+  Max in the free days is paid at once and opens all of it at once; the free
+  days left end (LT-589, 2026-11-05). Joining Lightor+ in the free days charges only at
   day 60.
 - In the free days (a card added in them included) the **owner's alerts**
   have no WhatsApp: they come in the app and by email, and the Account page

@@ -20,27 +20,27 @@ import { PAID_PLAN_IDS } from '../src/pricing/types.ts';
  */
 
 const NB = '\u00a0';
-/** The home's answer about prices, word for word, as each language's page is drawn (and, in Hebrew and Arabic, `shown`). */
+/** The home's answer about prices, word for word, as each language's page is drawn (and, in Hebrew and Arabic, `shown`). LT-886: with Lightor Max. */
 const DRAWN = {
-  he: "אפשר להתחיל בחינם ולהישאר בחינם: התוכנית החינמית כוללת עד 15 תורים ו-15 פניות בחודש. כל חשבון חדש יכול לקבל 60 יום של Lightor+ בלי כרטיס אשראי, והם מתחילים ביום שבו מאמתים מספר טלפון בקוד. אחר כך Lightor+ עולה ₪89 לחודש או ₪890 לשנה, ו-Lightor Pro עולה ₪119 לחודש או ₪1,190 לשנה.",
-  en: "You can start free and stay free: the free plan includes up to 15 bookings and 15 inquiries a month. Every new account can get 60 days of Lightor+ with no credit card, starting on the day you confirm a phone number with a code. After that, Lightor+ is $29 a month or $290 a year, and Lightor Pro is $49 a month or $490 a year.",
-  ar: `يمكنك البدء مجانًا والبقاء مجانًا: تشمل الخطة المجانية حتى 15 حجزًا و15 استفسارًا في الشهر. يمكن لكل حساب جديد الحصول على 60 يومًا من Lightor+ بدون بطاقة ائتمان، وتبدأ في اليوم الذي تؤكد فيه رقم هاتف برمز. بعد ذلك يكلف Lightor+ مبلغ 89${NB}₪ في الشهر أو 890${NB}₪ في السنة، ويكلف Lightor Pro مبلغ 119${NB}₪ في الشهر أو 1,190${NB}₪ في السنة.`,
-  fr: "Vous pouvez commencer gratuitement et rester gratuit : le forfait gratuit comprend jusqu’à 15 rendez-vous et 15 demandes par mois. Chaque nouveau compte peut avoir 60 jours de Lightor+ sans carte bancaire, à partir du jour où vous confirmez un numéro de téléphone avec un code. Ensuite, Lightor+ coûte $29 par mois ou $290 par an, et Lightor Pro $49 par mois ou $490 par an.",
-  es: "Puedes empezar gratis y seguir gratis: el plan gratuito incluye hasta 15 reservas y 15 consultas al mes. Cada cuenta nueva puede tener 60 días de Lightor+ sin tarjeta de crédito, a partir del día en que confirmas un número de teléfono con un código. Después, Lightor+ cuesta $29 al mes o $290 al año, y Lightor Pro $49 al mes o $490 al año.",
-  ru: `Начать можно бесплатно и оставаться на бесплатном тарифе: он включает до 15 записей и 15 заявок в месяц. Каждый новый аккаунт может получить 60 дней Lightor+ без банковской карты: они начинаются в день, когда вы подтверждаете номер телефона кодом. После этого Lightor+ стоит 89${NB}₪ в месяц или 890${NB}₪ в год, а Lightor Pro - 119${NB}₪ в месяц или 1${NB}190${NB}₪ в год.`,
+  he: "אפשר להתחיל בחינם ולהישאר בחינם: התוכנית החינמית כוללת עד 15 תורים ו-15 פניות בחודש. כל חשבון חדש יכול לקבל 60 יום של Lightor+ בלי כרטיס אשראי, והם מתחילים ביום שבו מאמתים מספר טלפון בקוד. אחר כך Lightor+ עולה ₪89 לחודש או ₪890 לשנה, Lightor Pro עולה ₪119 לחודש או ₪1,190 לשנה, ו-Lightor Max עולה ₪209 לחודש או ₪2,090 לשנה.",
+  en: "You can start free and stay free: the free plan includes up to 15 bookings and 15 inquiries a month. Every new account can get 60 days of Lightor+ with no credit card, starting on the day you confirm a phone number with a code. After that, Lightor+ is $29 a month or $290 a year, Lightor Pro is $49 a month or $490 a year, and Lightor Max is $89 a month or $890 a year.",
+  ar: `يمكنك البدء مجانًا والبقاء مجانًا: تشمل الخطة المجانية حتى 15 حجزًا و15 استفسارًا في الشهر. يمكن لكل حساب جديد الحصول على 60 يومًا من Lightor+ بدون بطاقة ائتمان، وتبدأ في اليوم الذي تؤكد فيه رقم هاتف برمز. بعد ذلك يكلف Lightor+ مبلغ 89${NB}₪ في الشهر أو 890${NB}₪ في السنة، ويكلف Lightor Pro مبلغ 119${NB}₪ في الشهر أو 1,190${NB}₪ في السنة، ويكلف Lightor Max مبلغ 209${NB}₪ في الشهر أو 2,090${NB}₪ في السنة.`,
+  fr: "Vous pouvez commencer gratuitement et rester gratuit : le forfait gratuit comprend jusqu’à 15 rendez-vous et 15 demandes par mois. Chaque nouveau compte peut avoir 60 jours de Lightor+ sans carte bancaire, à partir du jour où vous confirmez un numéro de téléphone avec un code. Ensuite, Lightor+ coûte $29 par mois ou $290 par an, Lightor Pro $49 par mois ou $490 par an, et Lightor Max $89 par mois ou $890 par an.",
+  es: "Puedes empezar gratis y seguir gratis: el plan gratuito incluye hasta 15 reservas y 15 consultas al mes. Cada cuenta nueva puede tener 60 días de Lightor+ sin tarjeta de crédito, a partir del día en que confirmas un número de teléfono con un código. Después, Lightor+ cuesta $29 al mes o $290 al año, Lightor Pro $49 al mes o $490 al año, y Lightor Max $89 al mes o $890 al año.",
+  ru: `Начать можно бесплатно и оставаться на бесплатном тарифе: он включает до 15 записей и 15 заявок в месяц. Каждый новый аккаунт может получить 60 дней Lightor+ без банковской карты: они начинаются в день, когда вы подтверждаете номер телефона кодом. После этого Lightor+ стоит 89${NB}₪ в месяц или 890${NB}₪ в год, Lightor Pro - 119${NB}₪ в месяц или 1${NB}190${NB}₪ в год, а Lightor Max - 209${NB}₪ в месяц или 2${NB}090${NB}₪ в год.`,
 };
 
 /** The price words of a country, in the order the answer prints them. */
 const SHEKELS = {
-  he: ['₪89', '₪890', '₪119', '₪1,190'],
-  en: ['₪89', '₪890', '₪119', '₪1,190'],
-  ar: [`89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1,190${NB}₪`],
-  fr: [`89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1${NB}190${NB}₪`],
-  es: [`89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1.190${NB}₪`],
-  ru: [`89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1${NB}190${NB}₪`],
+  he: ['₪89', '₪890', '₪119', '₪1,190', '₪209', '₪2,090'],
+  en: ['₪89', '₪890', '₪119', '₪1,190', '₪209', '₪2,090'],
+  ar: [`89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1,190${NB}₪`, `209${NB}₪`, `2,090${NB}₪`],
+  fr: [`89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1${NB}190${NB}₪`, `209${NB}₪`, `2${NB}090${NB}₪`],
+  es: [`89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1.190${NB}₪`, `209${NB}₪`, `2.090${NB}₪`],
+  ru: [`89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1${NB}190${NB}₪`, `209${NB}₪`, `2${NB}090${NB}₪`],
 };
-const DOLLARS = ['$29', '$290', '$49', '$490'];
-const CANADIAN = ['$39', '$389', '$52', '$519'];
+const DOLLARS = ['$29', '$290', '$49', '$490', '$89', '$890'];
+const CANADIAN = ['$39', '$389', '$52', '$519', '$92', '$919'];
 const RTL = ['he', 'ar'];
 /** The answer as the page prints it: in a right-to-left one "Lightor+" is held left to right, so its plus stays in place (LT-960). */
 const shown = (lang) => (RTL.includes(lang) ? DRAWN[lang].replaceAll('Lightor+', '\u2066Lightor+\u2069') : DRAWN[lang]);
@@ -57,7 +57,7 @@ const ils = (amount) => ({ amount, currency: 'ILS' });
 const US = {
   country: 'US',
   local: true,
-  plans: { plus: { month: usd(2900), year: usd(29000) }, pro: { month: usd(4900), year: usd(49000) } },
+  plans: { plus: { month: usd(2900), year: usd(29000) }, pro: { month: usd(4900), year: usd(49000) }, max: { month: usd(8900), year: usd(89000) } },
   extraBooking: usd(17),
   extraBookingFloor: usd(300),
   included: 500,
@@ -66,7 +66,7 @@ const US = {
 const CANADA = {
   ...US,
   country: 'CA',
-  plans: { plus: { month: cad(3900), year: cad(38900) }, pro: { month: cad(5200), year: cad(51900) } },
+  plans: { plus: { month: cad(3900), year: cad(38900) }, pro: { month: cad(5200), year: cad(51900) }, max: { month: cad(9200), year: cad(91900) } },
   extraBooking: cad(15),
   extraBookingFloor: cad(440),
 };
@@ -74,7 +74,7 @@ const ISRAEL = {
   ...US,
   country: 'IL',
   local: false,
-  plans: { plus: { month: ils(8900), year: ils(89000) }, pro: { month: ils(11900), year: ils(119000) } },
+  plans: { plus: { month: ils(8900), year: ils(89000) }, pro: { month: ils(11900), year: ils(119000) }, max: { month: ils(20900), year: ils(209000) } },
   extraBooking: ils(35),
   extraBookingFloor: ils(1000),
 };
@@ -124,11 +124,11 @@ test('a visitor reads the prices of their own country, in all six languages', as
     }
   }
   // Said once in full, so the helper above is tested too.
-  const english = (plus, pro) =>
-    `You can start free and stay free: the free plan includes up to 15 bookings and 15 inquiries a month. Every new account can get 60 days of Lightor+ with no credit card, starting on the day you confirm a phone number with a code. After that, Lightor+ is ${plus}, and Lightor Pro is ${pro}.`;
-  assert.equal(await priceAnswer('en', US.plans), english('$29 a month or $290 a year', '$49 a month or $490 a year'));
-  assert.equal(await priceAnswer('en', ISRAEL.plans), english('₪89 a month or ₪890 a year', '₪119 a month or ₪1,190 a year'));
-  assert.equal(await priceAnswer('en', CANADA.plans), english('$39 a month or $389 a year', '$52 a month or $519 a year'));
+  const english = (plus, pro, max) =>
+    `You can start free and stay free: the free plan includes up to 15 bookings and 15 inquiries a month. Every new account can get 60 days of Lightor+ with no credit card, starting on the day you confirm a phone number with a code. After that, Lightor+ is ${plus}, Lightor Pro is ${pro}, and Lightor Max is ${max}.`;
+  assert.equal(await priceAnswer('en', US.plans), english('$29 a month or $290 a year', '$49 a month or $490 a year', '$89 a month or $890 a year'));
+  assert.equal(await priceAnswer('en', ISRAEL.plans), english('₪89 a month or ₪890 a year', '₪119 a month or ₪1,190 a year', '₪209 a month or ₪2,090 a year'));
+  assert.equal(await priceAnswer('en', CANADA.plans), english('$39 a month or $389 a year', '$52 a month or $519 a year', '$92 a month or $919 a year'));
 });
 
 test('no plans, a failed, missing, broken or slow answer: the page stays as it was drawn', async () => {
@@ -169,11 +169,13 @@ const OFFERS = {
     FREE,
     ['Lightor+', '89', 'Lightor+ subscription: ₪89 a month, or ₪890 a year, with up to 200 appointments a month'],
     ['Lightor Pro', '119', 'Lightor Pro subscription: ₪119 a month, or ₪1,190 a year, with 500 appointments a month included; extra appointments ₪0.35 each, only if switched on'],
+    ['Lightor Max', '209', 'Lightor Max subscription: ₪209 a month, or ₪2,090 a year, with 800 appointments a month included; extra appointments ₪0.35 each, only if switched on'],
   ],
   USD: [
     FREE,
     ['Lightor+', '29', 'Lightor+ subscription: $29 a month, or $290 a year, with up to 200 appointments a month'],
     ['Lightor Pro', '49', 'Lightor Pro subscription: $49 a month, or $490 a year, with 500 appointments a month included; extra appointments $0.17 each, only if switched on'],
+    ['Lightor Max', '89', 'Lightor Max subscription: $89 a month, or $890 a year, with 800 appointments a month included; extra appointments $0.17 each, only if switched on'],
   ],
 };
 const PRICING_PAGE = {
@@ -189,7 +191,7 @@ const checkOffers = (html, lang) => {
   const nodes = nodesOf(html);
   const { offers } = nodes.find((node) => node['@id'] === 'https://lightor.app/#app');
   assert.deepEqual(offers.map(({ name, price, description }) => [name, price, description]), OFFERS[currency], lang);
-  assert.deepEqual(offers.map(({ url }) => url), [undefined, PRICING_PAGE[lang], PRICING_PAGE[lang]], lang);
+  assert.deepEqual(offers.map(({ url }) => url), [undefined, PRICING_PAGE[lang], PRICING_PAGE[lang], PRICING_PAGE[lang]], lang);
   for (const { price, priceSpecification } of offers.slice(1)) {
     assert.deepEqual(
       priceSpecification,
@@ -235,6 +237,12 @@ test("the answer is read whole or not at all, Israel's included", () => {
   assert.equal(readPrices({ ...US, extraBooking: { amount: 17, currency: 'EUR' } }), null, 'two currencies in one answer');
   assert.equal(readPrices({ ...US, plans: { ...US.plans, pro: { month: usd(4900) } } }), null);
   assert.equal(readPrices({ ...US, extraBooking: { amount: '17', currency: 'USD' } }), null);
+  // LT-886: the API leaves Lightor Max out until it is on sale. Not there, half there or in another currency: the page stays as it was drawn.
+  const { max, ...withoutMax } = US.plans;
+  assert.equal(readPrices({ ...US, plans: withoutMax }), null, 'no Lightor Max in the answer');
+  assert.equal(readPrices({ ...US, plans: { ...US.plans, max: null } }), null);
+  assert.equal(readPrices({ ...US, plans: { ...US.plans, max: { month: max.month } } }), null);
+  assert.equal(readPrices({ ...US, plans: { ...US.plans, max: ISRAEL.plans.max } }), null, 'Lightor Max in another currency');
   for (const nothing of [null, undefined, '', 'US', 7, [], {}]) assert.equal(readPrices(nothing), null);
 });
 

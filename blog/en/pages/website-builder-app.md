@@ -81,6 +81,7 @@ When you need more, these are the paid plans in the United States, at our websit
 
 - **Lightor+**, $29 a month or $290 a year: your own domain, no badge, up to 200 bookings a period, and a reminder to customers on the morning of their booking.
 - **Lightor Pro**, $49 a month or $490 a year: 500 bookings included a period, 100 products, a second reminder about an hour before, and a blog on your site.
+- **Lightor Max**, $89 a month or $890 a year: everything in Lightor Pro, with 800 bookings included a period, 1,000 products and 100 AI pictures a month.
 
 Every new account can have 60 days of Lightor+ free, with no credit card. All the limits are on the [pricing page](/en/pricing/), and you can see real examples on our page of [sites built with Lightor](/en/sites).
 

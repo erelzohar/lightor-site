@@ -242,7 +242,7 @@ export default {
       },
       {
         q: "¿Cuánto cuesta un sitio en Lightor?",
-        a: "Puedes empezar gratis y seguir gratis: el plan gratuito incluye hasta 15 reservas y 15 consultas al mes. Cada cuenta nueva puede tener 60 días de Lightor+ sin tarjeta de crédito, a partir del día en que confirmas un número de teléfono con un código. Después, Lightor+ cuesta {{plusMonth}} al mes o {{plusYear}} al año, y Lightor Pro {{proMonth}} al mes o {{proYear}} al año.",
+        a: "Puedes empezar gratis y seguir gratis: el plan gratuito incluye hasta 15 reservas y 15 consultas al mes. Cada cuenta nueva puede tener 60 días de Lightor+ sin tarjeta de crédito, a partir del día en que confirmas un número de teléfono con un código. Después, Lightor+ cuesta {{plusMonth}} al mes o {{plusYear}} al año, Lightor Pro {{proMonth}} al mes o {{proYear}} al año, y Lightor Max {{maxMonth}} al mes o {{maxYear}} al año.",
         links: ["pricing"]
       },
       {
@@ -267,7 +267,7 @@ export default {
       },
       {
         q: "¿Puedo conectar mi propio dominio?",
-        a: "Sí, con Lightor+ y Lightor Pro, también durante los días gratis de una cuenta nueva. Compras el dominio tú mismo en el registrador que prefieras y lo conectas en los ajustes del sitio, y la conexión en sí no tiene coste adicional. En el plan gratuito el sitio tiene su propia dirección en lightor.app, por ejemplo studio-dana.lightor.app.",
+        a: "Sí, con todos los planes de pago, también durante los días gratis de una cuenta nueva. Compras el dominio tú mismo en el registrador que prefieras y lo conectas en los ajustes del sitio, y la conexión en sí no tiene coste adicional. En el plan gratuito el sitio tiene su propia dirección en lightor.app, por ejemplo studio-dana.lightor.app.",
         links: ["pricing"]
       },
       {

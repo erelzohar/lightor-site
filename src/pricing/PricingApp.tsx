@@ -23,6 +23,7 @@ const LOOKS: Record<PlanId, { card: string; lighty: string; side: number }> = {
   free: { card: 'pr-free', lighty: '/lighty-wave.webp', side: 1000 },
   plus: { card: 'pr-main', lighty: '/lighty-cheer.webp', side: 800 },
   pro: { card: 'pr-pro', lighty: '/lighty-growth.webp', side: 640 },
+  max: { card: 'pr-max', lighty: '/lighty-party.webp', side: 640 },
 };
 
 /** The plan the page puts forward: its column in the table is tinted, as its card stands out. */

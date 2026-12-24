@@ -28,6 +28,20 @@
   .blog-prose table { font-size: 0.9rem; }
   .blog-prose th, .blog-prose td { padding: 0.5rem; }
 }
+/* LT-886: the tables with a column for each of the four plans. On a phone they
+   scroll in their own box with room for the words, and each row's name stays in
+   sight. So wide that a column is cut at the box's edge on every phone: that is
+   what says there is more. (Separate borders: collapsed ones stay behind when a
+   cell sticks.) */
+.blog-prose table:has(th:nth-child(5)) { min-width: 44rem; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.blog-prose table:has(th:nth-child(5)) :is(th, td) { border-width: 0 0 1px; border-inline-end-width: 1px; overflow-wrap: break-word; }
+.blog-prose table:has(th:nth-child(5)) tr:first-child > th { border-top-width: 1px; }
+.blog-prose table:has(th:nth-child(5)) tr > :first-child { position: sticky; inset-inline-start: 0; width: 8.5rem; border-inline-start-width: 1px; }
+.blog-prose table:has(th:nth-child(5)) td:first-child { background: #fff; }
+.dark .blog-prose table:has(th:nth-child(5)) td:first-child { background: #000; }
+@media (min-width: 48rem) {
+  .blog-prose table:has(th:nth-child(5)) tr > :first-child { width: 28%; }
+}
 .blog-prose hr { margin: 2rem 0; border: 0; border-top: 1px solid #e5e7eb; }
 
 /* A guide's screenshot (`![...](shots/x.png "caption")`). */

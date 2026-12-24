@@ -326,6 +326,7 @@ export const SUMMARY: Record<Lang, Summary> = {
 const PLAN_OFFERS: Record<PaidPlanId, { name: string; includes: (extra: string) => string }> = {
   plus: { name: 'Lightor+', includes: () => 'with up to 200 appointments a month' },
   pro: { name: 'Lightor Pro', includes: (extra) => `with 500 appointments a month included; extra appointments ${extra} each, only if switched on` },
+  max: { name: 'Lightor Max', includes: (extra) => `with 800 appointments a month included; extra appointments ${extra} each, only if switched on` },
 };
 
 /**

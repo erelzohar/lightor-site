@@ -242,7 +242,7 @@ export default {
       },
       {
         q: "Combien coûte un site Lightor ?",
-        a: "Vous pouvez commencer gratuitement et rester gratuit : le forfait gratuit comprend jusqu’à 15 rendez-vous et 15 demandes par mois. Chaque nouveau compte peut avoir 60 jours de Lightor+ sans carte bancaire, à partir du jour où vous confirmez un numéro de téléphone avec un code. Ensuite, Lightor+ coûte {{plusMonth}} par mois ou {{plusYear}} par an, et Lightor Pro {{proMonth}} par mois ou {{proYear}} par an.",
+        a: "Vous pouvez commencer gratuitement et rester gratuit : le forfait gratuit comprend jusqu’à 15 rendez-vous et 15 demandes par mois. Chaque nouveau compte peut avoir 60 jours de Lightor+ sans carte bancaire, à partir du jour où vous confirmez un numéro de téléphone avec un code. Ensuite, Lightor+ coûte {{plusMonth}} par mois ou {{plusYear}} par an, Lightor Pro {{proMonth}} par mois ou {{proYear}} par an, et Lightor Max {{maxMonth}} par mois ou {{maxYear}} par an.",
         links: ["pricing"]
       },
       {
@@ -267,7 +267,7 @@ export default {
       },
       {
         q: "Puis-je connecter mon propre nom de domaine ?",
-        a: "Oui, avec Lightor+ et Lightor Pro, y compris pendant les jours gratuits d’un nouveau compte. Vous achetez le nom de domaine vous-même auprès du bureau d’enregistrement de votre choix et vous le connectez dans les réglages du site ; la connexion elle-même est sans frais supplémentaires. Avec le forfait gratuit, le site a sa propre adresse sur lightor.app, par exemple studio-dana.lightor.app.",
+        a: "Oui, avec tous les forfaits payants, y compris pendant les jours gratuits d’un nouveau compte. Vous achetez le nom de domaine vous-même auprès du bureau d’enregistrement de votre choix et vous le connectez dans les réglages du site ; la connexion elle-même est sans frais supplémentaires. Avec le forfait gratuit, le site a sa propre adresse sur lightor.app, par exemple studio-dana.lightor.app.",
         links: ["pricing"]
       },
       {

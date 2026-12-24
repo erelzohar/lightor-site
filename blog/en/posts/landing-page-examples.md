@@ -92,7 +92,7 @@ The parts you saw in the examples are the parts a Lightor page has: the opening,
 
 A few things to know before you start:
 
-- The free plan has no time limit: your page lives at yourname.lightor.app with the "Built with Lightor" badge, and takes up to 15 bookings and 15 inquiries a month. Lightor+ is $29 a month and Lightor Pro $49 a month, and both let you connect your own domain. The [pricing page](/en/pricing/) has the details.
+- The free plan has no time limit: your page lives at yourname.lightor.app with the "Built with Lightor" badge, and takes up to 15 bookings and 15 inquiries a month. Lightor+ is $29 a month, Lightor Pro $49 and Lightor Max $89, and all three let you connect your own domain. The [pricing page](/en/pricing/) has the details.
 - There are no memberships, punch cards or waitlist, no countdown timer and no ticket sales.
 - The person who sends an inquiry form gets no automatic reply from Lightor. You get the alert, so answer quickly.
 - A customer with a US phone number gets the 6-digit booking code by text, and the confirmation and reminders on WhatsApp, so they need WhatsApp to receive those.
@@ -119,4 +119,4 @@ Start with one, for your main offer. Add another only when you have a clearly di
 
 ### How much does a landing page cost?
 
-It depends on who builds it and what it has to do: a designer charges for the work, a builder charges by the month, and your own domain is paid to a registrar. With Lightor you can build and run one free, and the paid plans are $29 and $49 a month.
+It depends on who builds it and what it has to do: a designer charges for the work, a builder charges by the month, and your own domain is paid to a registrar. With Lightor you can build and run one free, and the paid plans are $29, $49 and $89 a month.

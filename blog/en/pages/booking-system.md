@@ -45,8 +45,8 @@ If the same phone number already has a booking that day, the site offers to book
 For a customer with a US or Canadian number, the 6-digit code arrives by text, and the confirmation, the reminders, a move and a cancel arrive on WhatsApp, automatically. The booking form sets this by itself, and for a US number a consent line under the booking button says so. Until Lightor's text-message sender for the US and Canada is live, a customer needs WhatsApp to receive these updates.
 
 - **The confirmation** carries the link to manage the booking.
-- **The morning reminder** leaves at 7:00 a.m. on your business's clock on the day of the appointment, on Lightor+, Lightor Pro and the 60 free days. Your time zone follows the state or province in your business's address.
-- **The reminder about an hour before** is on Lightor Pro only.
+- **The morning reminder** leaves at 7:00 a.m. on your business's clock on the day of the appointment, on every paid plan and the 60 free days. Your time zone follows the state or province in your business's address.
+- **The reminder about an hour before** is on Lightor Pro and Lightor Max.
 - **The free plan** sends the confirmation only, with no reminders.
 
 Lightor writes the messages in your language when it is English, Hebrew or Arabic, and in English otherwise; each names your business. For a US business they write the date and time the American way, such as "Dec 2" and "3:00 PM". Customers get messages about their booking only, never marketing. For a business in Israel, a customer with an Israeli number chooses SMS or WhatsApp on the form instead. Ready-made wording for your own messages is in our [appointment reminder text templates](/en/blog/appointment-reminder-text-templates/).
@@ -67,7 +67,7 @@ You run every booking from the dashboard, on the web or in the phone app:
 
 ## What is on a customer card?
 
-Every customer who books enters your customers list by phone number, and you can add them by hand too. A card shows their visits, cancellations, upcoming bookings, booking history with the answers, and private notes the customer never sees. You can call, message on WhatsApp, book for them or block them: a blocked customer cannot book online. Customer insights and a CSV export come with Lightor+ and Lightor Pro.
+Every customer who books enters your customers list by phone number, and you can add them by hand too. A card shows their visits, cancellations, upcoming bookings, booking history with the answers, and private notes the customer never sees. You can call, message on WhatsApp, book for them or block them: a blocked customer cannot book online. Customer insights and a CSV export come with every paid plan.
 
 ## How do you hear about new bookings?
 
@@ -75,7 +75,7 @@ You choose, for each kind of event, where its alerts go: the app, email or Whats
 
 You can also connect Google Calendar on every plan, so every booking, change and cancellation goes to your own Google Calendar. A private calendar link works with Apple Calendar and Outlook too.
 
-The app for [Android](https://play.google.com/store/apps/details?id=app.lightor.dashboard) and [iPhone](https://apps.apple.com/app/lightor/id6819305092) is your dashboard on your phone, with alerts, free to download. On Lightor+ and Lightor Pro, Lighty also answers visitors' questions on your site, including which times are free; it never says who booked, and it cannot book.
+The app for [Android](https://play.google.com/store/apps/details?id=app.lightor.dashboard) and [iPhone](https://apps.apple.com/app/lightor/id6819305092) is your dashboard on your phone, with alerts, free to download. On every paid plan, Lighty also answers visitors' questions on your site, including which times are free; it never says who booked, and it cannot book.
 
 ## How do you set up the booking system?
 
@@ -85,18 +85,18 @@ You set it up in a conversation with Lighty, Lightor's AI assistant. Describe yo
 
 ## How much does the booking system cost?
 
-The free plan includes up to 15 bookings a month and 3 services, with a confirmation to each customer and no reminders. Cancelled bookings and the ones you make yourself count.
+The free plan takes up to 15 bookings a month, counting cancelled ones and the ones you make yourself.
 
-| | Free | Lightor+ | Lightor Pro |
-|---|---|---|---|
-| Price in the US | $0, forever | $29 a month | $49 a month |
-| Bookings | 15 a month | up to 200 a period | 500 included a period |
-| Services | 3 | unlimited | unlimited |
-| Confirmation | yes | yes | yes |
-| Morning reminder | no | yes | yes |
-| Reminder about an hour before | no | no | yes |
+| | Free | Lightor+ | Lightor Pro | Lightor Max |
+|---|---|---|---|---|
+| Price in the US | $0, forever | $29 a month | $49 a month | $89 a month |
+| Bookings | 15 a month | up to 200 a period | 500 included a period | 800 included a period |
+| Services | 3 | unlimited | unlimited | unlimited |
+| Confirmation | yes | yes | yes | yes |
+| Morning reminder | no | yes | yes | yes |
+| Reminder about an hour before | no | no | yes | yes |
 
-At 15 bookings on the free plan, the site shows call and WhatsApp buttons until the next month. Lightor+ closes bookings at 200 until the next period. Lightor Pro closes them past 500, unless you switch on paid extra bookings. Every new account can have 60 days of Lightor+ free, with no credit card, starting when you confirm a phone number with a code. Yearly prices, Canadian prices and every limit are on the [Lightor pricing page](/en/pricing/).
+At 15 bookings on the free plan, the site shows call and WhatsApp buttons until the next month. Lightor+ closes bookings at 200 until the next period. Lightor Pro closes them past 500 and Lightor Max past 800, unless you switch on paid extra bookings. Every new account can have 60 days of Lightor+ free, with no credit card, starting when you confirm a phone number with a code. Yearly prices, Canadian prices and every limit are on the [Lightor pricing page](/en/pricing/).
 
 ## What doesn't the booking system do?
 
@@ -114,7 +114,7 @@ No. Customers book on your site in the browser and confirm with a 6-digit code s
 
 ### Does the booking system send text message reminders?
 
-For a US or Canadian customer, the reminders go on WhatsApp, not by text, until Lightor's text-message sender there is live. Lightor+ sends one on the morning of the appointment, and Lightor Pro adds one about an hour before.
+For a US or Canadian customer, the reminders go on WhatsApp, not by text, until Lightor's text-message sender there is live. Lightor+ sends one on the morning of the appointment; Lightor Pro and Lightor Max add one about an hour before.
 
 ### Can customers book group classes?
 

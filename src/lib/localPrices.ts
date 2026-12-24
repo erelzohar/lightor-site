@@ -40,7 +40,9 @@ const isMoney = (value: unknown): value is Money => {
  * LT-944: the API's `data` (or the answer kept for the session) as the
  * country's prices, or null when the page stays as it was drawn: no plans
  * (the billing provider did not answer), a plan or a price missing, or two
- * currencies in one answer.
+ * currencies in one answer. LT-886: the API sends Lightor Max only while it is
+ * on sale in that currency; without it a page stays as it was drawn, never two
+ * currencies side by side.
  */
 export const readPrices = (data: unknown): CountryPrices | null => {
   const found = data as Partial<CountryPrices> | null;

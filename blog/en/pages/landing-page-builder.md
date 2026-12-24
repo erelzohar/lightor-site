@@ -71,6 +71,7 @@ You can build and run it free. The free plan has no time limit and includes up t
 
 - **Lightor+**, $29 a month or $290 a year: up to 200 inquiries a month, up to 200 bookings a period, your own domain, no badge, and a reminder to customers on the morning of their booking.
 - **Lightor Pro**, $49 a month or $490 a year: unlimited inquiries, 500 bookings included a period, and a second reminder about an hour before.
+- **Lightor Max**, $89 a month or $890 a year: everything in Lightor Pro, with 800 bookings included a period, 1,000 products and 100 AI pictures a month.
 
 Every new account can have 60 days of Lightor+ free, with no credit card. See the [pricing page](/en/pricing/).
 
@@ -82,7 +83,7 @@ A few limits, so nothing surprises you. The person who sends your form gets no c
 
 ### Is there a free landing page builder?
 
-Yes. Lightor's free plan lets you build a landing page with AI and keep it live for as long as you like, at its lightor.app address, with up to 15 inquiries and 15 bookings a month. Your own domain comes with Lightor+ and Lightor Pro.
+Yes. Lightor's free plan lets you build a landing page with AI and keep it live for as long as you like, at its lightor.app address, with up to 15 inquiries and 15 bookings a month. Your own domain comes with every paid plan.
 
 ### Can AI build a landing page for me?
 

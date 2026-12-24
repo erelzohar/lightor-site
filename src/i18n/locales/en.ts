@@ -248,7 +248,7 @@ export default {
       },
       {
         q: "How much does a Lightor site cost?",
-        a: "You can start free and stay free: the free plan includes up to 15 bookings and 15 inquiries a month. Every new account can get 60 days of Lightor+ with no credit card, starting on the day you confirm a phone number with a code. After that, Lightor+ is {{plusMonth}} a month or {{plusYear}} a year, and Lightor Pro is {{proMonth}} a month or {{proYear}} a year.",
+        a: "You can start free and stay free: the free plan includes up to 15 bookings and 15 inquiries a month. Every new account can get 60 days of Lightor+ with no credit card, starting on the day you confirm a phone number with a code. After that, Lightor+ is {{plusMonth}} a month or {{plusYear}} a year, Lightor Pro is {{proMonth}} a month or {{proYear}} a year, and Lightor Max is {{maxMonth}} a month or {{maxYear}} a year.",
         links: ["pricing"]
       },
       {
@@ -273,7 +273,7 @@ export default {
       },
       {
         q: "Can I connect my own domain?",
-        a: "Yes, on Lightor+ and Lightor Pro, and in a new account's free days too. You buy the domain yourself at any registrar and connect it in your site's settings, and the connection itself costs nothing extra. On the free plan the site has its own lightor.app address, such as studio-dana.lightor.app.",
+        a: "Yes, on every paid plan, and in a new account's free days too. You buy the domain yourself at any registrar and connect it in your site's settings, and the connection itself costs nothing extra. On the free plan the site has its own lightor.app address, such as studio-dana.lightor.app.",
         links: ["pricing"]
       },
       {

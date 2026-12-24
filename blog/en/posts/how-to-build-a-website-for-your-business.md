@@ -108,13 +108,13 @@ With Lightor, steps 3 to 6 happen in one conversation. You tell Lighty, Lightor'
 
 **What it does not do:** run memberships, punch cards or a waitlist. Look at [sites built with Lightor](/en/sites) to judge the designs yourself.
 
-**What it costs:** the free plan takes up to 15 bookings a month with 3 services, 15 inquiries a month and 5 products, with the "Built with Lightor" badge and no own domain. Lightor+ is $29 a month ($290 a year) and adds your own domain, no badge, up to 200 bookings a period and a morning reminder to customers. Lightor Pro is $49 a month ($490 a year) with 500 bookings included and a second reminder about an hour before. A new account can start 60 days of Lightor+ free by verifying a phone number, with no credit card. See the [pricing page](/en/pricing/).
+**What it costs:** the free plan takes up to 15 bookings a month with 3 services, 15 inquiries a month and 5 products, with the "Built with Lightor" badge and no own domain. Lightor+ is $29 a month ($290 a year) and adds your own domain, no badge, up to 200 bookings a period and a morning reminder to customers. Lightor Pro is $49 a month ($490 a year) with 500 bookings included and a second reminder about an hour before. Lightor Max is $89 a month ($890 a year) with 800 bookings included. A new account can start 60 days of Lightor+ free by verifying a phone number, with no credit card. See the [pricing page](/en/pricing/).
 
 ## Frequently asked questions
 
 ### How much does it cost to build a website for a small business?
 
-It depends on who builds it and what it has to do. A builder's free plan costs nothing, paid builder plans charge a monthly fee, and a designer charges for their time; your own domain is a separate cost, paid to a registrar. Lightor has a free plan, and its paid plans are $29 and $49 a month.
+It depends on who builds it and what it has to do. A builder's free plan costs nothing, paid builder plans charge a monthly fee, and a designer charges for their time; your own domain is a separate cost, paid to a registrar. Lightor has a free plan, and its paid plans are $29, $49 and $89 a month.
 
 ### How long does it take to build a website for a small business?
 

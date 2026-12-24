@@ -19,38 +19,47 @@ import { PAID_PLAN_IDS, PLAN_IDS } from '../src/pricing/types.ts';
  * by mistake fails here. The dist/ checks run after `npm run build`.
  */
 
-/** Prices as the cards print them: free, Lightor+ by the month and by the year, Lightor Pro by the month and by the year. */
+/** Prices as the cards print them: free, then Lightor+, Lightor Pro and Lightor Max (LT-886), each by the month and by the year. */
 const NB = '\u00a0';
 const SHEKELS = {
-  he: ['₪0', '₪89', '₪890', '₪119', '₪1,190'],
-  en: ['₪0', '₪89', '₪890', '₪119', '₪1,190'],
-  ar: [`0${NB}₪`, `89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1,190${NB}₪`],
-  fr: [`0${NB}₪`, `89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1${NB}190${NB}₪`],
-  es: [`0${NB}₪`, `89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1.190${NB}₪`],
-  ru: [`0${NB}₪`, `89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1${NB}190${NB}₪`],
+  he: ['₪0', '₪89', '₪890', '₪119', '₪1,190', '₪209', '₪2,090'],
+  en: ['₪0', '₪89', '₪890', '₪119', '₪1,190', '₪209', '₪2,090'],
+  ar: [`0${NB}₪`, `89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1,190${NB}₪`, `209${NB}₪`, `2,090${NB}₪`],
+  fr: [`0${NB}₪`, `89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1${NB}190${NB}₪`, `209${NB}₪`, `2${NB}090${NB}₪`],
+  es: [`0${NB}₪`, `89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1.190${NB}₪`, `209${NB}₪`, `2.090${NB}₪`],
+  ru: [`0${NB}₪`, `89${NB}₪`, `890${NB}₪`, `119${NB}₪`, `1${NB}190${NB}₪`, `209${NB}₪`, `2${NB}090${NB}₪`],
 };
-const DOLLARS = ['$0', '$29', '$290', '$49', '$490'];
-const CANADIAN = ['$0', '$39', '$389', '$52', '$519'];
+const DOLLARS = ['$0', '$29', '$290', '$49', '$490', '$89', '$890'];
+const CANADIAN = ['$0', '$39', '$389', '$52', '$519', '$92', '$919'];
 /** What each page is drawn with: shekels, or US dollars. */
 const DRAWN = { he: SHEKELS.he, ar: SHEKELS.ar, ru: SHEKELS.ru, en: DOLLARS, fr: DOLLARS, es: DOLLARS };
+/** The free plan's name; the paid ones are called the same in every language. */
+const FREE = { en: 'Free', he: 'חינם', ar: 'مجاني', fr: 'Gratuit', es: 'Gratis', ru: 'Бесплатный' };
 
 /** The API's answer for a country (lightor-back GET /api/paddle/prices). */
-const answered = (country, currency, local, [plusMonth, plusYear, proMonth, proYear, extra, floor]) => {
+const answered = (country, currency, local, [plusMonth, plusYear, proMonth, proYear, maxMonth, maxYear, extra, floor]) => {
   const money = (amount) => ({ amount, currency });
   return {
     country,
     pricedAs: country,
     local,
-    plans: { plus: { month: money(plusMonth), year: money(plusYear) }, pro: { month: money(proMonth), year: money(proYear) } },
+    plans: {
+      plus: { month: money(plusMonth), year: money(plusYear) },
+      pro: { month: money(proMonth), year: money(proYear) },
+      max: { month: money(maxMonth), year: money(maxYear) },
+    },
     extraBooking: money(extra),
     extraBookingFloor: money(floor),
     included: 500,
     plusIncluded: 200,
+    maxIncluded: 800,
   };
 };
-const ISRAEL = answered('IL', 'ILS', false, [8900, 89000, 11900, 119000, 35, 1000]);
-const US = answered('US', 'USD', true, [2900, 29000, 4900, 49000, 17, 300]);
-const CANADA = answered('CA', 'CAD', true, [3900, 38900, 5200, 51900, 15, 440]);
+const ISRAEL = answered('IL', 'ILS', false, [8900, 89000, 11900, 119000, 20900, 209000, 35, 1000]);
+const US = answered('US', 'USD', true, [2900, 29000, 4900, 49000, 8900, 89000, 17, 300]);
+const CANADA = answered('CA', 'CAD', true, [3900, 38900, 5200, 51900, 9200, 91900, 15, 440]);
+/** LT-886: the answer while Lightor Max is not on sale in this currency: no `plans.max`, no `maxIncluded`. */
+const withoutMax = ({ maxIncluded: _maxIncluded, ...data }) => ({ ...data, plans: { plus: data.plans.plus, pro: data.plans.pro } });
 
 /** Every text of a value: a text by itself, or all those inside a list or an object. */
 const wordsOf = (value) => (typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(wordsOf) : []);
@@ -59,12 +68,14 @@ const wordsOf = (value) => (typeof value === 'string' ? [value] : value && typeo
 const decode = (html) => html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const shown = (html) => plain(decode(html.replace(/<[^>]+>/g, '')));
 
-/** The drawn plan cards: the prices, the line about Canadian dollars and the button of each. */
+/** The drawn plan cards: the name, the prices, the line about Canadian dollars, the button and all the words of each. */
 const cardsOf = (html) =>
   [...html.matchAll(/<section class="pr-card [^>]*>([\s\S]*?)<\/section>/g)].map(([, card]) => ({
+    name: shown(card.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)[1]),
     prices: [...card.matchAll(/<b>([^<]*)<\/b>/g)].map(([, price]) => price),
     dollars: card.match(/<p class="pr-dollars">([^<]*)</)?.[1],
     href: card.match(/<a href="([^"]+)" class="pr-button">/)?.[1],
+    words: shown(card.replace(/></g, '> <')),
   }));
 const pricesOf = (html) => cardsOf(html).flatMap(({ prices }) => prices);
 const withoutCards = (html) => html.replace(/<section class="pr-card [\s\S]*?<\/section>/g, '');
@@ -113,9 +124,9 @@ test('the title fits a search result, and so does the description', () => {
 
 test('the amounts are the ones sold: Israel, the United States and Canada', () => {
   const amounts = ({ plans, ...rest }) => [...PAID_PLAN_IDS.flatMap((id) => [plans[id].month, plans[id].year]).map(({ amount }) => amount), ...Object.values(rest)];
-  assert.deepEqual(amounts(PRICES.il), [8900, 89000, 11900, 119000, 35, 1000, 3900, 14900]);
-  assert.deepEqual(amounts(PRICES.us), [2900, 29000, 4900, 49000, 17, 300]);
-  assert.deepEqual(amounts(PRICES.ca), [3900, 38900, 5200, 51900, 15, 440]);
+  assert.deepEqual(amounts(PRICES.il), [8900, 89000, 11900, 119000, 20900, 209000, 35, 1000, 3900, 14900]);
+  assert.deepEqual(amounts(PRICES.us), [2900, 29000, 4900, 49000, 8900, 89000, 17, 300]);
+  assert.deepEqual(amounts(PRICES.ca), [3900, 38900, 5200, 51900, 9200, 91900, 15, 440]);
   // The page's own prices are the API's: a card does not change when the answer for the same country comes.
   for (const [prices, api] of [[PRICES.il, ISRAEL], [PRICES.us, US], [PRICES.ca, CANADA]]) assert.deepEqual(prices.plans, readPrices(api).plans);
 });
@@ -123,7 +134,7 @@ test('the amounts are the ones sold: Israel, the United States and Canada', () =
 test('each language writes a price its own way, and dollars as "$29" in all of them', () => {
   const ils = (amount, lang) => priceText({ amount, currency: 'ILS' }, lang);
   for (const lang of LANGS) {
-    assert.deepEqual([0, 8900, 89000, 11900, 119000].map((amount) => ils(amount, lang)), SHEKELS[lang], lang);
+    assert.deepEqual([0, 8900, 89000, 11900, 119000, 20900, 209000].map((amount) => ils(amount, lang)), SHEKELS[lang], lang);
     for (const currency of ['USD', 'CAD']) {
       assert.deepEqual([0, 2900, 119000, 17, 300, 440].map((amount) => priceText({ amount, currency }, lang)), ['$0', '$29', '$1,190', '$0.17', '$3', '$4.40'], `${lang}, ${currency}`);
     }
@@ -146,7 +157,7 @@ test('the answers name the prices of all three countries, the extra bookings and
     const [, ...israel] = SHEKELS[lang];
     const [, ...us] = DOLLARS;
     // Canada's stand as numbers: the sentence says "Canadian dollars".
-    const canada = ['39', '389', '52', '519', '15', ['fr', 'es', 'ru'].includes(lang) ? '4,40' : '4.40'];
+    const canada = ['39', '389', '52', '519', '92', '919', '15', ['fr', 'es', 'ru'].includes(lang) ? '4,40' : '4.40'];
     for (const price of [...israel, ...us, ...canada, ils(35), '17', ils(1000), '$3', ils(3900), ils(14900)]) {
       assert.ok(answers.includes(price), `${lang}: no ${price} in the answers`);
     }
@@ -169,7 +180,8 @@ test('the drawn page of each language: one heading, every price, the buttons and
     // Month and year are both in the page; the free plan has one price.
     assert.deepEqual(pricesOf(html), DRAWN[lang], lang);
     const cards = cardsOf(html);
-    assert.equal(cards.length, PLAN_IDS.length, lang);
+    assert.equal(cards.length, 4, lang);
+    assert.deepEqual(cards.map(({ name }) => name), [FREE[lang], 'Lightor+', 'Lightor Pro', 'Lightor Max'], lang);
     for (const { href, dollars } of cards) {
       assert.equal(href, registerUrl(lang), lang);
       assert.equal(dollars, undefined, `${lang}: no line about Canadian dollars`);
@@ -192,6 +204,24 @@ test('the drawn page of each language: one heading, every price, the buttons and
     for (const words of wordsOf([h1, lead, billing, per, plans, signup, account, payments.title, payments.text, payments.price, payments.scope, table, faq.title, questions, end, operator])) {
       assert.ok(page.includes(plain(words)), `${lang}: "${words}" is not on the page`);
     }
+  }
+});
+
+test('LT-886: the card of Lightor Max has no word about free days', async () => {
+  // "60", or a day or something free in the page's language.
+  const freeDays = {
+    en: /60|\bfree\b|\bdays?\b/i,
+    he: /60|חינם|חינמי|ניסיון|ימים|\sיום/,
+    ar: /60|مجان|يوم|أيام|تجرب/,
+    fr: /60|offert|gratuit|\bjours?\b|essai/i,
+    es: /60|gratis|gratuit|\bdías?\b|prueba/i,
+    ru: /60|бесплатн|\sдн|\sдень|пробн/i,
+  };
+  for (const lang of LANGS) {
+    const cards = new Map(cardsOf(await render(pricingData(lang))).map(({ name, words }) => [name, words]));
+    assert.match(cards.get('Lightor+'), freeDays[lang], `${lang}: these words are found where they are`);
+    assert.doesNotMatch(cards.get('Lightor Max'), freeDays[lang], lang);
+    assert.equal(pricingData(lang).text.plans.max.tag, undefined, `${lang}: no yellow tag`);
   }
 });
 
@@ -336,6 +366,7 @@ test("the API's answer is read whole or not at all, Israel's included", () => {
   assert.deepEqual(readPrices(ISRAEL), { local: false, plans: ISRAEL.plans, extraBooking: ISRAEL.extraBooking, extraBookingFloor: ISRAEL.extraBookingFloor });
   assert.equal(readPrices(US).local, true);
   assert.equal(readPrices(CANADA).plans.pro.year.amount, 51900);
+  assert.equal(readPrices(CANADA).plans.max.year.amount, 91900);
   const { extraBookingFloor, ...noFloor } = US;
   assert.deepEqual(readPrices(noFloor).plans, US.plans, 'an older API sends no floor');
   const { local, ...noLocal } = US;
@@ -348,6 +379,9 @@ test("the API's answer is read whole or not at all, Israel's included", () => {
     ['a year missing', { ...US, plans: { ...US.plans, pro: { month: US.plans.pro.month } } }],
     ['an amount that is no number', { ...US, plans: { ...US.plans, pro: { ...US.plans.pro, year: { amount: '49000', currency: 'USD' } } } }],
     ['two currencies', { ...US, plans: { ...US.plans, pro: CANADA.plans.pro } }],
+    ['no Lightor Max yet', withoutMax(US)],
+    ['one price of Lightor Max missing', { ...US, plans: { ...US.plans, max: { month: US.plans.max.month } } }],
+    ['Lightor Max in another currency', { ...US, plans: { ...US.plans, max: ISRAEL.plans.max } }],
   ]) assert.equal(readPrices(broken), null, what);
 });
 
@@ -369,9 +403,25 @@ test('the answer is asked for once a visit, and no answer leaves the page as it 
     assert.equal(await loadPrices({ fetch, storage }), null, what);
     assert.equal(await loadPrices({ fetch: () => assert.fail('must not ask'), storage }), null, `${what}: not asked again`);
   }
-  // A kept answer that lacks a plan is no answer: the API is asked.
-  const storage = memory({ [STORAGE_KEY]: JSON.stringify({ local: true, plans: { plus: US.plans.plus }, extraBooking: US.extraBooking }) });
-  assert.deepEqual(await loadPrices({ fetch: answer(US), storage }), readPrices(US));
+  // A kept answer that lacks a plan is no answer: the API is asked. One kept before Lightor Max was on sale is such an answer.
+  for (const plans of [{ plus: US.plans.plus }, withoutMax(US).plans]) {
+    const storage = memory({ [STORAGE_KEY]: JSON.stringify({ local: true, plans, extraBooking: US.extraBooking }) });
+    assert.deepEqual(await loadPrices({ fetch: answer(US), storage }), readPrices(US));
+  }
+});
+
+test('LT-886: an answer without Lightor Max leaves every card as it was drawn, never two currencies side by side', async () => {
+  for (const country of [ISRAEL, US, CANADA]) {
+    const found = await loadPrices({ fetch: answer(withoutMax(country)), storage: memory() });
+    assert.equal(found, null, country.country);
+    for (const lang of LANGS) {
+      const data = pricingData(lang);
+      // As the page itself chooses (PricingApp): the country's prices, or the ones it was drawn with.
+      const html = await render({ ...data, plans: found?.plans ?? data.plans });
+      assert.deepEqual(pricesOf(html), DRAWN[lang], `${lang}, ${country.country}`);
+      assert.equal(html, await render(data), `${lang}, ${country.country}`);
+    }
+  }
 });
 
 test("the cards print the prices of the visitor's country, in the page's own writing", async () => {

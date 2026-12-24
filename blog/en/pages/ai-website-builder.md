@@ -37,7 +37,7 @@ Lighty builds a full site, not a blank template. From your description he can ma
 - **Group classes** with a number of places, and a question for the booking form.
 - **Up to 5 sample products** on a products site, marked in the dashboard as samples to replace.
 
-Pictures matter too. Each plan includes AI pictures every month: 5 on the free plan for the site build and for products, 10 on Lightor+ and 40 on Lightor Pro. You can always upload your own photos instead, and real photos of your work usually tell customers more.
+Pictures matter too. Each plan includes AI pictures every month: 5 on the free plan for the site build and for products, 10 on Lightor+, 40 on Lightor Pro and 100 on Lightor Max. You can always upload your own photos instead, and real photos of your work usually tell customers more.
 
 ## Can you edit a site the AI built?
 
@@ -81,18 +81,19 @@ Every Lightor site is prepared for search engines and AI answer engines from the
 
 The free plan costs nothing for as long as you use it, and the paid plans add more of everything.
 
-| | Free | Lightor+ | Lightor Pro |
-|---|---|---|---|
-| Price | $0, forever | $29 a month | $49 a month |
-| Bookings | 15 a month | up to 200 a period | 500 included a period |
-| Inquiries | 15 a month | up to 200 a month | unlimited |
-| Products | 5 | 15 | 100 |
-| AI pictures | 5 a month | 10 a month | 40 a month |
-| Your own domain | no | yes | yes |
+| | Free | Lightor+ | Lightor Pro | Lightor Max |
+|---|---|---|---|---|
+| Price | $0, forever | $29 a month | $49 a month | $89 a month |
+| Bookings | 15 a month | up to 200 a period | 500 included a period | 800 included a period |
+| Inquiries | 15 a month | up to 200 a month | unlimited | unlimited |
+| Products | 5 | 15 | 100 | 1,000 |
+| AI pictures | 5 a month | 10 a month | 40 a month | 100 a month |
+| Your own domain | no | yes | yes | yes |
 
 - **The free plan** includes 3 services, 3 AI site rebuilds a month, a confirmation to each customer who books, and the "Built with Lightor" badge.
 - **Lightor+** ($29 a month or $290 a year) adds unlimited services, a reminder on the morning of each booking, your own domain, no badge, and Lighty on your site to answer visitors' questions.
 - **Lightor Pro** ($49 a month or $490 a year) adds a second reminder about an hour before each booking and a blog on your site.
+- **Lightor Max** ($89 a month or $890 a year) has everything in Lightor Pro, with more of it: 800 bookings included a period, 1,000 products and a larger AI budget.
 
 Every new account can have **60 days of Lightor+ free**, with no credit card. They start when you confirm a phone number with a code. See the [pricing page](/en/pricing/) for every detail, and our guide to [what a free website builder really includes](/en/blog/free-website-builder-for-small-business/).
 
@@ -124,4 +125,4 @@ They are a fast way to get a complete first version, as long as you can edit the
 
 ### Can I use my own domain with an AI-built site?
 
-Yes, on Lightor+ and Lightor Pro, including the 60 free days. You buy the domain from any registrar and connect it with one record. On the free plan the site lives at its lightor.app address.
+Yes, on every paid plan, including the 60 free days. You buy the domain from any registrar and connect it with one record. On the free plan the site lives at its lightor.app address.

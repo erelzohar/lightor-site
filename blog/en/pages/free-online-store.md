@@ -12,7 +12,7 @@ cta_title: Your online store, free
 cta_text: Tell Lighty what you sell and see your store in about a minute. Start free, with no credit card.
 ---
 
-With Lightor you can open a free online store: tell Lighty, our AI assistant, what you sell, and he builds the store with its product pages in about a minute. Customers browse your products, add them to the cart, order and pay online. You start on the free plan with up to 5 products, and grow to 100.
+With Lightor you can open a free online store: tell Lighty, our AI assistant, what you sell, and he builds the store with its product pages in about a minute. Customers browse your products, add them to the cart, order and pay online. You start on the free plan with up to 5 products, and grow to 1,000.
 
 ## How do you open a free online store with Lightor?
 
@@ -71,12 +71,12 @@ Start with your best sellers, not the whole catalog. Ten products with good phot
 
 You can sell online for free and upgrade when the store grows. The plans differ mainly in how many products the store shows:
 
-| | Free | Lightor+ | Lightor Pro |
-|---|---|---|---|
-| Price | $0, forever | $29 a month | $49 a month |
-| Products | 5 | 15 | 100 |
-| AI pictures | 5 a month | 10 a month | 40 a month |
-| Your own domain | no | yes | yes |
+| | Free | Lightor+ | Lightor Pro | Lightor Max |
+|---|---|---|---|---|
+| Price | $0, forever | $29 a month | $49 a month | $89 a month |
+| Products | 5 | 15 | 100 | 1,000 |
+| AI pictures | 5 a month | 10 a month | 40 a month | 100 a month |
+| Your own domain | no | yes | yes | yes |
 
 Past your plan's number, the other products are kept and hidden, and upgrading shows them again. Every new account can have 60 days of Lightor+ free, with no credit card. See the [pricing page](/en/pricing/) for every detail.
 
@@ -88,7 +88,7 @@ Each product page is a page of its own for search engines, with its own title an
 
 ### Can I make an online store for free?
 
-Yes. Lightor's free plan costs nothing for as long as you use it and includes a store with up to 5 products, each on its own page, at a lightor.app address. Lightor+ shows up to 15 products and Lightor Pro up to 100.
+Yes. Lightor's free plan costs nothing for as long as you use it and includes a store with up to 5 products, each on its own page, at a lightor.app address. Lightor+ shows up to 15 products, Lightor Pro up to 100 and Lightor Max up to 1,000.
 
 ### How do I sell online for free?
 

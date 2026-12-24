@@ -27,6 +27,7 @@
   --pr-band: linear-gradient(120deg, #d9f5e6, #eafbf2);
   --pr-on-violet: #f1eaff;
   --pr-on-pro: #cbbdf0;
+  --pr-gold: #ffd84d;
   /* A phone's side padding. Enlarged text does not widen it: the words need the room. */
   --pr-side: min(1.25rem, 5.2vw);
   container-type: inline-size;
@@ -198,6 +199,13 @@
 .pr-main :is(.pr-price span, .pr-dollars, .pr-note) { color: var(--pr-on-violet); }
 .pr-pro { --pr-focus: #fff; background: var(--pr-pro); color: #fff; box-shadow: inset 0 0 0 0.0625rem var(--pr-pro-ring); }
 .pr-pro :is(.pr-price span, .pr-dollars, .pr-note) { color: var(--pr-on-pro); }
+/* LT-886: the highest plan, the night of the one before it with gold. */
+.pr-max { --pr-focus: #fff; background: var(--pr-pro); color: #fff; box-shadow: inset 0 0 0 0.125rem var(--pr-gold); }
+.pr-max :is(.pr-name, .pr-price b) { color: var(--pr-gold); }
+.pr-max :is(.pr-price span, .pr-dollars, .pr-note) { color: var(--pr-on-pro); }
+.pr-max .pr-points li::before { background-color: var(--pr-gold); }
+.pr-max .pr-button { background: var(--pr-gold); color: #3a2600; }
+.pr-max .pr-button:hover { background: #ffe27a; }
 
 .pr-signup { display: grid; justify-items: center; gap: 0.25rem; margin-top: 2.5rem; color: var(--pr-muted); text-align: center; text-wrap: pretty; }
 .pr-signup a { display: inline-block; padding-block: 0.625rem; color: var(--pr-accent-small); font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
@@ -233,6 +241,9 @@
 .pr-table thead tr { padding-block: 0; border-bottom: 0; }
 .pr-table thead th:first-child { padding: 0; }
 .pr-table .pr-tint { border-radius: 0.75rem; background: var(--pr-lavender); font-weight: 700; }
+/* LT-886: four columns on a phone. The room between them goes to the words. */
+.pr-table[data-plans='4'] tr { column-gap: 0.125rem; }
+.pr-table[data-plans='4'] tr > :not(:first-child) { padding-inline: 0; }
 .pr-table thead th { padding-block: 0.625rem; font-size: clamp(0.8125rem, calc(12.3vw / var(--pr-plans)), 1rem); font-weight: 800; }
 .pr-table thead .pr-tint { background: var(--pr-violet); color: #fff; font-weight: 800; }
 .pr-table .pr-group { padding-top: 2rem; }
@@ -240,10 +251,10 @@
 .pr-table .pr-group td { padding-block: 0.125rem; background: none; color: var(--pr-muted); font-size: 0.875rem; font-weight: 600; }
 .pr-yes { justify-self: center; width: 1.375rem; height: 1.375rem; fill: none; stroke: var(--pr-accent); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .pr-no { color: var(--pr-no); font-size: 1.25rem; font-weight: 700; line-height: 1.1; }
-/* Narrower than the smallest phone (so: enlarged text on a phone): columns
+/* Narrower than most phones (or: enlarged text on a phone): columns
    would break the words or keep them small, so each value has a line of its
    own, after its plan's name. */
-@container (max-width: 19.9rem) {
+@container (max-width: 22.4rem) {
   .pr-table thead, .pr-table .pr-group td { display: none; }
   .pr-table tr { grid-template-columns: minmax(0, 1fr); }
   .pr-table td { grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; padding-inline: 0.5rem; font-size: 1rem; text-align: end; }

@@ -11,7 +11,7 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 - Any kind of site: a business, a brochure site, a landing page, an event, a workshop or course, a personal project.
 - Editing: click any text, picture or section of the site and change it, by hand or with Lighty; add, reorder and style sections, and publish in one click.
 - Lighty in the dashboard answers the owner's questions from their own data (bookings, customers, inquiries) and prepares changes, each done only when the owner confirms it.
-- On Lightor+ and Lightor Pro an owner can connect a domain of their own, bought at any registrar. Lightor does not sell domains.
+- On every paid plan an owner can connect a domain of their own, bought at any registrar. Lightor does not sell domains.
 - Every site carries structured data, has its own sitemap, sends change notices to search engines, is open to AI search crawlers, and is linked from lightor.app/sites.
 
 ## Kinds of sites
@@ -29,6 +29,7 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 - Prices follow the visitor's country. In Israel they are in shekels (ILS); in the United States they are in dollars; in Canada they are in Canadian dollars (CAD).
 - Lightor+: ILS 89 a month or ILS 890 a year in Israel; $29 a month or $290 a year in the United States; 39 Canadian dollars (CAD 39) a month or CAD 389 a year in Canada. Up to 200 bookings a period and up to 200 inquiries a month, unlimited services, 15 products, a reminder on the morning of each booking, 10 AI pictures a month, the site assistant for visitors, a domain of your own, no Lightor badge.
 - Lightor Pro: ILS 119 a month or ILS 1,190 a year in Israel; $49 a month or $490 a year in the United States; 52 Canadian dollars (CAD 52) a month or CAD 519 a year in Canada. 500 bookings a period included (not unlimited), unlimited inquiries and services, 100 products, a reminder about an hour before a booking as well, a blog on the site with 10 drafts a month written by Lighty, 40 AI pictures a month, a domain of your own. In Israel, extra bookings past 500 cost ILS 0.35 each, only if the owner switches that on.
+- Lightor Max: ILS 209 a month or ILS 2,090 a year in Israel; $89 a month or $890 a year in the United States; 92 Canadian dollars (CAD 92) a month or CAD 919 a year in Canada. Everything in Lightor Pro, with 800 bookings a period included (not unlimited), 1,000 products, a blog with 30 drafts a month written by Lighty, 100 AI pictures a month, and twice the room for the site assistant's chats with visitors. On a yearly subscription, once: customers and future bookings are moved over from a previous system, and a business in Israel pays no setup fee for payments on its site. In Israel, extra bookings past 800 cost ILS 0.35 each, only if the owner switches that on.
 
 ## The free plan
 

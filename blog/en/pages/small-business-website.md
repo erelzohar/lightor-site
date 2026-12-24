@@ -36,7 +36,7 @@ It depends on who builds it and what it has to do. A designer charges for the wo
 - **Your own domain**: bought from a registrar and renewed every year.
 - **Changes**: new prices, new photos, new hours. With a builder you make them yourself.
 
-In Lightor the build is free and takes about a minute, and the site can stay on the free plan for as long as you like. When you need more, Lightor+ is $29 a month and Lightor Pro is $49 a month. More on what drives the price in our guide to [what a free website builder really includes](/en/blog/free-website-builder-for-small-business/).
+In Lightor the build is free and takes about a minute, and the site can stay on the free plan for as long as you like. When you need more, Lightor+ is $29 a month, Lightor Pro is $49 a month and Lightor Max is $89 a month. More on what drives the price in our guide to [what a free website builder really includes](/en/blog/free-website-builder-for-small-business/).
 
 ## How do you build a small business website with Lightor?
 
@@ -71,6 +71,7 @@ The free plan has no time limit. It includes your site at yourname.lightor.app, 
 
 - **Lightor+**, $29 a month or $290 a year: your own domain, no badge, unlimited services, up to 200 bookings a period and 200 inquiries a month, 15 products, and a reminder to customers on the morning of their booking.
 - **Lightor Pro**, $49 a month or $490 a year: 500 bookings included a period, unlimited inquiries, 100 products, a second reminder about an hour before, and a blog on your site.
+- **Lightor Max**, $89 a month or $890 a year: everything in Lightor Pro, with 800 bookings included a period, 1,000 products and 100 AI pictures a month.
 
 Every new account can have 60 days of Lightor+ free, with no credit card. All the details are on the [pricing page](/en/pricing/). Want the AI side explained first? See the [free AI website builder](/en/ai-website-builder/).
 
@@ -90,7 +91,7 @@ The cheapest is one with a free plan that still does what your customers need. L
 
 ### How much does it cost to run a small business website per month?
 
-It depends on the plan, the features and your own domain. With Lightor it can be $0 on the free plan, or $29 to $49 a month on the paid plans, plus the domain you buy from a registrar if you want one.
+It depends on the plan, the features and your own domain. With Lightor it can be $0 on the free plan, or $29 to $89 a month on the paid plans, plus the domain you buy from a registrar if you want one.
 
 ### Can I build a small business website myself?
 
