@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { isCrawler, loadLocalPrices, type LocalPrices } from '../lib/localPrices';
+import { isCrawler, isLocal, loadPrices, type CountryPrices, type LocalPrices } from '../lib/localPrices';
 
 /** One question a page, whoever asks. */
-let asked: Promise<LocalPrices | null> | undefined;
+let asked: Promise<CountryPrices | null> | undefined;
 
-const ask = (): Promise<LocalPrices | null> => {
+const ask = (): Promise<CountryPrices | null> => {
   if (isCrawler(navigator.userAgent)) return Promise.resolve(null);
   let storage: Storage | undefined;
   try {
@@ -12,17 +12,16 @@ const ask = (): Promise<LocalPrices | null> => {
   } catch {
     /* blocked: ask without keeping the answer */
   }
-  return loadLocalPrices({ fetch: (url, init) => fetch(url, init), storage });
+  return loadPrices({ fetch: (url, init) => fetch(url, init), storage });
 };
 
 /**
- * LT-695: the visitor's country's own plan prices, or null: while the page is
- * drawn (on the server and at first in the browser), and for good wherever
- * the shekel prices apply or the API did not answer. Null means "print what
- * the page says".
+ * LT-944: the prices of the visitor's country, Israel's included, or null:
+ * while the page is drawn (on the server and at first in the browser), and
+ * for good when the API did not answer. Null means "print what the page says".
  */
-export const useLocalPrices = (): LocalPrices | null => {
-  const [prices, setPrices] = useState<LocalPrices | null>(null);
+export const useCountryPrices = (): CountryPrices | null => {
+  const [prices, setPrices] = useState<CountryPrices | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -36,4 +35,10 @@ export const useLocalPrices = (): LocalPrices | null => {
   }, []);
 
   return prices;
+};
+
+/** LT-695: the same for the home, which is written in shekels: null too wherever the shekel prices apply. */
+export const useLocalPrices = (): LocalPrices | null => {
+  const prices = useCountryPrices();
+  return isLocal(prices) ? prices : null;
 };

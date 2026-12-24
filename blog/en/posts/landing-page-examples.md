@@ -92,7 +92,7 @@ The parts you saw in the examples are the parts a Lightor page has: the opening,
 
 A few things to know before you start:
 
-- The free plan has no time limit: your page lives at yourname.lightor.app with the "Built with Lightor" badge, and takes up to 15 bookings and 15 inquiries a month. Lightor+ is $29 a month and Lightor Pro $49 a month, and both let you connect your own domain. The [pricing page](/pricing.html#english) has the details.
+- The free plan has no time limit: your page lives at yourname.lightor.app with the "Built with Lightor" badge, and takes up to 15 bookings and 15 inquiries a month. Lightor+ is $29 a month and Lightor Pro $49 a month, and both let you connect your own domain. The [pricing page](/en/pricing/) has the details.
 - There are no memberships, punch cards or waitlist, no countdown timer and no ticket sales.
 - The person who sends an inquiry form gets no automatic reply from Lightor. You get the alert, so answer quickly.
 - A customer with a US phone number gets the 6-digit booking code by text, and the confirmation and reminders on WhatsApp, so they need WhatsApp to receive those.

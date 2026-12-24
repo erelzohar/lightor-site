@@ -10,7 +10,7 @@ import { BLUR_SCRIPT, BLUR_SIDE, blurSize, blurStyle, blurWebp } from '../script
  * phone are drawn first as a small blurred copy of themselves, a webp file
  * beside the real one (128 px on its long side: smaller copies show as a
  * mosaic in WebKit), referenced by address in the <img>'s style; the head
- * script that sharpens them is the same in both page shells. The dist/ checks
+ * script that sharpens them is the same in every page shell. The dist/ checks
  * run after `npm run build`.
  */
 
@@ -42,16 +42,16 @@ test('the inline style draws the preview by its address', () => {
   assert.equal(blurStyle('/blog/img/a-12345678-blur.webp'), 'background-image:url(/blog/img/a-12345678-blur.webp);background-size:cover;background-position:center');
 });
 
-test('the sharpen script is small and the same in both page shells', () => {
+test('the sharpen script is small and the same in every page shell', () => {
   assert.ok(Buffer.byteLength(BLUR_SCRIPT) <= 500, `${Buffer.byteLength(BLUR_SCRIPT)} bytes`);
-  for (const shell of ['index.html', 'blog.html']) {
+  for (const shell of ['index.html', 'blog.html', 'pricing.html']) {
     const html = readFileSync(shell, 'utf8');
     const head = html.slice(0, html.indexOf('</head>'));
     assert.ok(head.includes(`<script>${BLUR_SCRIPT}</script>`), `${shell}: the head lost the LT-898 script or it differs from scripts/blur.mjs`);
   }
 });
 
-test('the sharpen animation is in the stylesheet both pages load, and stops for reduced motion', () => {
+test('the sharpen animation is in the stylesheet every page loads, and stops for reduced motion', () => {
   const css = readFileSync('src/index.css', 'utf8');
   assert.match(css, /:where\(img\[data-lt-blur="in"\]\) \{ animation: lt-blur-in/);
   assert.match(css, /@keyframes lt-blur-in \{ from \{ filter: blur\([\d.]+vmin\); \} \}/);
@@ -116,7 +116,7 @@ test("a built post draws its cover and a guide's screenshots from preview files"
 });
 
 test('the built pages carry the sharpen script, and every showcase phone has its preview file', { skip }, async () => {
-  for (const page of ['dist/index.html', 'dist/en/index.html', 'dist/blog/index.html']) {
+  for (const page of ['dist/index.html', 'dist/en/index.html', 'dist/blog/index.html', 'dist/pricing.html', 'dist/en/pricing/index.html']) {
     assert.ok(readFileSync(page, 'utf8').includes(`<script>${BLUR_SCRIPT}</script>`), page);
   }
   const shots = readdirSync('dist/showcase').filter((n) => n.endsWith('.webp') && !n.endsWith('.blur.webp'));

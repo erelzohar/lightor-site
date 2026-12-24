@@ -1,0 +1,308 @@
+/*
+ * LT-944: the pricing page. The phone's layout is written first and the wider
+ * ones are added over it.
+ *
+ * The page asks its own width (@container), not the screen's: a container's
+ * rem grows with the accessibility menu's larger text, a media query's does
+ * not, so enlarged text moves to a roomier layout by itself. Sizes are rem, %
+ * or a share of the screen. Nothing here moves at rest.
+ */
+.pr {
+  --pr-violet: #7c3aed;
+  --pr-violet-deep: #6d28d9;
+  --pr-ink: #0b0714;
+  --pr-muted: #4b5563;
+  --pr-lavender: #f3efff;
+  --pr-line: #e7e2f3;
+  --pr-no: #6f6884;
+  /* Violet words on the page's own background: large, and small. */
+  --pr-accent: #7c3aed;
+  --pr-accent-small: #6d28d9;
+  --pr-glow: #dcd0ff;
+  --pr-glow-soft: #efe9ff;
+  --pr-switch: #f3efff;
+  --pr-switch-on: #fff;
+  --pr-pro: #1c0f3a;
+  --pr-pro-ring: transparent;
+  --pr-band: linear-gradient(120deg, #d9f5e6, #eafbf2);
+  --pr-on-violet: #f1eaff;
+  --pr-on-pro: #cbbdf0;
+  /* A phone's side padding. Enlarged text does not widen it: the words need the room. */
+  --pr-side: min(1.25rem, 5.2vw);
+  container-type: inline-size;
+  color: var(--pr-ink);
+  overflow-wrap: break-word;
+}
+.dark .pr {
+  --pr-ink: #fff;
+  --pr-muted: #d1d5db;
+  --pr-lavender: #17122b;
+  --pr-line: #2f2849;
+  --pr-no: #a79fc0;
+  --pr-accent: #c4b5fd;
+  --pr-accent-small: #c4b5fd;
+  --pr-glow: #2a1a5c;
+  --pr-glow-soft: #1a1238;
+  --pr-switch: #221a3d;
+  --pr-switch-on: #3b2a70;
+  --pr-pro-ring: rgba(255, 255, 255, 0.16);
+  --pr-band: linear-gradient(120deg, #0d3a29, #0a2a1e);
+}
+/* The accessibility menu's high contrast: no muted words. */
+.a11y-contrast .pr {
+  --pr-muted: #000;
+  --pr-no: #000;
+  --pr-line: #4b5563;
+  --pr-accent: #4c1d95;
+  --pr-accent-small: #4c1d95;
+  --pr-on-violet: #fff;
+  --pr-on-pro: #fff;
+}
+.a11y-contrast.dark .pr {
+  --pr-muted: #fff;
+  --pr-no: #fff;
+  --pr-line: #d1d5db;
+  --pr-accent: #ddd6fe;
+  --pr-accent-small: #ddd6fe;
+}
+
+.pr-wrap { width: min(76rem, 100% - clamp(min(2rem, 10vw), 8vw, 4rem)); margin-inline: auto; }
+.pr-section { padding-block: clamp(3rem, 7vw, 5.5rem) 0; }
+.pr-title { font-weight: 800; font-size: min(clamp(1.75rem, 3.6vw, 2.75rem), 9vw); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+.pr-section > .pr-title { margin-bottom: 2rem; text-align: center; }
+.pr-lead { font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.5; color: var(--pr-muted); text-wrap: pretty; }
+/* Arabic letters are joined, and stand taller. */
+[lang='ar'] .pr * { letter-spacing: normal; }
+[lang='ar'] .pr :is(.pr-headline, .pr-title) { line-height: 1.35; }
+
+/* The top: a soft glow that starts behind the fixed navbar, which is 4.75rem tall. */
+.pr-top {
+  padding-top: calc(4.75rem + clamp(1.5rem, 4vw, 3rem));
+  background:
+    radial-gradient(60rem 30rem at 70% -4rem, var(--pr-glow) 0, transparent 70%),
+    radial-gradient(40rem 26rem at 5% 8rem, var(--pr-glow-soft) 0, transparent 70%);
+}
+.pr-head { display: grid; justify-items: center; gap: 1rem; text-align: center; }
+.pr-headline {
+  max-width: 100%;
+  /* Never wider than a long word can be on a phone, whatever the text size. */
+  font-size: min(clamp(2.375rem, 5.6vw, 4.25rem), 12vw);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.pr-headline span { display: block; color: var(--pr-accent); }
+
+/* Monthly or yearly: the first half as wide as its words, the second wraps when
+   there is no room. Without :has() (an old browser) there is no switch: the
+   month's price is the big one and the year's stands small under it. */
+.pr-switch { display: none; grid-template-columns: auto 1fr; min-width: 0; max-width: 100%; padding: 0.3rem; border-radius: 99rem; background: var(--pr-switch); font-weight: 700; }
+.pr-switch label {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem var(--pr-side);
+  border-radius: 99rem;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.pr-switch :checked + label { background: var(--pr-switch-on); color: var(--pr-accent-small); box-shadow: 0 0.125rem 0.5rem rgba(60, 20, 140, 0.16); }
+.pr-switch :focus-visible + label { outline: 0.1875rem solid var(--pr-accent-small); outline-offset: 0.125rem; }
+@supports selector(:has(*)) {
+  .pr-switch { display: inline-grid; }
+  .pr:has(#pr-year:checked) .pr-by-month,
+  .pr:not(:has(#pr-year:checked)) .pr-by-year { display: none; }
+}
+
+/* ─── The plans ─────────────────────────────────────────────────────── */
+/* On a phone the plan put forward comes first; each card is whole by itself,
+   so the order a reader or the Tab key follows (free, Lightor+, Pro) holds. */
+.pr-cards { display: grid; gap: 6rem 1.25rem; max-width: 30rem; margin-top: clamp(5.5rem, 10vw, 8rem); }
+.pr-main { order: -1; }
+.pr-card {
+  --pr-focus: var(--pr-accent-small);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(5rem, 8vw, 6.5rem) clamp(var(--pr-side), calc(7.2vw / var(--pr-plans)), 2rem) 2rem;
+  border-radius: 2rem;
+  background: var(--pr-lavender);
+}
+.pr-lighty {
+  position: absolute;
+  top: clamp(-5.5rem, -7vw, -4rem);
+  inset-inline: 0;
+  margin-inline: auto;
+  width: clamp(8.5rem, 14vw, 11.5rem);
+  height: clamp(8.5rem, 14vw, 11.5rem);
+  object-fit: contain;
+  filter: drop-shadow(0 1rem 1rem rgba(40, 10, 100, 0.22));
+}
+.pr-tag { align-self: center; padding: 0.25rem 0.875rem; border-radius: 99rem; background: #ffd84d; color: #3a2600; font-size: 0.98rem; font-weight: 800; text-align: center; }
+.pr-name { font-size: 1.5rem; font-weight: 800; line-height: 1.25; text-align: center; }
+.pr-price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 0.5rem; }
+.pr-price b {
+  font-size: min(clamp(3rem, calc(15vw / var(--pr-plans)), 4rem), 15vw);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  /* "$29" stays "$29" beside Hebrew and Arabic words. */
+  unicode-bidi: isolate;
+}
+.pr-price span { font-size: 1.0625rem; font-weight: 600; }
+.pr-by-month + .pr-by-year { margin-top: -0.5rem; }
+.pr-by-year b { font-size: 1.25rem; letter-spacing: 0; }
+@supports selector(:has(*)) {
+  .pr-by-month + .pr-by-year { margin-top: 0; }
+  .pr-by-year b { font-size: min(clamp(3rem, calc(15vw / var(--pr-plans)), 4rem), 15vw); letter-spacing: -0.03em; }
+}
+.pr-dollars { margin-top: -0.5rem; font-size: 0.9375rem; font-weight: 600; text-align: center; }
+.pr-note { min-height: 1.5em; font-weight: 600; text-align: center; text-wrap: balance; }
+.pr-points { display: grid; gap: 0.625rem; margin-block: 0.25rem 0.5rem; font-size: 1.0625rem; font-weight: 500; }
+.pr-points li { display: grid; grid-template-columns: 1.375rem minmax(0, 1fr); gap: 0.625rem; line-height: 1.5; }
+.pr-points li::before {
+  content: '';
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  background: #fff url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%237c3aed" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12.5l3.4 3.4L17.5 8.6"/></svg>') center / 100% no-repeat;
+}
+.pr-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.625rem 1.625rem;
+  border-radius: 99rem;
+  background: #fff;
+  color: #6d28d9;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.pr-button:hover { background: #ede7ff; }
+.pr-button:focus-visible { outline: 0.1875rem solid var(--pr-focus); outline-offset: 0.1875rem; box-shadow: none; }
+.pr-card .pr-button { margin-top: auto; }
+
+.pr-free .pr-button { color: #0b0714; box-shadow: inset 0 0 0 0.09375rem #d8d0ec; }
+.pr-main { --pr-focus: #fff; padding-bottom: 2.75rem; background: var(--pr-violet); color: #fff; box-shadow: 0 2rem 4rem -1.5rem rgba(88, 28, 200, 0.6); }
+.pr-main :is(.pr-price span, .pr-dollars, .pr-note) { color: var(--pr-on-violet); }
+.pr-pro { --pr-focus: #fff; background: var(--pr-pro); color: #fff; box-shadow: inset 0 0 0 0.0625rem var(--pr-pro-ring); }
+.pr-pro :is(.pr-price span, .pr-dollars, .pr-note) { color: var(--pr-on-pro); }
+
+.pr-signup { display: grid; justify-items: center; gap: 0.25rem; margin-top: 2.5rem; color: var(--pr-muted); text-align: center; text-wrap: pretty; }
+.pr-signup a { display: inline-block; padding-block: 0.625rem; color: var(--pr-accent-small); font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* ─── What a plan can be bought with ────────────────────────────────── */
+.pr-band { display: grid; align-items: center; gap: 2rem; padding: clamp(1.5rem, 4vw, 3rem) clamp(min(1.5rem, 6.2vw), 4vw, 3rem); border-radius: 2rem; background: var(--pr-band); overflow: hidden; text-align: center; }
+.pr-band > * { min-width: 0; }
+.pr-band .pr-lead { margin: 0.75rem 0 1rem; }
+.pr-band-price b { margin-inline-end: 0.5rem; font-size: 1.75rem; font-weight: 700; line-height: 1.3; }
+.pr-band-price span { display: inline-block; font-size: 1.0625rem; }
+.pr-band-setup { margin-top: 0.25rem; font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+.pr-band-where { margin-top: 0.25rem; font-size: 1.0625rem; font-weight: 600; }
+/* The phones stand behind the band's bottom edge, which cuts them, however tall the text beside them is. */
+.pr-phones { display: flex; justify-content: center; align-self: end; gap: 1rem; margin-bottom: -6rem; }
+.pr-phones img {
+  width: 42%;
+  aspect-ratio: 39 / 62;
+  object-fit: cover;
+  object-position: top;
+  border-radius: clamp(0.9rem, 1.9vw, 1.6rem);
+  background-color: #fff;
+  box-shadow: 0 0 0 clamp(0.15rem, 0.34vw, 0.28rem) #0b0b0f, 0 1.5rem 3rem -1rem rgba(20, 6, 50, 0.5);
+}
+
+/* ─── Every limit ───────────────────────────────────────────────────── */
+/* Narrow: each row is its label on a line of its own and the plans' values in
+   equal columns under it, in letters small enough for the longest word. */
+.pr-table, .pr-table :is(thead, tbody) { display: block; width: 100%; }
+.pr-table tr { display: grid; grid-template-columns: repeat(var(--pr-plans), minmax(0, 1fr)); gap: 0.375rem 0.25rem; padding-block: 0.75rem; border-bottom: 0.0625rem solid var(--pr-line); }
+.pr-table :is(th, td) { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: 0.375rem 0.125rem; font-weight: 400; line-height: 1.35; text-align: center; }
+.pr-table td { font-size: clamp(0.8125rem, calc(11.7vw / var(--pr-plans)), 1rem); }
+.pr-table tr > :first-child { grid-column: 1 / -1; padding-inline: 0.25rem; font-weight: 600; text-align: start; }
+.pr-table thead tr { padding-block: 0; border-bottom: 0; }
+.pr-table thead th:first-child { padding: 0; }
+.pr-table .pr-tint { border-radius: 0.75rem; background: var(--pr-lavender); font-weight: 700; }
+.pr-table thead th { padding-block: 0.625rem; font-size: clamp(0.8125rem, calc(12.3vw / var(--pr-plans)), 1rem); font-weight: 800; }
+.pr-table thead .pr-tint { background: var(--pr-violet); color: #fff; font-weight: 800; }
+.pr-table .pr-group { padding-top: 2rem; }
+.pr-table .pr-group > :first-child { color: var(--pr-accent-small); font-size: 1.25rem; font-weight: 800; }
+.pr-table .pr-group td { padding-block: 0.125rem; background: none; color: var(--pr-muted); font-size: 0.875rem; font-weight: 600; }
+.pr-yes { justify-self: center; width: 1.375rem; height: 1.375rem; fill: none; stroke: var(--pr-accent); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.pr-no { color: var(--pr-no); font-size: 1.25rem; font-weight: 700; line-height: 1.1; }
+/* Narrower than the smallest phone (so: enlarged text on a phone): columns
+   would break the words or keep them small, so each value has a line of its
+   own, after its plan's name. */
+@container (max-width: 19.9rem) {
+  .pr-table thead, .pr-table .pr-group td { display: none; }
+  .pr-table tr { grid-template-columns: minmax(0, 1fr); }
+  .pr-table td { grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; padding-inline: 0.5rem; font-size: 1rem; text-align: end; }
+  .pr-table td::before { content: attr(data-plan); }
+  .pr-yes { justify-self: end; }
+}
+
+/* ─── The last call ─────────────────────────────────────────────────── */
+.pr-end { --pr-focus: #fff; display: grid; justify-items: center; gap: 1rem 3rem; margin-top: clamp(6rem, 12vw, 8.5rem); padding: clamp(1.75rem, 4vw, 3.25rem) clamp(min(1.5rem, 6.2vw), 5vw, 4rem); border-radius: 2rem; background: var(--pr-violet); color: #fff; text-align: center; }
+.pr-end p { margin: 0.5rem 0 1.25rem; color: var(--pr-on-violet); font-size: 1.125rem; }
+.pr-end img { order: -1; width: clamp(7rem, 17vw, 13rem); height: auto; margin-top: -5rem; }
+.pr-operator { padding-block: 1.5rem 4rem; color: var(--pr-muted); font-size: 0.9375rem; text-align: center; }
+
+/* ─── Wider ─────────────────────────────────────────────────────────── */
+@container (min-width: 48rem) {
+  .pr-cards { grid-template-columns: 1fr 1fr; max-width: 76rem; }
+  .pr-main { order: 0; }
+  /* Three do not make pairs: the one put forward takes the first row. */
+  [data-plans='3'] .pr-main { order: -1; grid-column: 1 / -1; }
+  [data-plans='3'] .pr-main .pr-points { grid-template-columns: 1fr 1fr; column-gap: 2rem; align-self: center; }
+  [data-plans='3'] .pr-main .pr-button { align-self: center; min-width: 60%; }
+
+  .pr-band { grid-template-columns: 1.1fr 1fr; text-align: start; }
+  /* Narrow columns make the text tall: taller phones, so they still fill their side. */
+  .pr-phones img { aspect-ratio: 39 / 84; }
+
+  .pr-table { display: table; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 1.0625rem; }
+  .pr-table thead { display: table-header-group; }
+  .pr-table tbody { display: table-row-group; }
+  .pr-table tr { display: table-row; }
+  .pr-table :is(th, td) { display: table-cell; padding: 0.9rem 0.5rem; border-bottom: 0.0625rem solid var(--pr-line); font-size: inherit; line-height: 1.5; vertical-align: middle; }
+  .pr-table tr > :first-child { padding-inline: 0.75rem; }
+  .pr-table thead th { padding: 0.9rem 0.5rem; border-bottom: 0; font-size: 1.1875rem; }
+  .pr-table thead th:first-child { width: 28%; }
+  .pr-table[data-plans='3'] thead th:first-child { width: 40%; }
+  .pr-table .pr-tint { border-radius: 0; }
+  .pr-table thead .pr-tint { border-radius: 1.25rem 1.25rem 0 0; }
+  .pr-table tbody:last-child tr:last-child .pr-tint { border-radius: 0 0 1.25rem 1.25rem; }
+  .pr-table .pr-group > * { padding-top: 2rem; }
+  .pr-table .pr-group .pr-tint { background: var(--pr-lavender); }
+  .pr-table .pr-group td > span { display: none; }
+  .pr-yes { display: inline-block; vertical-align: middle; }
+
+  .pr-end { grid-template-columns: 1fr auto; align-items: center; justify-items: start; margin-top: clamp(4rem, 8vw, 6.5rem); text-align: start; }
+  .pr-end img { order: 0; margin-block: -2.5rem -1rem; }
+}
+/* All the plans side by side: their bottoms on one line, the one put forward
+   rising above the rest. */
+@container (min-width: 60rem) {
+  .pr-cards[data-plans='3'] { grid-template-columns: 1fr 1.12fr 1fr; }
+  [data-plans='3'] .pr-card { margin-top: 5.125rem; }
+  [data-plans='3'] .pr-main { order: 0; grid-column: auto; margin-top: 0; }
+  [data-plans='3'] .pr-main .pr-points { grid-template-columns: 1fr; align-self: stretch; }
+  [data-plans='3'] .pr-main .pr-button { align-self: stretch; min-width: 0; }
+
+  .pr-phones img { aspect-ratio: 39 / 62; }
+}
+@container (min-width: 72rem) {
+  .pr-cards:not([data-plans='3']) { grid-template-columns: repeat(var(--pr-plans), 1fr); }
+  .pr-cards:not([data-plans='3']) .pr-card { margin-top: 5.125rem; }
+  .pr-cards:not([data-plans='3']) .pr-main { margin-top: 0; }
+}

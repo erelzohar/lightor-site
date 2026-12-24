@@ -5,6 +5,7 @@ export default {
     lighty: 'Lighty',
     features: 'Fonctionnalités',
     sites: 'Sites réalisés',
+    pricing: 'Tarifs',
     blog: 'Blog',
     start: 'Commencer gratuitement',
     signIn: 'Se connecter',

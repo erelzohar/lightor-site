@@ -9,19 +9,21 @@ export const registerUrl = (lang: Lang): string => `https://register.lightor.app
 
 export const dashboardUrl = (lang: Lang): string => `https://dashboard.lightor.app/?lang=${lang}`;
 
+/** LT-944: the account settings in the dashboard, where a plan is bought, changed and cancelled. */
+export const accountUrl = (lang: Lang): string => `https://dashboard.lightor.app/account?lang=${lang}`;
+
 /**
- * The two-language pages (terms, privacy, refund, support, accessibility,
- * pricing.html): Hebrew as they are, any other language at their English
- * part, the `#english` section each of them has.
+ * The two-language pages (terms, privacy, refund, support, accessibility):
+ * Hebrew as they are, any other language at their English part, the
+ * `#english` section each of them has.
  */
 export const legalUrl = (href: string, lang: Lang): string => (lang === 'he' ? href : `${href}#english`);
 
 /**
- * LT-780: the plans page of a page in `lang`. English has its own, /en/pricing/
- * (blog/en/pages/pricing.md); every other language pricing.html, as legalUrl.
+ * LT-944: the pricing page in `lang`, one page per language (src/pricing).
+ * The Hebrew one keeps the address it always had.
  */
-export const pricingUrl = (lang: Lang, origin = ''): string =>
-  lang === 'en' ? `${origin}/en/pricing/` : legalUrl(`${origin}/pricing.html`, lang);
+export const pricingUrl = (lang: Lang, origin = ''): string => (lang === 'he' ? `${origin}/pricing.html` : `${origin}/${lang}/pricing/`);
 
 /** LT-656: Lightor's app on Google Play (the address Erel gave): one page for every country. */
 export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=app.lightor.dashboard';

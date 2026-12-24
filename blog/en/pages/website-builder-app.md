@@ -77,7 +77,7 @@ You can use both: build on a computer, answer a booking from the app, and it is 
 
 The app is free to download, and the site can stay on the free plan for as long as you like. The free plan includes your site at yourname.lightor.app, up to 15 bookings and 15 inquiries a month, 3 services, 5 products, and the "Built with Lightor" badge.
 
-When you need more, the paid plans in the United States are:
+When you need more, these are the paid plans in the United States, at our website's prices (in the app stores they cost more):
 
 - **Lightor+**, $29 a month or $290 a year: your own domain, no badge, up to 200 bookings a period, and a reminder to customers on the morning of their booking.
 - **Lightor Pro**, $49 a month or $490 a year: 500 bookings included a period, 100 products, a second reminder about an hour before, and a blog on your site.

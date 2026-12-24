@@ -72,7 +72,7 @@ You can build and run it free. The free plan has no time limit and includes up t
 - **Lightor+**, $29 a month or $290 a year: up to 200 inquiries a month, up to 200 bookings a period, your own domain, no badge, and a reminder to customers on the morning of their booking.
 - **Lightor Pro**, $49 a month or $490 a year: unlimited inquiries, 500 bookings included a period, and a second reminder about an hour before.
 
-Every new account can have 60 days of Lightor+ free, with no credit card. See the [pricing page](/pricing.html#english).
+Every new account can have 60 days of Lightor+ free, with no credit card. See the [pricing page](/en/pricing/).
 
 ## What should you know before you start?
 

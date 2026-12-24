@@ -69,8 +69,11 @@ const EYEBROW_MAX = 40;
  * site reads from the path. Anything else already in dist/ is checked too.
  */
 const RESERVED_ROOT = new Set(['blog', 'sites', 'he', 'en', 'ar', 'fr', 'es', 'ru', 'assets', 'showcase', 'api', 'app-updates']);
-/** LT-766: the same under a language's folder (/en/): its blog and its showcase (lightor-edge). */
-const RESERVED_IN_LANG = new Set(['blog', 'sites']);
+/**
+ * LT-766: the same under a language's folder (/en/): its blog, its showcase
+ * (lightor-edge) and, since LT-944, its pricing page (src/pricing).
+ */
+const RESERVED_IN_LANG = new Set(['blog', 'sites', 'pricing']);
 const TITLE_MAX = 70;
 /**
  * LT-800: the <title> a search engine shows (docTitle: the headline, with the
@@ -556,7 +559,7 @@ const checkLinks = (posts, pages = []) => {
       const root = href.match(/^(?:https:\/\/lightor\.app)?\/([a-z0-9-]+)(\/?)(?:[#?].*)?$/);
       if (root && root[2] && !ROOT_FOLDERS.has(root[1]) && !landing.has(root[1])) fail(p.file, `links to ${href}, which is not a landing page (blog/pages/)`);
       if (root && !root[2] && landing.has(root[1])) fail(p.file, `link ${href} needs the trailing "/" (the landing page's URL)`);
-      // LT-766: /en/<name>/ (any folder but the blog's and the showcase's) must be an English landing page.
+      // LT-766: /en/<name>/ (any folder but the blog, the showcase and the pricing page) must be an English landing page.
       const inLang = href.match(/^(?:https:\/\/lightor\.app)?\/(en|ar)\/([a-z0-9-]+)(\/?)(?:[#?].*)?$/);
       if (inLang && inLang[3] && !RESERVED_IN_LANG.has(inLang[2]) && !landingIn.has(`${inLang[1]}/${inLang[2]}`))
         fail(p.file, `links to ${href}, which is not a landing page (blog/${inLang[1]}/pages/)`);

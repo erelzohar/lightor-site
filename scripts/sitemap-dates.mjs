@@ -20,8 +20,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = join(ROOT, 'dist', 'sitemap.xml');
 const ORIGIN = 'https://lightor.app';
 
-/** What each page is made of. The home pages are the site's code and texts, the blog's own code apart. */
-const HOME = ['index.html', 'src', ':(exclude)src/blog', 'vite.config.ts', 'scripts/prerender-home.mjs'];
+/** What each page is made of. The home pages are the site's code and texts, the blog's and the pricing page's own code apart. */
+const HOME = ['index.html', 'src', ':(exclude)src/blog', ':(exclude)src/pricing', 'vite.config.ts', 'scripts/prerender-home.mjs'];
+/** LT-944: the pricing page, in every language. */
+const PRICING = ['pricing.html', 'src/pricing', 'scripts/prerender-pricing.mjs'];
 const SOURCES = {
   '/': HOME,
   '/en/': HOME,
@@ -29,7 +31,12 @@ const SOURCES = {
   '/fr/': HOME,
   '/es/': HOME,
   '/ru/': HOME,
-  '/pricing.html': ['public/pricing.html'],
+  '/pricing.html': PRICING,
+  '/en/pricing/': PRICING,
+  '/ar/pricing/': PRICING,
+  '/fr/pricing/': PRICING,
+  '/es/pricing/': PRICING,
+  '/ru/pricing/': PRICING,
   '/support.html': ['public/support.html'],
   '/privacy.html': ['public/privacy.html'],
   '/terms.html': ['public/terms.html'],

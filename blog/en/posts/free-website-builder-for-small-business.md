@@ -92,7 +92,7 @@ Lightor builds a site from a conversation with Lighty, our AI assistant: you tel
 
 When a monthly limit is reached, the site shows call and WhatsApp buttons until the next month, so visitors can still reach you.
 
-**When you need more:** Lightor+ is $29 a month (or $290 a year) and adds your own domain (you buy it from any registrar and connect it with one record), no badge, up to 200 bookings a period and 200 inquiries a month, and a morning reminder to customers. Lightor Pro is $49 a month with 500 bookings included and a second reminder about an hour before. Every new account gets **60 days of Lightor+ free**, without a credit card. See the [pricing page](/pricing.html#english) for the full list.
+**When you need more:** Lightor+ is $29 a month (or $290 a year) and adds your own domain (you buy it from any registrar and connect it with one record), no badge, up to 200 bookings a period and 200 inquiries a month, and a morning reminder to customers. Lightor Pro is $49 a month with 500 bookings included and a second reminder about an hour before. Every new account gets **60 days of Lightor+ free**, without a credit card. See the [pricing page](/en/pricing/) for the full list.
 
 If bookings are the main reason you need a site, read our [booking system for small business checklist](/en/blog/booking-system-for-small-business/) first.
 

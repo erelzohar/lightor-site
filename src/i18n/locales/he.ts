@@ -5,6 +5,7 @@ export default {
     lighty: 'Lighty',
     features: 'מה מקבלים',
     sites: 'אתרים שנבנו',
+    pricing: 'מחירים',
     blog: 'בלוג',
     start: 'התחלה בחינם',
     signIn: 'כניסה',

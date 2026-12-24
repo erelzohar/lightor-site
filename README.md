@@ -39,6 +39,10 @@ npm run build    # -> dist/
 All page copy lives in `src/i18n/locales/{en,he}.ts`. The three getting-started
 steps carry their own images and live in `src/components/Projects.tsx`.
 
+The pricing page (`/pricing.html`, `/en/pricing/` and one per language) is in
+`src/pricing/`: its words in `text/<lang>.ts`, every amount in `prices.ts`,
+drawn into HTML by `scripts/prerender-pricing.mjs`.
+
 ## History
 
 Adapted from an unused commercial agency site. Two things were removed rather

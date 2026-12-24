@@ -11,7 +11,11 @@ import { rememberLanguage } from '../lib/crossLinks';
  * that is already in their language. LT-710: a click also remembers the
  * pick (the cookie `lt_lang`) before the browser follows the link, so the
  * wizard, the dashboard and the edge's root redirect follow it too.
+ * LT-944: `pathOf` is the same page in each language, for a page that has one
+ * in all of them (pricing); anywhere else a language opens its home.
  */
+type PathOf = (lang: Lang) => string;
+
 const linkClass = (active: boolean) =>
   `flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
     active
@@ -20,7 +24,7 @@ const linkClass = (active: boolean) =>
   }`;
 
 /** The desktop dropdown. */
-export const LanguageMenu = ({ buttonClass }: { buttonClass: string }) => {
+export const LanguageMenu = ({ buttonClass, pathOf = pathFor }: { buttonClass: string; pathOf?: PathOf }) => {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -66,7 +70,7 @@ export const LanguageMenu = ({ buttonClass }: { buttonClass: string }) => {
       >
         {LANGS.map((l) => (
           <li key={l}>
-            <a href={pathFor(l)} onClick={() => rememberLanguage(l)} hrefLang={l} lang={l} aria-current={l === current ? 'true' : undefined} className={linkClass(l === current)}>
+            <a href={pathOf(l)} onClick={() => rememberLanguage(l)} hrefLang={l} lang={l} aria-current={l === current ? 'true' : undefined} className={linkClass(l === current)}>
               <span>{NATIVE_NAME[l]}</span>
               {l === current && <Check className="h-4 w-4" aria-hidden="true" />}
             </a>
@@ -78,7 +82,7 @@ export const LanguageMenu = ({ buttonClass }: { buttonClass: string }) => {
 };
 
 /** The phone menu's row: every language at once, no second menu to open. */
-export const LanguageLinks = () => {
+export const LanguageLinks = ({ pathOf = pathFor }: { pathOf?: PathOf }) => {
   const { t, i18n } = useTranslation();
   const current = i18n.language as Lang;
   return (
@@ -91,7 +95,7 @@ export const LanguageLinks = () => {
         {LANGS.map((l) => (
           <li key={l}>
             <a
-              href={pathFor(l)}
+              href={pathOf(l)}
               onClick={() => rememberLanguage(l)}
               hrefLang={l}
               lang={l}

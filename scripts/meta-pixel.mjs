@@ -16,7 +16,7 @@ const TAG = '<script src="/meta-pixel.js" defer></script>';
 
 // Pages a visitor from an ad may land on or browse: the home page in every
 // language, the pricing page, the blog. Not the legal and support pages.
-const WITH_PIXEL = ['dist/index.html', 'dist/en/index.html', 'dist/pricing.html'];
+const WITH_PIXEL = ['dist/index.html', 'dist/en/index.html', 'dist/pricing.html', 'dist/en/pricing/index.html'];
 const WITHOUT_PIXEL = ['dist/privacy.html', 'dist/terms.html', 'dist/data-deletion.html'];
 
 const id = (loadEnv('production', process.cwd(), '').VITE_META_PIXEL_ID ?? '').trim();

@@ -112,9 +112,81 @@
   </url>
   <url>
     <loc>https://lightor.app/pricing.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://lightor.app/ar/pricing/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lightor.app/fr/pricing/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lightor.app/es/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/pricing/" />
+  </url>
+  <url>
+    <loc>https://lightor.app/en/pricing/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://lightor.app/ar/pricing/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lightor.app/fr/pricing/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lightor.app/es/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/pricing/" />
+  </url>
+  <url>
+    <loc>https://lightor.app/ar/pricing/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://lightor.app/ar/pricing/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lightor.app/fr/pricing/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lightor.app/es/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/pricing/" />
+  </url>
+  <url>
+    <loc>https://lightor.app/fr/pricing/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://lightor.app/ar/pricing/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lightor.app/fr/pricing/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lightor.app/es/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/pricing/" />
+  </url>
+  <url>
+    <loc>https://lightor.app/es/pricing/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://lightor.app/ar/pricing/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lightor.app/fr/pricing/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lightor.app/es/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/pricing/" />
+  </url>
+  <url>
+    <loc>https://lightor.app/ru/pricing/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://lightor.app/ar/pricing/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lightor.app/fr/pricing/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lightor.app/es/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/pricing/" />
   </url>
   <url>
     <loc>https://lightor.app/support.html</loc>

@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/showcase-blur.mjs && vite build && npm run home && node scripts/sitemap-dates.mjs && npm run blog && node scripts/meta-pixel.mjs && node scripts/google-analytics.mjs",
+    "build": "node scripts/showcase-blur.mjs && vite build && npm run home && npm run pricing && node scripts/sitemap-dates.mjs && npm run blog && node scripts/meta-pixel.mjs && node scripts/google-analytics.mjs",
     "home": "vite build --ssr src/entry-server.tsx --outDir dist-ssr-home && node scripts/prerender-home.mjs",
+    "pricing": "vite build --ssr src/pricing/entry-server.ts --outDir dist-ssr-pricing && node scripts/prerender-pricing.mjs",
     "blog": "vite build --ssr src/blog/entry-server.tsx --outDir dist-ssr && node scripts/blog/build.mjs",
     "lint": "eslint .",
     "test": "node scripts/test.mjs",

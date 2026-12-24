@@ -24,8 +24,8 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 
 ## Plans and prices
 
-- [Lightor pricing](https://lightor.app/en/pricing/) (English): every plan, its price in the United States, Canada and Israel, its limits, and the 60 free days.
-- [Pricing](https://lightor.app/pricing.html): the plans in Hebrew, with an English section.
+- [Lightor pricing](https://lightor.app/en/pricing/) (English): every plan, its price in the United States, Canada and Israel, its limits, what happens at a limit, and the 60 free days.
+- The same page in [Hebrew](https://lightor.app/pricing.html), [Arabic](https://lightor.app/ar/pricing/), [French](https://lightor.app/fr/pricing/), [Spanish](https://lightor.app/es/pricing/) and [Russian](https://lightor.app/ru/pricing/).
 - Prices follow the visitor's country. In Israel they are in shekels (ILS); in the United States they are in dollars; in Canada they are in Canadian dollars (CAD).
 - Lightor+: ILS 89 a month or ILS 890 a year in Israel; $29 a month or $290 a year in the United States; 39 Canadian dollars (CAD 39) a month or CAD 389 a year in Canada. Up to 200 bookings a period and up to 200 inquiries a month, unlimited services, 15 products, a reminder on the morning of each booking, 10 AI pictures a month, the site assistant for visitors, a domain of your own, no Lightor badge.
 - Lightor Pro: ILS 119 a month or ILS 1,190 a year in Israel; $49 a month or $490 a year in the United States; 52 Canadian dollars (CAD 52) a month or CAD 519 a year in Canada. 500 bookings a period included (not unlimited), unlimited inquiries and services, 100 products, a reminder about an hour before a booking as well, a blog on the site with 10 drafts a month written by Lighty, 40 AI pictures a month, a domain of your own. In Israel, extra bookings past 500 cost ILS 0.35 each, only if the owner switches that on.
@@ -66,8 +66,7 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 - [Small business website](https://lightor.app/en/small-business-website/) (English)
 - [Landing page builder](https://lightor.app/en/landing-page-builder/) (English)
 - [Free online store](https://lightor.app/en/free-online-store/) (English)
-- [Lightor pricing](https://lightor.app/en/pricing/) (English)
-- [Pricing](https://lightor.app/pricing.html) (Hebrew, with an English section)
+- [Lightor pricing](https://lightor.app/en/pricing/) (also [in Hebrew](https://lightor.app/pricing.html), [in Arabic](https://lightor.app/ar/pricing/), [in French](https://lightor.app/fr/pricing/), [in Spanish](https://lightor.app/es/pricing/) and [in Russian](https://lightor.app/ru/pricing/))
 - [Blog in Hebrew](https://lightor.app/blog/)
 - [Blog in English](https://lightor.app/en/blog/)
 - [Blog in Arabic](https://lightor.app/ar/blog/)

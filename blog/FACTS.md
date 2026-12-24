@@ -16,8 +16,11 @@ as live. Anything not listed: check the code first (and add it here), or leave
 it out. When a feature ships or changes, update this file in the same mission.
 `public/llms.txt` (LT-745) restates the plans, the prices, the free days and
 the apps from here for AI readers: change it together with them.
-`blog/en/pages/pricing.md` (`/en/pricing/`, LT-780) states every plan price
-(US, Canada, Israel), limit and extra in plain text: change it with them too.
+The pricing page (LT-944: `/pricing.html` in Hebrew, `/en/pricing/`,
+`/ar/pricing/`, `/fr/pricing/`, `/es/pricing/`, `/ru/pricing/`) states every
+plan price (US, Canada, Israel), limit and extra in its six languages: the
+amounts are in `src/pricing/prices.ts`, the words in `src/pricing/text/`.
+Change it with them too.
 
 **Who Lightor is for (Erel, 2026-12-16, LT-838).** Lightor is for anyone who
 needs a website, a booking system or an online store, not a product for small
@@ -355,7 +358,8 @@ main (BE `1056cc1`, EDGE `3e43eda`, DASH `4a5b9a7`, CLI `c25d051`) and
 switched on in production for every business in Israel. What it does:
 - **A separate add-on**, "סליקה באתר": **₪39 a month on every plan, the free
   plan included, plus a one-time ₪149 setup fee** (Erel 2026-11-13 and
-  2026-11-19), bought on the web through Paddle; not sold inside the apps.
+  2026-11-19), bought on the web through Paddle. Since 2026-12-24 Israel's
+  App Store lists it too, dearer (see "The plans are sold in the app too").
 - **Israel only, in shekels.** The gate is the business's country (its
   business phone): Israel -> Takbull, an Israeli terminal, clearing by Upay.
   A business outside Israel, in another currency or with no business phone
@@ -404,13 +408,14 @@ switched on in production for every business in Israel. What it does:
   Pay) was not tested: do not name them, nor card brands, nor the provider.
 - **Where the site says it** (LT-789): the home page in all six languages
   (a feature card "סליקה באתר" and the FAQ "אפשר לקבל תשלומים דרך
-  האתר?"), `pricing.html` (the add-on line, Israel only),
+  האתר?"), the pricing page in all six languages (a green band and a
+  question, Israel only; LT-944),
   `/free-website-builder/`, `/landing-page/`, `/booking-system/`,
   `/website-with-payments/` (LT-790, the page for the search "בניית אתר עם
   סליקה"), the
   English `/en/ai-website-builder/`, `/en/landing-page-builder/` and
   `/en/small-business-website/` (each "for businesses in Israel for now"),
-  `/en/pricing/`, llms.txt, and the terms (the payments clause: the money
+  llms.txt, and the terms (the payments clause: the money
   goes to the business's terminal through a payment provider, Lightor is no
   party to the deal, the business answers for prices, receipts and refunds,
   ₪39 + ₪149, and "available only to businesses in Israel, in shekels").
@@ -666,10 +671,15 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
   Face ID / fingerprint lock (off by default, offered once), sign-in details,
   haptics and purchases differ (lightor-dashboard `lib/platform.ts`, checked
   2026-12-14, LT-807).
-  The plans are sold in the app too (LT-580). The US App Store listing on
-  2026-12-12 (LT-780): Lightor Plus $29.00 a month / $290.00 a year, Lightor
-  Pro $49.00 / $490.00, 100 Extra Bookings $16.99. Google Play's prices were
-  not read: do not state them.
+  The plans are sold in the app too (LT-580), **dearer there than on the
+  website**. The App Store's prices since 2026-12-24 (read on Apple's public
+  pages that day, LT-944): in the United States Lightor+ $33.99 a month /
+  $339 a year, Lightor Pro $56.99 / $569, 100 extra bookings $19.99; in
+  Canada, in Canadian dollars, $44.99 / $449, $59.99 / $599 and the pack
+  $17.99; in Israel ₪102.90 / ₪1,029.90, ₪136.90 / ₪1,369.90, the pack
+  ₪40.90, and the payments add-on ₪44.90 a month and ₪171.90 setup. Google
+  Play's prices were not read. An article says "in the app stores the plans
+  cost more than on the website" and gives no store amount.
 - A private calendar link for the owner's own calendar app (Apple Calendar,
   Google Calendar or Outlook), and, on every plan, a direct Google Calendar
   connection (Settings, "תורים", "סנכרון ל-Google Calendar"; LT-045): every
@@ -740,7 +750,7 @@ post that relies on these two items, before LT-716 is live.**
   and a gate limits the sends (`/otp/firebase/gate`: never an Israeli number,
   a wait between sends, a daily cap per number).
 - **Prices** (LT-695, back `billingMoney.ts` `planPricesFor`, site
-  `pricing.html` and `src/lib/localPrices.ts`): a US business is offered
+  `src/pricing/prices.ts` and `src/lib/localPrices.ts`): a US business is offered
   Lightor+ at **$29 a month or $290 a year** and Lightor Pro at **$49 a month
   or $490 a year**; lightor.app's pricing page and the home's answer about
   prices show a US visitor these. Live on 2026-11-24 (`/api/paddle/prices?country=US`:
@@ -822,8 +832,8 @@ this section before both are true**, and then mark it live here.
   or 519 Canadian dollars a year**; an extra booking on Pro is 15 Canadian
   cents, with a smallest charge of 4.40 Canadian dollars. On lightor.app a
   Canadian visitor reads them written with a plain "$" ("$39", the way
-  Canadians write them), and pricing.html adds a small line under the paid
-  plans' price saying they are Canadian dollars. An article must name the
+  Canadians write them), and the pricing page adds a small line under the
+  paid plans' price saying they are Canadian dollars. An article must name the
   currency in words ("39 Canadian dollars"), never a bare "$39" that reads as
   American.
 - **Terms**: the text-message section of the terms (`#en-sms`, `#he-sms`)
@@ -839,7 +849,7 @@ this section before both are true**, and then mark it live here.
 - **Not checked**: date and time formats for a Canadian business, sales tax
   (GST/HST), a real Canadian number receiving a real code. Do not state them.
 
-## Plans (lightor.app/pricing.html)
+## Plans (the pricing page: lightor.app/pricing.html, /en/pricing/)
 - Free forever: 15 bookings a month (cancelled ones and the owner's own count),
   3 services, 5 products, 15 inquiries a month, 3 AI site rebuilds a month, 5 AI pictures
   a month for the site build and products made from a few words (none from the
@@ -870,13 +880,16 @@ this section before both are true**, and then mark it live here.
   US dollar prices (LT-770, live 2026-12-09; checked 2026-12-12:
   `/api/paddle/prices?country=DE` and `GB` answer `pricedAs: US`, 2900 / 29000
   / 4900 / 49000 US cents).
-- Outside Israel the prices follow the visitor's country (LT-695, 2026-11-19).
-  The shekel prices above are Israel's, and what lightor.app and its pricing
-  page are written in. A visitor from a country that has prices of its own
-  reads those instead, in that country's currency: in the home's answer about
-  prices and in every plan price on pricing.html. The United States, as Erel
-  decided on 2026-11-15: Lightor+ $29 a month or $290 a year, Lightor Pro $49
-  a month or $490 a year; in the stores, a pack of 100 bookings is $16.99.
+- The prices follow the visitor's country (LT-695, 2026-11-19). The shekel
+  prices above are Israel's, and what lightor.app's home is written in: a
+  visitor from a country that has prices of its own reads those in the
+  home's answer about prices. The pricing page (LT-944) is written in shekels
+  in Hebrew, Arabic and Russian and in US dollars in English, French and
+  Spanish; its cards then show the prices of the visitor's own country,
+  Israel's included, and its answers name the prices of all three. The United
+  States, as Erel decided on 2026-11-15: Lightor+ $29 a month or $290 a year,
+  Lightor Pro $49 a month or $490 a year. In the app stores the plans cost
+  more (see "The plans are sold in the app too").
   Live: on 2026-11-24 `GET https://api.lightor.app/api/paddle/prices?country=US`
   answered `local: true` with these four amounts (see "The United States").
   Canada (LT-760, live, see "Canada"): Lightor+ 39 Canadian

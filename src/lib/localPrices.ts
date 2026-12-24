@@ -1,13 +1,16 @@
 import { isRtl } from '../i18n/languages';
+import { PAID_PLAN_IDS, type PaidPlanId } from '../pricing/types';
 
 /**
- * LT-695: the plan prices of the visitor's own country. The pages are written
- * in shekels, and that is what is drawn first and what a crawler reads. The
- * API (GET /api/paddle/prices) says whether the country the request came from
- * has prices of its own; only then are the shekel prices swapped, with the
- * amounts the API sent. No amount of any other currency is written in this
- * repo. public/pricing.html does the same in its own small script and shares
- * the kept answer (STORAGE_KEY).
+ * LT-695: the plan prices of the visitor's own country. A page is drawn with
+ * the prices it was written with, and that is what a crawler reads. The API
+ * (GET /api/paddle/prices) then answers for the country the request came
+ * from. Two pages use it and share the kept answer (STORAGE_KEY):
+ * - the home is written in shekels, and its words change only for a country
+ *   with prices of its own (`local: true`), to the amounts the API sent;
+ * - the pricing page (LT-944) is drawn with the amounts of
+ *   src/pricing/prices.ts, and its cards take any country's answer, Israel's
+ *   included: some of its languages are drawn in dollars.
  */
 export interface Money {
   /** Minor units: cents, agorot. */
@@ -15,12 +18,18 @@ export interface Money {
   currency: string;
 }
 
-export interface LocalPrices {
-  local: true;
-  plans: { plus: { month: Money; year: Money }; pro: { month: Money; year: Money } };
+/** The prices of the visitor's country, as the API sent them. */
+export interface CountryPrices {
+  /** The country has prices of its own. False: the base prices, Israel's, in shekels. */
+  local: boolean;
+  plans: Record<PaidPlanId, { month: Money; year: Money }>;
   extraBooking: Money;
   /** The smallest extras total charged (a smaller one moves on to the next month); absent from an older API. */
   extraBookingFloor?: Money;
+}
+
+export interface LocalPrices extends CountryPrices {
+  local: true;
 }
 
 /** The prices a page prints, as words ready for its text. */
@@ -38,21 +47,29 @@ const isMoney = (value: unknown): value is Money => {
 };
 
 /**
- * The API's `data` (or the answer kept for the session) as local prices, or
- * null when the page keeps its shekels: the base prices (`local: false`), no
- * plans (the billing provider did not answer), anything missing or two
+ * LT-944: the API's `data` (or the answer kept for the session) as the
+ * country's prices, or null when the page stays as it was drawn: no plans
+ * (the billing provider did not answer), a plan or a price missing, or two
  * currencies in one answer.
  */
-export const readLocalPrices = (data: unknown): LocalPrices | null => {
-  const found = data as Partial<LocalPrices> | null;
-  if (!found || typeof found !== 'object' || found.local !== true) return null;
-  const { plans, extraBooking } = found;
-  const all = [plans?.plus?.month, plans?.plus?.year, plans?.pro?.month, plans?.pro?.year, extraBooking];
+export const readPrices = (data: unknown): CountryPrices | null => {
+  const found = data as Partial<CountryPrices> | null;
+  if (!found || typeof found !== 'object' || typeof found.local !== 'boolean') return null;
+  const { local, plans, extraBooking } = found;
+  const all = [...PAID_PLAN_IDS.flatMap((id) => [plans?.[id]?.month, plans?.[id]?.year]), extraBooking];
   if (!all.every(isMoney)) return null;
   if (all.some((money) => money.currency !== extraBooking!.currency)) return null;
   const floor = (found as { extraBookingFloor?: unknown }).extraBookingFloor;
   const kept = isMoney(floor) && floor.currency === extraBooking!.currency ? { extraBookingFloor: floor } : {};
-  return { local: true, plans: plans!, extraBooking: extraBooking!, ...kept };
+  return { local, plans: plans!, extraBooking: extraBooking!, ...kept };
+};
+
+export const isLocal = (prices: CountryPrices | null): prices is LocalPrices => prices?.local === true;
+
+/** The same answer for the home, which is written in shekels: null for the base prices too, so its words stay. */
+export const readLocalPrices = (data: unknown): LocalPrices | null => {
+  const prices = readPrices(data);
+  return isLocal(prices) ? prices : null;
 };
 
 /**
@@ -102,7 +119,7 @@ export const priceWords = (prices: LocalPrices, lang: string): PriceWords | null
   }
 };
 
-/** A crawler that runs scripts reads the page as it was drawn, in shekels, like the page's own FAQ data. */
+/** A crawler that runs scripts reads the page as it was drawn, like the page's own FAQ data. */
 export const isCrawler = (userAgent: string): boolean => /bot|crawl|spider/i.test(userAgent);
 
 export interface PriceSource {
@@ -114,25 +131,28 @@ export interface PriceSource {
 }
 
 /**
- * The visitor's local prices, asked of the API once a visit: the answer, "no
- * local prices" included, is kept for the session, so the next page does not
- * ask again. A failed, missing or slow answer is null and never throws.
+ * The prices of the visitor's country, asked of the API once a visit: the
+ * answer is kept for the session, so the next page does not ask again, and so
+ * is "there was none" (`{ local: false }` alone). A kept answer with a plan
+ * missing counts as no answer kept: the API is asked again. A failed, missing
+ * or slow answer is null and never throws.
  */
-export const loadLocalPrices = async ({ fetch, storage, url = PRICES_URL, waitMs = WAIT_MS }: PriceSource): Promise<LocalPrices | null> => {
+export const loadPrices = async ({ fetch, storage, url = PRICES_URL, waitMs = WAIT_MS }: PriceSource): Promise<CountryPrices | null> => {
   try {
-    const kept = storage?.getItem(STORAGE_KEY);
-    if (kept) return readLocalPrices(JSON.parse(kept));
+    const kept = JSON.parse(storage?.getItem(STORAGE_KEY) || 'null');
+    const prices = readPrices(kept);
+    if (prices || (kept && !kept.plans)) return prices;
   } catch {
     /* an unreadable note: ask again */
   }
-  let found: LocalPrices | null = null;
+  let found: CountryPrices | null = null;
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), waitMs);
   try {
     const response = await fetch(url, { signal: abort.signal });
-    if (response.ok) found = readLocalPrices(((await response.json()) as { data?: unknown } | null)?.data);
+    if (response.ok) found = readPrices(((await response.json()) as { data?: unknown } | null)?.data);
   } catch {
-    /* no answer: the page stays in shekels */
+    /* no answer: the page stays as it was drawn */
   } finally {
     clearTimeout(timer);
   }
@@ -142,4 +162,10 @@ export const loadLocalPrices = async ({ fetch, storage, url = PRICES_URL, waitMs
     /* nowhere to keep it */
   }
   return found;
+};
+
+/** The same, for the home: null unless the country has prices of its own. */
+export const loadLocalPrices = async (source: PriceSource): Promise<LocalPrices | null> => {
+  const prices = await loadPrices(source);
+  return isLocal(prices) ? prices : null;
 };

@@ -94,7 +94,7 @@ The free plan costs nothing for as long as you use it, and the paid plans add mo
 - **Lightor+** ($29 a month or $290 a year) adds unlimited services, a reminder on the morning of each booking, your own domain, no badge, and Lighty on your site to answer visitors' questions.
 - **Lightor Pro** ($49 a month or $490 a year) adds a second reminder about an hour before each booking and a blog on your site.
 
-Every new account can have **60 days of Lightor+ free**, with no credit card. They start when you confirm a phone number with a code. See the [pricing page](/pricing.html#english) for every detail, and our guide to [what a free website builder really includes](/en/blog/free-website-builder-for-small-business/).
+Every new account can have **60 days of Lightor+ free**, with no credit card. They start when you confirm a phone number with a code. See the [pricing page](/en/pricing/) for every detail, and our guide to [what a free website builder really includes](/en/blog/free-website-builder-for-small-business/).
 
 ## What should you check before you choose an AI website builder?
 

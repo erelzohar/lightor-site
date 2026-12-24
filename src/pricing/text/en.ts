@@ -1,0 +1,210 @@
+import type { PricingText } from '../types';
+
+const text: PricingText = {
+  seo: {
+    title: 'Lightor pricing: free plan, Lightor+ and Lightor Pro',
+    description:
+      'What Lightor costs: a free plan, Lightor+ at {us.plusMonth} a month and Lightor Pro at {us.proMonth} a month in the US, with Canadian and Israeli prices, every limit and 60 free days.',
+  },
+  h1: ['Start free,', 'upgrade when you need to'],
+  lead: '60 days of Lightor+ on us. No credit card.',
+  billing: { label: 'Monthly or yearly payment', month: 'Monthly', year: 'Yearly, 12 for the price of 10' },
+  per: { month: 'a month', year: 'a year' },
+  cad: 'in Canadian dollars',
+  plans: {
+    free: {
+      name: 'Free',
+      note: 'forever',
+      points: [
+        'A full site, ready in a minute',
+        'Up to 15 bookings and 15 inquiries a month',
+        '5 products, each with its own page',
+        'A confirmation for every booking',
+        'Your own address on lightor.app',
+      ],
+      button: 'Build my site',
+    },
+    plus: {
+      name: 'Lightor+',
+      tag: '60 days free',
+      note: 'For a site that works every day',
+      points: [
+        'Up to 200 bookings and 200 inquiries',
+        'Your own domain',
+        'A reminder on the morning of the booking',
+        'Lighty answers visitors on your site',
+        '15 products, unlimited services',
+        'No Lightor badge',
+      ],
+      button: 'Start 60 days free',
+    },
+    pro: {
+      name: 'Lightor Pro',
+      short: 'Pro',
+      note: 'For a full calendar and a big store',
+      points: ['500 bookings, unlimited inquiries', '100 products', 'A blog, with drafts by Lighty', 'A second reminder an hour before', '40 AI pictures a month'],
+      button: 'Choose Pro',
+    },
+  },
+  signup: 'Every plan starts with the same free signup. You move to Pro afterwards, in Account Settings.',
+  account: 'Already have a site? Open Account Settings',
+  addons: [
+    {
+      id: 'payments',
+      title: 'Payments on your site',
+      text: 'A deposit or the full price at booking, and payment for products. The money goes straight to you.',
+      price: '{il.payMonth} a month',
+      scope: 'On any plan, the free one too',
+      setup: 'plus {il.paySetup} for setup, once',
+      where: 'For businesses in Israel for now, in shekels',
+    },
+  ],
+  table: {
+    title: "What's in each plan",
+    feature: 'Feature',
+    yes: 'Included',
+    no: 'Not included',
+    groups: [
+      {
+        name: 'Bookings and inquiries',
+        rows: [
+          { label: 'Bookings a month', cells: { free: '15', plus: '200', pro: '500' } },
+          { label: 'Inquiries from the site a month', cells: { free: '15', plus: '200', pro: 'Unlimited' } },
+          { label: 'Services on the menu', cells: { free: '3', plus: 'Unlimited', pro: 'Unlimited' } },
+          { label: 'Booking confirmation to the customer', cells: { free: true, plus: true, pro: true } },
+          { label: 'Reminder on the morning of the booking', cells: { free: false, plus: true, pro: true } },
+          { label: 'Reminder an hour before', cells: { free: false, plus: false, pro: true } },
+          { label: 'Alerts to you in the app and by email', cells: { free: true, plus: true, pro: true } },
+          { label: 'Alerts to you on WhatsApp', cells: { free: 'Morning summary', plus: true, pro: true } },
+          { label: 'History you can see', cells: { free: '2 months', plus: '1 year', pro: '2 years' } },
+          { label: 'Customer insights and CSV export', cells: { free: false, plus: true, pro: true } },
+        ],
+      },
+      {
+        name: 'The site',
+        rows: [
+          { label: 'A site built with AI', cells: { free: true, plus: true, pro: true } },
+          { label: 'Products, each with its own page', cells: { free: '5', plus: '15', pro: '100' } },
+          { label: 'Your own domain', cells: { free: false, plus: true, pro: true } },
+          { label: 'A blog on the site', cells: { free: false, plus: false, pro: true } },
+          { label: 'The "Built with Lightor" badge', cells: { free: 'Shown', plus: 'None', pro: 'None' } },
+        ],
+      },
+      {
+        name: 'Lighty and support',
+        rows: [
+          { label: 'Site rebuilds a month', cells: { free: '3', plus: '20', pro: '20' } },
+          { label: 'AI pictures a month', cells: { free: '5', plus: '10', pro: '40' } },
+          { label: 'Editing and chatting with Lighty', cells: { free: 'Basic', plus: '2x', pro: '5x' } },
+          { label: 'AI model', cells: { free: 'Basic', plus: 'More advanced', pro: 'More advanced' } },
+          { label: 'Lighty answers visitors on the site', cells: { free: false, plus: true, pro: true } },
+          { label: 'Blog drafts a month', cells: { free: false, plus: false, pro: '10' } },
+          { label: 'Priority support', cells: { free: false, plus: true, pro: true } },
+        ],
+      },
+    ],
+  },
+  faq: {
+    title: 'Questions about pricing',
+    items: [
+      {
+        q: 'Is Lightor really free?',
+        a: [
+          'Yes. The free plan costs nothing, with no time limit and no credit card. It includes a full site, up to 15 bookings and 15 inquiries a month, 3 services and 5 products.',
+          'On this plan the site shows the "Built with Lightor" badge, customers get a confirmation but no reminders, and the address is on lightor.app.',
+        ],
+      },
+      {
+        q: 'How much does Lightor cost in each country?',
+        a: [
+          'In the United States, Lightor+ costs {us.plusMonth} a month or {us.plusYear} a year, and Lightor Pro costs {us.proMonth} a month or {us.proYear} a year. On both, a year costs the same as 10 months.',
+          'In Canada, Lightor+ costs {ca.plusMonth} Canadian dollars a month or {ca.plusYear} a year, and Lightor Pro costs {ca.proMonth} a month or {ca.proYear} a year. In Israel they cost {il.plusMonth} and {il.proMonth} a month, or {il.plusYear} and {il.proYear} a year. Every other country pays the US dollar prices. The final price, including any applicable taxes, is shown at checkout before you confirm.',
+        ],
+      },
+      {
+        q: 'How do the 60 free days of Lightor+ work?',
+        a: [
+          'Signing up asks for no phone and no credit card, and the account opens on the free plan. The 60 days start on the day you confirm a phone number with a 6-digit code. They include everything in Lightor+, up to 200 bookings in each 30 days. A US or Canadian number works.',
+          'You can subscribe at any point. On Lightor+ the first charge comes only when the 60 days end, and we remind you a week before. Moving to Lightor Pro during the free days is paid at once, opens all of Pro at once, and ends the free days that are left. Subscribing after the 60 days is charged right away.',
+          "If you don't subscribe, the account moves to the free plan when the 60 days end, and your site stays online. There is one free period per phone, email, Google, Apple or Facebook account. During the free days your own alerts come in the app and by email, not on WhatsApp.",
+        ],
+      },
+      {
+        q: 'What happens when I reach a limit?',
+        a: [
+          'Your site stays online on every plan. What changes is how people reach you until the next month.',
+          'On the free plan, after 15 bookings or 15 inquiries the site shows call and WhatsApp buttons instead. On Lightor+, bookings close at 200, and after 200 inquiries the form gives way to call and WhatsApp buttons. On Lightor Pro, bookings close at 500 unless you switch on paid extra bookings.',
+          "Every booking counts, even if it is cancelled later or you made it yourself, and so does each attendee of a class. The count is in Account Settings, beside the subscription. Products past your plan's number are kept and hidden, and come back on a plan that includes them. Older history is hidden too, and comes back with an upgrade. Past 2 years it is deleted, and your customers stay.",
+        ],
+      },
+      {
+        q: 'What do bookings past 500 cost on Lightor Pro?',
+        a: [
+          '{us.cents} cents each in the United States and every other country, {ca.cents} Canadian cents in Canada and {il.extra} in Israel, and only if you switch on "Automatic charge for extra bookings" in Account Settings. It is off by default, and then nothing extra is charged and the site stops taking bookings at 500 until the next month.',
+          'They are charged at the end of each month of the subscription. An amount under {us.floor} ({ca.floor} Canadian dollars in Canada, {il.floor} in Israel) moves on to the next month. Lightor+ has no paid extra bookings: past 200, you move to Pro.',
+        ],
+      },
+      {
+        q: 'Can I move between plans?',
+        a: [
+          'Yes, in Account Settings, and the move is immediate. Moving to Lightor Pro charges the prorated difference for the rest of the period right away. Moving to Lightor+ credits what is left of the period on your next charge. In a period that already has 200 bookings or more, you can move to Lightor+ only from the next period.',
+        ],
+      },
+      {
+        q: 'How do I pay, and what if a payment fails?',
+        a: [
+          'Payments are processed by Paddle.com, which is the Merchant of Record for all our orders. The subscription renews automatically every month or every year.',
+          'If a payment fails, the site stays online but takes no bookings or inquiries and sends no reminders until the payment is updated.',
+        ],
+      },
+      {
+        q: 'How do I cancel, and is there a refund?',
+        a: [
+          "Cancel any time from the dashboard (Account Settings, then Subscription) or from Paddle's customer portal. Your plan stays active until the end of the period you have paid for, and nothing more is charged.",
+          "An account's first charge is refunded in full if you ask within 14 days, once per account.",
+        ],
+        links: ['refund'],
+      },
+      {
+        q: 'Can my site take payments?',
+        a: [
+          'Yes, for businesses in Israel for now, in shekels. Customers pay a deposit or the full price when they book, and pay for products. The money goes straight to the business.',
+          'It is an add-on to any plan, the free one included: {il.payMonth} a month, plus a one-time {il.paySetup} setup fee.',
+        ],
+      },
+      {
+        q: 'Can I use my own domain?',
+        a: [
+          'Yes, on Lightor+, on Lightor Pro and in the free days. You buy and renew the domain at any registrar, not through Lightor, and connecting it to your site is included in the price.',
+          'On moving to the free plan the connection is paused, and the site goes back to its lightor.app address. When you return to a paid plan the domain works again, and after 30 paused days it has to be connected again.',
+        ],
+      },
+      {
+        q: 'Which alerts do I get?',
+        a: [
+          'On every plan you get alerts in the app and by email, and you choose where each kind goes. On WhatsApp, the free plan includes the morning summary only. On Lightor+ and Lightor Pro you also get inquiries from the site there, and a cancellation or change of a booking that starts within 24 hours.',
+          'A new booking comes in the app or by email. In Israel, if the WhatsApp message does not get through, a text message is sent.',
+        ],
+      },
+      {
+        q: 'What does Lighty do on each plan?',
+        a: [
+          "On every plan Lighty, Lightor's AI assistant, builds the site, edits it and answers your questions, all from one monthly usage budget. The budget is twice as large on Lightor+ and 5 times as large on Lightor Pro.",
+          'On both paid plans Lighty also answers the visitors of your site. It goes by what the site says and shows the free times, but it does not book for them. On Lightor Pro it writes up to 10 blog drafts a month. It never publishes a post by itself: you read, correct and publish. When you move off Lightor Pro the posts are kept and hidden, and come back when you return.',
+        ],
+      },
+      {
+        q: 'Is there a phone app?',
+        a: [
+          "Yes, for Android and for iPhone, free to download: your dashboard on your phone, with alerts. Your customers don't need it. They book and write to you on the site itself.",
+          'You can subscribe in the app too. In the app stores the plans cost more than they do here, extra bookings come in packs of 100, and you change or cancel the subscription in the store itself.',
+        ],
+        links: ['play', 'appStore'],
+      },
+    ],
+  },
+  end: { title: 'Your site can be online today', text: 'No credit card, no commitment.', button: 'Build my site - free' },
+  operator: 'Lightor is operated by EZ Webs.',
+};
+
+export default text;

@@ -130,7 +130,7 @@ Some limits to know about:
 - The person who sends your form gets no automatic reply from Lightor. You get the alert, so answer quickly.
 - If the page takes bookings, a customer with a US number gets a code by text, and the confirmation on WhatsApp.
 - There is no countdown timer, waitlist or ticket sales.
-- The free plan takes up to 15 inquiries and 15 bookings a month and shows a "Built with Lightor" badge. Your own domain comes with Lightor+ at $29 a month or Lightor Pro at $49 a month. The details are on the [pricing page](/pricing.html#english).
+- The free plan takes up to 15 inquiries and 15 bookings a month and shows a "Built with Lightor" badge. Your own domain comes with Lightor+ at $29 a month or Lightor Pro at $49 a month. The details are on the [pricing page](/en/pricing/).
 
 ## Frequently asked questions
 

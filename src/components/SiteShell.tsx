@@ -15,15 +15,15 @@ interface SiteShellProps {
    */
   home?: string;
   /** The page the navbar marks as current. */
-  current?: 'blog';
+  current?: 'blog' | 'pricing';
   /** LT-766: a landing page's entry into the wizard, for the navbar's start buttons. */
   entry?: 'shop' | 'booking';
 }
 
 /**
  * The frame every lightor.app page shares: skip link, navbar, footer, dark
- * mode, the visitor's motion choice. The home page (App) and the blog
- * (src/blog) both render inside it.
+ * mode, the visitor's motion choice. The home page (App), the blog (src/blog)
+ * and the pricing page (src/pricing) all render inside it.
  */
 const SiteShell = ({ children, home = '', current, entry }: SiteShellProps) => {
   const { t, i18n } = useTranslation();

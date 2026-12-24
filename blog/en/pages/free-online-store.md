@@ -78,7 +78,7 @@ You can sell online for free and upgrade when the store grows. The plans differ 
 | AI pictures | 5 a month | 10 a month | 40 a month |
 | Your own domain | no | yes | yes |
 
-Past your plan's number, the other products are kept and hidden, and upgrading shows them again. Every new account can have 60 days of Lightor+ free, with no credit card. See the [pricing page](/pricing.html#english) for every detail.
+Past your plan's number, the other products are kept and hidden, and upgrading shows them again. Every new account can have 60 days of Lightor+ free, with no credit card. See the [pricing page](/en/pricing/) for every detail.
 
 ## How do shoppers find your products on Google?
 

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- LT-944: the shell of the pricing page. Vite adds the scripts and
+         styles; scripts/prerender-pricing.mjs fills in each language's head
+         and its pre-rendered body: the Hebrew page here, the others at
+         /<lang>/pricing/. -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/lightor192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <!-- LT-793: Assistant has no Cyrillic; Russian letters fall to Source Sans 3, its Latin twin (fetched only for Cyrillic text).
+         LT-944: with the heaviest weight too, for this page's headings and prices. -->
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- LT-357: a stored accessibility choice is on <html> before the first paint. -->
+    <script>try{var j=JSON.parse(localStorage.getItem('lt-a11y')||'null');if(j){var c=document.documentElement.classList;if([1,2,3].indexOf(j.text)>-1)c.add('a11y-text-'+j.text);['contrast','links','font','spacing','still'].forEach(function(k){if(j[k]===true)c.add('a11y-'+k)})}}catch(e){}</script>
+    <!-- LT-898: a picture drawn blurred (data-lt-blur="wait") sharpens when it arrives; scripts/blur.mjs BLUR_SCRIPT. -->
+    <script>(function(d){function f(e){var i=e.target;if(!i||i.tagName!=='IMG'||i.getAttribute('data-lt-blur')!=='wait')return;i.style.backgroundImage='';var p=window.performance,t=e.type==='load'&&p&&p.getEntriesByName&&p.getEntriesByName(i.currentSrc||i.src)[0];if(t&&t.duration>120)i.setAttribute('data-lt-blur','in');else i.removeAttribute('data-lt-blur')}d.addEventListener('load',f,true);d.addEventListener('error',f,true)})(document)</script>
+    <!-- LT-674: Meta's pixel, a page view only (public/meta-pixel.js). -->
+    <script src="/meta-pixel.js" defer></script>
+    <!-- LT-748: Google Analytics, after the page has loaded (public/google-analytics.js). -->
+    <script src="/google-analytics.js" defer></script>
+    <!--lt-pricing-head-->
+  </head>
+  <body>
+    <div id="root"><!--lt-pricing-app--></div>
+    <!--lt-pricing-data-->
+    <script type="module" src="/src/pricing/entry-client.tsx"></script>
+  </body>
+</html>

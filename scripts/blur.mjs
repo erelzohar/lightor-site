@@ -2,7 +2,8 @@
  * LT-898: blur-up loading. A content picture (a blog cover, a guide's
  * screenshot, a showcase phone) is drawn first as a small blurred copy of
  * itself, as the <img>'s own background, and sharpens when the real file
- * arrives (the inline script in index.html and blog.html, BLUR_SCRIPT below).
+ * arrives (the inline script in index.html, blog.html and pricing.html,
+ * BLUR_SCRIPT below).
  * Nothing pops in and nothing moves: the <img> keeps its width and height.
  *
  * The copy is cut from the same source with the same crop as the real
@@ -50,7 +51,7 @@ export const blurStyle = (url) => `background-image:url(${url});background-size:
  * dropped; if its fetch took over 120 ms it sharpens from a blur
  * (data-lt-blur="in", the CSS in src/index.css), else it simply shows. A
  * failed picture drops the preview too. Kept in step with the copies in
- * index.html and blog.html by tests/blur.test.mjs.
+ * index.html, blog.html and pricing.html by tests/blur.test.mjs.
  */
 export const BLUR_SCRIPT =
   "(function(d){function f(e){var i=e.target;if(!i||i.tagName!=='IMG'||i.getAttribute('data-lt-blur')!=='wait')return;i.style.backgroundImage='';var p=window.performance,t=e.type==='load'&&p&&p.getEntriesByName&&p.getEntriesByName(i.currentSrc||i.src)[0];if(t&&t.duration>120)i.setAttribute('data-lt-blur','in');else i.removeAttribute('data-lt-blur')}d.addEventListener('load',f,true);d.addEventListener('error',f,true)})(document)";

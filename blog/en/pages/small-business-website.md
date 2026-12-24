@@ -72,7 +72,7 @@ The free plan has no time limit. It includes your site at yourname.lightor.app, 
 - **Lightor+**, $29 a month or $290 a year: your own domain, no badge, unlimited services, up to 200 bookings a period and 200 inquiries a month, 15 products, and a reminder to customers on the morning of their booking.
 - **Lightor Pro**, $49 a month or $490 a year: 500 bookings included a period, unlimited inquiries, 100 products, a second reminder about an hour before, and a blog on your site.
 
-Every new account can have 60 days of Lightor+ free, with no credit card. All the details are on the [pricing page](/pricing.html#english). Want the AI side explained first? See the [free AI website builder](/en/ai-website-builder/).
+Every new account can have 60 days of Lightor+ free, with no credit card. All the details are on the [pricing page](/en/pricing/). Want the AI side explained first? See the [free AI website builder](/en/ai-website-builder/).
 
 ## How do customers find your site on Google?
 

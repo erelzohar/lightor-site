@@ -216,9 +216,10 @@ twin: optional, /en/landing-page-builder/
   section with 3-5 questions, no em-dash, safe HTML, links that exist), with
   600-1,400 words in Hebrew and 700-1,600 in English. A link to `/<name>/`
   must be a Hebrew landing page and one to `/en/<name>/` an English one
-  (the blog and the showcase aside); a slug may not take a name already at
-  its folder's root (at the site's root: blog, sites, the language folders,
-  anything in `dist/`; under /en/: blog, sites, anything in `dist/en/`).
+  (the blog, the showcase and the pricing page aside); a slug may not take a
+  name already at its folder's root (at the site's root: blog, sites, the
+  language folders, anything in `dist/`; under /en/: blog, sites, pricing,
+  anything in `dist/en/`).
 - Its head, in its language: canonical, share card (`og-image-he.jpg` or
   `og-image-en.jpg`), WebPage, BreadcrumbList (the language's home > the
   page) and FAQPage; hreflang only with a `twin`. It goes into the sitemap at
@@ -235,8 +236,11 @@ twin: optional, /en/landing-page-builder/
   English: the "Every site" card links the three English site pages, the
   booking card `/en/booking-system/` (LT-780), the store card
   `/en/free-online-store/`. The English footer also links
-  `/en/website-builder-app/`, the phone app page (LT-807). The English footer's and home FAQ's "Pricing" open
-  `/en/pricing/` (LT-780, `pricingUrl` in `src/lib/crossLinks.ts`).
+  `/en/website-builder-app/`, the phone app page (LT-807).
+- The pricing page is not one of these pages (LT-944): it is written in the
+  site's six languages, its words in `src/pricing/text/<lang>.ts` and its
+  amounts in `src/pricing/prices.ts`. Each language's navbar, footer and home
+  FAQ open its own (`pricingUrl` in `src/lib/crossLinks.ts`).
 - The two store pages are a demand test (Erel 2026-12-08, LT-766): read
   FACTS.md, "Payments on business sites", before touching them or writing
   about stores.
@@ -267,8 +271,7 @@ language has its own posts, written for its own searches, never translated:
   `src/blog/words.ts`.
 - **Links**: a post links its own language's posts (`/en/blog/<slug>/`,
   `/ar/blog/<slug>/`, with the slash), the showcase in its language (`/en/sites`,
-  `/ar/sites`) and the pricing page's English part (`/pricing.html#english`,
-  which shows a US visitor dollars).
+  `/ar/sites`) and its own pricing page (`/en/pricing/`, `/ar/pricing/`).
 - **Search engines**: every page is in the sitemap and sent to IndexNow on its
   date, like the Hebrew ones. Only the three blog index pages name each other
   with `hreflang`: a post has no twin in another language.

@@ -45,8 +45,9 @@ export default defineConfig({
     rollupOptions: {
       // LT-430: blog.html is the shell scripts/blog/build.mjs fills for every
       // blog page; `vite build --ssr src/blog/entry-server.tsx` replaces this
-      // input with its own entry.
-      input: { main: 'index.html', blog: 'blog.html' },
+      // input with its own entry. LT-944: pricing.html the same, filled by
+      // scripts/prerender-pricing.mjs.
+      input: { main: 'index.html', blog: 'blog.html', pricing: 'pricing.html' },
     },
   },
   optimizeDeps: {

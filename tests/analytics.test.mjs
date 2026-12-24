@@ -108,10 +108,10 @@ test('without Global Privacy Control the Meta pixel loads as before', () => {
   assert.equal(typeof page.fbq, 'function');
 });
 
-test('every page source loads Google Analytics: the home, the blog shell, and each page in public/', () => {
+test('every page source loads Google Analytics: the home, the blog and pricing shells, and each page in public/', () => {
   const TAG = '<script src="/google-analytics.js" defer></script>';
-  const pages = ['index.html', 'blog.html', ...readdirSync('public').filter((name) => name.endsWith('.html')).map((name) => `public/${name}`)];
-  assert.ok(pages.includes('public/privacy.html') && pages.includes('public/pricing.html'));
+  const pages = ['index.html', 'blog.html', 'pricing.html', ...readdirSync('public').filter((name) => name.endsWith('.html')).map((name) => `public/${name}`)];
+  assert.ok(pages.includes('public/privacy.html') && pages.includes('public/terms.html'));
   for (const page of pages) {
     const html = readFileSync(page, 'utf8');
     assert.equal(html.split(TAG).length, 2, `${page} loads it exactly once`);

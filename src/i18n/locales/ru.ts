@@ -9,6 +9,7 @@ export default {
     lighty: 'Lighty',
     features: 'Возможности',
     sites: 'Примеры сайтов',
+    pricing: 'Цены',
     blog: 'Блог',
     start: 'Начать бесплатно',
     signIn: 'Войти',

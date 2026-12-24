@@ -323,7 +323,8 @@ export const SUMMARY: Record<Lang, Summary> = {
 /** The brand as written in the scripts we speak, for structured data. */
 export const BRAND_ALTERNATE_NAMES = ['לייטור', 'لايتور', 'Лайтор'];
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** Text inside an HTML tag or attribute. */
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /**
  * The hreflang links every version carries: itself, the rest, and x-default.

@@ -154,7 +154,7 @@ When customers book on a site built with Lightor, the messages go out without yo
 - **Your changes are sent too:** if you move or cancel a booking, the customer gets a message about it on WhatsApp.
 - **American dates and times** in the messages, such as "Dec 2" and "3:00 PM".
 
-The wording of these messages is fixed, in English, so for anything extra, like a day-before reminder for a long appointment, use the templates above from your own phone. To choose a system in the first place, see our [booking system for small business checklist](/en/blog/booking-system-for-small-business/), and the plans on the [pricing page](/pricing.html#english).
+The wording of these messages is fixed, in English, so for anything extra, like a day-before reminder for a long appointment, use the templates above from your own phone. To choose a system in the first place, see our [booking system for small business checklist](/en/blog/booking-system-for-small-business/), and the plans on the [pricing page](/en/pricing/).
 
 ## Frequently asked questions
 
