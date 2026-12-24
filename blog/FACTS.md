@@ -114,7 +114,7 @@ describes Lightor as a product for small businesses.
   changeable in Settings). A category and sub-category per site (Settings).
 - Settings also has: a popup message ("הודעה קופצת": a switch and a text;
   the site shows it in a "הודעת מערכת" box a few seconds after a visitor
-  enters, with "סגור"), "הסתר את האתר שלי ממנועי חיפוש" (the site keeps
+  enters, with "סגור"), "הסתרת האתר ממנועי חיפוש" (the site keeps
   working for anyone with the link; Google may take days to drop it), and
   the accessibility menu switch.
 - On the site: who you are and what you offer, services with duration and price,
@@ -135,7 +135,7 @@ describes Lightor as a product for small businesses.
   a vacation is not offered (lightor-back `appointmentController.ts`, checked
   2026-11-10).
 - Hours ("לוח זמנים וחופשות"): per weekday on/off and start-end, breaks
-  ("הוסף הפסקה"), special hours for one date ("שעות מיוחדות"), vacations with a
+  ("הוספת הפסקה"), special hours for one date ("שעות מיוחדות"), vacations with a
   title and start/end date and hour ("ניהול חופשות"). Changes to the hours
   show a save bar; a vacation saves when added. Customers see the change at
   once.
@@ -213,7 +213,7 @@ describes Lightor as a product for small businesses.
   the hours; a time that overlaps a booking is refused), then name, phone and
   the booking questions. The customer gets the usual confirmation with the
   manage link. A booking's card: change time ("שינוי מועד"), the customer's
-  card, call/WhatsApp, the answers, price, "סמן כהושלם", "ביטול תור". A move
+  card, call/WhatsApp, the answers, price, "סימון כהושלם", "ביטול תור". A move
   shows both times first and texts the customer "התור שלך ב-<עסק> עודכן
   ל..."; a cancel asks first and texts "...בוטל על ידי העסק. לקביעת מועד
   חדש: <site>".
@@ -310,7 +310,7 @@ describes Lightor as a product for small businesses.
   pictures to a message and asks for a product; Lighty proposes it on a card
   with the pictures, its texts from what they show, and the product is made
   when the owner confirms (a draft unless they said to show it).
-- "הצג מוצרים באתר" on the Products page hides or shows them all at once;
+- "הצגת המוצרים באתר" on the Products page hides or shows them all at once;
   hidden products stay stored.
 - On the site: a products section on the home page (each style has its own
   layouts; the editor designs the card, the products page and the product
