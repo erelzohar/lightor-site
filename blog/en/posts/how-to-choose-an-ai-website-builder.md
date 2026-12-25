@@ -64,7 +64,7 @@ The most common mistake is publishing the first draft unread. Four more are clos
 
 Lightor is an AI website builder for anyone who needs a website, a booking system or an online store, and here is how it answers the same nine questions, gaps included.
 
-- **The draft.** You tell Lighty, the AI assistant, about your business in plain words. Lighty writes the texts, picks a design and shows the site in about a minute, with chips that say what he understood (the kind of business, the language, the address) so you can correct them. You can build one site and change it once before you sign up, and signing up is free.
+- **The draft.** You tell Lighty, the AI assistant, about your business in plain words. Lighty writes the texts, picks a design and shows the site in about a minute. If something is off, you write to him what to change. You can build one site and change it once before you sign up, and signing up is free.
 - **Editing.** In the editor you click any text, picture or section and change it, by hand or by asking Lighty. You can add and reorder sections and choose among ten styles, the main color, fonts and buttons. A redesign button tries the site in another of the ten designs.
 - **The free plan.** Your site lives at yourname.lightor.app, a name you can change. It includes up to 15 bookings a month with 3 services, or 15 inquiries a month, and up to 5 products, with the "Built with Lightor" badge and no own domain. At a monthly limit the site shows call and WhatsApp buttons until the next month.
 - **Your domain.** On Lightor+ and Lightor Pro you connect a domain you bought at any registrar, with one record. Lightor does not sell domains, so the domain stays yours.

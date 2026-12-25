@@ -254,7 +254,7 @@ export default {
       },
       {
         q: "How much does a Lightor site cost?",
-        a: "You can start free and stay free: the free plan includes up to 15 bookings and 15 inquiries a month. Every new account gets 60 days of Lightor+ with no credit card. After that, Lightor+ is {{plusMonth}} a month or {{plusYear}} a year, and Lightor Pro is {{proMonth}} a month or {{proYear}} a year.",
+        a: "You can start free and stay free: the free plan includes up to 15 bookings and 15 inquiries a month. Every new account can get 60 days of Lightor+ with no credit card, starting on the day you confirm a phone number with a code. After that, Lightor+ is {{plusMonth}} a month or {{plusYear}} a year, and Lightor Pro is {{proMonth}} a month or {{proYear}} a year.",
         links: ["pricing"]
       },
       {

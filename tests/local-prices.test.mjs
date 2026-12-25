@@ -20,14 +20,14 @@ import { PAID_PLAN_IDS } from '../src/pricing/types.ts';
  */
 
 const NB = '\u00a0';
-/** The home's answer about prices, word for word, as each language's page is drawn. */
+/** The home's answer about prices, word for word, as each language's page is drawn (and, in Hebrew and Arabic, `shown`). */
 const DRAWN = {
-  he: "אפשר להתחיל בחינם ולהישאר בחינם: התוכנית החינמית כוללת עד 15 תורים ו-15 פניות בחודש. כל חשבון חדש מקבל 60 יום של Lightor+ בלי כרטיס אשראי. אחר כך Lightor+ עולה ₪89 לחודש או ₪890 לשנה, ו-Lightor Pro עולה ₪119 לחודש או ₪1,190 לשנה.",
-  en: "You can start free and stay free: the free plan includes up to 15 bookings and 15 inquiries a month. Every new account gets 60 days of Lightor+ with no credit card. After that, Lightor+ is $29 a month or $290 a year, and Lightor Pro is $49 a month or $490 a year.",
-  ar: `يمكنك البدء مجانًا والبقاء مجانًا: تشمل الخطة المجانية حتى 15 حجزًا و15 استفسارًا في الشهر. يحصل كل حساب جديد على 60 يومًا من Lightor+ بدون بطاقة ائتمان. بعد ذلك يكلف Lightor+ مبلغ 89${NB}₪ في الشهر أو 890${NB}₪ في السنة، ويكلف Lightor Pro مبلغ 119${NB}₪ في الشهر أو 1,190${NB}₪ في السنة.`,
-  fr: "Vous pouvez commencer gratuitement et rester gratuit : le forfait gratuit comprend jusqu’à 15 rendez-vous et 15 demandes par mois. Chaque nouveau compte reçoit 60 jours de Lightor+ sans carte bancaire. Ensuite, Lightor+ coûte $29 par mois ou $290 par an, et Lightor Pro $49 par mois ou $490 par an.",
-  es: "Puedes empezar gratis y seguir gratis: el plan gratuito incluye hasta 15 reservas y 15 consultas al mes. Cada cuenta nueva recibe 60 días de Lightor+ sin tarjeta de crédito. Después, Lightor+ cuesta $29 al mes o $290 al año, y Lightor Pro $49 al mes o $490 al año.",
-  ru: `Начать можно бесплатно и оставаться на бесплатном тарифе: он включает до 15 записей и 15 заявок в месяц. Каждый новый аккаунт получает 60 дней Lightor+ без банковской карты. После этого Lightor+ стоит 89${NB}₪ в месяц или 890${NB}₪ в год, а Lightor Pro - 119${NB}₪ в месяц или 1${NB}190${NB}₪ в год.`,
+  he: "אפשר להתחיל בחינם ולהישאר בחינם: התוכנית החינמית כוללת עד 15 תורים ו-15 פניות בחודש. כל חשבון חדש יכול לקבל 60 יום של Lightor+ בלי כרטיס אשראי, והם מתחילים ביום שבו מאמתים מספר טלפון בקוד. אחר כך Lightor+ עולה ₪89 לחודש או ₪890 לשנה, ו-Lightor Pro עולה ₪119 לחודש או ₪1,190 לשנה.",
+  en: "You can start free and stay free: the free plan includes up to 15 bookings and 15 inquiries a month. Every new account can get 60 days of Lightor+ with no credit card, starting on the day you confirm a phone number with a code. After that, Lightor+ is $29 a month or $290 a year, and Lightor Pro is $49 a month or $490 a year.",
+  ar: `يمكنك البدء مجانًا والبقاء مجانًا: تشمل الخطة المجانية حتى 15 حجزًا و15 استفسارًا في الشهر. يمكن لكل حساب جديد الحصول على 60 يومًا من Lightor+ بدون بطاقة ائتمان، وتبدأ في اليوم الذي تؤكد فيه رقم هاتف برمز. بعد ذلك يكلف Lightor+ مبلغ 89${NB}₪ في الشهر أو 890${NB}₪ في السنة، ويكلف Lightor Pro مبلغ 119${NB}₪ في الشهر أو 1,190${NB}₪ في السنة.`,
+  fr: "Vous pouvez commencer gratuitement et rester gratuit : le forfait gratuit comprend jusqu’à 15 rendez-vous et 15 demandes par mois. Chaque nouveau compte peut avoir 60 jours de Lightor+ sans carte bancaire, à partir du jour où vous confirmez un numéro de téléphone avec un code. Ensuite, Lightor+ coûte $29 par mois ou $290 par an, et Lightor Pro $49 par mois ou $490 par an.",
+  es: "Puedes empezar gratis y seguir gratis: el plan gratuito incluye hasta 15 reservas y 15 consultas al mes. Cada cuenta nueva puede tener 60 días de Lightor+ sin tarjeta de crédito, a partir del día en que confirmas un número de teléfono con un código. Después, Lightor+ cuesta $29 al mes o $290 al año, y Lightor Pro $49 al mes o $490 al año.",
+  ru: `Начать можно бесплатно и оставаться на бесплатном тарифе: он включает до 15 записей и 15 заявок в месяц. Каждый новый аккаунт может получить 60 дней Lightor+ без банковской карты: они начинаются в день, когда вы подтверждаете номер телефона кодом. После этого Lightor+ стоит 89${NB}₪ в месяц или 890${NB}₪ в год, а Lightor Pro - 119${NB}₪ в месяц или 1${NB}190${NB}₪ в год.`,
 };
 
 /** The price words of a country, in the order the answer prints them. */
@@ -42,11 +42,13 @@ const SHEKELS = {
 const DOLLARS = ['$29', '$290', '$49', '$490'];
 const CANADIAN = ['$39', '$389', '$52', '$519'];
 const RTL = ['he', 'ar'];
+/** The answer as the page prints it: in a right-to-left one "Lightor+" is held left to right, so its plus stays in place (LT-960). */
+const shown = (lang) => (RTL.includes(lang) ? DRAWN[lang].replaceAll('Lightor+', '\u2066Lightor+\u2069') : DRAWN[lang]);
 /** The languages drawn in US dollars. */
 const IN_DOLLARS = ['en', 'fr', 'es'];
 const drawnWords = (lang) => (IN_DOLLARS.includes(lang) ? DOLLARS : SHEKELS[lang]);
 /** The drawn answer with other price words in place of its own. */
-const withWords = (lang, words) => drawnWords(lang).reduce((text, word, at) => text.replace(word, () => words[at]), DRAWN[lang]);
+const withWords = (lang, words) => drawnWords(lang).reduce((text, word, at) => text.replace(word, () => words[at]), shown(lang));
 
 const usd = (amount) => ({ amount, currency: 'USD' });
 const cad = (amount) => ({ amount, currency: 'CAD' });
@@ -93,7 +95,7 @@ const priceAnswer = async (lang, plans) => {
 
 test("every language's home is drawn with the prices of its own pricing page", async () => {
   for (const lang of LANGS) {
-    assert.equal(await priceAnswer(lang), DRAWN[lang]);
+    assert.equal(await priceAnswer(lang), shown(lang));
     const { plans } = pricingData(lang);
     const cards = PAID_PLAN_IDS.map((id) => cardPrice(id, plans, lang)).flatMap(({ month, year }) => [month, year]);
     assert.deepEqual(cards, drawnWords(lang), `${lang}: the pricing page's cards`);
@@ -123,7 +125,7 @@ test('a visitor reads the prices of their own country, in all six languages', as
   }
   // Said once in full, so the helper above is tested too.
   const english = (plus, pro) =>
-    `You can start free and stay free: the free plan includes up to 15 bookings and 15 inquiries a month. Every new account gets 60 days of Lightor+ with no credit card. After that, Lightor+ is ${plus}, and Lightor Pro is ${pro}.`;
+    `You can start free and stay free: the free plan includes up to 15 bookings and 15 inquiries a month. Every new account can get 60 days of Lightor+ with no credit card, starting on the day you confirm a phone number with a code. After that, Lightor+ is ${plus}, and Lightor Pro is ${pro}.`;
   assert.equal(await priceAnswer('en', US.plans), english('$29 a month or $290 a year', '$49 a month or $490 a year'));
   assert.equal(await priceAnswer('en', ISRAEL.plans), english('₪89 a month or ₪890 a year', '₪119 a month or ₪1,190 a year'));
   assert.equal(await priceAnswer('en', CANADA.plans), english('$39 a month or $389 a year', '$52 a month or $519 a year'));
@@ -148,7 +150,7 @@ test('no plans, a failed, missing, broken or slow answer: the page stays as it w
   for (const [name, fetch] of Object.entries(cases)) {
     const prices = await loadPrices({ fetch, storage: memory(), waitMs: 20 });
     assert.equal(prices, null, name);
-    for (const lang of LANGS) assert.equal(await priceAnswer(lang, prices?.plans), DRAWN[lang], `${name}, ${lang}`);
+    for (const lang of LANGS) assert.equal(await priceAnswer(lang, prices?.plans), shown(lang), `${name}, ${lang}`);
   }
 });
 
@@ -161,7 +163,7 @@ const nodesOf = (html) =>
     return data['@graph'] ?? [data];
   });
 /** What the plans cost, by hand: the name, the price by the month and the sentence about it. */
-const FREE = [undefined, '0', 'Free to start, with 60 days of Lightor+ for every new account'];
+const FREE = [undefined, '0', 'Free to start, with 60 days of Lightor+ for every new account that confirms a phone number'];
 const OFFERS = {
   ILS: [
     FREE,
@@ -218,7 +220,7 @@ test('the built home pages: the words, the questions data and the offers say the
     checkOffers(html, lang);
     const questions = nodesOf(html).find((node) => node['@type'] === 'FAQPage').mainEntity;
     assert.equal(questions[1].acceptedAnswer.text, DRAWN[lang], lang);
-    assert.ok(html.split('<div id="root">')[1].includes(`>${DRAWN[lang]}<`), `${lang}: the drawn answer`);
+    assert.ok(html.split('<div id="root">')[1].includes(`>${shown(lang)}<`), `${lang}: the drawn answer`);
   }
 });
 

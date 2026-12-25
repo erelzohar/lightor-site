@@ -4,6 +4,7 @@ import i18n from './i18n';
 import { Home } from './App';
 import type { Lang } from './i18n/languages';
 import { faqItems } from './lib/faqItems';
+import { plain } from './pricing/prices';
 
 export { LANGS, DEFAULT_LANG } from './i18n/languages';
 
@@ -26,5 +27,5 @@ export const render = async (lang: Lang): Promise<string> => {
 /** LT-618: the home's questions in a language, as the page shows them, for its FAQPage data. */
 export const faqOf = async (lang: Lang): Promise<{ q: string; a: string }[]> => {
   await i18n.changeLanguage(lang);
-  return faqItems(i18n.t, lang).map(({ q, a }) => ({ q, a }));
+  return faqItems(i18n.t, lang).map(({ q, a }) => ({ q: plain(q), a: plain(a) }));
 };

@@ -338,7 +338,7 @@ const offersOf = (lang: Lang): object[] => {
   const priceCurrency = plans.plus.month.currency;
   const written = (amount: number) => priceText({ amount, currency: priceCurrency }, 'en');
   return [
-    { '@type': 'Offer', price: '0', priceCurrency, description: 'Free to start, with 60 days of Lightor+ for every new account' },
+    { '@type': 'Offer', price: '0', priceCurrency, description: 'Free to start, with 60 days of Lightor+ for every new account that confirms a phone number' },
     ...PAID_PLAN_IDS.map((id) => {
       const { name, includes } = PLAN_OFFERS[id];
       const { month, year } = plans[id];

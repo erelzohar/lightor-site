@@ -120,10 +120,10 @@ export const priceNames = (lang: Lang): Record<string, string> => {
 const ISOLATES = /[\u2066\u2069]/g;
 export const plain = (text: string): string => text.replace(ISOLATES, '');
 
-/**
- * A page's words with every price written in. In Hebrew and Arabic "Lightor+"
- * is kept together left to right: its "+" would jump to the other side.
- */
+/** "Lightor+" in a Hebrew or Arabic text, kept together left to right: its "+" would jump to the word's other side. */
+export const keepPlus = (text: string, lang: Lang): string => (isRtl(lang) ? text.replace(/Lightor\+/g, '\u2066Lightor+\u2069') : text);
+
+/** A page's words with every price written in. */
 export const fillText = <T>(text: T, lang: Lang): T => {
   const names = priceNames(lang);
   const fill = (value: unknown): unknown => {
@@ -132,7 +132,7 @@ export const fillText = <T>(text: T, lang: Lang): T => {
         if (names[name] === undefined) throw new Error(`LT-944: no price is called {${name}} (${lang})`);
         return names[name];
       });
-      return isRtl(lang) ? written.replace(/Lightor\+/g, '\u2066Lightor+\u2069') : written;
+      return keepPlus(written, lang);
     }
     if (Array.isArray(value)) return value.map(fill);
     if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, fill(inner)]));

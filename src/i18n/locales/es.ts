@@ -248,7 +248,7 @@ export default {
       },
       {
         q: "¿Cuánto cuesta un sitio en Lightor?",
-        a: "Puedes empezar gratis y seguir gratis: el plan gratuito incluye hasta 15 reservas y 15 consultas al mes. Cada cuenta nueva recibe 60 días de Lightor+ sin tarjeta de crédito. Después, Lightor+ cuesta {{plusMonth}} al mes o {{plusYear}} al año, y Lightor Pro {{proMonth}} al mes o {{proYear}} al año.",
+        a: "Puedes empezar gratis y seguir gratis: el plan gratuito incluye hasta 15 reservas y 15 consultas al mes. Cada cuenta nueva puede tener 60 días de Lightor+ sin tarjeta de crédito, a partir del día en que confirmas un número de teléfono con un código. Después, Lightor+ cuesta {{plusMonth}} al mes o {{plusYear}} al año, y Lightor Pro {{proMonth}} al mes o {{proYear}} al año.",
         links: ["pricing"]
       },
       {

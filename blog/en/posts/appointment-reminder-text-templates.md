@@ -150,7 +150,7 @@ When customers book on a site built with Lightor, the messages go out without yo
 - **The 6-digit booking code arrives by text.** Under the booking button, a US customer sees a short consent line, to get the code by text and the appointment messages on WhatsApp from Lightor, with links to the text-message sections of Lightor's terms and privacy policy.
 - **The confirmation and the reminders go on WhatsApp.** The booking form sets this by itself for a US number, so there is no text-message option to pick. Until Lightor's US text-message sender is live, a customer needs WhatsApp to receive them.
 - **The confirmation** carries the manage link and says until when it can be used. You set that deadline, from 30 minutes to a week before the appointment.
-- **A reminder at 7:00 a.m. on your business's own clock** on the day of the appointment, on Lightor+ and in the 60 free days every new account gets. **A second reminder about an hour before** on Lightor Pro. The free plan sends the confirmation only.
+- **A reminder at 7:00 a.m. on your business's own clock** on the day of the appointment, on Lightor+ and in the 60 free days every new account can have. **A second reminder about an hour before** on Lightor Pro. The free plan sends the confirmation only.
 - **Your changes are sent too:** if you move or cancel a booking, the customer gets a message about it on WhatsApp.
 - **American dates and times** in the messages, such as "Dec 2" and "3:00 PM".
 

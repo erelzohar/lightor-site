@@ -19,7 +19,7 @@ You describe the business, the AI writes and designs the site, and then you chan
 
 1. **Describe your business** to Lighty at [register.lightor.app](https://register.lightor.app/?lang=en): what you do, who you serve, where you work, and what you want visitors to do.
 2. **See the site in about a minute.** Lighty writes the texts for every section and picks one of ten designs.
-3. **Check what Lighty understood.** Chips show the kind of business, the language and the address, and you can change any of them.
+3. **Check the site.** If something is off, press "Edit" and tell Lighty what to change.
 4. **Try another look.** The "Redesign" button shows the same site in another of the ten designs.
 5. **Ask for what the site should do**: take bookings, collect inquiries, or show products.
 6. **Sign up free** with Google, Facebook or an email, and the site goes live at its own address.

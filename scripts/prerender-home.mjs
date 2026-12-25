@@ -57,7 +57,10 @@ for (const lang of LANGS) {
   if (words < 2000) fail(`the ${lang} page has only ${words} characters of text`);
   const faq = await faqOf(lang);
   if (faq.length < 5) fail(`the ${lang} page has only ${faq.length} questions`);
-  for (const { q, a } of faq) if (!body.includes(esc(q)) || !body.includes(esc(a))) fail(`the ${lang} page does not show the question "${q}" as its FAQ data says`);
+  // LT-960: the page holds "Lightor+" and prices inside invisible direction
+  // marks (keepPlus), the data does not; the words must be the same.
+  const said = body.replace(/[\u2066-\u2069]/g, '');
+  for (const { q, a } of faq) if (!said.includes(esc(q)) || !said.includes(esc(a))) fail(`the ${lang} page does not show the question "${q}" as its FAQ data says`);
   if (page.split('</head>').length !== 2) fail(`dist/${rel} has no single </head>`);
   const url = `https://lightor.app/${lang === DEFAULT_LANG ? '' : `${lang}/`}`;
   const withFaq = page.replace('</head>', () => `    <script type="application/ld+json">${faqData(faq, url)}</script>\n  </head>`);

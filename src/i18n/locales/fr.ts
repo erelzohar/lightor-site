@@ -248,7 +248,7 @@ export default {
       },
       {
         q: "Combien coûte un site Lightor ?",
-        a: "Vous pouvez commencer gratuitement et rester gratuit : le forfait gratuit comprend jusqu’à 15 rendez-vous et 15 demandes par mois. Chaque nouveau compte reçoit 60 jours de Lightor+ sans carte bancaire. Ensuite, Lightor+ coûte {{plusMonth}} par mois ou {{plusYear}} par an, et Lightor Pro {{proMonth}} par mois ou {{proYear}} par an.",
+        a: "Vous pouvez commencer gratuitement et rester gratuit : le forfait gratuit comprend jusqu’à 15 rendez-vous et 15 demandes par mois. Chaque nouveau compte peut avoir 60 jours de Lightor+ sans carte bancaire, à partir du jour où vous confirmez un numéro de téléphone avec un code. Ensuite, Lightor+ coûte {{plusMonth}} par mois ou {{plusYear}} par an, et Lightor Pro {{proMonth}} par mois ou {{proYear}} par an.",
         links: ["pricing"]
       },
       {

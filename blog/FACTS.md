@@ -34,16 +34,26 @@ describes Lightor as a product for small businesses.
   in plain words (register.lightor.app), or taps a starting chip (מספרה,
   ציפורניים וקוסמטיקה, כושר ואימונים, טיפול וייעוץ, אוכל ומסעדות, אירוע).
   Lighty writes the texts, picks a design and shows the site in about a
-  minute, with "what I understood" chips (the kind of business, the language
-  and the address) that can be changed, and an "עיצוב מחדש" button that tries
-  the site in another of the ten designs (LT-659, LT-671). Bookings,
-  inquiries or products are asked of Lighty in the chat, not chosen on a chip.
-  Without an account a visitor builds one site and changes it once (a chat
-  edit or a chip); the "עיצוב מחדש" button has its own three tries a day
-  (LT-679). Signing up is free and opens the rest (LT-664).
+  minute, on a computer with a "מחשב" / "טלפון" switch, and says in a few
+  words what it did. Under the site: "עריכה" (write to Lighty what to change),
+  "פרסום בחינם" (sign up and publish), and above it "עיצוב מחדש", which tries
+  the site in another of the ten designs (LT-659, LT-671). The "what I
+  understood" chips are gone since 2026-12-06 (LT-754): never describe them.
+  Bookings, inquiries or products are asked of Lighty in the chat, not chosen
+  on a chip. Without an account a visitor builds one site and changes it once
+  (a chat edit); the "עיצוב מחדש" button has its own three tries a day
+  (LT-679). Signing up is free and opens the rest (LT-664). Seen in the
+  product on 2026-12-25 (LT-960, the photographed guide).
   It can also create the services, class places and a booking question from
   the description, and on a products site up to 5 sample products (see
   Products). No technical knowledge, no installation.
+- What to check right after a build (LT-960, seen 2026-12-25): when nobody
+  gave **opening hours**, Lighty fills them in, they show on the site and
+  customers can book inside them at once, so the owner should look at "לוח
+  זמנים וחופשות" first. A **group class** is not shown on the site until it
+  has dates ("לא מוצג באתר עד שיהיו מועדים", under "סוגי שירותים"). Without a
+  verified phone number the site has no call and WhatsApp buttons and carries
+  the small Lightor badge (free plan).
 - Signing up (LT-724, live 2026-11-26, checked 2026-11-30): **no phone is
   asked for**, on the web or in the phone apps, and no code. On the web the
   first screen has Google and Facebook, which open the account at once, with
