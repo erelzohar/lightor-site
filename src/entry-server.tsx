@@ -26,5 +26,5 @@ export const render = async (lang: Lang): Promise<string> => {
 /** LT-618: the home's questions in a language, as the page shows them, for its FAQPage data. */
 export const faqOf = async (lang: Lang): Promise<{ q: string; a: string }[]> => {
   await i18n.changeLanguage(lang);
-  return faqItems(i18n.t).map(({ q, a }) => ({ q, a }));
+  return faqItems(i18n.t, lang).map(({ q, a }) => ({ q, a }));
 };

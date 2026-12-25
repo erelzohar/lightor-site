@@ -49,16 +49,20 @@ describes Lightor as a product for small businesses.
   first screen has Google and Facebook, which open the account at once, with
   a line under them saying that continuing means agreeing to the terms and
   the privacy policy (both linked); or an email, then name, password, the
-  password again and the terms box, after which the page says a verification
-  link was sent and that the site goes live once it is used
-  (lightor-register `RegistrationForm.tsx`). Inside the phone apps the signup
+  password again and the terms box, then a 6-digit code sent to that email:
+  the account opens only once the code is typed in (LT-751, checked
+  2026-12-25: lightor-register `RegistrationForm.tsx`, `EmailCodeStep.tsx`,
+  lightor-back `authController.ts`). Inside the phone apps the signup
   page has the email path only; the dashboard's sign-in screen has its own
   social buttons (Apple among them in the iPhone app), and a first sign-in
   there also opens an account, with no phone and no site yet (lightor-back
   `authController.ts`). The dashboard opens with a setup checklist (name,
   phone, address, hours, services, logo) and Lighty's page tours, and offers
   the phone step for the 60 free days (see Plans).
-- When a new site is public (LT-724, checked 2026-11-30): once the owner has
+- When a new site is public: at once, since LT-751 (checked 2026-12-25), as
+  every signup now proves its email first (Google's or Facebook's word, or
+  the 6-digit code). The rest of this item is about accounts opened before
+  that (LT-724, checked 2026-11-30): once the owner has
   proven the email or a phone (lightor-back `utils/liveOwner.ts`). An account
   opened with Google, Facebook or Apple counts as a proven email, so its site
   is public at once. An email signup's site is public once the verification
@@ -358,8 +362,11 @@ main (BE `1056cc1`, EDGE `3e43eda`, DASH `4a5b9a7`, CLI `c25d051`) and
 switched on in production for every business in Israel. What it does:
 - **A separate add-on**, "סליקה באתר": **₪39 a month on every plan, the free
   plan included, plus a one-time ₪149 setup fee** (Erel 2026-11-13 and
-  2026-11-19), bought on the web through Paddle. Since 2026-12-24 Israel's
-  App Store lists it too, dearer (see "The plans are sold in the app too").
+  2026-11-19), bought on the web through Paddle. Since 2026-12-24 it is sold
+  inside the phone apps too, through the App Store or Google Play, dearer
+  there (LT-901, version 1.2.2, Israel; checked 2026-12-25 in
+  lightor-dashboard `pages/Payments.tsx` and on both store pages; see "The
+  plans are sold in the app too").
 - **Israel only, in shekels.** The gate is the business's country (its
   business phone): Israel -> Takbull, an Israeli terminal, clearing by Upay.
   A business outside Israel, in another currency or with no business phone
@@ -528,8 +535,8 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
   installments and saved cards; digital products and subscriptions; stock
   per colour or size; a cart without payment (no add-on: the inquiry
   stays); selling outside Israel or in another currency (a US or Canadian
-  business cannot sell); buying the add-on inside the apps; the build's AI
-  setting up the shop (the owner switches it on).
+  business cannot sell); the build's AI setting up the shop (the owner
+  switches it on).
 
 ## The blog on the business's site (בלוג)
 - **Lightor Pro only.** Not in the free plan, Lightor+ or the 60 free days
@@ -881,15 +888,15 @@ this section before both are true**, and then mark it live here.
   `/api/paddle/prices?country=DE` and `GB` answer `pricedAs: US`, 2900 / 29000
   / 4900 / 49000 US cents).
 - The prices follow the visitor's country (LT-695, 2026-11-19). The shekel
-  prices above are Israel's, and what lightor.app's home is written in: a
-  visitor from a country that has prices of its own reads those in the
-  home's answer about prices. The pricing page (LT-944) is written in shekels
-  in Hebrew, Arabic and Russian and in US dollars in English, French and
-  Spanish; its cards then show the prices of the visitor's own country,
-  Israel's included, and its answers name the prices of all three. The United
-  States, as Erel decided on 2026-11-15: Lightor+ $29 a month or $290 a year,
-  Lightor Pro $49 a month or $490 a year. In the app stores the plans cost
-  more (see "The plans are sold in the app too").
+  prices above are Israel's. lightor.app's home (its answer about prices and
+  its data for search engines, since 2026-12-25) and the pricing page
+  (LT-944) are written in shekels in Hebrew, Arabic and Russian and in US
+  dollars in English, French and Spanish. The home's answer and the pricing
+  page's cards then show the prices of the visitor's own country, Israel's
+  included, and the pricing page's answers name the prices of all three.
+  The United States, as Erel decided on 2026-11-15: Lightor+ $29 a month or
+  $290 a year, Lightor Pro $49 a month or $490 a year. In the app stores the
+  plans cost more (see "The plans are sold in the app too").
   Live: on 2026-11-24 `GET https://api.lightor.app/api/paddle/prices?country=US`
   answered `local: true` with these four amounts (see "The United States").
   Canada (LT-760, live, see "Canada"): Lightor+ 39 Canadian

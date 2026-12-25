@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import QuestionCard from './QuestionCard';
-import { useLocalPrices } from '../hooks/useLocalPrices';
+import { useCountryPrices } from '../hooks/useLocalPrices';
 import { faqItems } from '../lib/faqItems';
-import { priceWords } from '../lib/localPrices';
 import { GOOGLE_PLAY_URL, appStoreUrl, pricingUrl } from '../lib/crossLinks';
 import type { Lang } from '../i18n/languages';
 
@@ -35,10 +34,9 @@ export interface FaqItem {
 const Faq = () => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as Lang;
-  // LT-695: drawn with the shekel prices; a visitor whose country has its own
-  // gets them once the API answered (null until then, and for everyone else).
-  const local = useLocalPrices();
-  const items = faqItems(t, local && priceWords(local, lang));
+  // LT-695: drawn with the prices of the page's language; a visitor reads the
+  // ones of their own country once the API answered (null until then).
+  const items = faqItems(t, lang, useCountryPrices()?.plans);
 
   return (
     <section id="faq" className="bg-gray-50 py-20 sm:py-28 dark:bg-gray-950" aria-labelledby="faq-title">

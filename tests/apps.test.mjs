@@ -56,12 +56,12 @@ const SYSTEMS = {
 test('the answer about the apps names Android and iPhone in every language', async () => {
   for (const lang of LANGS) {
     await i18n.changeLanguage(lang);
-    const apps = faqItems(i18n.t).find((item) => item.links?.includes('appStore'));
+    const apps = faqItems(i18n.t, lang).find((item) => item.links?.includes('appStore'));
     for (const word of SYSTEMS[lang]) assert.ok(apps.a.includes(word), `${lang}: "${apps.a}" names ${word}`);
   }
   // blog/FACTS.md: the US stores were not checked; the English answer promises no country.
   await i18n.changeLanguage('en');
-  assert.doesNotMatch(faqItems(i18n.t).find((item) => item.links?.includes('appStore')).a, /\bUS\b|United States|America/);
+  assert.doesNotMatch(faqItems(i18n.t, 'en').find((item) => item.links?.includes('appStore')).a, /\bUS\b|United States|America/);
 });
 
 test('the App Store page follows the page language: Israel for Hebrew, Arabic and Russian, the US for the rest', () => {

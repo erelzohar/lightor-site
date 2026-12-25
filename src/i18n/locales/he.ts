@@ -246,15 +246,8 @@ export default {
       appStore: "App Store",
       mail: "support@lightor.app"
     },
-    // LT-695: the plan prices as this language writes them, in shekels: what the
-    // {{...}} in the answers below print. A visitor whose country has prices of
-    // its own gets those instead, from the API (src/lib/localPrices.ts).
-    prices: {
-      plusMonth: "₪89",
-      plusYear: "₪890",
-      proMonth: "₪119",
-      proYear: "₪1,190"
-    },
+    // LT-695: {{plusMonth}}, {{proYear}} and so on in the answers below are the plan
+    // prices: src/lib/faqItems.ts writes them in, from src/pricing/prices.ts (LT-944).
     items: [
       {
         q: "מה זה לייטור?",

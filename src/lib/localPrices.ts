@@ -1,16 +1,13 @@
-import { isRtl } from '../i18n/languages';
 import { PAID_PLAN_IDS, type PaidPlanId } from '../pricing/types';
 
 /**
  * LT-695: the plan prices of the visitor's own country. A page is drawn with
- * the prices it was written with, and that is what a crawler reads. The API
- * (GET /api/paddle/prices) then answers for the country the request came
- * from. Two pages use it and share the kept answer (STORAGE_KEY):
- * - the home is written in shekels, and its words change only for a country
- *   with prices of its own (`local: true`), to the amounts the API sent;
- * - the pricing page (LT-944) is drawn with the amounts of
- *   src/pricing/prices.ts, and its cards take any country's answer, Israel's
- *   included: some of its languages are drawn in dollars.
+ * the amounts of src/pricing/prices.ts, in shekels or in US dollars by its
+ * language, and that is what a crawler reads. The API (GET /api/paddle/prices)
+ * then answers for the country the request came from, and two pages print
+ * what it sent: the home, in its answer about prices, and the pricing page, on
+ * its cards. Israel's shekels are such an answer too (LT-944): an English page
+ * is drawn in dollars. The two pages share the kept answer (STORAGE_KEY).
  */
 export interface Money {
   /** Minor units: cents, agorot. */
@@ -27,13 +24,6 @@ export interface CountryPrices {
   /** The smallest extras total charged (a smaller one moves on to the next month); absent from an older API. */
   extraBookingFloor?: Money;
 }
-
-export interface LocalPrices extends CountryPrices {
-  local: true;
-}
-
-/** The prices a page prints, as words ready for its text. */
-export type PriceWords = Record<'plusMonth' | 'plusYear' | 'proMonth' | 'proYear' | 'extraBooking', string>;
 
 export const STORAGE_KEY = 'lightor:local-prices';
 /** A slower answer than this is no answer: the page stays as it was drawn. */
@@ -64,14 +54,6 @@ export const readPrices = (data: unknown): CountryPrices | null => {
   return { local, plans: plans!, extraBooking: extraBooking!, ...kept };
 };
 
-export const isLocal = (prices: CountryPrices | null): prices is LocalPrices => prices?.local === true;
-
-/** The same answer for the home, which is written in shekels: null for the base prices too, so its words stay. */
-export const readLocalPrices = (data: unknown): LocalPrices | null => {
-  const prices = readPrices(data);
-  return isLocal(prices) ? prices : null;
-};
-
 /**
  * LT-760: the currencies written as a plain "$". A Canadian dollar is written
  * exactly like an American one ("$39", never "CA$39" or "39 $ CA"); a page
@@ -96,27 +78,6 @@ export const formatMoney = ({ amount, currency }: Money, lang: string): string =
     minimumFractionDigits: Number.isInteger(value) ? 0 : digits,
     maximumFractionDigits: digits,
   }).format(value);
-};
-
-/**
- * The local prices as words for a page in `lang`, or null when one cannot be
- * written (a currency this browser does not know): the page keeps its shekels.
- * In Hebrew and Arabic each price is isolated as left-to-right text, so the
- * sign stays before the number inside a right-to-left sentence.
- */
-export const priceWords = (prices: LocalPrices, lang: string): PriceWords | null => {
-  const word = (money: Money) => (isRtl(lang) ? `\u2066${formatMoney(money, lang)}\u2069` : formatMoney(money, lang));
-  try {
-    return {
-      plusMonth: word(prices.plans.plus.month),
-      plusYear: word(prices.plans.plus.year),
-      proMonth: word(prices.plans.pro.month),
-      proYear: word(prices.plans.pro.year),
-      extraBooking: word(prices.extraBooking),
-    };
-  } catch {
-    return null;
-  }
 };
 
 /** A crawler that runs scripts reads the page as it was drawn, like the page's own FAQ data. */
@@ -162,10 +123,4 @@ export const loadPrices = async ({ fetch, storage, url = PRICES_URL, waitMs = WA
     /* nowhere to keep it */
   }
   return found;
-};
-
-/** The same, for the home: null unless the country has prices of its own. */
-export const loadLocalPrices = async (source: PriceSource): Promise<LocalPrices | null> => {
-  const prices = await loadPrices(source);
-  return isLocal(prices) ? prices : null;
 };

@@ -20,8 +20,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = join(ROOT, 'dist', 'sitemap.xml');
 const ORIGIN = 'https://lightor.app';
 
+/** LT-944: the pricing page's own files. Not its prices: the home writes them too, so a new price dates both. */
+const PRICING_ONLY = ['PricingApp.tsx', 'data.ts', 'entry-client.tsx', 'entry-server.ts', 'page.ts', 'pricing.css', 'text'].map((file) => `:(exclude)src/pricing/${file}`);
 /** What each page is made of. The home pages are the site's code and texts, the blog's and the pricing page's own code apart. */
-const HOME = ['index.html', 'src', ':(exclude)src/blog', ':(exclude)src/pricing', 'vite.config.ts', 'scripts/prerender-home.mjs'];
+const HOME = ['index.html', 'src', ':(exclude)src/blog', ...PRICING_ONLY, 'vite.config.ts', 'scripts/prerender-home.mjs'];
 /** LT-944: the pricing page, in every language. */
 const PRICING = ['pricing.html', 'src/pricing', 'scripts/prerender-pricing.mjs'];
 const SOURCES = {

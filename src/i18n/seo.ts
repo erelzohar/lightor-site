@@ -2,6 +2,8 @@ import { LANGS, X_DEFAULT_LANG, NATIVE_NAME, isRtl, pathFor, type Lang } from '.
 import { dashboardUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
 import { blogPath, otherBlogPath, sitesUrl } from '../lib/siteLinks';
 import { profileUrls } from '../lib/socialProfiles.mjs';
+import { DRAWN_IN, PRICES, priceText } from '../pricing/prices';
+import { PAID_PLAN_IDS, type PaidPlanId } from '../pricing/types';
 
 /**
  * LT-349: what each language's HTML carries before any script runs: the
@@ -320,6 +322,45 @@ export const SUMMARY: Record<Lang, Summary> = {
   },
 };
 
+/** LT-944: the paid plans as the home's data names them, and what each includes. `extra`: the price of a booking past those. */
+const PLAN_OFFERS: Record<PaidPlanId, { name: string; includes: (extra: string) => string }> = {
+  plus: { name: 'Lightor+', includes: () => 'with up to 200 appointments a month' },
+  pro: { name: 'Lightor Pro', includes: (extra) => `with 500 appointments a month included; extra appointments ${extra} each, only if switched on` },
+};
+
+/**
+ * LT-944: what the home's data says Lightor costs: the very prices its answer
+ * and its language's pricing page are drawn with (shekels, or US dollars in
+ * English, French and Spanish), each with the address of that pricing page.
+ */
+const offersOf = (lang: Lang): object[] => {
+  const { plans, extra } = PRICES[DRAWN_IN[lang]];
+  const priceCurrency = plans.plus.month.currency;
+  const written = (amount: number) => priceText({ amount, currency: priceCurrency }, 'en');
+  return [
+    { '@type': 'Offer', price: '0', priceCurrency, description: 'Free to start, with 60 days of Lightor+ for every new account' },
+    ...PAID_PLAN_IDS.map((id) => {
+      const { name, includes } = PLAN_OFFERS[id];
+      const { month, year } = plans[id];
+      const price = String(month.amount / 100);
+      return {
+        '@type': 'Offer',
+        name,
+        price,
+        priceCurrency,
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price,
+          priceCurrency,
+          referenceQuantity: { '@type': 'QuantitativeValue', value: '1', unitCode: 'MON' },
+        },
+        url: pricingUrl(lang, ORIGIN),
+        description: `${name} subscription: ${written(month.amount)} a month, or ${written(year.amount)} a year, ${includes(written(extra))}`,
+      };
+    }),
+  ];
+};
+
 /** The brand as written in the scripts we speak, for structured data. */
 export const BRAND_ALTERNATE_NAMES = ['לייטור', 'لايتور', 'Лайтор'];
 
@@ -387,14 +428,16 @@ export const summaryHtml = (lang: Lang, blogLangs: readonly string[] = ['he']): 
 /**
  * The built page in `lang`: the <html> lang/dir, the title, the description,
  * the canonical URL, the share card, the hreflang links, the crawlable
- * summary and the social profiles (LT-773): everything a crawler reads before scripts. `html` is the Hebrew build (index.html).
+ * summary, the social profiles (LT-773) and the prices in the data (LT-944):
+ * everything a crawler reads before scripts. `html` is the Hebrew build (index.html).
  */
 export const localizeHtml = (html: string, lang: Lang, blogLangs: readonly string[] = ['he']): string => {
   const seo = SEO[lang];
   const url = `${ORIGIN}${pathFor(lang)}`;
   const set = (re: RegExp, value: string) => {
     if (!re.test(html)) throw new Error(`LT-349: ${re} not found in index.html`);
-    html = html.replace(re, value);
+    // A function, so a "$" in the value (a price in dollars) is only a "$".
+    html = html.replace(re, () => value);
   };
   set(/<html lang="[^"]*" dir="[^"]*">/, `<html lang="${lang}" dir="${isRtl(lang) ? 'rtl' : 'ltr'}">`);
   set(/<title>[^<]*<\/title>/, `<title>${esc(seo.title)}</title>`);
@@ -415,5 +458,8 @@ export const localizeHtml = (html: string, lang: Lang, blogLangs: readonly strin
   set(/<noscript>[\s\S]*?<\/noscript>/, summaryHtml(lang, blogLangs));
   // LT-773: the Organization's social profiles, Hebrew or English by the page's language.
   set(/"sameAs": \[\n/, `"sameAs": [\n${profileUrls(lang).map((href) => `          ${JSON.stringify(href)},\n`).join('')}`);
+  // LT-944: what the plans cost, and the same currency on the free phone apps.
+  set(/"offers": \[\]/, `"offers": [\n${offersOf(lang).map((offer) => `          ${JSON.stringify(offer)}`).join(',\n')}\n        ]`);
+  set(/"price": "0", "priceCurrency": "ILS"/g, `"price": "0", "priceCurrency": "${PRICES[DRAWN_IN[lang]].plans.plus.month.currency}"`);
   return html;
 };

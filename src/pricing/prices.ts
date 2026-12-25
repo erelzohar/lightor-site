@@ -1,13 +1,15 @@
 import { isRtl, type Lang } from '../i18n/languages';
 import { formatMoney, type Money } from '../lib/localPrices';
-import type { PaidPlanId, PlanId } from './types';
+import { PAID_PLAN_IDS, type PaidPlanId, type PlanId } from './types';
 
 /**
- * LT-944: every amount the pricing page writes, in minor units (agorot,
- * cents) as the API sends them. The one place to change a price on the page:
- * its cards, its answers and its search description all read from here. The
- * API stays the word on what a visitor pays: its answer for the visitor's
- * country replaces the cards' prices once the page is open.
+ * LT-944: every amount the home and the pricing page write, in minor units
+ * (agorot, cents) as the API sends them. The one place to change a price: the
+ * pricing page's cards, answers and search description read from here, and so
+ * do the home's answer about prices (src/lib/faqItems.ts) and its data for
+ * search engines (src/i18n/seo.ts). The API stays the word on what a visitor
+ * pays: its answer for the visitor's country replaces the prices on the cards
+ * and in the home's answer once the page is open.
  */
 export type PlanPrices = Record<PaidPlanId, { month: Money; year: Money }>;
 
@@ -22,7 +24,8 @@ export const PRICES = {
 /**
  * The prices a page is drawn with, before (or without) the API's answer:
  * shekels in Hebrew, Arabic and Russian, US dollars in English, French and
- * Spanish (what every country but Israel and Canada pays).
+ * Spanish (what every country but Israel and Canada pays). A language's home
+ * and its pricing page are drawn alike.
  */
 export const DRAWN_IN: Record<Lang, 'il' | 'us'> = { he: 'il', ar: 'il', ru: 'il', en: 'us', fr: 'us', es: 'us' };
 
@@ -56,8 +59,32 @@ const numberText = (minor: number, { thousands, decimal }: Marks): string => {
 export const priceText = ({ amount, currency }: Money, lang: Lang): string => {
   if (currency === 'ILS') return WRITING[lang].signFirst ? `₪${numberText(amount, WRITING[lang])}` : `${numberText(amount, WRITING[lang])}\u00a0₪`;
   if (currency === 'USD' || currency === 'CAD') return `$${numberText(amount, WRITING.en)}`;
-  return formatMoney({ amount, currency }, lang);
+  try {
+    return formatMoney({ amount, currency }, lang);
+  } catch {
+    // A currency this browser cannot write: its code, so the page still opens.
+    return `${numberText(amount, WRITING[lang])}\u00a0${currency}`;
+  }
 };
+
+/**
+ * A price inside a sentence. In Hebrew and Arabic any price but shekels is
+ * isolated left to right: after an Arabic word its "$" would jump to the
+ * other side.
+ */
+const inSentence = (money: Money, lang: Lang): string => {
+  const price = priceText(money, lang);
+  return isRtl(lang) && money.currency !== 'ILS' ? `\u2066${price}\u2069` : price;
+};
+
+/** What each {{name}} in the home's answers prints, for these prices: plusMonth, plusYear, proMonth and so on. */
+export const planWords = (plans: PlanPrices, lang: Lang): Record<string, string> =>
+  Object.fromEntries(
+    PAID_PLAN_IDS.flatMap((id) => [
+      [`${id}Month`, inSentence(plans[id].month, lang)],
+      [`${id}Year`, inSentence(plans[id].year, lang)],
+    ]),
+  );
 
 /**
  * A plan's price as its card prints it, by the month and by the year. The
@@ -70,21 +97,13 @@ export const cardPrice = (id: PlanId, plans: PlanPrices, lang: Lang): { month: s
   return { month: priceText(month, lang), year: priceText(year, lang), canadian: id !== 'free' && month.currency === 'CAD' };
 };
 
-/**
- * What each {name} in a text of src/pricing/text prints, in `lang`. In a
- * Hebrew or Arabic sentence a dollar price is isolated left to right, as on
- * the home: after an Arabic word its "$" would jump to the other side.
- */
+/** What each {name} in a text of src/pricing/text prints, in `lang`. */
 export const priceNames = (lang: Lang): Record<string, string> => {
   const names: Record<string, string> = {};
   for (const [country, { plans, extra, floor, ...addon }] of Object.entries(PRICES)) {
     const { currency } = plans.plus.month;
-    const write = (amount: number) => {
-      // Canada's amounts are bare numbers: the sentence says "Canadian dollars".
-      if (country === 'ca') return numberText(amount, WRITING[lang]);
-      const price = priceText({ amount, currency }, lang);
-      return currency === 'USD' && isRtl(lang) ? `\u2066${price}\u2069` : price;
-    };
+    // Canada's amounts are bare numbers: the sentence says "Canadian dollars".
+    const write = (amount: number) => (country === 'ca' ? numberText(amount, WRITING[lang]) : inSentence({ amount, currency }, lang));
     for (const [id, { month, year }] of Object.entries(plans)) {
       names[`${country}.${id}Month`] = write(month.amount);
       names[`${country}.${id}Year`] = write(year.amount);

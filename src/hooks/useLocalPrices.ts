@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { isCrawler, isLocal, loadPrices, type CountryPrices, type LocalPrices } from '../lib/localPrices';
+import { isCrawler, loadPrices, type CountryPrices } from '../lib/localPrices';
 
 /** One question a page, whoever asks. */
 let asked: Promise<CountryPrices | null> | undefined;
@@ -35,10 +35,4 @@ export const useCountryPrices = (): CountryPrices | null => {
   }, []);
 
   return prices;
-};
-
-/** LT-695: the same for the home, which is written in shekels: null too wherever the shekel prices apply. */
-export const useLocalPrices = (): LocalPrices | null => {
-  const prices = useCountryPrices();
-  return isLocal(prices) ? prices : null;
 };
