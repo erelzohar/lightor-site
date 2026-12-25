@@ -114,7 +114,7 @@ describes Lightor as a product for small businesses.
 - Languages (six, LT-793): English, Hebrew, Arabic, French, Spanish and Russian, right-to-left included.
   A visitor's language switch changes the buttons and the booking flow, **not
   the owner's own texts** (they exist once, in one language).
-- Currency per business: ₪, $, € or £ (chosen by the AI from the country,
+- Currency per business: ₪, $, Canadian $, € or £ (chosen by the AI from the country,
   changeable in Settings). A category and sub-category per site (Settings).
 - Settings also has: a popup message ("הודעה קופצת": a switch and a text;
   the site shows it in a "הודעת מערכת" box a few seconds after a visitor
@@ -250,20 +250,21 @@ describes Lightor as a product for small businesses.
 - Every inquiry in one place ("לידים") with a status: new (חדש), contacted
   (נוצר קשר), closed (סגור).
 - The contact form has name, phone, the owner's questions and an optional
-  message. Questions (Settings, "האתר", "שאלות בטופס יצירת הקשר"): up to 8,
+  message. Questions (Settings, "יצירת קשר", "שאלות בטופס יצירת הקשר"): up to 8,
   at most 40 characters each, an answer type (the booking questions' five:
   short text, address, long note, multiple choice of 2-10 options, tick-box
   confirmation), a required switch, a preview; shown exactly as written, never
   translated. The answers show on the lead.
 - The leads page: filters with counts, a badge on its menu icon for new ones,
-  call and WhatsApp buttons, status buttons, delete, and "הוספה ללקוחות" (a
-  new or an existing customer; then the button becomes "כרטיס לקוח"). The
+  call and WhatsApp buttons, a status menu, and behind the three dots delete
+  and "הוספה ללקוחות" (a new or an existing customer; then "כרטיס לקוח"). The
   owner's email reads "ליד חדש מ-<name> דרך האתר שלך".
-- Settings, "מה האתר עושה", **shows** the site's type: bookings (calendar
-  plus contact form), leads (form only) or products. It is set when the site
-  is built and changes only by asking Lighty (LT-556): there is no switch for
-  the owner. The main button's text is the owner's to write there ("טקסט
-  הכפתור הראשי").
+- The site's type is bookings (calendar plus contact form), leads (form only)
+  or products. It is set when the site is built and changes only by asking
+  Lighty (LT-556): there is no switch for the owner, and since 2026-12-22
+  Settings no longer shows it (LT-894). The main button's text is the owner's
+  to write in the site editor: click the button, "טקסט הכפתור", up to 24
+  characters.
 - The person who sends the form gets **no text or email from Lightor**: only
   the owner is told. A form has **no number of places**: it closes only at the
   plan's monthly limit (lightor-back `messagingController.ts`,
