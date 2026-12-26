@@ -805,7 +805,9 @@ post that relies on these two items, before LT-716 is live.**
   SMS / WhatsApp choice on the booking form and at the shop checkout, and under
   SMS a box for text messages from Lightor (alone, in a shop with no WhatsApp).
   It is **optional and never ticked in advance**: texts about the appointment
-  or the order only when it is ticked, otherwise WhatsApp. Its
+  or the order only when it is ticked, otherwise WhatsApp. A number whose box
+  was ticked before on the same device is remembered: the form says so in the
+  box's place, and the customer can change it there. Its
   words name "Msg & data rates may apply", HELP and STOP, with links to the
   text-message sections of Lightor's terms and privacy (`#en-sms`). Other
   countries are unchanged. An article must not say Lightor acts on a reply.
