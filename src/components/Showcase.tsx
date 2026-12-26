@@ -1,119 +1,133 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { isRtl, LANGS, DEFAULT_LANG, type Lang } from '../i18n/languages';
-import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { HaloReel } from './ui/halo-reel';
-import { SITES, shotBlurSrc, shotSrc } from './showcaseSites';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { DEFAULT_LANG, isRtl, LANGS, type Lang } from '../i18n/languages';
+import { LIVE_SITES, liveBlurSrc, liveShotSrc } from './liveSites';
 import { sitesUrl } from '../lib/siteLinks';
 
-/**
- * True while the viewport is at least `px` wide; follows resizes. The page
- * drawn at build time (LT-579) is the phone's; the browser corrects it.
- */
-const useWide = (px: number): boolean => {
-  const query = `(min-width: ${px}px)`;
-  return useSyncExternalStore(
-    (on) => {
-      const mq = window.matchMedia(query);
-      mq.addEventListener('change', on);
-      return () => mq.removeEventListener('change', on);
-    },
-    () => window.matchMedia(query).matches,
-    () => false,
-  );
-};
+const ARROW =
+  'inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-900 transition hover:border-violet-500 hover:text-violet-700 aria-disabled:pointer-events-none aria-disabled:opacity-40 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:hover:border-violet-400 dark:hover:text-violet-300';
 
 /**
- * LT-260: real sites built with Lightor, as their owners' customers see them
- * on a phone (the list and the screenshots' date: ./showcaseSites).
+ * LT-969: sites that are live now, each on a phone, right after the opening:
+ * the page shows what Lightor makes before it tells about it. (LT-260's ring
+ * turned small phones around, one of them readable at a time.)
+ *
+ * The strip is a plain sideways scroll that a finger, a trackpad and the Tab
+ * key move on their own; it is all there before any script runs, and nothing
+ * in it moves by itself. The arrows, for a mouse, only push it. Its look is
+ * `.lt-live` and `.lt-phone` in index.css.
  */
 const Showcase = () => {
   const { t, i18n } = useTranslation();
-  const isRTL = isRtl(i18n.language);
-  const Arrow = isRTL ? ArrowLeft : ArrowRight;
   const lang: Lang = (LANGS as readonly string[]).includes(i18n.language) ? (i18n.language as Lang) : DEFAULT_LANG;
-  const sites = SITES[lang];
-  const [active, setActive] = useState(0);
-  const wide = useWide(768);
-  const site = sites[active % sites.length];
+  const rtl = isRtl(lang);
+  const strip = useRef<HTMLUListElement>(null);
+  const [at, setAt] = useState({ start: true, end: false });
 
-  const caption = (
-    <div className="mx-auto max-w-xs text-center" aria-live="polite">
-      <p className="text-2xl font-bold text-gray-950 sm:text-3xl dark:text-white">{site.name}</p>
-      <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-        {t(`showcase.kind.${site.kind}`)} · <span dir="ltr">{site.sub}.lightor.app</span>
-      </p>
-      <a
-        href={`https://${site.sub}.lightor.app`}
-        onPointerDown={(e) => e.stopPropagation()}
-        className="pointer-events-auto mt-4 inline-flex items-center gap-2 rounded-full bg-violet-600 px-5 py-2.5 font-semibold text-white shadow-md shadow-violet-600/20 transition hover:bg-violet-700 hover:shadow-lg"
-      >
-        {t('showcase.visit')}
-        <Arrow className="h-4 w-4" aria-hidden="true" />
-      </a>
-    </div>
-  );
+  useEffect(() => {
+    const el = strip.current;
+    if (!el) return;
+    const read = () => {
+      // Right to left, the scroll counts down from 0.
+      const gone = Math.abs(el.scrollLeft);
+      const start = gone < 2;
+      const end = gone > el.scrollWidth - el.clientWidth - 2;
+      setAt((was) => (was.start === start && was.end === end ? was : { start, end }));
+    };
+    read();
+    el.addEventListener('scroll', read, { passive: true });
+    const size = new ResizeObserver(read);
+    size.observe(el);
+    return () => {
+      el.removeEventListener('scroll', read);
+      size.disconnect();
+    };
+  }, [lang]);
+
+  /** On by the phones that fit, less one, so the eye keeps its place. */
+  const push = (way: 1 | -1) => {
+    const el = strip.current;
+    const [first, second] = el ? (Array.from(el.children) as HTMLElement[]) : [];
+    if (!el || !first || !second) return;
+    const step = Math.abs(second.offsetLeft - first.offsetLeft);
+    const phones = Math.max(1, Math.floor(el.clientWidth / step) - 1);
+    el.scrollBy({ left: way * (rtl ? -1 : 1) * phones * step });
+  };
+
+  /** A phone that the Tab key reaches comes in whole: a browser leaves one that is half in view as it is. */
+  const show = (e: FocusEvent<HTMLUListElement>) => {
+    const el = e.currentTarget;
+    const phone = e.target.closest('li');
+    if (!phone || !e.target.matches(':focus-visible')) return;
+    const box = el.getBoundingClientRect();
+    const { left, right } = phone.getBoundingClientRect();
+    if (left < box.left || right > box.right) el.scrollTo({ left: phone.offsetLeft - (el.firstElementChild as HTMLElement).offsetLeft });
+  };
+
+  const Back = rtl ? ChevronRight : ChevronLeft;
+  const On = rtl ? ChevronLeft : ChevronRight;
 
   return (
-    <section id="showcase" className="bg-gray-50 py-20 sm:py-28 dark:bg-gray-950" aria-labelledby="showcase-title">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto max-w-3xl text-center"
+    <section id="showcase" className="bg-violet-50 py-14 sm:py-16 lg:py-20 dark:bg-gray-950" aria-labelledby="showcase-title">
+      {/* Enlarged text: where the title's longest word has no room beside the link, the link goes under it. */}
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <h2
+          id="showcase-title"
+          className="flex-1 text-balance text-[clamp(1.9rem,1.35rem_+_2.3vw,3.1rem)] font-bold leading-[1.1] tracking-tight text-gray-950 dark:text-white"
         >
-          <p className="text-sm font-bold tracking-wide text-violet-600 dark:text-violet-400">{t('showcase.eyebrow')}</p>
-          <h2 id="showcase-title" className="text-balance mt-3 text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl dark:text-white">
-            {t('showcase.title')}
-          </h2>
-          <p className="mt-3 text-lg text-gray-600 dark:text-gray-400">{t('showcase.subtitle')}</p>
-        </motion.div>
-      </div>
-
-      {/* LT-330: the phones ride a turning ring (HaloReel); the site at the
-          front is named beside it on wide screens and under it on phones. */}
-      <HaloReel
-        items={sites.map(({ sub, name }) => ({ src: shotSrc(sub), blur: shotBlurSrc(sub), alt: t('showcase.alt', { name }) }))}
-        aria-label={t('showcase.title')}
-        onActiveChange={setActive}
-        cardWidth={150}
-        cardHeight={325}
-        mirror={isRTL}
-        pauseLabel={t('showcase.pause')}
-        playLabel={t('showcase.play')}
-        // Wide: the ring rides one edge and the front site is named in the
-        // space beside it. Phone: the front card is centred (centre + rx =
-        // half the width) and the site is named under the ring.
-        centerXRatio={wide ? 0.02 : 0.5 - 0.62}
-        radiusXRatio={wide ? 0.4 : 0.62}
-        radiusYRatio={0.27}
-        minScale={0.3}
-        spread={1.1}
-        // A short list goes round twice, so the ring is never sparse.
-        maxCards={sites.length < 7 ? sites.length * 2 : 7}
-        holdDuration={1800}
-        stepDuration={750}
-        centerLabel={wide ? caption : undefined}
-        cardClassName="rounded-[1.6rem] bg-gray-900 p-[5px] shadow-xl shadow-violet-900/25 dark:bg-gray-800"
-        imageClassName="rounded-[1.3rem]"
-        className="mt-10 h-[480px] md:h-[620px]"
-      />
-      {!wide && <div className="px-4">{caption}</div>}
-
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mt-10 text-center">
+          {t('showcase.title')}
+        </h2>
+        <div className="flex shrink-0 items-center gap-5">
           <a
             href={sitesUrl(lang)}
-            className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-800 transition hover:border-gray-400 dark:border-gray-700 dark:bg-white/5 dark:text-gray-100"
+            className="rounded-lg py-2.5 text-lg font-bold text-violet-700 transition hover:text-violet-900 dark:text-violet-300 dark:hover:text-violet-200"
           >
             {t('showcase.all')}
-            <Arrow className="h-4 w-4" aria-hidden="true" />
           </a>
+          {!(at.start && at.end) && (
+            <div className="hidden gap-2.5 md:flex">
+              <button type="button" onClick={() => push(-1)} aria-disabled={at.start} aria-label={t('showcase.prev')} className={ARROW}>
+                <Back className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button type="button" onClick={() => push(1)} aria-disabled={at.end} aria-label={t('showcase.next')} className={ARROW}>
+                <On className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
+
+      <ul ref={strip} onFocus={show} className="lt-live">
+        {LIVE_SITES[lang].map((site) => (
+          <li key={site.sub}>
+            <a href={`https://${site.sub}.lightor.app`}>
+              <span className="lt-phone">
+                <span className="lt-phone-screen">
+                  <img
+                    src={liveShotSrc(site.sub)}
+                    alt=""
+                    width={600}
+                    height={1298}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    data-lt-blur="wait"
+                    style={{ backgroundImage: `url(${liveBlurSrc(site.sub)})`, backgroundSize: 'cover', backgroundPosition: 'top' }}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </span>
+              </span>
+              <span className="mt-5 block text-lg font-bold leading-snug text-gray-950 dark:text-white">
+                <bdi>{site.name}</bdi>
+              </span>
+              <span className="mt-0.5 block text-base leading-snug text-gray-600 dark:text-gray-400">
+                {site.example ? `${t('showcase.example')} · ${site.about}` : site.about}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 };

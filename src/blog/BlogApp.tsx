@@ -339,8 +339,8 @@ const Article = ({ post, related, html }: { post: ArticlePost; related: PostCard
 };
 
 /**
- * LT-698: a landing page's phones, the showcase's own screenshots in the
- * showcase's phone frame (src/components/Showcase.tsx). Each opens its site.
+ * LT-698: a landing page's phones, the screenshots of
+ * src/components/showcaseSites.ts in a plain dark frame. Each opens its site.
  * LT-766: the sites of the page's language.
  */
 const Phones = ({ shots, lang }: { shots: string[]; lang: BlogLang }) => {

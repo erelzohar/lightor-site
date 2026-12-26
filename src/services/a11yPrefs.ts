@@ -5,8 +5,8 @@
  *
  * Each one is a class on <html> that index.css acts on, so nothing in the
  * page has to know about them - except motion, which also lives in JS
- * (framer-motion, the 3D Lighty, the turning showcase): those ask
- * `reducedMotion()` or the `useStill` hook.
+ * (framer-motion, the 3D Lighty): those ask `reducedMotion()` or the
+ * `useStill` hook.
  *
  * Kept in localStorage, so a visitor's choice holds on the next visit.
  * Storage can be missing or throw (private mode, blocked site data): the

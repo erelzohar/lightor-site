@@ -119,7 +119,10 @@ test('the built pages carry the sharpen script, and every showcase phone has its
   for (const page of ['dist/index.html', 'dist/en/index.html', 'dist/blog/index.html', 'dist/pricing.html', 'dist/en/pricing/index.html']) {
     assert.ok(readFileSync(page, 'utf8').includes(`<script>${BLUR_SCRIPT}</script>`), page);
   }
-  const shots = readdirSync('dist/showcase').filter((n) => n.endsWith('.webp') && !n.endsWith('.blur.webp'));
-  assert.ok(shots.length > 0);
-  for (const name of shots) await checkFile(`/showcase/${name.replace(/\.webp$/, '.blur.webp')}`, name);
+  // The landing pages' and the pricing page's phones, and the home page's (LT-969).
+  for (const folder of ['showcase', 'showcase/live']) {
+    const shots = readdirSync(join('dist', folder)).filter((n) => n.endsWith('.webp') && !n.endsWith('.blur.webp'));
+    assert.ok(shots.length > 0, `no screenshots in dist/${folder}`);
+    for (const name of shots) await checkFile(`/${folder}/${name.replace(/\.webp$/, '.blur.webp')}`, `${folder}/${name}`);
+  }
 });

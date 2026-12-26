@@ -213,18 +213,11 @@ export default {
     ]
   },
   showcase: {
-    eyebrow: 'Sites built with Lightor',
-    title: 'Real sites, live right now',
-    subtitle: 'This is what sites Lighty built look like, as seen on a phone.',
-    kind: {
-      booking: 'With online booking',
-      leads: 'With an inquiry form'
-    },
-    visit: 'Visit the site',
+    title: 'Live right now',
     all: 'See all sites',
-    alt: "{{name}}'s site on a phone",
-    pause: 'Pause the rotation',
-    play: 'Resume the rotation'
+    example: 'Example',
+    prev: 'Previous sites',
+    next: 'Next sites'
   },
   contact: {
     title: 'Start free',

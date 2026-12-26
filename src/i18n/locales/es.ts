@@ -207,18 +207,11 @@ export default {
     ]
   },
   showcase: {
-    eyebrow: 'Sitios creados con Lightor',
-    title: 'Sitios reales, en línea ahora mismo',
-    subtitle: 'Así se ven los sitios que creó Lighty, vistos en un móvil.',
-    kind: {
-      booking: 'Con reservas en línea',
-      leads: 'Con un formulario de consultas'
-    },
-    visit: 'Visitar el sitio',
+    title: 'En línea ahora mismo',
     all: 'Ver todos los sitios',
-    alt: 'El sitio de {{name}} en un móvil',
-    pause: 'Pausar la rotación',
-    play: 'Reanudar la rotación'
+    example: 'Ejemplo',
+    prev: 'Sitios anteriores',
+    next: 'Sitios siguientes'
   },
   contact: {
     title: 'Empieza gratis',

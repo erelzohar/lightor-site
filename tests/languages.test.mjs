@@ -109,7 +109,7 @@ test('D6: no Russian blog - the bar links none, the footer and the summary the E
   assert.ok(!html.includes('/ru/blog/'));
 });
 
-test('D4: /ru/ shows the English ring and links Israel`s App Store page; LT-913: every language links its own sites page', () => {
+test('D4: /ru/ shows the English sites and links Israel`s App Store page; LT-913: every language links its own sites page', () => {
   assert.deepEqual(SITES.ru, SITES.en);
   assert.equal(sitesUrl('ru'), 'https://lightor.app/ru/sites');
   assert.equal(sitesUrl('fr'), 'https://lightor.app/fr/sites');

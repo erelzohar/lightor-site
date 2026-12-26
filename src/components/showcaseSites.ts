@@ -10,10 +10,11 @@ import type { Lang } from '../i18n/languages';
  * LT-675: each language shows sites written in it. Besides Zohar Sweets they
  * are demo businesses the real wizard built (LT-331, LT-675), seeded with
  * activity by lightor-back's seedDemoSites; the LT-675 ones each wear one of
- * the ten styles of 2026-11, so a language's ring shows different designs.
+ * the ten styles of 2026-11, so a language's phones show different designs.
  *
- * LT-698: its own module, so the landing pages (src/blog) show the same
- * phones without the home page's ring.
+ * LT-698, LT-944: the landing pages (src/blog) and the pricing page show
+ * these phones. The home page has a list and pictures of its own since
+ * LT-969 (./liveSites).
  */
 export type ShowcaseSite = { sub: string; name: string; kind: 'booking' | 'leads' };
 
@@ -56,7 +57,7 @@ export const SITES: Record<Lang, readonly ShowcaseSite[]> = {
     { sub: 'tinta-negra', name: 'Tinta Negra', kind: 'booking' },
     { sub: 'prana-yoga-telaviv', name: 'Prana Yoga', kind: 'booking' },
   ],
-  // LT-793 (D4): the English ring until there are Russian demo sites.
+  // LT-793 (D4): the English sites until there are Russian demo sites.
   ru: ENGLISH_SITES,
 };
 
