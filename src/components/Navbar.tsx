@@ -28,9 +28,11 @@ interface NavbarProps {
   current?: 'blog' | 'pricing';
   /** LT-766: a landing page's entry into the wizard (`?for=shop|booking`), for its start buttons too. */
   entry?: 'shop' | 'booking';
+  /** LT-976: the page has a start button of its own in its opening (SiteShell). */
+  openingStart?: boolean;
 }
 
-const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry }: NavbarProps) => {
+const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingStart = false }: NavbarProps) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as Lang;
   // LT-710: the wizard and the dashboard open in the page's language.
@@ -42,6 +44,7 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry }: NavbarP
   const bar = BARS[BAR_OF[lang]];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const barRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -51,6 +54,48 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry }: NavbarP
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // LT-976: while the opening's own start button is on the screen (at least
+  // half of it, below the bar), the phone bar's one waits. Once the visitor
+  // has gone past it, the bar's one comes in and stays for good. Where the
+  // first screen ends above it (a short phone) the bar's one comes in too, but
+  // only when the page has taken its shape: the opening slides in, and its
+  // font can still change the lines above.
+  const [waiting, setWaiting] = useState(openingStart);
+  useEffect(() => {
+    if (!waiting) return;
+    const first = document.getElementById('opening-start');
+    const bar = barRef.current;
+    if (!first || !bar) {
+      setWaiting(false);
+      return;
+    }
+    // Measured once, with the menu closed: open, it is part of the bar's box.
+    const edge = bar.getBoundingClientRect().bottom;
+    let settled = false;
+    const look = () => {
+      // Safari lets a page be pulled down past its top. Older ones report it as
+      // a scroll below zero, newer ones as a shorter window.innerHeight: so the
+      // height of the screen is asked of the document, which stays as it was.
+      if (window.scrollY < 0) return;
+      const { top, height } = first.getBoundingClientRect();
+      const middle = top + height / 2;
+      if (middle < edge || (settled && middle > document.documentElement.clientHeight)) setWaiting(false);
+    };
+    const shape = window.setTimeout(async () => {
+      await document.fonts.ready;
+      settled = true;
+      look();
+    }, 1000);
+    look();
+    window.addEventListener('scroll', look, { passive: true });
+    window.addEventListener('resize', look);
+    return () => {
+      window.clearTimeout(shape);
+      window.removeEventListener('scroll', look);
+      window.removeEventListener('resize', look);
+    };
+  }, [waiting]);
 
   useEffect(() => {
     if (!open) return;
@@ -95,6 +140,7 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry }: NavbarP
           in over the live 3D Lighty right behind it, and phones froze while
           the menu opened. */}
       <nav
+        ref={barRef}
         aria-label={t('nav.main')}
         className={`mx-auto max-w-7xl rounded-2xl transition-[background-color,box-shadow] duration-300 ${
           open
@@ -105,10 +151,15 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry }: NavbarP
         }`}
       >
         <div className="flex h-16 items-center justify-between gap-2 px-4 sm:px-5">
-          <a href={`${home}#home`} className="flex shrink-0 items-center gap-2.5" aria-label={t('nav.home')}>
-            <img src="/lightor-logo.webp" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" />
-            <span className="nav-brand-name text-xl font-bold text-gray-950 dark:text-white">Lightor</span>
-          </a>
+          {/* LT-976: where the bar has no room for both the word "Lightor" and
+              the start button, the word gives way: it drops to a second line,
+              which the link's height leaves out (the link is named anyway). */}
+          <div className="min-w-9 flex-1 lg:flex-none">
+            <a href={`${home}#home`} className="flex h-12 w-fit max-w-full flex-wrap content-start items-center gap-x-2.5 overflow-hidden" aria-label={t('nav.home')}>
+              <img src="/lightor-logo.webp" alt="" width={36} height={36} className="my-1.5 h-9 w-9 shrink-0 rounded-xl" />
+              <span className="nav-brand-name text-xl font-bold text-gray-950 dark:text-white">Lightor</span>
+            </a>
+          </div>
 
           {/* LT-357: the full bar from lg. With the accessibility button it no
               longer fits a 768px tablet, and in French and Spanish it never
@@ -147,10 +198,18 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry }: NavbarP
           </div>
 
           <div className={`nav-phone flex items-center gap-1 ${bar.phone}`}>
+            {/* It rests while the menu is open: the menu has the big one. */}
+            <a
+              href={REGISTER_URL}
+              data-waiting={open || waiting || (openingStart ? false : undefined)}
+              className="nav-start rounded-full bg-violet-600 font-semibold text-white shadow-md shadow-violet-600/20 transition hover:bg-violet-700 hover:shadow-lg"
+            >
+              {t('nav.startShort')}
+            </a>
             <button
               ref={buttonRef}
               onClick={() => setOpen((v) => !v)}
-              className={iconButton}
+              className={`${iconButton} shrink-0`}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={t('nav.menu')}

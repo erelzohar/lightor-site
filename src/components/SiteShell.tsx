@@ -18,6 +18,12 @@ interface SiteShellProps {
   current?: 'blog' | 'pricing';
   /** LT-766: a landing page's entry into the wizard, for the navbar's start buttons. */
   entry?: 'shop' | 'booking';
+  /**
+   * LT-976: the page opens with a start button of its own
+   * (id="opening-start"): the phone bar's one comes in once that has left the
+   * screen. Without it the bar has one from the start.
+   */
+  openingStart?: boolean;
 }
 
 /**
@@ -25,7 +31,7 @@ interface SiteShellProps {
  * mode, the visitor's motion choice. The home page (App), the blog (src/blog)
  * and the pricing page (src/pricing) all render inside it.
  */
-const SiteShell = ({ children, home = '', current, entry }: SiteShellProps) => {
+const SiteShell = ({ children, home = '', current, entry, openingStart }: SiteShellProps) => {
   const { t, i18n } = useTranslation();
   const still = useStill();
   const [darkMode, setDarkMode] = React.useState(false);
@@ -54,7 +60,7 @@ const SiteShell = ({ children, home = '', current, entry }: SiteShellProps) => {
           <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white dark:focus:bg-black focus:text-black dark:focus:text-white">
             {t('a11y.skip')}
           </a>
-          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} home={home} current={current} entry={entry} />
+          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} home={home} current={current} entry={entry} openingStart={openingStart} />
           <main id="main-content" tabIndex={-1}>
             {children}
           </main>

@@ -143,6 +143,30 @@ html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-spacing) .grid > * { min
   html:is(.a11y-text-2, .a11y-text-3) .nav-brand-name { display: none; }
 }
 
+/* ─── LT-976: the start button in the phone's bar ──────────────────────── */
+.nav-start {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.35rem;
+  margin-inline-end: 0.35rem;
+  padding: 0.1rem clamp(0.75rem, 10.7vw - 1.6rem, 1rem);
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: center;
+}
+/* The pill is 2.35rem high; what a thumb can hit is 3.15rem. The height is not
+   the padding's, so that two lines of enlarged words still fit in the bar. */
+.nav-start::after { content: ''; position: absolute; inset: -0.4rem 0; }
+.nav-start[data-waiting='true'] { display: none; }
+.nav-start[data-waiting='false'] { animation: nav-start-in 0.25s ease-out; }
+@keyframes nav-start-in { from { opacity: 0; transform: translateY(0.3rem); } }
+@media (prefers-reduced-motion: reduce) { .nav-start[data-waiting='false'] { animation: none; } }
+/* Much larger text on a narrow phone leaves no room beside the logo and the
+   two icons: there the open menu has the start button. */
+@media (max-width: 29.99rem) { html:is(.a11y-text-2, .a11y-text-3) .nav-start { display: none; } }
+@media (max-width: 22.4rem) { html.a11y-text-1 .nav-start { display: none; } }
+
 /* Lightor's own panels (the accessibility menu) keep their own type,
    whatever the page around them does to its headings. */
 .lt-ui :is(h1, h2, h3, h4) {

@@ -36,7 +36,7 @@ export function Home() {
   }, []);
 
   return (
-    <SiteShell>
+    <SiteShell openingStart>
       <Hero />
       <Showcase />
       <SiteKinds />

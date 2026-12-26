@@ -46,11 +46,12 @@ interface SplashButtonProps {
   tone?: 'brand' | 'light';
   /** Joined scripts (Arabic) are never cut into letters. */
   joined?: boolean;
+  id?: string;
   className?: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
-export const SplashButton = ({ href, children, icon, tone = 'brand', joined = false, className = '', onClick }: SplashButtonProps) => {
+export const SplashButton = ({ href, children, icon, tone = 'brand', joined = false, id, className = '', onClick }: SplashButtonProps) => {
   const still = useStill();
   const split = !still && !joined;
   const letters = split ? lettersOf(children) : [];
@@ -60,7 +61,7 @@ export const SplashButton = ({ href, children, icon, tone = 'brand', joined = fa
     </span>
   );
   return (
-    <a href={href} onClick={onClick} aria-label={children} className={`lt-splash lt-splash-${tone} ${className}`} data-still={still || undefined}>
+    <a id={id} href={href} onClick={onClick} aria-label={children} className={`lt-splash lt-splash-${tone} ${className}`} data-still={still || undefined}>
       <span className="lt-splash-glow" aria-hidden="true" />
       <svg className="lt-splash-burst" viewBox="0 0 342 208" preserveAspectRatio="none" fill="none" aria-hidden="true">
         {SPLASH.map(([d, alpha], i) => <path key={i} d={d} pathLength={60} strokeOpacity={alpha} style={{ '--i': i } as CSSProperties} />)}

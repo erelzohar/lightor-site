@@ -8,6 +8,7 @@ export default {
     pricing: 'מחירים',
     blog: 'בלוג',
     start: 'התחלה בחינם',
+    startShort: 'התחלה בחינם',
     signIn: 'כניסה',
     menu: 'תפריט',
     home: 'לראש העמוד',

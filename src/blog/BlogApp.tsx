@@ -394,6 +394,7 @@ const LandingPage = ({ page, related, html, lang }: { page: Landing; related: Po
           <p className="mx-auto mt-5 max-w-2xl text-lg text-gray-600 sm:text-xl dark:text-gray-400">{page.description}</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
+              id="opening-start"
               href={withEntry(w.registerUrl, page.entry)}
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-violet-600 px-7 py-3.5 text-lg font-bold text-white shadow-lg shadow-violet-600/25 transition hover:bg-violet-700 hover:shadow-xl sm:w-auto"
             >
@@ -499,7 +500,7 @@ const BlogApp = ({ data, html }: { data: BlogData; html: string }) => {
   return (
     <Words.Provider value={words}>
       {/* A landing page is not part of the blog: the navbar marks no page as current. */}
-      <SiteShell home={words.home} current={data.kind === 'landing' ? undefined : 'blog'} entry={data.kind === 'landing' ? data.page.entry : undefined}>
+      <SiteShell home={words.home} current={data.kind === 'landing' ? undefined : 'blog'} entry={data.kind === 'landing' ? data.page.entry : undefined} openingStart={data.kind === 'landing'}>
         {data.kind === 'article' ? (
           <Article post={data.post} related={data.related} html={html} />
         ) : data.kind === 'landing' ? (

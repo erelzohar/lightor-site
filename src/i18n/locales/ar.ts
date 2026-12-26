@@ -8,6 +8,7 @@ export default {
     pricing: 'الأسعار',
     blog: 'المدونة',
     start: 'ابدأ مجانًا',
+    startShort: 'ابدأ مجانًا',
     signIn: 'تسجيل الدخول',
     menu: 'القائمة',
     home: 'العودة إلى الأعلى',

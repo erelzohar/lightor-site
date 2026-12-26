@@ -12,6 +12,7 @@ export default {
     pricing: 'Цены',
     blog: 'Блог',
     start: 'Начать бесплатно',
+    startShort: 'Начать',
     signIn: 'Войти',
     menu: 'Меню',
     home: 'Наверх',

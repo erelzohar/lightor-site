@@ -155,7 +155,7 @@ const Hero = () => {
             className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
           >
             {/* LT-605: Erel's 3D button, the same one festive's sites have. */}
-            <SplashButton href={registerUrl(i18n.language as Lang)} icon={<Arrow className="h-5 w-5" aria-hidden="true" />} joined={i18n.language === 'ar'} className="w-full sm:w-auto">
+            <SplashButton id="opening-start" href={registerUrl(i18n.language as Lang)} icon={<Arrow className="h-5 w-5" aria-hidden="true" />} joined={i18n.language === 'ar'} className="w-full sm:w-auto">
               {t('hero.cta')}
             </SplashButton>
             <a

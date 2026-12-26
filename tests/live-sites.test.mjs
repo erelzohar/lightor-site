@@ -81,7 +81,7 @@ test('the title is the short phrase alone, and the section has five texts', () =
 });
 
 test('the sites come right after the opening', () => {
-  const page = readFileSync('src/App.tsx', 'utf8').match(/<SiteShell>([\s\S]*?)<\/SiteShell>/)[1];
+  const page = readFileSync('src/App.tsx', 'utf8').match(/<SiteShell[^>]*>([\s\S]*?)<\/SiteShell>/)[1];
   assert.deepEqual([...page.matchAll(/<(\w+) \/>/g)].map(([, name]) => name).slice(0, 3), ['Hero', 'Showcase', 'SiteKinds']);
 });
 
