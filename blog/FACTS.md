@@ -179,8 +179,8 @@ describes Lightor as a product for small businesses.
   תור ל<עסק>"), the morning and hour-before reminders, a move and a cancel
   by the owner (lightor-back `notificationService.ts`, checked 2026-11-18).
 - Confirmation by SMS or WhatsApp - **the customer chooses** with a switch on
-  the form (SMS preselected) for an Israeli number; a US number has no switch
-  and gets WhatsApp (LT-716, see "The United States"). A failed WhatsApp is
+  the form (SMS preselected) for an Israeli number; a US or Canadian number
+  has a box for text messages instead (LT-968, see "The United States"). A failed WhatsApp is
   resent by SMS to an Israeli number. Texts in
   Hebrew, English and Arabic (LT-719), written by Lightor (the owner does not
   edit them).
@@ -783,10 +783,10 @@ post that relies on these two items, before LT-716 is live.**
   6-digit code comes **by text** (Firebase, above); the confirmation, the
   morning reminder, the hour-before reminder (Pro), a move and a cancel go
   **on WhatsApp**, automatically. Lightor has **no SMS sender for the United
-  States yet** (back `SMS_REGIONS` empty). The booking form sets the channel
-  by itself: for a US number it hides the SMS / WhatsApp switch, shows "Code
-  by SMS, updates via WhatsApp" in its place (front
-  `schedule.channel.whatsappAbroad`) and books on WhatsApp; the server sends
+  States yet** (back `SMS_REGIONS` empty). The booking form has no
+  SMS / WhatsApp switch for a US number: the text-message box stands in its
+  place (below), with "Code by SMS, updates via WhatsApp" under it while it is
+  not ticked (front `schedule.channel.whatsappAbroad`); the server sends
   WhatsApp to a number no text reaches even when a booking says SMS (back
   `channelFor`, so older bookings stored as SMS reach their customer too). A
   booking the owner makes by hand for a US number is stored as WhatsApp (back
@@ -799,14 +799,14 @@ post that relies on these two items, before LT-716 is live.**
   or Arabic (see Bookings); a US business's customer messages write the date and time
   the American way, "Dec 2" and "3:00 PM" (back `notificationService.ts`
   `momentFor`).
-- **Consent line** (LT-687, front `TextConsent.tsx`; LT-716, 2026-11-24):
-  under the booking form's button, for a US number, WhatsApp's line: the
-  customer agrees to get a code by text and appointment messages on WhatsApp
-  from Lightor, with "Msg & data rates may apply" and links to the
-  text-message sections of Lightor's terms and privacy (`#en-sms`). The SMS
-  line ("Reply STOP to opt out") no longer shows for a US number. Replies,
-  STOP included, are not handled (no US sender): an article must not say
-  Lightor acts on a reply.
+- **Text-message box** (LT-968, 2026-12-26, front `TextConsent.tsx`, back
+  `phoneHelper.ts` `maySmsTo`): a US or Canadian number sees a box for text
+  messages from Lightor on the booking form and at the shop checkout, in place
+  of the SMS / WhatsApp choice. It is **optional and never ticked in advance**:
+  ticked, texts about the appointment or the order; not ticked, WhatsApp. Its
+  words name "Msg & data rates may apply", HELP and STOP, with links to the
+  text-message sections of Lightor's terms and privacy (`#en-sms`). Other
+  countries are unchanged. An article must not say Lightor acts on a reply.
 - **Reminders by the business's own clock** (LT-692, back
   `reminderDelivery.ts`): the morning reminder leaves at **07:00 on the
   business's clock**, the hour-before one only between 07:00 and 21:59 there.
@@ -843,8 +843,8 @@ this section before both are true**, and then mark it live here.
 - **Opens like the United States**: a Canadian number is accepted for an
   owner, a business phone and a customer, its 6-digit code comes by text
   through Firebase, and a Canadian customer's confirmation, reminders, moves
-  and cancels go on WhatsApp (no SMS sender abroad yet), as in "The United
-  States" above. A business's country is its business phone's country.
+  and cancels go on WhatsApp (no SMS sender abroad yet), with the same
+  text-message box (LT-968), as in "The United States" above. A business's country is its business phone's country.
 - **Prices in Canadian dollars**: Lightor+ is **39 Canadian dollars a month
   or 389 Canadian dollars a year**, Lightor Pro **52 Canadian dollars a month
   or 519 Canadian dollars a year**; an extra booking on Pro is 15 Canadian
@@ -855,7 +855,8 @@ this section before both are true**, and then mark it live here.
   currency in words ("39 Canadian dollars"), never a bare "$39" that reads as
   American.
 - **Terms**: the text-message section of the terms (`#en-sms`, `#he-sms`)
-  names United States and Canadian numbers. No Canadian legal wording beyond
+  names United States and Canadian numbers, the box, appointments and orders.
+  No Canadian legal wording beyond
   that.
 - **Time zone by address**: a Canadian business's zone follows the province
   in its address (a province with several zones gets its main one).
