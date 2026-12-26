@@ -52,6 +52,7 @@ const text: PricingText = {
       points: [
         '800 reservas, consultas ilimitadas',
         '1.000 productos',
+        'Un agente de WhatsApp que responde a tus clientes y les agenda citas',
         '30 borradores de blog y 100 imágenes con IA al mes',
         'El doble de chats de Lighty con tus visitantes',
         'Traemos tus clientes y reservas desde otro sistema, con el plan anual',
@@ -68,8 +69,23 @@ const text: PricingText = {
       text: 'Un anticipo o el precio completo al reservar, y el pago de productos. El dinero te llega directamente.',
       price: '{il.payMonth} al mes',
       scope: 'Con cualquier plan, también el gratuito',
-      setup: 'más {il.paySetup} de puesta en marcha, una sola vez. Con Max anual no hay cuota de puesta en marcha',
+      note: 'más {il.paySetup} de puesta en marcha, una sola vez. Con Max anual no hay cuota de puesta en marcha',
       where: 'Por ahora, para negocios en Israel, en séqueles',
+    },
+    {
+      id: 'whatsapp',
+      title: 'Agente de WhatsApp',
+      text: 'Un agente de IA que responde a tus clientes en WhatsApp a cualquier hora, desde un número propio. Les agenda citas y te pasa las consultas.',
+      scope: 'Con cualquier plan, también el gratuito',
+      note: 'Incluido en Lightor Max',
+      where: 'Por ahora, para negocios en Estados Unidos, Canadá e Israel',
+      chat: {
+        name: 'El agente digital de Coral Lacquer',
+        ask: 'Hola, ¿tienen sitio mañana para una manicura de gel?',
+        offer: 'Manicura de gel, mañana. Elige una hora:',
+        times: ['10:00 AM', '12:30 PM', '5:00 PM'],
+        booked: '¡Reservado! Manicura de gel, mañana a las 12:30 PM. Gracias por reservar, te esperamos.',
+      },
     },
   ],
   table: {
@@ -111,6 +127,7 @@ const text: PricingText = {
           { label: 'Editar y hablar con Lighty', cells: { free: 'Básico', plus: 'El doble', pro: '5 veces más', max: '10 veces más' } },
           { label: 'Modelo de IA', cells: { free: 'Básico', plus: 'Más avanzado', pro: 'Más avanzado', max: 'Más avanzado' } },
           { label: 'Lighty responde a tus visitantes', cells: { free: false, plus: true, pro: true, max: 'El doble de chats' } },
+          { label: 'Un agente de WhatsApp con número propio', cells: { free: 'Extra de pago', plus: 'Extra de pago', pro: 'Extra de pago', max: true } },
           { label: 'Borradores de blog al mes', cells: { free: false, plus: false, pro: '10', max: '30' } },
           { label: 'Soporte prioritario', cells: { free: false, plus: true, pro: true, max: 'Primeros en la fila' } },
           { label: 'Traslado de clientes y reservas desde otro sistema', cells: { free: false, plus: false, pro: false, max: 'Una vez, con el plan anual' } },
@@ -184,6 +201,14 @@ const text: PricingText = {
         a: [
           'Sí, por ahora para negocios en Israel, en séqueles. Los clientes pagan un anticipo o el precio completo al reservar, y pagan los productos. El dinero llega directamente al negocio.',
           'Es un extra para cualquier plan, también el gratuito: {il.payMonth} al mes, más {il.paySetup} de puesta en marcha, una sola vez. Con una suscripción anual a Lightor Max no hay cuota de puesta en marcha.',
+        ],
+      },
+      {
+        q: '¿Qué hace el agente de WhatsApp y cuánto cuesta?',
+        a: [
+          'Responde a tus clientes en WhatsApp a cualquier hora, desde un número propio y según los datos de tu negocio: contesta preguntas, agenda y cancela citas, envía un enlace para cambiarlas y te pasa las consultas. En Israel, en un sitio que cobra, también toma pedidos y envía un enlace de pago. Todas las conversaciones están en tu panel, donde puedes entrar y responder tú.',
+          'Es un extra mensual para cualquier plan, también el gratuito: {us.agentMonth} en Estados Unidos, {ca.agentMonth} dólares canadienses en Canadá y {il.agentMonth} en Israel. En Lightor Max está incluido en el precio. Por ahora está disponible solo para negocios de estos tres países, también en Lightor Max.',
+          'Lo añades en el panel, desde un navegador, y confirmas el número una sola vez en la ventana de Meta (necesitas una cuenta de Facebook). Se cobra desde el primer día, también durante los 60 días gratis. El extra incluye hasta 1.000 mensajes al mes desde el número; después, el agente vuelve a responder el mes siguiente. Puedes cancelar en cualquier momento, y sigue hasta el final del mes pagado.',
         ],
       },
       {

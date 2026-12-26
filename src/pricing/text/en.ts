@@ -52,6 +52,7 @@ const text: PricingText = {
       points: [
         '800 bookings, unlimited inquiries',
         '1,000 products',
+        'A WhatsApp agent that answers customers and books for them',
         '30 blog drafts and 100 AI pictures a month',
         'Twice as many Lighty chats with your visitors',
         'We move your customers and bookings over from another system, on the yearly plan',
@@ -68,8 +69,23 @@ const text: PricingText = {
       text: 'A deposit or the full price at booking, and payment for products. The money goes straight to you.',
       price: '{il.payMonth} a month',
       scope: 'On any plan, the free one too',
-      setup: 'plus {il.paySetup} for setup, once. No setup fee on a yearly Max subscription',
+      note: 'plus {il.paySetup} for setup, once. No setup fee on a yearly Max subscription',
       where: 'For businesses in Israel for now, in shekels',
+    },
+    {
+      id: 'whatsapp',
+      title: 'WhatsApp agent',
+      text: 'An AI agent that answers your customers on WhatsApp at any hour, on a number of its own. It books their appointments and passes inquiries on to you.',
+      scope: 'On any plan, the free one too',
+      note: 'Included in Lightor Max',
+      where: 'For businesses in the United States, Canada and Israel for now',
+      chat: {
+        name: 'The digital agent of Coral Lacquer',
+        ask: 'Hi, do you have room for a gel manicure tomorrow?',
+        offer: 'Gel manicure, tomorrow. Choose a time:',
+        times: ['10:00 AM', '12:30 PM', '5:00 PM'],
+        booked: 'Booked! Gel manicure, tomorrow at 12:30 PM. Thank you for booking. We look forward to seeing you.',
+      },
     },
   ],
   table: {
@@ -111,6 +127,7 @@ const text: PricingText = {
           { label: 'Editing and chatting with Lighty', cells: { free: 'Basic', plus: '2x', pro: '5x', max: '10x' } },
           { label: 'AI model', cells: { free: 'Basic', plus: 'More advanced', pro: 'More advanced', max: 'More advanced' } },
           { label: 'Lighty answers visitors on the site', cells: { free: false, plus: true, pro: true, max: '2x the chats' } },
+          { label: 'A WhatsApp agent on its own number', cells: { free: 'Add-on', plus: 'Add-on', pro: 'Add-on', max: true } },
           { label: 'Blog drafts a month', cells: { free: false, plus: false, pro: '10', max: '30' } },
           { label: 'Priority support', cells: { free: false, plus: true, pro: true, max: 'First in line' } },
           { label: 'Moving customers and bookings from another system', cells: { free: false, plus: false, pro: false, max: 'Once, on the yearly plan' } },
@@ -184,6 +201,14 @@ const text: PricingText = {
         a: [
           'Yes, for businesses in Israel for now, in shekels. Customers pay a deposit or the full price when they book, and pay for products. The money goes straight to the business.',
           'It is an add-on to any plan, the free one included: {il.payMonth} a month, plus a one-time {il.paySetup} setup fee. On a yearly Lightor Max subscription there is no setup fee.',
+        ],
+      },
+      {
+        q: 'What does the WhatsApp agent do, and what does it cost?',
+        a: [
+          "It answers your customers on WhatsApp at any hour, on a number of its own and from your business's details: it answers questions, books and cancels appointments, sends a link to move one, and passes inquiries on to you. In Israel, on a site that takes payments, it also takes orders and sends a link to pay. Every conversation is in your dashboard, where you can step in and answer yourself.",
+          'It is a monthly add-on to any plan, the free one included: {us.agentMonth} in the United States, {ca.agentMonth} Canadian dollars in Canada and {il.agentMonth} in Israel. On Lightor Max it is included in the price. For now it is available to businesses in these three countries only, on Lightor Max too.',
+          "You add it in the dashboard, in a browser, and confirm the number once in Meta's window (you need a Facebook account). It is charged from the first day, in the 60 free days too. The add-on includes up to 1,000 messages a month from the number, and after them the agent answers again the next month. You can cancel at any time, and it keeps going to the end of the month you paid for.",
         ],
       },
       {

@@ -25,6 +25,9 @@
   --pr-pro: #1c0f3a;
   --pr-pro-ring: transparent;
   --pr-band: linear-gradient(120deg, #d9f5e6, #eafbf2);
+  --pr-band-agent: linear-gradient(120deg, #e4d9ff, #f5f0ff);
+  --pr-chat: #fff;
+  --pr-chat-agent: #f3efff;
   --pr-on-violet: #f1eaff;
   --pr-on-pro: #cbbdf0;
   --pr-gold: #ffd84d;
@@ -48,6 +51,9 @@
   --pr-switch-on: #3b2a70;
   --pr-pro-ring: rgba(255, 255, 255, 0.16);
   --pr-band: linear-gradient(120deg, #0d3a29, #0a2a1e);
+  --pr-band-agent: linear-gradient(120deg, #2f1f66, #1c1340);
+  --pr-chat: #120c24;
+  --pr-chat-agent: #2a2145;
 }
 /* The accessibility menu's high contrast: no muted words. */
 .a11y-contrast .pr {
@@ -211,12 +217,13 @@
 .pr-signup a { display: inline-block; padding-block: 0.625rem; color: var(--pr-accent-small); font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
 
 /* ─── What a plan can be bought with ────────────────────────────────── */
+.pr-bands { display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
 .pr-band { display: grid; align-items: center; gap: 2rem; padding: clamp(1.5rem, 4vw, 3rem) clamp(min(1.5rem, 6.2vw), 4vw, 3rem); border-radius: 2rem; background: var(--pr-band); overflow: hidden; text-align: center; }
 .pr-band > * { min-width: 0; }
 .pr-band .pr-lead { margin: 0.75rem 0 1rem; }
 .pr-band-price b { margin-inline-end: 0.5rem; font-size: 1.75rem; font-weight: 700; line-height: 1.3; }
 .pr-band-price span { display: inline-block; font-size: 1.0625rem; }
-.pr-band-setup { margin-top: 0.25rem; font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+.pr-band-note { margin-top: 0.25rem; font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
 .pr-band-where { margin-top: 0.25rem; font-size: 1.0625rem; font-weight: 600; }
 /* The phones stand behind the band's bottom edge, which cuts them, however tall the text beside them is. */
 .pr-phones { display: flex; justify-content: center; align-self: end; gap: 1rem; margin-bottom: -6rem; }
@@ -229,6 +236,15 @@
   background-color: #fff;
   box-shadow: 0 0 0 clamp(0.15rem, 0.34vw, 0.28rem) #0b0b0f, 0 1.5rem 3rem -1rem rgba(20, 6, 50, 0.5);
 }
+/* LT-886: the WhatsApp agent. Its picture is a chat as a customer sees it: their own words on the end side, the agent's on the start side. */
+.pr-band-whatsapp { background: var(--pr-band-agent); }
+.pr-chat { display: grid; gap: 0.75rem; justify-self: center; width: min(24rem, 100%); padding: 1.25rem; border-radius: 1.75rem; background: var(--pr-chat); box-shadow: 0 1.5rem 3rem -1.25rem rgba(40, 10, 100, 0.4); line-height: 1.4; text-align: start; }
+.pr-chat-name { padding-bottom: 0.75rem; border-bottom: 0.0625rem solid var(--pr-line); font-weight: 800; }
+.pr-chat-mine, .pr-chat-agent { max-width: 88%; padding: 0.625rem 0.875rem; border-radius: 1.125rem; }
+.pr-chat-mine { justify-self: end; border-end-end-radius: 0.25rem; background: var(--pr-violet); color: #fff; }
+.pr-chat-agent { justify-self: start; border-end-start-radius: 0.25rem; background: var(--pr-chat-agent); }
+.pr-chat-times { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.625rem; }
+.pr-chat-times span { flex: 1 0 auto; padding: 0.375rem 0.5rem; border-radius: 99rem; text-align: center; background: var(--pr-chat); color: var(--pr-accent-small); font-weight: 700; }
 
 /* ─── Every limit ───────────────────────────────────────────────────── */
 /* Narrow: each row is its label on a line of its own and the plans' values in

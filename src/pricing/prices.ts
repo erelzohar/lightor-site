@@ -16,9 +16,19 @@ export type PlanPrices = Record<PaidPlanId, { month: Money; year: Money }>;
 const plan = (currency: string, month: number, year: number) => ({ month: { amount: month, currency }, year: { amount: year, currency } });
 
 export const PRICES = {
-  il: { plans: { plus: plan('ILS', 8900, 89000), pro: plan('ILS', 11900, 119000), max: plan('ILS', 20900, 209000) } as PlanPrices, extra: 35, floor: 1000, payMonth: 3900, paySetup: 14900 },
-  us: { plans: { plus: plan('USD', 2900, 29000), pro: plan('USD', 4900, 49000), max: plan('USD', 8900, 89000) } as PlanPrices, extra: 17, floor: 300 },
-  ca: { plans: { plus: plan('CAD', 3900, 38900), pro: plan('CAD', 5200, 51900), max: plan('CAD', 9200, 91900) } as PlanPrices, extra: 15, floor: 440 },
+  il: { plans: { plus: plan('ILS', 8900, 89000), pro: plan('ILS', 11900, 119000), max: plan('ILS', 20900, 209000) } as PlanPrices, extra: 35, floor: 1000, agentMonth: 6490, payMonth: 3900, paySetup: 14900 },
+  us: { plans: { plus: plan('USD', 2900, 29000), pro: plan('USD', 4900, 49000), max: plan('USD', 8900, 89000) } as PlanPrices, extra: 17, floor: 300, agentMonth: 2090 },
+  ca: { plans: { plus: plan('CAD', 3900, 38900), pro: plan('CAD', 5200, 51900), max: plan('CAD', 9200, 91900) } as PlanPrices, extra: 15, floor: 440, agentMonth: 2860 },
+};
+
+/**
+ * LT-886: the WhatsApp agent's month, by the currency the plans are shown in:
+ * the band stands beside the cards, so it follows the same country as they do.
+ */
+export const agentPrice = (plans: PlanPrices): Money => {
+  const { currency } = plans.plus.month;
+  const country = currency === 'ILS' ? PRICES.il : currency === 'CAD' ? PRICES.ca : PRICES.us;
+  return { amount: country.agentMonth, currency: country.plans.plus.month.currency };
 };
 
 /**

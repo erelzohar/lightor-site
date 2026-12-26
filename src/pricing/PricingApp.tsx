@@ -8,8 +8,8 @@ import { useCountryPrices } from '../hooks/useLocalPrices';
 import { pathFor, type Lang } from '../i18n/languages';
 import { accountUrl, legalUrl, registerUrl } from '../lib/crossLinks';
 import type { PricingData } from './data';
-import { DRAWN_IN, cardPrice, type PlanPrices } from './prices';
-import { PLAN_IDS, type AddonText, type AnswerLink, type Cell, type PlanId, type PricingText } from './types';
+import { DRAWN_IN, agentPrice, cardPrice, priceText, type PlanPrices } from './prices';
+import { PLAN_IDS, type AddonText, type AnswerLink, type Cell, type ChatText, type PlanId, type PricingText } from './types';
 
 /**
  * LT-944: the pricing page, one per language, inside the same frame as the
@@ -97,37 +97,73 @@ const PlanCard = ({ id, text, lang, plans }: { id: PlanId; text: PricingText; la
   );
 };
 
-/** What a plan can be bought with, in a green band. The setup fee stands on a line of its own, as big as the text around it. */
-const AddonBand = ({ addon, lang }: { addon: AddonText; lang: Lang }) => (
-  <section className="pr-band" aria-labelledby={`pr-${addon.id}`}>
-    <div className="pr-band-text">
-      <h2 id={`pr-${addon.id}`} className="pr-title">
-        {addon.title}
-      </h2>
-      <p className="pr-lead">{addon.text}</p>
-      <p className="pr-band-price">
-        <b>{addon.price}</b> <span>{addon.scope}</span>
-      </p>
-      <p className="pr-band-setup">{addon.setup}</p>
-      <p className="pr-band-where">{addon.where}</p>
-    </div>
-    <div className="pr-phones">
-      {BAND_SITES[lang].map((sub) => (
-        <img
-          key={sub}
-          src={shotSrc(sub)}
-          width={520}
-          height={1125}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          data-lt-blur="wait"
-          style={{ backgroundImage: `url(${shotBlurSrc(sub)})`, backgroundSize: 'cover', backgroundPosition: 'top' }}
-        />
-      ))}
-    </div>
-  </section>
+/** Two business sites, on phones. */
+const Phones = ({ lang }: { lang: Lang }) => (
+  <div className="pr-phones">
+    {BAND_SITES[lang].map((sub) => (
+      <img
+        key={sub}
+        src={shotSrc(sub)}
+        width={520}
+        height={1125}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        data-lt-blur="wait"
+        style={{ backgroundImage: `url(${shotBlurSrc(sub)})`, backgroundSize: 'cover', backgroundPosition: 'top' }}
+      />
+    ))}
+  </div>
 );
+
+/** A customer books in a chat with the agent: a picture, for the eye only, drawn from words so each language has its own. */
+const Chat = ({ chat }: { chat: ChatText }) => (
+  <div className="pr-chat" aria-hidden="true">
+    <p className="pr-chat-name">{chat.name}</p>
+    <p className="pr-chat-mine">{chat.ask}</p>
+    <div className="pr-chat-agent">
+      <p>{chat.offer}</p>
+      <p className="pr-chat-times">
+        {chat.times.map((time) => (
+          <span key={time}>{time}</span>
+        ))}
+      </p>
+    </div>
+    <p className="pr-chat-mine">{chat.times[1]}</p>
+    <p className="pr-chat-agent">{chat.booked}</p>
+  </div>
+);
+
+/** What a plan can be bought with, in a band. What else is paid, or the plan that includes it, stands on a line of its own, as big as the text around it. */
+const AddonBand = ({ addon, text, lang, plans }: { addon: AddonText; text: PricingText; lang: Lang; plans: PlanPrices }) => {
+  const own = addon.price ? null : agentPrice(plans);
+  return (
+    <section className={`pr-band pr-band-${addon.id}`} aria-labelledby={`pr-${addon.id}`}>
+      <div className="pr-band-text">
+        <h2 id={`pr-${addon.id}`} className="pr-title">
+          {addon.title}
+        </h2>
+        <p className="pr-lead">{addon.text}</p>
+        <p className="pr-band-price">
+          <b>
+            {own ? (
+              <>
+                <bdi>{priceText(own, lang)}</bdi> {text.per.month}
+              </>
+            ) : (
+              addon.price
+            )}
+          </b>{' '}
+          <span>{addon.scope}</span>
+        </p>
+        {own?.currency === 'CAD' && <p className="pr-band-where">{text.cad}</p>}
+        <p className="pr-band-note">{addon.note}</p>
+        <p className="pr-band-where">{addon.where}</p>
+      </div>
+      {addon.chat ? <Chat chat={addon.chat} /> : <Phones lang={lang} />}
+    </section>
+  );
+};
 
 /** A cell: ✓ and - are for the eye, a screen reader hears "included" or "not included". */
 const CellValue = ({ value, table }: { value: Cell; table: PricingText['table'] }) => {
@@ -234,16 +270,18 @@ const PricingApp = ({ data }: { data: PricingData }) => {
   // Israel's prices too: some of the languages are drawn in dollars. Null
   // until the API answered, and for good when it did not: the page stays.
   const plans = useCountryPrices()?.plans ?? data.plans;
-  const addons = (
-    <div className="pr-wrap pr-section">
-      {text.addons.map((addon) => (
-        <AddonBand key={addon.id} addon={addon} lang={lang} />
-      ))}
-    </div>
-  );
   // Payments are for businesses in Israel for now: right under the plans where
-  // the page is drawn in shekels, after the table for everyone else.
-  const addonsFirst = DRAWN_IN[lang] === 'il';
+  // the page is drawn in shekels, after the table for everyone else. The
+  // WhatsApp agent is under the plans on every page.
+  const isLast = ({ id }: AddonText) => id === 'payments' && DRAWN_IN[lang] !== 'il';
+  const bands = (addons: AddonText[]) =>
+    addons.length > 0 && (
+      <div className="pr-wrap pr-section pr-bands">
+        {addons.map((addon) => (
+          <AddonBand key={addon.id} addon={addon} text={text} lang={lang} plans={plans} />
+        ))}
+      </div>
+    );
 
   return (
     <SiteShell home={pathFor(lang)} current="pricing">
@@ -269,9 +307,9 @@ const PricingApp = ({ data }: { data: PricingData }) => {
           </div>
         </div>
 
-        {addonsFirst && addons}
+        {bands(text.addons.filter((addon) => !isLast(addon)))}
         <PlansTable text={text} />
-        {!addonsFirst && addons}
+        {bands(text.addons.filter(isLast))}
         <Questions faq={text.faq} lang={lang} />
 
         <div className="pr-wrap">

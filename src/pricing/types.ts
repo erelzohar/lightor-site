@@ -25,15 +25,28 @@ export interface PlanText {
   tag?: string;
 }
 
+/** The agent's conversation, as the band draws it: a picture made of words. */
+export interface ChatText {
+  /** The name a customer sees over the chat. */
+  name: string;
+  ask: string;
+  offer: string;
+  times: string[];
+  booked: string;
+}
+
 /** An extra a plan can be bought with, in a band of its own. */
 export interface AddonText {
-  id: 'payments';
+  id: 'payments' | 'whatsapp';
   title: string;
   text: string;
-  price: string;
+  /** Sold in one country only: its price in words. Without it the band shows the price of the visitor's own country (AGENT_PRICES). */
+  price?: string;
   scope: string;
-  setup: string;
+  /** Under the price, as big as the text around it: what else is paid, or the plan that includes it. */
+  note: string;
   where: string;
+  chat?: ChatText;
 }
 
 export interface TableText {

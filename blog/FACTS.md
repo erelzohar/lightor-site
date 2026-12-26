@@ -556,6 +556,49 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
   business cannot sell); the build's AI setting up the shop (the owner
   switches it on).
 
+## The WhatsApp agent (סוכן וואטסאפ; LT-930, LT-886)
+
+On sale from the day Lightor Max is, by the same upload. Checked 2026-12-27 in
+the code (lightor-back `services/whatsappAgent/`, lightor-dashboard
+`whatsappAddon.*`), in the terms (section 5) and against the prices saved in
+Paddle.
+
+- **What it is**: an AI agent that answers the business's customers on WhatsApp
+  at any hour, in the business's name, **on a number of its own** that Lightor
+  supplies with the business's name and picture. Not on a number the owner
+  already has, and the number cannot be moved to another provider.
+- **What it does**: answers questions from the business's details; offers free
+  times as buttons and books once the customer taps to confirm; cancels a
+  booking the same way; sends a link to move one; passes an inquiry on to the
+  owner, and the conversation too when a person is needed. On a site with
+  products it answers about them. In Israel, on a site that takes payments, it
+  also takes an order, or a payment for a booking, and sends a link to pay on
+  the payment provider's secure page.
+- It answers in the customer's language: Hebrew, English, Arabic, Russian,
+  French or Spanish. It reads **text only**: to a voice message or a picture it
+  says so. It can make mistakes (the terms say so).
+- **The owner**: every conversation is in the dashboard, where they can answer
+  in it; the agent then stays out of that conversation for 12 hours. WhatsApp
+  lets a business write freely only within 24 hours of the customer's last
+  message. Conversations are deleted after 30 days.
+- **Price**: ₪64.90 a month in Israel, $20.90 in the United States, 28.60
+  Canadian dollars in Canada; **sold in these three countries only**. A monthly
+  add-on to any plan, the free one included; **included in Lightor Max**. Paid
+  from the first day, in the 60 free days too. Bought in the dashboard in a
+  browser, **not in the apps**.
+- **Up to 1,000 messages a month** from the number (a calendar month; the
+  owner's own replies count, the customers' messages do not). The owner gets an
+  email when most are used and when all are; then the agent is quiet until the
+  next month. On the free plan its bookings count in the plan's 15 a month.
+- **How it starts**: pay (or ask for the number, on Lightor Max), then confirm
+  the number once in Meta's window, which needs a Facebook account. When no
+  number is free in the country, the owner is put in line and gets an email.
+- **Leaving**: cancel at any time, and it answers to the end of the paid month.
+  The number is kept for 60 days, and coming back in them brings the agent back
+  on it; then it is released.
+- Never write that it runs on the owner's own number, sends campaigns, or
+  writes to customers first.
+
 ## The blog on the business's site (בלוג)
 - **Lightor Pro and Lightor Max only.** Not in the free plan, Lightor+ or the 60 free days
   (which are Lightor+). On those the dashboard menu shows "בלוג" locked, and
@@ -919,6 +962,9 @@ this section before both are true**, and then mark it live here.
   month, a monthly AI budget 10 times the free plan's (Lightor+ 2 times,
   Lightor Pro 5 times), site Lighty with twice the room for chats, 2 years of
   history, insights + CSV, no badge, an own domain, support first in line.
+  **The WhatsApp agent is included**, where it is sold (see "The WhatsApp
+  agent"): the owner asks for the number in the dashboard, and an add-on
+  they already pay for is cancelled.
   **On a yearly subscription, once per account**: Lightor moves the customer
   list and the future bookings over from a previous system, from data the
   owner gives and has the right to give, and an Israeli business pays no setup

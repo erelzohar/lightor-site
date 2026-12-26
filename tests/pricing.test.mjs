@@ -10,7 +10,7 @@ import { accountUrl, pricingUrl, registerUrl } from '../src/lib/crossLinks.ts';
 import { STORAGE_KEY, loadPrices, readPrices } from '../src/lib/localPrices.ts';
 import { render } from '../src/pricing/entry-server.ts';
 import { ENGLISH_REDIRECT, TEXTS, alternates, pricingData, pricingHead } from '../src/pricing/page.ts';
-import { PRICES, cardPrice, fillText, plain, priceText } from '../src/pricing/prices.ts';
+import { PRICES, agentPrice, cardPrice, fillText, plain, priceText } from '../src/pricing/prices.ts';
 import { PAID_PLAN_IDS, PLAN_IDS } from '../src/pricing/types.ts';
 
 /**
@@ -31,6 +31,8 @@ const SHEKELS = {
 };
 const DOLLARS = ['$0', '$29', '$290', '$49', '$490', '$89', '$890'];
 const CANADIAN = ['$0', '$39', '$389', '$52', '$519', '$92', '$919'];
+/** The WhatsApp agent's month in shekels, as each language writes it; in dollars it is the same in all of them. */
+const AGENT = { he: '₪64.90', en: '₪64.90', ar: `64.90${NB}₪`, fr: `64,90${NB}₪`, es: `64,90${NB}₪`, ru: `64,90${NB}₪` };
 /** What each page is drawn with: shekels, or US dollars. */
 const DRAWN = { he: SHEKELS.he, ar: SHEKELS.ar, ru: SHEKELS.ru, en: DOLLARS, fr: DOLLARS, es: DOLLARS };
 /** The free plan's name; the paid ones are called the same in every language. */
@@ -79,6 +81,8 @@ const cardsOf = (html) =>
   }));
 const pricesOf = (html) => cardsOf(html).flatMap(({ prices }) => prices);
 const withoutCards = (html) => html.replace(/<section class="pr-card [\s\S]*?<\/section>/g, '');
+/** The band of an extra: 'payments' or 'whatsapp'. */
+const bandOf = (html, id) => html.match(new RegExp(`<section class="pr-band pr-band-${id}"[\\s\\S]*?</section>`))[0];
 
 /* ---------- the words ---------- */
 
@@ -124,9 +128,9 @@ test('the title fits a search result, and so does the description', () => {
 
 test('the amounts are the ones sold: Israel, the United States and Canada', () => {
   const amounts = ({ plans, ...rest }) => [...PAID_PLAN_IDS.flatMap((id) => [plans[id].month, plans[id].year]).map(({ amount }) => amount), ...Object.values(rest)];
-  assert.deepEqual(amounts(PRICES.il), [8900, 89000, 11900, 119000, 20900, 209000, 35, 1000, 3900, 14900]);
-  assert.deepEqual(amounts(PRICES.us), [2900, 29000, 4900, 49000, 8900, 89000, 17, 300]);
-  assert.deepEqual(amounts(PRICES.ca), [3900, 38900, 5200, 51900, 9200, 91900, 15, 440]);
+  assert.deepEqual(amounts(PRICES.il), [8900, 89000, 11900, 119000, 20900, 209000, 35, 1000, 6490, 3900, 14900]);
+  assert.deepEqual(amounts(PRICES.us), [2900, 29000, 4900, 49000, 8900, 89000, 17, 300, 2090]);
+  assert.deepEqual(amounts(PRICES.ca), [3900, 38900, 5200, 51900, 9200, 91900, 15, 440, 2860]);
   // The page's own prices are the API's: a card does not change when the answer for the same country comes.
   for (const [prices, api] of [[PRICES.il, ISRAEL], [PRICES.us, US], [PRICES.ca, CANADA]]) assert.deepEqual(prices.plans, readPrices(api).plans);
 });
@@ -149,7 +153,7 @@ test('each language writes a price its own way, and dollars as "$29" in all of t
   ]);
 });
 
-test('the answers name the prices of all three countries, the extra bookings and the payments extra', () => {
+test('the answers name the prices of all three countries, the extra bookings, the payments and the WhatsApp agent', () => {
   for (const lang of LANGS) {
     const { text } = pricingData(lang);
     const answers = plain(wordsOf(text.faq).join('\n'));
@@ -157,13 +161,17 @@ test('the answers name the prices of all three countries, the extra bookings and
     const [, ...israel] = SHEKELS[lang];
     const [, ...us] = DOLLARS;
     // Canada's stand as numbers: the sentence says "Canadian dollars".
-    const canada = ['39', '389', '52', '519', '92', '919', '15', ['fr', 'es', 'ru'].includes(lang) ? '4,40' : '4.40'];
-    for (const price of [...israel, ...us, ...canada, ils(35), '17', ils(1000), '$3', ils(3900), ils(14900)]) {
+    const canada = ['39', '389', '52', '519', '92', '919', '15', ...(['fr', 'es', 'ru'].includes(lang) ? ['4,40', '28,60'] : ['4.40', '28.60'])];
+    for (const price of [...israel, ...us, ...canada, ils(35), '17', ils(1000), '$3', ils(3900), ils(14900), AGENT[lang], '$20.90']) {
       assert.ok(answers.includes(price), `${lang}: no ${price} in the answers`);
     }
-    const [payments] = text.addons;
+    const [payments, agent] = text.addons;
+    assert.deepEqual([payments.id, agent.id], ['payments', 'whatsapp'], lang);
     assert.ok(payments.price.includes(ils(3900)), `${lang}: ₪39 a month in the band`);
-    assert.ok(payments.setup.includes(ils(14900)), `${lang}: ₪149 once in the band`);
+    assert.ok(payments.note.includes(ils(14900)), `${lang}: ₪149 once in the band`);
+    // Sold in three countries: the band takes its price from the visitor's own.
+    assert.equal(agent.price, undefined, lang);
+    assert.match(agent.note, /Lightor Max/, `${lang}: the plan that includes it`);
   }
 });
 
@@ -193,15 +201,15 @@ test('the drawn page of each language: one heading, every price, the buttons and
     assert.deepEqual([...html.matchAll(/<input type="radio"[^>]*>/g)].map(([input]) => [input.match(/ id="([^"]+)"/)[1], / checked=""/.test(input)]), [['pr-month', true], ['pr-year', false]], lang);
     for (const id of ['pr-month', 'pr-year']) assert.ok(html.includes(`<label for="${id}">`), `${lang}: ${id}`);
 
-    // The setup fee is said as clearly as the monthly price: a paragraph of its own.
-    const [payments] = text.addons;
-    for (const words of [payments.setup, payments.where]) assert.ok(html.includes(`>${words}</p>`), `${lang}: ${words}`);
+    // The setup fee, and the plan that includes the agent, are said as clearly as the monthly price: a paragraph of their own.
+    for (const { id, note, where } of text.addons) for (const words of [note, where]) assert.ok(decode(bandOf(html, id)).includes(`>${words}</p>`), `${lang}: ${words}`);
+    assert.ok(shown(bandOf(html, 'whatsapp')).includes(`${priceText(agentPrice(data.plans), lang)} ${text.per.month}`), `${lang}: the agent's month`);
 
     // Every text is on the page; the title is in its head, and "Canadian dollars" is for a visitor from there.
     const page = shown(html);
-    const { h1, lead, billing, per, plans, signup, account, table, faq, end, operator } = text;
+    const { h1, lead, billing, per, plans, signup, account, addons, table, faq, end, operator } = text;
     const questions = faq.items.map(({ q, a }) => [q, a]);
-    for (const words of wordsOf([h1, lead, billing, per, plans, signup, account, payments.title, payments.text, payments.price, payments.scope, table, faq.title, questions, end, operator])) {
+    for (const words of wordsOf([h1, lead, billing, per, plans, signup, account, addons.map(({ id, ...words }) => words), table, faq.title, questions, end, operator])) {
       assert.ok(page.includes(plain(words)), `${lang}: "${words}" is not on the page`);
     }
   }
@@ -245,12 +253,34 @@ test('the table is one table for a screen reader too: heads, groups, and words b
   }
 });
 
-test('the payments band is right under the plans where the page is in shekels, after the table elsewhere', async () => {
+test('the payments band is right under the plans where the page is in shekels, after the table elsewhere; the WhatsApp agent is under the plans on every page', async () => {
   for (const lang of LANGS) {
     const html = await render(pricingData(lang));
-    const [band, table] = ['class="pr-band"', 'class="pr-table"'].map((part) => html.indexOf(part));
-    assert.ok(band > 0 && table > 0, lang);
-    assert.equal(band < table, ['he', 'ar', 'ru'].includes(lang), lang);
+    const order = ['pr-band-payments', 'pr-band-whatsapp', 'pr-table'].map((name) => [name, html.search(new RegExp(`class="[^"]*\\b${name}\\b`))]);
+    for (const [name, at] of order) assert.ok(at > 0, `${lang}: ${name}`);
+    assert.deepEqual(
+      order.sort(([, a], [, b]) => a - b).map(([name]) => name),
+      ['he', 'ar', 'ru'].includes(lang) ? ['pr-band-payments', 'pr-band-whatsapp', 'pr-table'] : ['pr-band-whatsapp', 'pr-table', 'pr-band-payments'],
+      lang
+    );
+  }
+});
+
+test('LT-886: the WhatsApp agent is included in Lightor Max only, and its chat is a picture to a screen reader', async () => {
+  for (const lang of LANGS) {
+    const { text } = pricingData(lang);
+    // The other row that names WhatsApp is the owner's alerts, a ✓ on Lightor+.
+    const rows = text.table.groups.flatMap((group) => group.rows).filter(({ label, cells }) => /WhatsApp|וואטסאפ|واتساب/.test(label) && cells.plus !== true);
+    assert.equal(rows.length, 1, `${lang}: one row about the agent`);
+    const { free, plus, pro, max } = rows[0].cells;
+    assert.deepEqual([typeof free, plus, pro, max], ['string', free, free, true], lang);
+    assert.ok(text.plans.max.points.some((point) => /WhatsApp|וואטסאפ|واتساب/.test(point)), `${lang}: on the card of Lightor Max`);
+    for (const id of ['free', 'plus', 'pro']) assert.ok(!text.plans[id].points.some((point) => /WhatsApp|וואטסאפ|واتساب/.test(point)), `${lang}: not on ${id}`);
+    const band = bandOf(await render(pricingData(lang)), 'whatsapp');
+    assert.match(band, /<div class="pr-chat" aria-hidden="true">/, lang);
+    const { chat } = text.addons[1];
+    assert.equal(chat.times.length, 3, lang);
+    assert.ok(chat.booked.includes(chat.times[1]), `${lang}: booked at the time that was picked`);
   }
 });
 
@@ -445,8 +475,12 @@ test("the cards print the prices of the visitor's country, in the page's own wri
       assert.deepEqual(pricesOf(html), expected, where);
       // Which dollars they are: once under each paid price, and only in Canada.
       assert.deepEqual(cardsOf(html).map(({ dollars }) => dollars), PLAN_IDS.map((id) => (canadian && id !== 'free' ? text.cad : undefined)), where);
-      // The answers and the payments band name every country's prices already: they never change.
-      assert.equal(withoutCards(html), withoutCards(drawn), where);
+      // The answers and the payments band name every country's prices already: they never change. The agent's band has the visitor's own.
+      const still = (page) => withoutCards(page).replace(bandOf(page, 'whatsapp'), '');
+      assert.equal(still(html), still(drawn), where);
+      const agent = shown(bandOf(html, 'whatsapp'));
+      assert.ok(agent.includes(`${country === ISRAEL ? AGENT[lang] : canadian ? '$28.60' : '$20.90'} ${text.per.month}`), where);
+      assert.equal(agent.includes(text.cad), canadian, where);
     }
   }
 });

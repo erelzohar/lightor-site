@@ -52,6 +52,7 @@ const text: PricingText = {
       points: [
         '800 rendez-vous, demandes illimitées',
         '1 000 produits',
+        'Un agent WhatsApp qui répond à vos clients et fixe leurs rendez-vous',
         '30 brouillons de blog et 100 images IA par mois',
         '2 fois plus d’échanges de Lighty avec vos visiteurs',
         'Reprise de vos clients et rendez-vous depuis un autre système, avec l’abonnement annuel',
@@ -68,8 +69,23 @@ const text: PricingText = {
       text: 'Un acompte ou le prix complet à la réservation, et le paiement des produits. L’argent vous est versé directement.',
       price: '{il.payMonth} par mois',
       scope: 'Avec tous les forfaits, même le gratuit',
-      setup: 'plus {il.paySetup} de mise en place, une seule fois. Sans frais de mise en place avec Max à l’année',
+      note: 'plus {il.paySetup} de mise en place, une seule fois. Sans frais de mise en place avec Max à l’année',
       where: 'Pour l’instant, pour les entreprises en Israël, en shekels',
+    },
+    {
+      id: 'whatsapp',
+      title: 'Agent WhatsApp',
+      text: 'Un agent IA qui répond à vos clients sur WhatsApp à toute heure, depuis son propre numéro. Il fixe leurs rendez-vous et vous transmet les demandes.',
+      scope: 'Avec tous les forfaits, même le gratuit',
+      note: 'Compris dans Lightor Max',
+      where: 'Pour l’instant, pour les entreprises aux États-Unis, au Canada et en Israël',
+      chat: {
+        name: 'L’agent numérique de Studio Perle',
+        ask: 'Bonjour, avez-vous de la place demain pour une pose de gel ?',
+        offer: 'Pose de gel, demain. Choisissez une heure :',
+        times: ['10:00', '12:30', '17:00'],
+        booked: 'C’est réservé ! Pose de gel, demain à 12:30. Merci pour votre réservation. Au plaisir de vous voir.',
+      },
     },
   ],
   table: {
@@ -111,6 +127,7 @@ const text: PricingText = {
           { label: 'Modifier et discuter avec Lighty', cells: { free: 'De base', plus: '2 fois plus', pro: '5 fois plus', max: '10 fois plus' } },
           { label: 'Modèle d’IA', cells: { free: 'De base', plus: 'Plus avancé', pro: 'Plus avancé', max: 'Plus avancé' } },
           { label: 'Lighty répond aux visiteurs du site', cells: { free: false, plus: true, pro: true, max: '2 fois plus d’échanges' } },
+          { label: 'Un agent WhatsApp avec son propre numéro', cells: { free: 'En option', plus: 'En option', pro: 'En option', max: true } },
           { label: 'Brouillons de blog par mois', cells: { free: false, plus: false, pro: '10', max: '30' } },
           { label: 'Assistance prioritaire', cells: { free: false, plus: true, pro: true, max: 'En tête de file' } },
           { label: 'Reprise des clients et rendez-vous d’un autre système', cells: { free: false, plus: false, pro: false, max: 'Une fois, avec l’abonnement annuel' } },
@@ -184,6 +201,14 @@ const text: PricingText = {
         a: [
           'Oui, pour l’instant pour les entreprises en Israël, en shekels. Les clients paient un acompte ou le prix complet à la réservation, et paient les produits. L’argent est versé directement à l’entreprise.',
           'C’est une option à ajouter à tout forfait, même gratuit : {il.payMonth} par mois, plus {il.paySetup} de mise en place, une seule fois. Avec un abonnement annuel à Lightor Max, il n’y a pas de frais de mise en place.',
+        ],
+      },
+      {
+        q: 'Que fait l’agent WhatsApp, et combien coûte-t-il ?',
+        a: [
+          'Il répond à vos clients sur WhatsApp à toute heure, depuis son propre numéro et d’après les informations de votre entreprise : il répond aux questions, fixe et annule des rendez-vous, envoie un lien pour les déplacer et vous transmet les demandes. En Israël, sur un site qui encaisse des paiements, il prend aussi les commandes et envoie un lien de paiement. Toutes les conversations sont dans votre tableau de bord, où vous pouvez intervenir et répondre vous-même.',
+          'C’est une option mensuelle à ajouter à tout forfait, même gratuit : {us.agentMonth} aux États-Unis, {ca.agentMonth} dollars canadiens au Canada et {il.agentMonth} en Israël. Avec Lightor Max, elle est comprise dans le prix. Pour l’instant, elle est réservée aux entreprises de ces trois pays, avec Lightor Max aussi.',
+          'Vous l’ajoutez dans le tableau de bord, depuis un navigateur, et vous confirmez le numéro une seule fois dans la fenêtre de Meta (un compte Facebook est nécessaire). Elle est facturée dès le premier jour, même pendant les 60 jours offerts. L’option comprend jusqu’à 1 000 messages par mois envoyés depuis le numéro ; au-delà, l’agent répond de nouveau le mois suivant. Vous pouvez annuler à tout moment, et il continue jusqu’à la fin du mois payé.',
         ],
       },
       {

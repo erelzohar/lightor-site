@@ -8,7 +8,7 @@ export { DEFAULT_LANG, LANGS, isRtl } from '../i18n/languages';
 export { accountUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
 export { DATA_ID } from './data';
 export { ENGLISH_REDIRECT, pricingData, pricingHead } from './page';
-export { cardPrice } from './prices';
+export { agentPrice, cardPrice, priceText } from './prices';
 export { PLAN_IDS } from './types';
 
 /**

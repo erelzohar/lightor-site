@@ -31,7 +31,7 @@ if (!existsSync(SHELL)) fail('dist/pricing.html is missing - run `npm run build`
 const shell = readFileSync(SHELL, 'utf8');
 for (const mark of Object.values(MARKS)) if (shell.split(mark).length !== 2) fail(`dist/pricing.html has no single ${mark} (drawn already? run \`npm run build\`).`);
 
-const { render, pricingData, pricingHead, pricingUrl, registerUrl, accountUrl, cardPrice, isRtl, DATA_ID, DEFAULT_LANG, ENGLISH_REDIRECT, LANGS, PLAN_IDS } = await import(pathToFileURL(ENTRY).href);
+const { render, pricingData, pricingHead, pricingUrl, registerUrl, accountUrl, agentPrice, cardPrice, isRtl, priceText, DATA_ID, DEFAULT_LANG, ENGLISH_REDIRECT, LANGS, PLAN_IDS } = await import(pathToFileURL(ENTRY).href);
 
 /** What the page must show, as [what it is, how React writes it]. */
 const needs = ({ lang, text, plans }) => [
@@ -46,9 +46,10 @@ const needs = ({ lang, text, plans }) => [
     ];
   }),
   ['the account link', `<a href="${accountUrl(lang)}">`],
-  ...text.addons.flatMap(({ id, price, setup }) => [
-    [`the price of ${id}`, esc(price)],
-    [`the setup fee of ${id}`, esc(setup)],
+  ...text.addons.flatMap(({ id, price, note }) => [
+    // The WhatsApp agent has no price in words: its band shows the one of the country the page is drawn for.
+    [`the price of ${id}`, price ? esc(price) : `<b><bdi>${esc(priceText(agentPrice(plans), lang))}</bdi> `],
+    [`the note under the price of ${id}`, `>${esc(note)}</p>`],
   ]),
   ...text.faq.items.flatMap(({ q, a }) => [q, ...a].map((words) => [`"${words.slice(0, 40)}"`, `>${esc(words)}<`])),
 ];
