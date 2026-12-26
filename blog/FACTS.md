@@ -180,7 +180,8 @@ describes Lightor as a product for small businesses.
   by the owner (lightor-back `notificationService.ts`, checked 2026-11-18).
 - Confirmation by SMS or WhatsApp - **the customer chooses** with a switch on
   the form (SMS preselected) for an Israeli number; a US or Canadian number
-  has a box for text messages instead (LT-968, see "The United States"). A failed WhatsApp is
+  has the same switch, with a box for text messages under SMS (LT-968, see
+  "The United States"). A failed WhatsApp is
   resent by SMS to an Israeli number. Texts in
   Hebrew, English and Arabic (LT-719), written by Lightor (the owner does not
   edit them).
@@ -783,10 +784,10 @@ post that relies on these two items, before LT-716 is live.**
   6-digit code comes **by text** (Firebase, above); the confirmation, the
   morning reminder, the hour-before reminder (Pro), a move and a cancel go
   **on WhatsApp**, automatically. Lightor has **no SMS sender for the United
-  States yet** (back `SMS_REGIONS` empty). The booking form has no
-  SMS / WhatsApp switch for a US number: the text-message box stands in its
-  place (below), with "Code by SMS, updates via WhatsApp" under it while it is
-  not ticked (front `schedule.channel.whatsappAbroad`); the server sends
+  States yet** (back `SMS_REGIONS` empty). The booking form has
+  the usual SMS / WhatsApp switch for a US number, starting on WhatsApp while
+  no text reaches it, with the text-message box under SMS (below; front
+  `useTextConsent.ts`); the server sends
   WhatsApp to a number no text reaches even when a booking says SMS (back
   `channelFor`, so older bookings stored as SMS reach their customer too). A
   booking the owner makes by hand for a US number is stored as WhatsApp (back
@@ -800,10 +801,11 @@ post that relies on these two items, before LT-716 is live.**
   the American way, "Dec 2" and "3:00 PM" (back `notificationService.ts`
   `momentFor`).
 - **Text-message box** (LT-968, 2026-12-26, front `TextConsent.tsx`, back
-  `phoneHelper.ts` `maySmsTo`): a US or Canadian number sees a box for text
-  messages from Lightor on the booking form and at the shop checkout, in place
-  of the SMS / WhatsApp choice. It is **optional and never ticked in advance**:
-  ticked, texts about the appointment or the order; not ticked, WhatsApp. Its
+  `phoneHelper.ts` `maySmsTo`): a US or Canadian number has the usual
+  SMS / WhatsApp choice on the booking form and at the shop checkout, and under
+  SMS a box for text messages from Lightor (alone, in a shop with no WhatsApp).
+  It is **optional and never ticked in advance**: texts about the appointment
+  or the order only when it is ticked, otherwise WhatsApp. Its
   words name "Msg & data rates may apply", HELP and STOP, with links to the
   text-message sections of Lightor's terms and privacy (`#en-sms`). Other
   countries are unchanged. An article must not say Lightor acts on a reply.
