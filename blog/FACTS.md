@@ -745,7 +745,10 @@ Paddle.
   haptics and purchases differ (lightor-dashboard `lib/platform.ts`, checked
   2026-12-14, LT-807).
   The plans are sold in the app too (LT-580), **dearer there than on the
-  website**. The App Store's prices since 2026-12-24 (read on Apple's public
+  website**. **Those plans are Lightor+ and Lightor Pro: Lightor Max is for now
+  bought on the website only, in a browser, not in the apps** (checked
+  2026-12-27, LT-886), and an article that names Max and the app says so.
+  The App Store's prices since 2026-12-24 (read on Apple's public
   pages that day, LT-944): in the United States Lightor+ $33.99 a month /
   $339 a year, Lightor Pro $56.99 / $569, 100 extra bookings $19.99; in
   Canada, in Canadian dollars, $44.99 / $449, $59.99 / $599 and the pack
@@ -957,7 +960,8 @@ this section before both are true**, and then mark it live here.
   20 rebuilds a month, 40 AI pictures, insights + CSV, no badge, priority support, site
   Lighty, an own domain. A failed payment keeps the site live but closes bookings, inquiries
   and reminders.
-- Lightor Max (LT-886): ₪209 a month or ₪2,090 a year. Everything in Lightor
+- Lightor Max (LT-886): ₪209 a month or ₪2,090 a year, bought on the website,
+  not in the apps for now. Everything in Lightor
   Pro, and **800 bookings a period included** - **not unlimited**: past 800,
   extras by the same rule and price as Lightor Pro's (off by default).
   Unlimited services and inquiries, **1,000 products**, both reminders, a blog
