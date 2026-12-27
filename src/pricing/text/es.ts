@@ -236,7 +236,7 @@ const text: PricingText = {
         q: '¿Hay una app para el teléfono?',
         a: [
           'Sí, para Android y para iPhone, y la descarga es gratis: tu panel en el teléfono, con avisos. Tus clientes no la necesitan. Reservan y te escriben en el propio sitio.',
-          'También puedes suscribirte desde la app. En las tiendas de aplicaciones los planes cuestan más que aquí, las reservas extra se venden en paquetes de 100, y la suscripción se cambia o se cancela en la propia tienda.',
+          'También puedes suscribirte desde la app. En las tiendas de aplicaciones las reservas extra se venden en paquetes de 100, y la suscripción se cambia o se cancela en la propia tienda.',
         ],
         links: ['play', 'appStore'],
       },

@@ -236,7 +236,7 @@ const text: PricingText = {
         q: 'Y a-t-il une application mobile ?',
         a: [
           'Oui, pour Android et pour iPhone, à télécharger gratuitement : votre tableau de bord sur votre téléphone, avec des alertes. Vos clients n’en ont pas besoin. Ils réservent et vous écrivent sur le site lui-même.',
-          'On peut aussi s’abonner dans l’application. Dans les boutiques d’applications, les forfaits coûtent plus cher qu’ici, les rendez-vous supplémentaires se vendent par lots de 100, et l’abonnement se modifie ou se résilie dans la boutique elle-même.',
+          'On peut aussi s’abonner dans l’application. Dans les boutiques d’applications, les rendez-vous supplémentaires se vendent par lots de 100, et l’abonnement se modifie ou se résilie dans la boutique elle-même.',
         ],
         links: ['play', 'appStore'],
       },

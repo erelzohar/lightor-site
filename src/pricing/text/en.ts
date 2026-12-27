@@ -236,7 +236,7 @@ const text: PricingText = {
         q: 'Is there a phone app?',
         a: [
           "Yes, for Android and for iPhone, free to download: your dashboard on your phone, with alerts. Your customers don't need it. They book and write to you on the site itself.",
-          'You can subscribe in the app too. In the app stores the plans cost more than they do here, extra bookings come in packs of 100, and you change or cancel the subscription in the store itself.',
+          'You can subscribe in the app too. In the app stores extra bookings come in packs of 100, and you change or cancel the subscription in the store itself.',
         ],
         links: ['play', 'appStore'],
       },
