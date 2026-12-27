@@ -596,8 +596,10 @@ Paddle.
   Canadian dollars in Canada; **sold in these three countries only**. A monthly
   add-on to any plan, the free one included; **included in Lightor Max**. Paid
   from the first day, in the 60 free days too. Bought in the dashboard in a
-  browser, or in the iPhone and Android apps (LT-1000), where the store charges
-  15% more: ₪74.90, $24.99 or 32.99 Canadian dollars a month.
+  browser, or in the phone apps (LT-1000), where the store charges 15% more:
+  ₪74.90, $24.99 or 32.99 Canadian dollars a month. In the Android app since
+  2026-12-27; in the iPhone app from the day Apple approves it (sent to Apple on
+  2026-12-27).
 - **Up to 1,000 messages a month** from the number (a calendar month; the
   owner's own replies count, the customers' messages do not). The owner gets an
   email when most are used and when all are; then the agent is quiet until the
@@ -754,9 +756,10 @@ Paddle.
   haptics and purchases differ (lightor-dashboard `lib/platform.ts`, checked
   2026-12-14, LT-807).
   The plans are sold in the app too (LT-580), **dearer there than on the
-  website**. **Those plans are Lightor+ and Lightor Pro: Lightor Max is for now
-  bought on the website only, in a browser, not in the apps** (checked
-  2026-12-27, LT-886), and an article that names Max and the app says so.
+  website**. **Lightor Max is among them** (LT-886): in the Android app since
+  2026-12-27, and in the iPhone app from the day Apple approves it (sent to Apple
+  on 2026-12-27). Until that day an article that names Max and the iPhone app says
+  that Max is bought on the website.
   The App Store's prices since 2026-12-24 (read on Apple's public
   pages that day, LT-944): in the United States Lightor+ $33.99 a month /
   $339 a year, Lightor Pro $56.99 / $569, 100 extra bookings $19.99; in
@@ -969,8 +972,7 @@ this section before both are true**, and then mark it live here.
   20 rebuilds a month, 40 AI pictures, insights + CSV, no badge, priority support, site
   Lighty, an own domain. A failed payment keeps the site live but closes bookings, inquiries
   and reminders.
-- Lightor Max (LT-886): ₪209 a month or ₪2,090 a year, bought on the website,
-  not in the apps for now. Everything in Lightor
+- Lightor Max (LT-886): ₪209 a month or ₪2,090 a year. Everything in Lightor
   Pro, and **800 bookings a period included** - **not unlimited**: past 800,
   extras by the same rule and price as Lightor Pro's (off by default).
   Unlimited services and inquiries, **1,000 products**, both reminders, a blog
