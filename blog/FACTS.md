@@ -596,7 +596,8 @@ Paddle.
   Canadian dollars in Canada; **sold in these three countries only**. A monthly
   add-on to any plan, the free one included; **included in Lightor Max**. Paid
   from the first day, in the 60 free days too. Bought in the dashboard in a
-  browser, **not in the apps**.
+  browser, or in the iPhone and Android apps (LT-1000), where the store charges
+  15% more: ₪74.90, $24.99 or 32.99 Canadian dollars a month.
 - **Up to 1,000 messages a month** from the number (a calendar month; the
   owner's own replies count, the customers' messages do not). The owner gets an
   email when most are used and when all are; then the agent is quiet until the
