@@ -208,7 +208,7 @@ const text: PricingText = {
         a: [
           "It answers your customers on WhatsApp at any hour, on a number of its own and from your business's details: it answers questions, books and cancels appointments, sends a link to move one, and passes inquiries on to you. In Israel, on a site that takes payments, it also takes orders and sends a link to pay. Every conversation is in your dashboard, where you can step in and answer yourself.",
           'It is a monthly add-on to any plan, the free one included: {us.agentMonth} in the United States, {ca.agentMonth} Canadian dollars in Canada and {il.agentMonth} in Israel. On Lightor Max it is included in the price. For now it is available to businesses in these three countries only, on Lightor Max too.',
-          "You add it in the dashboard, in a browser, and confirm the number once in Meta's window (you need a Facebook account). It is charged from the first day, in the 60 free days too. The add-on includes up to 1,000 messages a month from the number, and after them the agent answers again the next month. You can cancel at any time, and it keeps going to the end of the month you paid for.",
+          "You add it in the dashboard, in a browser or in the Android app, and confirm the number once in a browser, in Meta's window (you need a Facebook account). It is charged from the first day, in the 60 free days too. The add-on includes up to 1,000 messages a month from the number, and after them the agent answers again the next month. You can cancel at any time, and it keeps going to the end of the month you paid for.",
         ],
       },
       {
