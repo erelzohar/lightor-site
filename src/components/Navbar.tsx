@@ -156,7 +156,7 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
               which the link's height leaves out (the link is named anyway). */}
           <div className="min-w-9 flex-1 lg:flex-none">
             <a href={`${home}#home`} className="flex h-12 w-fit max-w-full flex-wrap content-start items-center gap-x-2.5 overflow-hidden" aria-label={t('nav.home')}>
-              <img src="/lightor-logo.webp" alt="" width={36} height={36} className="my-1.5 h-9 w-9 shrink-0 rounded-xl" />
+              <img src="/lightor-logo.webp?v=2" alt="" width={36} height={36} className="my-1.5 h-9 w-9 shrink-0" />
               <span className="nav-brand-name text-xl font-bold text-gray-950 dark:text-white">Lightor</span>
             </a>
           </div>

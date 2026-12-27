@@ -91,7 +91,7 @@ const Footer = ({ home = '' }: { home?: string }) => {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <a href={`${home}#home`} className="inline-flex items-center gap-2.5" aria-label="Lightor">
-              <img src="/lightor-logo.webp" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" />
+              <img src="/lightor-logo.webp?v=2" alt="" width={36} height={36} className="h-9 w-9" />
               <span className="text-xl font-bold">Lightor</span>
             </a>
             <p className="mt-4 max-w-xs text-gray-400">{t('footer.tagline')}</p>
