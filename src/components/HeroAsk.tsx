@@ -21,7 +21,7 @@ const HeroAsk = ({ askedBy }: { askedBy: string }) => {
   const lang = i18n.language as Lang;
   const field = useRef<HTMLTextAreaElement>(null);
 
-  /** The field grows with its words: hero.css draws them unseen under it, and they hold the room. */
+  /** The field grows with its words: hero.css draws them (and the hint) unseen under it, and they hold the room. */
   const grow = () => {
     const el = field.current;
     if (el?.parentElement) el.parentElement.dataset.words = el.value;
@@ -56,7 +56,7 @@ const HeroAsk = ({ askedBy }: { askedBy: string }) => {
         ))}
       </ul>
       <div className="lt-ask-line">
-        <div className="lt-words">
+        <div className="lt-words" data-hint={t('hero.write')}>
           <label htmlFor="hero-words" className="sr-only">
             {t('hero.write')}
           </label>

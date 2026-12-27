@@ -35,7 +35,10 @@ describes Lightor as a product for small businesses.
 ## Building the site
 - The owner tells Lighty, the AI assistant, about the business, event or idea
   in plain words (register.lightor.app), or taps a starting chip (מספרה,
-  ציפורניים וקוסמטיקה, כושר ואימונים, טיפול וייעוץ, אוכל ומסעדות, אירוע).
+  חנות אונליין, אוכל ומסעדות, ציפורניים וקוסמטיקה, כושר ואימונים, טיפול
+  וייעוץ, אירוע). The home page's first screen asks the same first question,
+  with the same seven answers and a field for the owner's own words: what is
+  answered there goes on in the wizard, which does not ask it again (LT-997).
   Lighty writes the texts, picks a design and shows the site in about a
   minute, on a computer with a "מחשב" / "טלפון" switch, and says in a few
   words what it did. Under the site: "עריכה" (write to Lighty what to change),

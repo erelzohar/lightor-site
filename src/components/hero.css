@@ -3,8 +3,21 @@
    box that holds the answers, his words beside him; from 64rem he stands,
    large, next to it. Every size here is rem, % or clamp. */
 
+/* What it is drawn in until Assistant arrives: Arial, or Roboto on Android, narrowed to Assistant's width. The lines
+   break in the same places, so the box does not move under a finger when the font comes in. (Each share was picked
+   as the one whose lines agree at the common screen widths, in every language. Names of their own, not one: a browser
+   takes a weight from one set of ranges only.) */
+@font-face { font-family: 'Until Assistant'; font-weight: 400 500; src: local('Arial'); size-adjust: 92%; unicode-range: U+0-4FF, U+2000-206F; }
+@font-face { font-family: 'Until Assistant'; font-weight: 600; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 88%; unicode-range: U+0-4FF, U+2000-206F; }
+@font-face { font-family: 'Until Assistant'; font-weight: 700 800; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 92%; unicode-range: U+0-4FF, U+2000-206F; }
+@font-face { font-family: 'Until Assistant in Hebrew'; font-weight: 400 500; src: local('Arial'); size-adjust: 93%; unicode-range: U+590-5FF; }
+@font-face { font-family: 'Until Assistant in Hebrew'; font-weight: 600 800; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 97.5%; unicode-range: U+590-5FF; }
+@font-face { font-family: 'Until Assistant on Android'; font-weight: 400 500; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 93%; unicode-range: U+0-4FF, U+2000-206F; }
+@font-face { font-family: 'Until Assistant on Android'; font-weight: 600 800; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 94%; unicode-range: U+0-4FF, U+2000-206F; }
+
 .lt-open {
   position: relative;
+  font-family: Assistant, 'Source Sans 3', 'Until Assistant', 'Until Assistant in Hebrew', 'Until Assistant on Android', system-ui, sans-serif;
   overflow-x: clip; /* only sideways: the box's shadow falls on the section after it */
   padding-block: 5.3rem 0;
   /* It ends in the colour of the section after it (Showcase: violet-50, gray-950), so the two read as one.
@@ -12,6 +25,7 @@
   background: radial-gradient(60rem 30rem at 60% -10%, #ded0ff 0, #f1ebff 55%, #f5f3ff 100%);
 }
 .dark .lt-open { background: radial-gradient(60rem 30rem at 60% -10%, #3f1d86 0, #1c0f3d 50%, #030712 100%); }
+.lt-open:lang(ar) { font-family: inherit; } /* Arabic is the system's own font from the start */
 
 .lt-open-grid { margin-inline: auto; max-width: 40rem; }
 
@@ -46,15 +60,19 @@
   margin-top: 0.75rem;
   margin-inline-end: 1rem;
 }
-/* His own box: what is tapped, and what the page makes room for. */
-.lt-lighty { position: relative; flex: none; width: 6.4rem; aspect-ratio: 639 / 584; margin-bottom: -0.75rem; }
+/* His own box: what is tapped, and what the page makes room for. Not larger with enlarged text: the room goes to the words. */
+.lt-lighty { position: relative; flex: none; width: min(6.4rem, 27vw); aspect-ratio: 639 / 584; margin-bottom: -0.75rem; }
 /* His picture and the live Lighty are drawn in a square with room for his
    wave (Lighty3D). He fills 63.9% x 58.4% of it, from 19.5% and 39.2% in:
    the square hangs out of his box by the rest, and lets taps through. */
 .lt-lighty-stage { position: absolute; left: -30.5%; top: -67.1%; width: 156.5%; aspect-ratio: 1; pointer-events: none; }
 .lt-lighty-glow { display: none; }
+/* The guardian (LT-388) stands where Lighty stood, as tall as him, and he is wider: more to the side with no words. */
+.lt-guardian { position: absolute; bottom: -5%; inset-inline-start: -9%; width: 133%; height: 90%; }
 
 .lt-bubble {
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin-bottom: 1.5rem;
   padding: 0.55rem 0.95rem;
   border: 0.09rem solid #e6def8;
@@ -75,6 +93,9 @@
 .lt-bubble:is(:lang(fr), :lang(es), :lang(ru)) > span { display: block; }
 .dark .lt-bubble { border-color: #43307a; background: #1b1233; color: #fff; }
 @keyframes lt-bubble-in { from { opacity: 0; transform: scale(0.6); } }
+/* Enlarged text (the accessibility menu): on a phone he says it from below, so the words have the whole line. */
+html:is(.a11y-text-2, .a11y-text-3) .lt-who { flex-direction: column-reverse; }
+html:is(.a11y-text-2, .a11y-text-3) .lt-bubble { margin: 0; }
 
 /* ─── The box: the answers, the visitor's own words, the button ────── */
 .lt-ask {
@@ -103,7 +124,7 @@
 .dark .lt-kinds a { border-color: #5b3fa8; background: #241743; color: #e9ddff; }
 @media (hover: hover) { .dark .lt-kinds a:hover { border-color: #a78bfa; background: #34215f; } }
 
-/* The field is as tall as its words: the ::after holds the same words, unseen, in the same place. */
+/* The field is as tall as its words and never cuts its hint: ::before holds the hint and ::after the words, unseen, in the same place. */
 .lt-words {
   display: grid;
   margin-top: 0.75rem;
@@ -116,17 +137,20 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .lt-words > textarea,
+.lt-words::before,
 .lt-words::after {
   grid-area: 1 / 1;
-  min-width: 0;
   max-height: 9.2rem;
   padding: 0.8rem 0.95rem;
   font: inherit;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.lt-words::after { content: attr(data-words) ' '; visibility: hidden; overflow: hidden; }
-.lt-words > textarea { width: 100%; border: 0; border-radius: inherit; background: none; resize: none; }
+.lt-words::before, .lt-words::after { visibility: hidden; overflow: hidden; }
+.lt-words::before { content: attr(data-hint); min-width: 0; }
+.lt-words::after { content: attr(data-words) ' '; }
+.lt-words > textarea, .lt-words::after { width: 0; min-width: 100%; } /* the hint alone says how wide the field wants to be */
+.lt-words > textarea { border: 0; border-radius: inherit; background: none; resize: none; }
 .lt-words > textarea::placeholder { color: #6f6985; opacity: 1; }
 .lt-words > textarea:focus { box-shadow: none; }
 .lt-words:focus-within { border-color: #7c3aed; box-shadow: 0 0 0 0.16rem rgb(124 58 237 / 0.28); }
@@ -146,15 +170,17 @@
   .lt-open-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); column-gap: 2.5rem; max-width: 80rem; }
   .lt-open-head { align-self: end; }
   .lt-open-ask { align-self: start; margin-top: 1.7rem; }
-  .lt-who { grid-area: 1 / 2 / span 2; align-self: center; flex-direction: column-reverse; align-items: center; gap: 1.1rem; margin: 0; }
+  .lt-who, html:is(.a11y-text-2, .a11y-text-3) .lt-who { grid-area: 1 / 2 / span 2; align-self: center; flex-direction: column-reverse; align-items: center; gap: 1.1rem; margin: 0; }
   .lt-lighty { width: clamp(16.5rem, 23.1vw, 20.8rem); margin: 0; }
   .lt-lighty-glow { display: block; }
-  .lt-bubble { margin: 0; margin-inline-end: 9rem; padding: 0.7rem 1.3rem; border-radius: 1.5rem; border-end-end-radius: 0.35rem; font-size: 1.5rem; }
+  .lt-guardian { inset-inline-start: -16.5%; }
+  .lt-bubble { margin: 0; margin-inline-end: 20%; padding: 0.7rem 1.3rem; border-radius: 1.5rem; border-end-end-radius: 0.35rem; font-size: 1.5rem; }
   .lt-ask { padding: 1.5rem 1.4rem 1.3rem; }
-  .lt-ask-line { display: flex; align-items: flex-end; gap: 0.7rem; margin-top: 0.9rem; }
-  .lt-words { flex: 1; min-width: 0; margin: 0; }
-  .lt-words > textarea, .lt-words::after { padding-block: 0.92rem; } /* as tall as the raised button beside it */
-  .lt-ask-go { flex: none; width: auto; margin-top: 0; }
+  /* One line; where the hint and the button do not both fit on it, the button takes a line of its own. */
+  .lt-ask-line { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.7rem; margin-top: 0.9rem; }
+  .lt-words { flex: 999 1 auto; min-width: 0; margin: 0; }
+  .lt-words > textarea, .lt-words::before, .lt-words::after { padding-block: 0.92rem; } /* as tall as the raised button beside it */
+  .lt-ask-go { flex: 1 1 auto; width: auto; margin-top: 0; }
   .lt-trust { text-align: start; }
 }
 

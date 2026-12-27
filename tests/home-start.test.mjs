@@ -81,6 +81,8 @@ test('each built home asks, with the seven answers as links, one labelled field 
     assert.equal(fields.length, 1, lang);
     assert.equal(attr(fields[0], 'id'), 'hero-words', lang);
     assert.equal(attr(fields[0], 'placeholder'), write, lang);
+    // What keeps the hint from being cut: hero.css draws it unseen under the field, which is as wide and tall as it.
+    assert.equal(attr(opening.match(/<div class="lt-words"[^>]*>/)[0], 'data-hint'), write, lang);
     assert.equal(unescape(opening.match(/<label for="hero-words"[^>]*>([^<]*)<\/label>/)[1]), write, lang);
 
     // With nothing typed, and with no script, the button opens the wizard on its first question.

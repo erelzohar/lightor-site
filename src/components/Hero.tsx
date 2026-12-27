@@ -122,18 +122,18 @@ const Hero = () => {
                   />
                 </Suspense>
               )}
-              {loadWarrior && (
-                <Suspense fallback={null}>
-                  <LightyWarrior
-                    onReady={() => setWarriorUp(true)}
-                    onStrike={stillPlaying}
-                    active={form === 'warrior'}
-                    className={`absolute inset-0 z-10 transition-transform duration-300 ${form === 'warrior' && warriorUp ? 'pointer-events-auto scale-100' : 'pointer-events-none invisible scale-75'}`}
-                  />
-                </Suspense>
-              )}
               {poofKey > 0 && <Poof key={poofKey} />}
             </div>
+            {loadWarrior && (
+              <Suspense fallback={null}>
+                <LightyWarrior
+                  onReady={() => setWarriorUp(true)}
+                  onStrike={stillPlaying}
+                  active={form === 'warrior'}
+                  className={`lt-guardian z-10 transition-transform duration-300 ${form === 'warrior' && warriorUp ? 'scale-100' : 'pointer-events-none invisible scale-75'}`}
+                />
+              </Suspense>
+            )}
           </div>
           <p id="hero-ask" className="lt-bubble">
             <span>{t('hero.hi')}</span> <span>{t('hero.ask')}</span>

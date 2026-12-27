@@ -308,7 +308,7 @@ const SiteScene = ({ step }: { step: number }) => {
         >
           <span className="relative w-fit max-w-full">
             <motion.span
-              className={`block rounded-md px-1 text-base font-extrabold leading-tight sm:text-xl ${
+              className={`block rounded-md px-1 text-base font-bold leading-tight sm:text-xl ${
                 editing && step < SITE.swatch ? 'ring-2 ring-offset-2 ring-offset-white dark:ring-offset-gray-900' : ''
               }`}
               style={{ ['--tw-ring-color' as string]: accent.solid }}
@@ -604,7 +604,7 @@ const LanguagesScene = ({ step }: { step: number }) => {
             key={lang}
             lang={lang}
             dir="auto"
-            className="p-2 text-6xl font-extrabold text-violet-600 dark:text-violet-400"
+            className="p-2 text-6xl font-bold text-violet-600 dark:text-violet-400"
             initial={{ opacity: 0, y: 14, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: resting ? 1.15 : 1 }}
             exit={{ opacity: 0, y: -14, scale: 1 }}
