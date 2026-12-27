@@ -766,8 +766,8 @@ Paddle.
   Canada, in Canadian dollars, $44.99 / $449, $59.99 / $599 and the pack
   $17.99; in Israel ₪102.90 / ₪1,029.90, ₪136.90 / ₪1,369.90, the pack
   ₪40.90, and the payments add-on ₪44.90 a month and ₪171.90 setup. Google
-  Play's prices were not read. An article says "in the app stores the plans
-  cost more than on the website" and gives no store amount.
+  Play's prices were not read. An article gives the website's prices, as the
+  website's, and writes nothing about what the stores charge (Erel, 2026-12-27).
 - A private calendar link for the owner's own calendar app (Apple Calendar,
   Google Calendar or Outlook), and, on every plan, a direct Google Calendar
   connection (Settings, "תורים", "סנכרון ל-Google Calendar"; LT-045): every
