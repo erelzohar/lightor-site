@@ -19,22 +19,24 @@ export default {
   hero: {
     title: 'Tu sitio web,',
     titleHighlight: 'en 60 segundos',
-    subtitle: 'Dile a Lighty lo que quieres, y él crea el sitio.',
-    // LT-997: the wizard's own first question and answers (lightor-register, guided.kind.*), word for word.
-    hi: '¡Hola!',
-    ask: '¿Para qué es el sitio?',
-    kinds: {
-      salon: 'Peluquería',
-      shop: 'Tienda online',
-      food: 'Comida y restaurantes',
-      beauty: 'Uñas y estética',
-      fitness: 'Fitness y entrenamiento',
-      therapy: 'Terapia y asesoría',
-      event: 'Un evento'
-    },
-    write: 'O escríbelo con tus palabras',
+    subtitle: 'Dile a Lighty lo que quieres, y él crea el sitio. Reservas, tienda, consultas y fichas de clientes: ya está todo dentro.',
+    audience: 'Para un negocio, un evento, una landing page\u00a0- para cualquier idea',
     cta: 'Crear mi sitio - gratis',
-    trust: 'Ves el sitio antes de registrarte. Sin tarjeta de crédito.',
+    sites: 'Ver sitios que creamos',
+    trust: [
+      'Sin tarjeta de crédito, sin compromiso',
+      'En 6 idiomas',
+      '60 días de Lightor+ de regalo',
+      'Visible en Google y en buscadores con IA'
+    ],
+    // LT-1002: what reaches an owner, on the cards round Lighty.
+    cards: {
+      booking: { title: 'Nueva reserva', text: 'Ana, el martes a las 10:00\u00a0AM' },
+      agent: { title: 'Agente de WhatsApp', ask: '¿Hay citas mañana?', answer: 'Sí, a las 12:30\u00a0PM' },
+      // Orders are for businesses in Israel for now: this page shows the store itself.
+      shop: { title: 'En tu tienda', price: 'desde 12\u00a0€' },
+      lead: { title: 'Nueva consulta', text: 'Lucía: quiero información del taller' }
+    },
     lightyAlt: 'Lighty, el personaje de Lightor, saludando',
     guard: 'Lighty el guerrero - haz clic para que ataque'
   },
@@ -49,6 +51,8 @@ export default {
         'Una página que cuenta quién eres y qué ofreces',
         'Galería, reseñas y preguntas frecuentes',
         'WhatsApp y teléfono con un toque',
+        'Haz clic en cualquier texto, imagen o sección y cámbialo, por tu cuenta o con Lighty',
+        'Una amplia selección de estilos, colores y fuentes',
         'Tu propia dirección, visible en Google, y también puedes conectar tu propio dominio'
       ]
     },
@@ -56,10 +60,12 @@ export default {
       title: 'Sistema de reservas',
       lead: 'Para citas, tratamientos y clases',
       points: [
-        'Un calendario con disponibilidad real, según tu horario',
+        'Tus clientes reservan solos, en un calendario con disponibilidad real según tu horario y tus días libres',
         'Clases y grupos con un número fijo de plazas',
         'Tus propias preguntas en el formulario de reserva',
-        'Confirmación y recordatorio por SMS o WhatsApp'
+        'Confirmación y recordatorio por SMS o WhatsApp',
+        'Tus clientes cambian o cancelan solos, con el enlace del mensaje',
+        '¿Hay que mover una cita? Arrástrala en la agenda'
       ]
     },
     leads: {
@@ -69,7 +75,9 @@ export default {
         'Un formulario con tus propias preguntas',
         'Todas las consultas en un solo lugar, cada una con su estado',
         'Un aviso al instante por WhatsApp, SMS o correo',
-        'Lighty responde a tus leads'
+        'Lighty responde a tus leads',
+        'Llamada o WhatsApp a cada contacto, con un toque',
+        'Una consulta se convierte en cliente, con su propia ficha'
       ]
     },
     products: {
@@ -77,7 +85,9 @@ export default {
       lead: 'Para un solo producto o un catálogo entero',
       points: [
         'Una página para cada producto, con fotos, precio y descripción',
-        'Sube una foto o escribe una descripción breve, y Lighty crea el producto con su nombre y su descripción completa',
+        'Sube una foto o escribe unas palabras, y Lighty crea el producto con nombre, descripción completa e imagen',
+        'Colores y tallas para elegir',
+        'Carrito, envío o recogida y gestión de pedidos, con el pago en el sitio (por ahora, para negocios en Israel)',
         'Una consulta sobre un producto te llega con el producto elegido',
         'Una tienda completa en unos segundos'
       ]
@@ -106,22 +116,11 @@ export default {
   features: {
     eyebrow: 'Funciones',
     title: 'Todo lo que tu sitio necesita',
+    addon: 'Extra de pago',
     items: {
-      site: {
-        title: 'Un sitio completo, a tu estilo',
-        text: 'Una página sobre quién eres, una galería, preguntas frecuentes y reseñas. Haz clic en un texto, una imagen o una sección para cambiarlos, solo o con Lighty, con una amplia selección de estilos, colores y fuentes.'
-      },
-      products: {
-        title: 'Productos en tu sitio',
-        text: 'Escribe unas palabras o sube una foto, y Lighty crea el producto con nombre, descripción e imagen. Cada producto tiene su propia página, y una consulta sobre él te llega con el producto.'
-      },
-      leads: {
-        title: 'Consultas y clientes potenciales',
-        text: 'Un formulario con tus propias preguntas, para presupuestos, inscripciones o llamadas. Cada consulta llega a un solo lugar, con su estado, y recibes un aviso.'
-      },
-      calendar: {
-        title: 'Una agenda que se llena sola',
-        text: 'Tus clientes reservan solos en tu sitio y reciben una confirmación y un recordatorio por SMS o WhatsApp. ¿Hay que mover una cita? Arrástrala en la agenda.'
+      agent: {
+        title: 'Agente de WhatsApp',
+        text: 'Un agente de IA que responde a tus clientes en WhatsApp a cualquier hora, desde un número propio. Les agenda citas y te pasa las consultas. Por ahora, para negocios en Estados Unidos, Canadá e Israel.'
       },
       address: {
         title: 'Tu propia dirección',
@@ -138,6 +137,14 @@ export default {
       dashboard: {
         title: 'Un solo panel',
         text: 'Tu sitio, productos, consultas, reservas y clientes - todo en un solo lugar.'
+      },
+      customers: {
+        title: 'Una ficha para cada cliente',
+        text: 'Historial de visitas, notas privadas, y llamada o WhatsApp con un toque. Todos los planes de pago añaden análisis y exportación a un archivo.'
+      },
+      blog: {
+        title: 'Un blog en tu sitio',
+        text: 'Lighty propone temas y escribe borradores con imágenes, y tú lees, corriges y publicas. Cada artículo tiene su propia página, lista para Google.'
       },
       pictures: {
         title: 'Imágenes con IA',
@@ -178,7 +185,15 @@ export default {
       sent: 'Enviado',
       status: { new: 'Nueva', contacted: 'Contactada', closed: 'Cerrada' },
       olderLead: { name: 'Diego', text: 'Un presupuesto para un evento' },
-      live: 'Tu sitio está en línea'
+      live: 'Tu sitio está en línea',
+      // The agent's chat, as on the pricing page (src/pricing/text), its last line cut short.
+      chat: {
+        name: 'El agente digital de Coral Lacquer',
+        ask: 'Hola, ¿tienen sitio mañana para una manicura de gel?',
+        offer: 'Manicura de gel, mañana. Elige una hora:',
+        times: ['10:00\u00a0AM', '12:30\u00a0PM', '5:00\u00a0PM'],
+        booked: '¡Reservado! Manicura de gel, mañana a las 12:30\u00a0PM.'
+      }
     },
     seo: {
       eyebrow: 'SEO y búsqueda con IA, incluidos',

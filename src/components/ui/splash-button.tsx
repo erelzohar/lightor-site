@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEventHandler, ReactNode } from 'react';
-import { useStill } from '../../hooks/useA11yPrefs';
+import { useA11yPrefs, useStill } from '../../hooks/useA11yPrefs';
 import './splash-button.css';
 
 /* ── Splash button (LT-605) ──────────────────────────────────────
@@ -44,18 +44,17 @@ interface SplashButtonProps {
   icon?: ReactNode;
   /** 'brand': the solid violet face; 'light': a white face, for a coloured band. */
   tone?: 'brand' | 'light';
-  /** 'box': a rounded rectangle lit from above, inside a box of its own (LT-997); else a pill. */
-  shape?: 'pill' | 'box';
-  /** Joined scripts (Arabic) are never cut into letters. */
+  /** Joined scripts (Arabic) are never cut into letters. Nor are words enlarged in the accessibility menu: they may need two lines, and the rolling letters stand on one (LT-1002). */
   joined?: boolean;
   id?: string;
   className?: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
-export const SplashButton = ({ href, children, icon, tone = 'brand', shape = 'pill', joined = false, id, className = '', onClick }: SplashButtonProps) => {
+export const SplashButton = ({ href, children, icon, tone = 'brand', joined = false, id, className = '', onClick }: SplashButtonProps) => {
   const still = useStill();
-  const split = !still && !joined;
+  const enlarged = useA11yPrefs().text > 0;
+  const split = !still && !joined && !enlarged;
   const letters = split ? lettersOf(children) : [];
   const row = (cls: string) => (
     <span className={`lt-splash-word ${cls}`}>
@@ -63,7 +62,7 @@ export const SplashButton = ({ href, children, icon, tone = 'brand', shape = 'pi
     </span>
   );
   return (
-    <a id={id} href={href} onClick={onClick} aria-label={children} className={`lt-splash lt-splash-${tone} ${shape === 'box' ? 'lt-splash-box ' : ''}${className}`} data-still={still || undefined}>
+    <a id={id} href={href} onClick={onClick} aria-label={children} className={`lt-splash lt-splash-${tone} ${className}`} data-still={still || undefined}>
       <span className="lt-splash-glow" aria-hidden="true" />
       <svg className="lt-splash-burst" viewBox="0 0 342 208" preserveAspectRatio="none" fill="none" aria-hidden="true">
         {SPLASH.map(([d, alpha], i) => <path key={i} d={d} pathLength={60} strokeOpacity={alpha} style={{ '--i': i } as CSSProperties} />)}

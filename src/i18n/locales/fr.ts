@@ -19,22 +19,24 @@ export default {
   hero: {
     title: 'Votre site,',
     titleHighlight: 'en 60 secondes',
-    subtitle: 'Dites à Lighty ce que vous voulez, et il crée le site.',
-    // LT-997: the wizard's own first question and answers (lightor-register, guided.kind.*), word for word.
-    hi: 'Bonjour\u00a0!',
-    ask: 'À quoi sert le site\u00a0?',
-    kinds: {
-      salon: 'Salon de coiffure',
-      shop: 'Boutique en ligne',
-      food: 'Cuisine et restaurants',
-      beauty: 'Ongles et esthétique',
-      fitness: 'Sport et coaching',
-      therapy: 'Thérapie et conseil',
-      event: 'Un événement'
-    },
-    write: 'Ou écrivez avec vos mots',
+    subtitle: 'Dites à Lighty ce que vous voulez, et il crée le site. Rendez-vous, boutique, demandes et fiches clients\u00a0: tout y est déjà.',
+    audience: 'Pour une entreprise, un événement, une page d\'atterrissage\u00a0- pour toutes vos idées',
     cta: 'Créer mon site - gratuit',
-    trust: 'Vous voyez le site avant de vous inscrire. Sans carte bancaire.',
+    sites: 'Voir des sites réalisés',
+    trust: [
+      'Sans carte bancaire, sans engagement',
+      'En 6 langues',
+      '60 jours de Lightor+ offerts',
+      'Visible sur Google et dans les moteurs IA'
+    ],
+    // LT-1002: what reaches an owner, on the cards round Lighty.
+    cards: {
+      booking: { title: 'Nouveau rendez-vous', text: 'Emma, mardi à 10:00' },
+      agent: { title: 'Agent WhatsApp', ask: 'De la place demain\u00a0?', answer: 'Oui, à 12:30' },
+      // Orders are for businesses in Israel for now: this page shows the store itself.
+      shop: { title: 'En boutique', price: 'dès 12\u00a0€' },
+      lead: { title: 'Nouvelle demande', text: 'Léa\u00a0: j\'aimerais des infos sur l\'atelier' }
+    },
     lightyAlt: 'Lighty, le personnage de Lightor, qui fait coucou',
     guard: "Lighty le guerrier - cliquez pour qu'il frappe"
   },
@@ -49,6 +51,8 @@ export default {
         'Une page qui dit qui vous êtes et ce que vous proposez',
         'Une galerie, des avis et une FAQ',
         'WhatsApp et téléphone en un geste',
+        'Cliquez sur un texte, une image ou une section pour les modifier, vous-même ou avec Lighty',
+        'Un large choix de styles, de couleurs et de polices',
         'Votre propre adresse, visible sur Google, et vous pouvez aussi connecter votre propre domaine'
       ]
     },
@@ -56,10 +60,12 @@ export default {
       title: 'Prise de rendez-vous',
       lead: 'Pour les rendez-vous, les soins et les cours',
       points: [
-        'Un agenda avec de vraies disponibilités, selon vos horaires',
+        'Les clients réservent eux-mêmes, dans un agenda aux vraies disponibilités, selon vos horaires et vos congés',
         'Cours et groupes avec un nombre de places défini',
         'Vos propres questions dans le formulaire de réservation',
-        'Confirmation et rappel par SMS ou WhatsApp'
+        'Confirmation et rappel par SMS ou WhatsApp',
+        'Les clients modifient ou annulent eux-mêmes, avec le lien du message',
+        'Un rendez-vous à déplacer\u00a0? Faites-le glisser dans l\'agenda'
       ]
     },
     leads: {
@@ -69,7 +75,9 @@ export default {
         'Un formulaire avec vos propres questions',
         'Toutes les demandes au même endroit, chacune avec un statut',
         'Une alerte immédiate par WhatsApp, SMS ou e-mail',
-        'Lighty répond à vos leads'
+        'Lighty répond à vos leads',
+        'Un appel ou WhatsApp à chaque contact, en un geste',
+        'Une demande devient un client, avec sa propre fiche'
       ]
     },
     products: {
@@ -77,7 +85,9 @@ export default {
       lead: 'Pour un seul produit ou tout un catalogue',
       points: [
         'Une page par produit, avec photos, prix et description',
-        'Ajoutez une photo ou écrivez une courte description, et Lighty crée le produit avec son nom et sa description complète',
+        'Ajoutez une photo ou écrivez quelques mots, et Lighty crée le produit avec un nom, une description complète et une image',
+        'Des couleurs et des tailles au choix',
+        'Un panier, la livraison ou le retrait et la gestion des commandes, avec le paiement sur le site (pour l\'instant, pour les entreprises en Israël)',
         'Une demande sur un produit vous arrive avec le produit choisi',
         'Une boutique complète en quelques secondes'
       ]
@@ -99,37 +109,26 @@ export default {
     ask: {
       title: 'Répond à partir de vos propres données',
       text: 'Posez vos questions simplement sur votre site, vos produits, vos demandes et vos rendez-vous - Lighty répond et, si besoin, propose de faire le changement pour vous.',
-      examples: ['Ajoute un nouveau produit', 'Résume mon mois', 'Des demandes sans réponse ?']
+      examples: ['Ajoute un nouveau produit', 'Résume mon mois', 'Des demandes sans réponse\u00a0?']
     },
     imageAlt: 'Lighty en train de créer un site'
   },
   features: {
     eyebrow: 'Fonctionnalités',
     title: 'Tout ce dont votre site a besoin',
+    addon: 'En option',
     items: {
-      site: {
-        title: 'Un site complet, à votre image',
-        text: 'Une page qui dit qui vous êtes, une galerie, une FAQ et des avis. Cliquez sur un texte, une image ou une section pour les modifier, seul ou avec Lighty, avec un large choix de styles, de couleurs et de polices.'
-      },
-      products: {
-        title: 'Des produits sur votre site',
-        text: 'Écrivez quelques mots ou ajoutez une photo, et Lighty crée le produit avec un nom, une description et une image. Chaque produit a sa page, et une demande à son sujet vous arrive avec le produit.'
-      },
-      leads: {
-        title: 'Demandes et prospects',
-        text: 'Un formulaire avec vos propres questions, pour des devis, des inscriptions ou des rappels. Chaque demande arrive au même endroit, avec son statut, et vous êtes averti.'
-      },
-      calendar: {
-        title: 'Un agenda qui se remplit tout seul',
-        text: 'Les clients réservent eux-mêmes sur votre site et reçoivent une confirmation et un rappel par SMS ou WhatsApp. Un rendez-vous à déplacer ? Faites-le glisser dans l\'agenda.'
+      agent: {
+        title: 'Agent WhatsApp',
+        text: 'Un agent IA qui répond à vos clients sur WhatsApp à toute heure, depuis son propre numéro. Il fixe leurs rendez-vous et vous transmet les demandes. Pour l\'instant, pour les entreprises aux États-Unis, au Canada et en Israël.'
       },
       address: {
         title: 'Votre propre adresse',
-        text: 'Le nom dans votre adresse est à vous : choisissez-le et modifiez-le quand vous voulez. Un lien court à partager avec tout le monde, sur un site conçu pour être trouvé sur Google.'
+        text: 'Le nom dans votre adresse est à vous\u00a0: choisissez-le et modifiez-le quand vous voulez. Un lien court à partager avec tout le monde, sur un site conçu pour être trouvé sur Google.'
       },
       visitors: {
         title: 'Lighty répond à vos visiteurs',
-        text: 'Les visiteurs posent leurs questions sur votre site et Lighty répond aussitôt, à partir de ce qu\'il contient : produits et prix, services, horaires et questions fréquentes. Même en pleine nuit.'
+        text: 'Les visiteurs posent leurs questions sur votre site et Lighty répond aussitôt, à partir de ce qu\'il contient\u00a0: produits et prix, services, horaires et questions fréquentes. Même en pleine nuit.'
       },
       payments: {
         title: 'Paiement sur le site',
@@ -138,6 +137,14 @@ export default {
       dashboard: {
         title: 'Un seul tableau de bord',
         text: 'Votre site, vos produits, vos demandes, vos rendez-vous et vos clients - au même endroit.'
+      },
+      customers: {
+        title: 'Une fiche pour chaque client',
+        text: 'L\'historique des visites, des notes privées, et un appel ou WhatsApp en un geste. Chaque forfait payant ajoute des analyses et l\'export vers un fichier.'
+      },
+      blog: {
+        title: 'Un blog sur votre site',
+        text: 'Lighty propose des sujets et rédige des brouillons avec des images, et vous lisez, corrigez et publiez. Chaque article a sa propre page, prête pour Google.'
       },
       pictures: {
         title: 'Des images avec l\'IA',
@@ -160,7 +167,7 @@ export default {
       names: ['Léa', 'Emma', 'Chloé', 'Hugo', 'Inès'],
       moved: 'Rendez-vous déplacé',
       business: 'Studio Ora',
-      visitor: { question: 'Le plat de service est-il encore en stock ?', answer: 'Oui, et il coûte 25 €. Voulez-vous poser la question au studio ?', link: 'Laisser vos coordonnées' },
+      visitor: { question: 'Le plat de service est-il encore en stock\u00a0?', answer: 'Oui, et il coûte 25\u00a0€. Voulez-vous poser la question au studio\u00a0?', link: 'Laisser vos coordonnées' },
       siteHeadline: 'Céramique faite main',
       productHint: 'Quelques mots sur le produit',
       productWords: 'Bol en céramique bleu, 35',
@@ -178,7 +185,15 @@ export default {
       sent: 'Envoyé',
       status: { new: 'Nouveau', contacted: 'Contacté', closed: 'Clos' },
       olderLead: { name: 'Hugo', text: 'Un devis pour un événement' },
-      live: 'Votre site est en ligne'
+      live: 'Votre site est en ligne',
+      // The agent's chat, as on the pricing page (src/pricing/text), its last line cut short.
+      chat: {
+        name: 'L\'agent numérique de Studio Perle',
+        ask: 'Bonjour, avez-vous de la place demain pour une pose de gel\u00a0?',
+        offer: 'Pose de gel, demain. Choisissez une heure\u00a0:',
+        times: ['10:00', '12:30', '17:00'],
+        booked: 'C\'est réservé\u00a0! Pose de gel, demain à 12:30.'
+      }
     },
     seo: {
       eyebrow: 'SEO et recherche IA, intégrés',
@@ -188,7 +203,7 @@ export default {
         'Les moteurs de recherche sont avertis à chaque changement de votre site',
         'Vos informations, produits, services et horaires - dans un langage que les moteurs de recherche comprennent',
         'Ouvert aux robots des moteurs de recherche IA',
-        'Un lien vers votre site depuis la page « Sites réalisés » de Lightor'
+        'Un lien vers votre site depuis la page «\u00a0Sites réalisés\u00a0» de Lightor'
       ],
       imageAlt: 'Lighty sur une flèche de croissance verte'
     }

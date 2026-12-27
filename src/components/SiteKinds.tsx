@@ -1,13 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, CalendarCheck, Check, Inbox, LayoutTemplate, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { isRtl, type Lang } from '../i18n/languages';
+import { SceneBox, calendarScene, leadsScene, productsScene, siteScene } from './ui/feature';
 
+/** Each card's scene, and the ground behind it. The site's has none: its card's own violet shows. */
 const CARDS = [
-  { id: 'site', Icon: LayoutTemplate },
-  { id: 'booking', Icon: CalendarCheck },
-  { id: 'leads', Icon: Inbox },
-  { id: 'products', Icon: ShoppingBag },
+  { id: 'site', scene: siteScene, ground: '' },
+  { id: 'booking', scene: calendarScene, ground: 'bg-[#e4ddff] dark:bg-[#2f2260]' },
+  { id: 'leads', scene: leadsScene, ground: 'bg-[#ffe9d6] dark:bg-[#4a2b14]' },
+  { id: 'products', scene: productsScene, ground: 'bg-[#d9f3e6] dark:bg-[#123b2b]' },
 ] as const;
 
 type CardId = (typeof CARDS)[number]['id'];
@@ -47,6 +49,13 @@ const moreLinks = (lang: string, id: CardId, text: unknown): { href: string; lab
  * register reads from the conversation and only the AI switches, LT-556).
  * LT-565: and products (LT-536), which any site can add: what every site has
  * spans the row, and the three choices sit side by side under it.
+ * LT-1002: each of the four is told here once and whole, a moving scene from
+ * the product (ui/feature.tsx) with every line of it; #features has the rest.
+ *
+ * The columns follow the section's own width (@container): 48 and 64rem are
+ * Tailwind's md and lg, and with the accessibility menu's enlarged text they
+ * come later, as they do when the browser zooms. A card follows its own width
+ * the same way: one that has a whole row stands its scene beside its words.
  */
 const SiteKinds = () => {
   const { t, i18n } = useTranslation();
@@ -54,7 +63,7 @@ const SiteKinds = () => {
   const Arrow = isRtl(i18n.language) ? ArrowLeft : ArrowRight;
 
   return (
-    <section id="kinds" className="bg-white py-20 sm:py-28 dark:bg-black" aria-labelledby="kinds-title">
+    <section id="kinds" className="bg-white py-14 [container-type:inline-size] lg:py-24 dark:bg-black" aria-labelledby="kinds-title">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -79,8 +88,8 @@ const SiteKinds = () => {
           </ul>
         </motion.div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {CARDS.map(({ id, Icon }, i) => {
+        <div className="mt-12 grid gap-6 [@container_(min-width:48rem)]:grid-cols-2 [@container_(min-width:64rem)]:grid-cols-3">
+          {CARDS.map(({ id, scene, ground }, i) => {
             const lead = i === 0;
             // On two columns the last choice would stand alone: it takes the row.
             const last = i === CARDS.length - 1;
@@ -93,45 +102,48 @@ const SiteKinds = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className={
+                className={`overflow-hidden rounded-3xl [container-type:inline-size] ${
                   lead
-                    ? 'rounded-3xl bg-violet-700 p-8 text-white shadow-xl shadow-violet-900/20 sm:p-10 md:col-span-2 lg:col-span-3'
-                    : `rounded-3xl border border-gray-200 bg-gray-50 p-8 sm:p-10 dark:border-gray-800 dark:bg-gray-950 ${last ? 'md:col-span-2 lg:col-span-1' : ''}`
-                }
+                    ? 'col-span-full bg-violet-700 text-white shadow-xl shadow-violet-900/20'
+                    : `border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-950 ${last ? '[@container_(min-width:48rem)]:col-span-2 [@container_(min-width:64rem)]:col-span-1' : ''}`
+                }`}
               >
-                <span
-                  className={`inline-flex rounded-2xl p-3 ${lead ? 'bg-white/15' : 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300'}`}
-                  aria-hidden="true"
-                >
-                  <Icon className="h-7 w-7" />
-                </span>
-                <h3 className={`mt-5 text-2xl font-bold ${lead ? '' : 'text-gray-950 dark:text-white'}`}>{t(`kinds.${id}.title`)}</h3>
-                <p className={`mt-1 ${lead ? 'text-violet-100' : 'text-gray-600 dark:text-gray-400'}`}>{t(`kinds.${id}.lead`)}</p>
-                <ul className={lead ? 'mt-6 grid gap-3 md:grid-cols-2' : 'mt-6 space-y-3'}>
-                  {points.map((p) => (
-                    <li key={p} className={`flex items-start gap-3 ${lead ? '' : 'text-gray-800 dark:text-gray-200'}`}>
-                      <Check className={`mt-0.5 h-5 w-5 shrink-0 ${lead ? 'text-violet-200' : 'text-violet-600 dark:text-violet-400'}`} aria-hidden="true" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-                {more.length > 0 && (
-                  <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-                    {more.map(({ href, label }) => (
-                      <li key={href}>
-                        <a
-                          href={href}
-                          className={`inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline ${
-                            lead ? 'text-white' : 'text-violet-700 dark:text-violet-300'
-                          }`}
-                        >
-                          {label}
-                          <Arrow className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <div className="[@container_(min-width:44rem)]:grid [@container_(min-width:44rem)]:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+                  <SceneBox
+                    scene={scene}
+                    delay={Math.max(0, i - 1) * 150}
+                    className={`[@container_(min-width:44rem)]:order-last [@container_(min-width:44rem)]:h-auto ${ground}`}
+                  />
+                  <div className="p-6 pb-7 [@container_(min-width:58rem)]:p-10">
+                    <h3 className={`text-2xl font-bold ${lead ? '' : 'text-gray-950 dark:text-white'}`}>{t(`kinds.${id}.title`)}</h3>
+                    <p className={`mt-1 ${lead ? 'text-violet-100' : 'text-gray-600 dark:text-gray-400'}`}>{t(`kinds.${id}.lead`)}</p>
+                    <ul className="mt-6 grid gap-3 [@container_(min-width:58rem)]:grid-cols-2">
+                      {points.map((p) => (
+                        <li key={p} className={`flex items-start gap-3 ${lead ? '' : 'text-gray-800 dark:text-gray-200'}`}>
+                          <Check className={`mt-0.5 h-5 w-5 shrink-0 ${lead ? 'text-violet-200' : 'text-violet-600 dark:text-violet-400'}`} aria-hidden="true" />
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                    {more.length > 0 && (
+                      <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                        {more.map(({ href, label }) => (
+                          <li key={href}>
+                            <a
+                              href={href}
+                              className={`inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline ${
+                                lead ? 'text-white' : 'text-violet-700 dark:text-violet-300'
+                              }`}
+                            >
+                              {label}
+                              <Arrow className="h-4 w-4" aria-hidden="true" />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </div>
               </motion.article>
             );
           })}

@@ -32,16 +32,27 @@ for, may say "small business(es)" / "עסקים קטנים" / "الأعمال ا
 article may address a small business when that is its topic, but never
 describes Lightor as a product for small businesses.
 
+## The home page (lightor.app)
+- The company's own site: it tells what the system does and asks nothing. The
+  asking is the wizard's (register.lightor.app), one button away. (A question
+  that stood on the first screen on 2026-12-27 is gone: never describe it.)
+- Its first screen shows Lighty and what reaches an owner: a site on the air, a
+  booking, the WhatsApp agent, the shop and an inquiry. Under it every ability
+  is told once, in full (LT-1002): the site, bookings, inquiries and the online
+  store, then the WhatsApp agent, the address, the languages, Lighty for
+  visitors, payments, the dashboard, a card per customer, the blog, AI
+  pictures, accessibility, the phone app, and Google and AI search.
+- What is sold in some countries only is said so on the English, French and
+  Spanish pages: the cart and orders (Israel), the WhatsApp agent (Israel, the
+  United States and Canada).
+
 ## Building the site
 - The owner tells Lighty, the AI assistant, about the business, event or idea
   in plain words (register.lightor.app), or taps a starting chip (מספרה,
   חנות אונליין, אוכל ומסעדות, ציפורניים וקוסמטיקה, כושר ואימונים, טיפול
-  וייעוץ, אירוע). The home page's first screen asks the same first question,
-  with the same seven answers and a field for the owner's own words: what is
-  answered there goes on in the wizard, which does not ask it again (LT-997).
-  Lighty writes the texts, picks a design and shows the site in about a
-  minute, on a computer with a "מחשב" / "טלפון" switch, and says in a few
-  words what it did. Under the site: "עריכה" (write to Lighty what to change),
+  וייעוץ, אירוע). Lighty writes the texts, picks a design and shows the site
+  in about a minute, on a computer with a "מחשב" / "טלפון" switch, and says in
+  a few words what it did. Under the site: "עריכה" (write to Lighty what to change),
   "פרסום בחינם" (sign up and publish), and above it "עיצוב מחדש", which tries
   the site in another of the ten designs (LT-659, LT-671). The "what I
   understood" chips are gone since 2026-12-06 (LT-754): never describe them.

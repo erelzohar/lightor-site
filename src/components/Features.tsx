@@ -1,41 +1,36 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Accessibility, Check, CreditCard, ImagePlus, LayoutDashboard, Smartphone, TrendingUp } from 'lucide-react';
-import {
-  FeatureCard,
-  addressScene,
-  calendarScene,
-  languagesScene,
-  leadsScene,
-  productsScene,
-  siteScene,
-  visitorScene,
-} from './ui/feature';
+import { Accessibility, Check, CreditCard, ImagePlus, LayoutDashboard, PenLine, Smartphone, TrendingUp, Users } from 'lucide-react';
+import { CardTitle, FeatureCard, addressScene, chatScene, languagesScene, visitorScene } from './ui/feature';
 
-// Three columns from lg: the site first, then the three things a site can
-// do side by side (LT-582: "just a site" and products fit as well as
-// bookings), and the wide cards zigzag. Two columns at md: the site alone on
-// the first row, then pairs. LT-585: only the inquiries and bookings cards
-// are about them; the alerts are told in those cards and in the phone one.
+/** What a feature comes with: an add-on, in the page's language, or a plan, by its name. */
+type Tag = 'addon' | 'Lightor+' | 'Pro';
+
+// Three columns from lg: [agent agent address] [languages visitors visitors],
+// the wide cards zigzag. On two columns each wide card has a row, and the
+// other two share one. LT-1002: the site, bookings, inquiries and the store
+// are told whole in #kinds (SiteKinds) and not again here.
+const WIDE = 'col-span-full [@container_(min-width:64rem)]:col-span-2';
 const CARDS = [
-  { id: 'site', scene: siteScene, wide: true, className: 'md:col-span-2' },
+  { id: 'agent', scene: chatScene, wide: true, className: WIDE, ground: 'bg-[#d9f3e6] dark:bg-[#123b2b]', tag: 'addon' },
   { id: 'address', scene: addressScene, lead: true },
-  { id: 'products', scene: productsScene },
-  { id: 'leads', scene: leadsScene },
-  { id: 'calendar', scene: calendarScene },
   { id: 'languages', scene: languagesScene },
-  { id: 'visitors', scene: visitorScene, wide: true, className: 'lg:col-span-2' },
+  { id: 'visitors', scene: visitorScene, wide: true, className: WIDE, tag: 'Lightor+' },
 ] as const;
 
 // LT-789: payments on the site (a deposit or the full price at booking, and
-// products) come first and wide: two columns from sm, so the row reads
-// [payments payments dashboard] [pictures access mobile] at lg.
+// products) come first and wide. LT-1002: a card per customer and the blog
+// join, so the rows read [payments payments dashboard] [customers blog blog]
+// [pictures access mobile] at lg; on two columns the last would stand alone
+// and takes the row.
 const EXTRAS = [
-  { id: 'payments', Icon: CreditCard, className: 'sm:col-span-2' },
+  { id: 'payments', Icon: CreditCard, className: '[@container_(min-width:40rem)]:col-span-2', tag: 'addon' },
   { id: 'dashboard', Icon: LayoutDashboard },
+  { id: 'customers', Icon: Users },
+  { id: 'blog', Icon: PenLine, className: '[@container_(min-width:40rem)]:col-span-2', tag: 'Pro' },
   { id: 'pictures', Icon: ImagePlus },
   { id: 'access', Icon: Accessibility },
-  { id: 'mobile', Icon: Smartphone },
+  { id: 'mobile', Icon: Smartphone, className: '[@container_(min-width:40rem)]:col-span-2 [@container_(min-width:64rem)]:col-span-1' },
 ] as const;
 
 /**
@@ -43,13 +38,18 @@ const EXTRAS = [
  * small scene from the product (ui/feature.tsx); the rest follow in a row.
  * LT-306: the last row is the organic promotion every site gets (the edge's
  * structured data and sitemaps, IndexNow on every save, a link from /sites).
+ *
+ * The columns follow the section's own width (@container): 40, 48 and 64rem
+ * are Tailwind's sm, md and lg, and with the accessibility menu's enlarged
+ * text they come later, as they do when the browser zooms.
  */
 const Features = () => {
   const { t } = useTranslation();
   const seoPoints = t('features.seo.points', { returnObjects: true }) as string[];
+  const tagText = (tag: Tag) => (tag === 'addon' ? t('features.addon') : <bdi dir="ltr">{tag}</bdi>);
 
   return (
-    <section id="features" className="bg-gray-50 py-20 sm:py-28 dark:bg-gray-950" aria-labelledby="features-title">
+    <section id="features" className="bg-gray-50 py-14 [container-type:inline-size] lg:py-24 dark:bg-gray-950" aria-labelledby="features-title">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -64,19 +64,20 @@ const Features = () => {
           </h2>
         </motion.div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <div className="mt-12 grid gap-4 lg:gap-5 [@container_(min-width:48rem)]:grid-cols-2 [@container_(min-width:64rem)]:grid-cols-3">
           {CARDS.map(({ id, ...card }, i) => (
             <FeatureCard
               key={id}
               {...card}
               title={t(`features.items.${id}.title`)}
               text={t(`features.items.${id}.text`)}
-              delay={(i % 3) * 150}
+              tag={'tag' in card && tagText(card.tag)}
+              delay={(i % 2) * 150}
             />
           ))}
         </div>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:grid-cols-3 lg:gap-5">
+        <div className="mt-4 grid gap-4 lg:mt-5 lg:gap-5 [@container_(min-width:40rem)]:grid-cols-2 [@container_(min-width:64rem)]:grid-cols-3">
           {EXTRAS.map(({ id, Icon, ...extra }, i) => (
             <motion.article
               key={id}
@@ -84,13 +85,16 @@ const Features = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className={`flex items-start gap-4 rounded-3xl border border-gray-200 bg-white p-5 sm:block sm:p-6 dark:border-gray-800 dark:bg-black ${'className' in extra ? extra.className : ''}`}
+              className={`flex flex-wrap items-start gap-4 rounded-3xl border border-gray-200 bg-white p-5 sm:block sm:p-6 dark:border-gray-800 dark:bg-black ${'className' in extra ? extra.className : ''}`}
             >
               <span className="inline-flex shrink-0 rounded-2xl bg-violet-50 p-3 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300" aria-hidden="true">
                 <Icon className="h-6 w-6" />
               </span>
-              <div className="min-w-0">
-                <h3 className="text-lg font-bold text-gray-950 sm:mt-4 dark:text-white">{t(`features.items.${id}.title`)}</h3>
+              {/* Beside the icon, or under it where words this large would be squeezed. */}
+              <div className="min-w-0 grow basis-40 sm:mt-4">
+                <CardTitle tag={'tag' in extra && tagText(extra.tag)} className="text-lg text-gray-950 dark:text-white">
+                  {t(`features.items.${id}.title`)}
+                </CardTitle>
                 <p className="mt-1 text-gray-600 sm:mt-2 dark:text-gray-400">{t(`features.items.${id}.text`)}</p>
               </div>
             </motion.article>

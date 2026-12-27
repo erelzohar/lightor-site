@@ -19,22 +19,24 @@ export default {
   hero: {
     title: 'Your website,',
     titleHighlight: 'in 60 seconds',
-    subtitle: 'Tell Lighty what you want, and he builds the site.',
-    // LT-997: the wizard's own first question and answers (lightor-register, guided.kind.*), word for word.
-    hi: 'Hi!',
-    ask: 'What is the site for?',
-    kinds: {
-      salon: 'Hair salon',
-      shop: 'Online shop',
-      food: 'Food & restaurants',
-      beauty: 'Nails & beauty',
-      fitness: 'Fitness & training',
-      therapy: 'Therapy & coaching',
-      event: 'An event'
-    },
-    write: 'Or write it in your own words',
+    subtitle: 'Tell Lighty what you want, and he builds the site. Bookings, an online store, inquiries and customer cards are all built in.',
+    audience: 'For a business, an event, a landing page\u00a0- any idea',
     cta: 'Build my site - free',
-    trust: 'See your site before you sign up. No credit card.',
+    sites: 'See sites we built',
+    trust: [
+      'No credit card, no commitment',
+      'In 6 languages',
+      '60 days of Lightor+ on us',
+      'Found on Google and in AI search'
+    ],
+    // LT-1002: what reaches an owner, on the cards round Lighty.
+    cards: {
+      booking: { title: 'New booking', text: 'Maya, Tuesday at 10:00\u00a0AM' },
+      agent: { title: 'WhatsApp agent', ask: 'Free tomorrow?', answer: 'Yes, at 12:30\u00a0PM' },
+      // Orders are for businesses in Israel for now: this page shows the store itself.
+      shop: { title: 'In your store', price: 'from $14' },
+      lead: { title: 'New inquiry', text: 'Dana: I\'d love details on the workshop' }
+    },
     lightyAlt: 'Lighty, the Lightor character, waving hello',
     guard: 'Lighty the warrior - click to make him strike'
   },
@@ -49,6 +51,8 @@ export default {
         'A page that tells who you are and what you offer',
         'A gallery, reviews and FAQ',
         'WhatsApp and phone in one tap',
+        'Click any text, picture or section and change it, yourself or with Lighty',
+        'A wide choice of styles, colors and fonts',
         'Your own address, found on Google, and you can connect your own domain too'
       ],
       // LT-766: the English pages, in the order of SiteKinds' MORE.en.site.
@@ -58,10 +62,12 @@ export default {
       title: 'Booking system',
       lead: 'For meetings, treatments and classes',
       points: [
-        'A calendar with real availability, from your own hours',
+        'Customers book on their own, in a calendar with real availability from your hours and days off',
         'Classes and groups with a set number of places',
         'Your own questions on the booking form',
-        'Confirmation and reminder by text or WhatsApp'
+        'Confirmation and reminder by text or WhatsApp',
+        'Customers change or cancel on their own, from the link in the message',
+        'Need to move a booking? Drag it in the calendar'
       ],
       // LT-780: the English booking page (SiteKinds' MORE.en.booking).
       more: 'Online booking system'
@@ -73,7 +79,9 @@ export default {
         'A form with your own questions',
         'Every inquiry in one place, each with a status',
         'An instant alert by WhatsApp, text or email',
-        'Lighty answers your leads'
+        'Lighty answers your leads',
+        'Call or WhatsApp anyone who wrote to you, in one tap',
+        'Turn an inquiry into a customer, with a card of their own'
       ]
     },
     products: {
@@ -81,7 +89,9 @@ export default {
       lead: 'For one product or a whole catalog',
       points: [
         'A page for every product, with pictures, a price and a description',
-        'Upload a picture or write a short description, and Lighty creates the product with its name and full description',
+        'Upload a picture or write a few words, and Lighty makes the product with a name, a full description and a picture',
+        'Colors and sizes to choose from',
+        'A cart, delivery or pickup and order management, with payment on your site (for businesses in Israel for now)',
         'An inquiry about a product reaches you with the product they chose',
         'A whole store in a few seconds'
       ],
@@ -112,22 +122,11 @@ export default {
   features: {
     eyebrow: 'Features',
     title: 'Everything your site needs',
+    addon: 'Add-on',
     items: {
-      site: {
-        title: 'A complete site, in your style',
-        text: 'A page about who you are, a gallery, FAQ and testimonials. Click any text, picture or section to change it, yourself or with Lighty, with a wide choice of styles, colors and fonts.'
-      },
-      products: {
-        title: 'Products on your site',
-        text: 'Write a few words or upload a picture, and Lighty makes the product with a name, a description and a picture. Every product has its own page, and an inquiry about it reaches you with the product.'
-      },
-      leads: {
-        title: 'Inquiries and leads',
-        text: 'A form with your own questions, for quotes, sign-ups or call-backs. Every inquiry lands in one place, each with its status, and you get an alert.'
-      },
-      calendar: {
-        title: 'A calendar that fills itself',
-        text: 'Customers book on your site themselves and get a confirmation and a reminder by text or WhatsApp. Need to move one? Drag it in the calendar.'
+      agent: {
+        title: 'WhatsApp agent',
+        text: 'An AI agent that answers your customers on WhatsApp at any hour, on a number of its own. It books their appointments and passes inquiries on to you. For businesses in the United States, Canada and Israel for now.'
       },
       address: {
         title: 'Your own address',
@@ -144,6 +143,14 @@ export default {
       dashboard: {
         title: 'One dashboard',
         text: 'Your site, products, inquiries, bookings and customers - all in one place.'
+      },
+      customers: {
+        title: 'A card for every customer',
+        text: 'Visit history, private notes, and a call or WhatsApp in one tap. Every paid plan adds insights and export to a file.'
+      },
+      blog: {
+        title: 'A blog on your site',
+        text: 'Lighty suggests topics and writes drafts with pictures, and you read, edit and publish. Every post has a page of its own, ready for Google.'
       },
       pictures: {
         title: 'Pictures with AI',
@@ -184,7 +191,15 @@ export default {
       sent: 'Sent',
       status: { new: 'New', contacted: 'Contacted', closed: 'Closed' },
       olderLead: { name: 'Ron', text: 'A quote for an event' },
-      live: 'Your site is live'
+      live: 'Your site is live',
+      // The agent's chat, as on the pricing page (src/pricing/text), its last line cut short.
+      chat: {
+        name: 'The digital agent of Coral Lacquer',
+        ask: 'Hi, do you have room for a gel manicure tomorrow?',
+        offer: 'Gel manicure, tomorrow. Choose a time:',
+        times: ['10:00\u00a0AM', '12:30\u00a0PM', '5:00\u00a0PM'],
+        booked: 'Booked! Gel manicure, tomorrow at 12:30\u00a0PM.'
+      }
     },
     seo: {
       eyebrow: 'SEO and AI search, built in',

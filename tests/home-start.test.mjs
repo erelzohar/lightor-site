@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { LANGS, pathFor } from '../src/i18n/languages.ts';
-import { kindUrl, registerUrl, sayUrl, START_KINDS } from '../src/lib/crossLinks.ts';
+import { registerUrl } from '../src/lib/crossLinks.ts';
+import { sitesUrl } from '../src/lib/siteLinks.ts';
 import he from '../src/i18n/locales/he.ts';
 import en from '../src/i18n/locales/en.ts';
 import ar from '../src/i18n/locales/ar.ts';
@@ -11,82 +12,94 @@ import es from '../src/i18n/locales/es.ts';
 import ru from '../src/i18n/locales/ru.ts';
 
 /**
- * LT-997: the home's first screen asks the wizard's first question. An answer
- * is a plain link, the visitor's own words go in the address's fragment, and
- * all of it is in the built page, before any script. The dist/ checks run
- * after `npm run build`.
+ * LT-1002: the home's first screen says what Lightor does and shows it, and
+ * its button opens the sign-up wizard. It asks nothing: the questions are the
+ * wizard's own (for a day, LT-997, the first of them was asked here). All of it
+ * is in the built page, before any script. The dist/ checks run after
+ * `npm run build`.
  */
 const LOCALES = { he, en, ar, fr, es, ru };
 
-test('the answers are the wizard\'s own seven, in its order (lightor-register src/lib/guided.ts, KIND_KEYS)', () => {
-  assert.deepEqual([...START_KINDS], ['salon', 'shop', 'food', 'beauty', 'fitness', 'therapy', 'event']);
-  for (const lang of LANGS) {
-    const { hi, ask, write, trust, kinds } = LOCALES[lang].hero;
-    assert.deepEqual(Object.keys(kinds), [...START_KINDS], lang);
-    for (const text of [hi, ask, write, trust, ...Object.values(kinds)]) assert.ok(text.trim(), `${lang}: an empty text`);
-    // French sets a space before the mark: one that does not break, or the narrow bubble drops the mark to a line of its own.
-    assert.doesNotMatch(`${hi} ${ask}`, / [!?؟]/, lang);
-  }
-});
-
-test('an answer opens the wizard in the page\'s language, on that kind', () => {
-  for (const lang of LANGS) {
-    for (const kind of START_KINDS) {
-      const url = new URL(kindUrl(lang, kind));
-      assert.equal(url.origin, 'https://register.lightor.app');
-      assert.deepEqual([...url.searchParams], [['lang', lang], ['kind', kind]]);
-      assert.equal(url.hash, '');
-    }
-  }
-});
-
-test('the visitor\'s own words arrive as they were written, and only in the fragment', () => {
-  const WORDS = [
-    'מספרה בתל אביב, בשם "דנה" & בניה',
-    'A bakery? 100% vegan #1 + cakes; a/b=c',
-    'صالون تجميل في حيفا',
-    'Парикмахерская\nв центре города',
-    'say=hello&kind=shop#say=x',
-    '💅 nails',
-    'x'.repeat(800),
+/** What the five cards say: the site, a booking, the WhatsApp agent, the store, an inquiry. */
+const cardWords = (lang) => {
+  const { booking, agent, shop, lead } = LOCALES[lang].hero.cards;
+  return [
+    LOCALES[lang].features.demo.live,
+    ...[booking.title, booking.text],
+    ...[agent.title, agent.ask, agent.answer],
+    ...[shop.title, shop.price],
+    ...[lead.title, lead.text],
   ];
+};
+
+test('every language has all the opening\'s words, with four promises', () => {
   for (const lang of LANGS) {
-    for (const words of WORDS) {
-      const url = new URL(sayUrl(lang, words));
-      assert.equal(`${url.origin}${url.pathname}${url.search}`, registerUrl(lang), words);
-      // As the wizard reads it (lightor-register src/lib/homeAnswer.ts).
-      assert.equal(new URLSearchParams(url.hash.slice(1)).get('say'), words);
-    }
+    const { title, titleHighlight, subtitle, audience, cta, sites, trust, lightyAlt } = LOCALES[lang].hero;
+    assert.equal(trust.length, 4, lang);
+    const words = [title, titleHighlight, subtitle, audience, cta, sites, ...trust, lightyAlt, ...cardWords(lang)];
+    for (const text of words) assert.ok(text?.trim(), `${lang}: an empty text`);
+    // French sets a space before the mark: one that does not break, or a narrow line drops the mark to a line of its own.
+    for (const text of words) assert.doesNotMatch(text, / [?!:]/, lang);
   }
 });
 
 const skip = !existsSync('dist/index.html') && 'no dist/: run `npm run build` first';
 const unescape = (text) => text.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const attr = (tag, name) => { const m = tag.match(new RegExp(` ${name}="([^"]*)"`)); return m && unescape(m[1]); };
+/** The words a part of the page shows, without the marks that keep "Lightor+" whole in a right-to-left line. */
+const wordsOf = (html) => unescape(html.replace(/<[^>]*>/g, '')).replace(/[\u2066-\u2069]/g, '');
+/** The element that begins at `from`, whole: with all that is inside it. */
+const elementAt = (html, from) => {
+  const tags = new RegExp(`<(/?)${html.slice(from + 1).match(/^\w+/)[0]}\\b[^>]*>`, 'g');
+  let depth = 0;
+  for (const tag of html.slice(from).matchAll(tags)) {
+    depth += tag[1] ? -1 : 1;
+    if (depth === 0) return html.slice(from, from + tag.index + tag[0].length);
+  }
+};
+const pageOf = (lang) => readFileSync(`dist${pathFor(lang)}index.html`, 'utf8');
+const openingOf = (html) => html.match(/<section id="home"[\s\S]*?<\/section>/)[0];
 
-test('each built home asks, with the seven answers as links, one labelled field and the start button', { skip }, () => {
+test('each built home says what Lightor is, for whom, and makes its four promises', { skip }, () => {
   for (const lang of LANGS) {
-    const html = readFileSync(`dist${pathFor(lang)}index.html`, 'utf8');
-    const opening = html.match(/<section id="home"[\s\S]*?<\/section>/)[0];
-    const { hi, ask, write, kinds } = LOCALES[lang].hero;
+    const opening = openingOf(pageOf(lang));
+    const { subtitle, audience, trust } = LOCALES[lang].hero;
+    assert.equal(wordsOf(opening.match(/<p class="lt-open-lead">[\s\S]*?<\/p>/)[0]), subtitle, lang);
+    assert.equal(wordsOf(opening.match(/<p class="lt-open-for">[\s\S]*?<\/p>/)[0]), audience, lang);
+    const promises = opening.match(/<ul class="lt-trust">[\s\S]*?<\/ul>/)[0].match(/<li>[\s\S]*?<\/li>/g);
+    assert.deepEqual(promises.map(wordsOf), trust, lang);
+  }
+});
 
-    const question = opening.match(/<p id="hero-ask"[^>]*>([\s\S]*?)<\/p>/)[1];
-    assert.equal(unescape(question.replace(/<[^>]*>/g, '')), `${hi} ${ask}`, lang);
+test('its two links are plain ones, to the wizard and to the sites, and it asks nothing', { skip }, () => {
+  for (const lang of LANGS) {
+    const html = pageOf(lang);
+    const opening = openingOf(html);
+    const { cta, sites } = LOCALES[lang].hero;
 
-    const list = opening.match(/<ul aria-labelledby="hero-ask"[^>]*>([\s\S]*?)<\/ul>/)[1];
-    const answers = [...list.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g)].map(([, tag, words]) => [attr(tag, 'href'), attr(tag, 'rel'), unescape(words)]);
-    assert.deepEqual(answers, START_KINDS.map((kind) => [kindUrl(lang, kind), 'nofollow', kinds[kind]]), lang);
+    // The phone's top bar watches this one (LT-976), so there is only one of it.
+    assert.equal(html.split(' id="opening-start"').length - 1, 1, lang);
+    const links = opening.match(/<a\b[\s\S]*?<\/a>/g);
+    assert.deepEqual(links.map((link) => attr(link, 'href')), [registerUrl(lang), sitesUrl(lang)], lang);
+    assert.equal(attr(links[0], 'id'), 'opening-start', lang);
+    assert.equal(attr(links[0], 'aria-label'), cta, lang); // its letters roll one by one, so its name is said whole
+    assert.equal(wordsOf(links[1]), sites, lang);
 
-    const fields = [...opening.matchAll(/<(?:textarea|input)\b[^>]*>/g)].map(([tag]) => tag);
-    assert.equal(fields.length, 1, lang);
-    assert.equal(attr(fields[0], 'id'), 'hero-words', lang);
-    assert.equal(attr(fields[0], 'placeholder'), write, lang);
-    // What keeps the hint from being cut: hero.css draws it unseen under the field, which is as wide and tall as it.
-    assert.equal(attr(opening.match(/<div class="lt-words"[^>]*>/)[0], 'data-hint'), write, lang);
-    assert.equal(unescape(opening.match(/<label for="hero-words"[^>]*>([^<]*)<\/label>/)[1]), write, lang);
+    assert.doesNotMatch(opening, /<(?:form|input|textarea|select|button)\b/, lang);
+    assert.doesNotMatch(opening, /\bkind=/, lang);
+  }
+});
 
-    // With nothing typed, and with no script, the button opens the wizard on its first question.
-    const [start] = [...opening.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag).filter((tag) => attr(tag, 'id') === 'opening-start');
-    assert.equal(attr(start, 'href'), registerUrl(lang), lang);
+test('the five cards are a drawing a screen reader skips, and Lighty beside them is a picture with a name', { skip }, () => {
+  for (const lang of LANGS) {
+    const opening = openingOf(pageOf(lang));
+    const cards = elementAt(opening, opening.indexOf('<div class="lt-cards"'));
+    assert.equal(attr(cards.match(/^<[^>]*>/)[0], 'aria-hidden'), 'true', lang);
+    assert.deepEqual([...cards.matchAll(/class="lt-card lt-card-(\w+)"/g)].map(([, name]) => name), ['site', 'booking', 'agent', 'shop', 'lead'], lang);
+    for (const text of cardWords(lang)) assert.ok(wordsOf(cards).includes(text), `${lang}: "${text}" is not on its card`);
+    assert.doesNotMatch(cards, /<(?:a|button|img)\b/, lang);
+
+    const pictures = opening.replace(cards, '').match(/<img\b[^>]*>/g);
+    assert.deepEqual(pictures.map((tag) => attr(tag, 'alt')), [LOCALES[lang].hero.lightyAlt], lang);
   }
 });
