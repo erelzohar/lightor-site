@@ -1,0 +1,169 @@
+/* LT-997: the opening of the home page. Lighty asks the wizard's first
+   question right there: on a phone and a tablet he stands on the edge of the
+   box that holds the answers, his words beside him; from 64rem he stands,
+   large, next to it. Every size here is rem, % or clamp. */
+
+.lt-open {
+  position: relative;
+  overflow-x: clip; /* only sideways: the box's shadow falls on the section after it */
+  padding-block: 5.3rem 0;
+  /* It ends in the colour of the section after it (Showcase: violet-50, gray-950), so the two read as one.
+     A gradient, not a blur filter: a blurred glow made iPhone Safari stall when the menu opened over it (LT-328). */
+  background: radial-gradient(60rem 30rem at 60% -10%, #ded0ff 0, #f1ebff 55%, #f5f3ff 100%);
+}
+.dark .lt-open { background: radial-gradient(60rem 30rem at 60% -10%, #3f1d86 0, #1c0f3d 50%, #030712 100%); }
+
+.lt-open-grid { margin-inline: auto; max-width: 40rem; }
+
+.lt-open-title {
+  font-size: clamp(2.55rem, 1.8rem + 3.3vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #0b0718;
+}
+.lt-open-title > span { display: block; color: #7c3aed; }
+.dark .lt-open-title { color: #fff; }
+.dark .lt-open-title > span { color: #a78bfa; }
+
+.lt-open-lead {
+  margin-top: 0.7rem;
+  font-size: clamp(1.12rem, 1.05rem + 0.4vw, 1.4rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: #3b3454;
+}
+.dark .lt-open-lead { color: #d1d5db; }
+
+/* ─── Lighty and what he says ──────────────────────────────────────── */
+.lt-who {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 0.7rem;
+  margin-top: 0.75rem;
+  margin-inline-end: 1rem;
+}
+/* His own box: what is tapped, and what the page makes room for. */
+.lt-lighty { position: relative; flex: none; width: 6.4rem; aspect-ratio: 639 / 584; margin-bottom: -0.75rem; }
+/* His picture and the live Lighty are drawn in a square with room for his
+   wave (Lighty3D). He fills 63.9% x 58.4% of it, from 19.5% and 39.2% in:
+   the square hangs out of his box by the rest, and lets taps through. */
+.lt-lighty-stage { position: absolute; left: -30.5%; top: -67.1%; width: 156.5%; aspect-ratio: 1; pointer-events: none; }
+.lt-lighty-glow { display: none; }
+
+.lt-bubble {
+  margin-bottom: 1.5rem;
+  padding: 0.55rem 0.95rem;
+  border: 0.09rem solid #e6def8;
+  border-radius: 1.2rem;
+  border-end-end-radius: 0.3rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.4rem rgb(76 29 149 / 0.09);
+  font-size: clamp(0.95rem, 4.6vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: #0b0718;
+  transform-origin: 100% 100%;
+  animation: lt-bubble-in 0.4s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+[dir='rtl'] .lt-bubble { transform-origin: 0 100%; }
+/* Where the two do not fit on one line, the question goes under the greeting; in the longer languages it always does. */
+.lt-bubble > span { display: inline-block; }
+.lt-bubble:is(:lang(fr), :lang(es), :lang(ru)) > span { display: block; }
+.dark .lt-bubble { border-color: #43307a; background: #1b1233; color: #fff; }
+@keyframes lt-bubble-in { from { opacity: 0; transform: scale(0.6); } }
+
+/* ─── The box: the answers, the visitor's own words, the button ────── */
+.lt-ask {
+  padding: 1.15rem 1rem 1rem;
+  border-radius: 1.7rem;
+  background: #fff;
+  box-shadow: 0 1.4rem 3.2rem rgb(76 29 149 / 0.15), 0 0 0 0.08rem #e4d9fb;
+}
+.dark .lt-ask { background: #120b24; box-shadow: 0 1.4rem 3.2rem rgb(0 0 0 / 0.5), 0 0 0 0.08rem #43307a; }
+
+.lt-kinds { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.lt-kinds a {
+  display: block;
+  padding: 0.5rem clamp(0.6rem, 2.6vw, 0.85rem);
+  border: 0.1rem solid #d9cbfa;
+  border-radius: 99rem;
+  background: #faf7ff;
+  font-size: clamp(0.9rem, 4vw, 1rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: #3c1a86;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+@media (hover: hover) { .lt-kinds a:hover { border-color: #a78bfa; background: #ede5ff; } }
+.lt-kinds a:active { border-color: #8b5cf6; background: #ddd0ff; }
+.dark .lt-kinds a { border-color: #5b3fa8; background: #241743; color: #e9ddff; }
+@media (hover: hover) { .dark .lt-kinds a:hover { border-color: #a78bfa; background: #34215f; } }
+
+/* The field is as tall as its words: the ::after holds the same words, unseen, in the same place. */
+.lt-words {
+  display: grid;
+  margin-top: 0.75rem;
+  border: 0.1rem solid #d8d2e6;
+  border-radius: 1.1rem;
+  background: #fff;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: #0b0718;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.lt-words > textarea,
+.lt-words::after {
+  grid-area: 1 / 1;
+  min-width: 0;
+  max-height: 9.2rem;
+  padding: 0.8rem 0.95rem;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lt-words::after { content: attr(data-words) ' '; visibility: hidden; overflow: hidden; }
+.lt-words > textarea { width: 100%; border: 0; border-radius: inherit; background: none; resize: none; }
+.lt-words > textarea::placeholder { color: #6f6985; opacity: 1; }
+.lt-words > textarea:focus { box-shadow: none; }
+.lt-words:focus-within { border-color: #7c3aed; box-shadow: 0 0 0 0.16rem rgb(124 58 237 / 0.28); }
+.dark .lt-words { border-color: #5a5175; background: #0b0618; color: #fff; }
+.dark .lt-words > textarea::placeholder { color: #b3abc9; }
+.dark .lt-words:focus-within { border-color: #a78bfa; box-shadow: 0 0 0 0.16rem rgb(167 139 250 / 0.35); }
+
+.lt-ask-go { width: 100%; margin-top: 0.8rem; }
+
+.lt-trust { margin-top: 0.75rem; text-align: center; text-wrap: balance; line-height: 1.45; color: #4b4463; }
+.dark .lt-trust { color: #d1d5db; }
+
+/* ─── A computer: his large self beside the title and the box ──────── */
+@media (min-width: 64rem) {
+  .lt-open { padding-block: 7.5rem 1.5rem; background-image: radial-gradient(84rem 46rem at 62% -12%, #ded0ff 0, #f1ebff 55%, #f5f3ff 100%); }
+  .dark .lt-open { background-image: radial-gradient(84rem 46rem at 62% -12%, #3f1d86 0, #1c0f3d 50%, #030712 100%); }
+  .lt-open-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); column-gap: 2.5rem; max-width: 80rem; }
+  .lt-open-head { align-self: end; }
+  .lt-open-ask { align-self: start; margin-top: 1.7rem; }
+  .lt-who { grid-area: 1 / 2 / span 2; align-self: center; flex-direction: column-reverse; align-items: center; gap: 1.1rem; margin: 0; }
+  .lt-lighty { width: clamp(16.5rem, 23.1vw, 20.8rem); margin: 0; }
+  .lt-lighty-glow { display: block; }
+  .lt-bubble { margin: 0; margin-inline-end: 9rem; padding: 0.7rem 1.3rem; border-radius: 1.5rem; border-end-end-radius: 0.35rem; font-size: 1.5rem; }
+  .lt-ask { padding: 1.5rem 1.4rem 1.3rem; }
+  .lt-ask-line { display: flex; align-items: flex-end; gap: 0.7rem; margin-top: 0.9rem; }
+  .lt-words { flex: 1; min-width: 0; margin: 0; }
+  .lt-words > textarea, .lt-words::after { padding-block: 0.92rem; } /* as tall as the raised button beside it */
+  .lt-ask-go { flex: none; width: auto; margin-top: 0; }
+  .lt-trust { text-align: start; }
+}
+
+/* ─── High contrast (the accessibility menu, index.css) ────────────── */
+html.a11y-contrast :is(.lt-open-lead, .lt-trust) { color: #000; }
+html.a11y-contrast .lt-words > textarea::placeholder { color: #000; }
+html.a11y-contrast .lt-open-title > span { color: #4c1d95; }
+html.a11y-contrast :is(.lt-kinds a, .lt-words, .lt-bubble) { border-color: #4b5563; }
+html.a11y-contrast.dark :is(.lt-open-lead, .lt-trust) { color: #fff; }
+html.a11y-contrast.dark .lt-words > textarea::placeholder { color: #fff; }
+html.a11y-contrast.dark .lt-open-title > span { color: #ddd6fe; }
+html.a11y-contrast.dark :is(.lt-kinds a, .lt-words, .lt-bubble) { border-color: #d1d5db; }

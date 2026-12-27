@@ -44,6 +44,8 @@ interface SplashButtonProps {
   icon?: ReactNode;
   /** 'brand': the solid violet face; 'light': a white face, for a coloured band. */
   tone?: 'brand' | 'light';
+  /** 'box': a rounded rectangle lit from above, inside a box of its own (LT-997); else a pill. */
+  shape?: 'pill' | 'box';
   /** Joined scripts (Arabic) are never cut into letters. */
   joined?: boolean;
   id?: string;
@@ -51,7 +53,7 @@ interface SplashButtonProps {
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
-export const SplashButton = ({ href, children, icon, tone = 'brand', joined = false, id, className = '', onClick }: SplashButtonProps) => {
+export const SplashButton = ({ href, children, icon, tone = 'brand', shape = 'pill', joined = false, id, className = '', onClick }: SplashButtonProps) => {
   const still = useStill();
   const split = !still && !joined;
   const letters = split ? lettersOf(children) : [];
@@ -61,7 +63,7 @@ export const SplashButton = ({ href, children, icon, tone = 'brand', joined = fa
     </span>
   );
   return (
-    <a id={id} href={href} onClick={onClick} aria-label={children} className={`lt-splash lt-splash-${tone} ${className}`} data-still={still || undefined}>
+    <a id={id} href={href} onClick={onClick} aria-label={children} className={`lt-splash lt-splash-${tone} ${shape === 'box' ? 'lt-splash-box ' : ''}${className}`} data-still={still || undefined}>
       <span className="lt-splash-glow" aria-hidden="true" />
       <svg className="lt-splash-burst" viewBox="0 0 342 208" preserveAspectRatio="none" fill="none" aria-hidden="true">
         {SPLASH.map(([d, alpha], i) => <path key={i} d={d} pathLength={60} strokeOpacity={alpha} style={{ '--i': i } as CSSProperties} />)}

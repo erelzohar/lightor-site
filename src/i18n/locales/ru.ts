@@ -21,19 +21,24 @@ export default {
     language: 'Язык'
   },
   hero: {
-    badge: 'Новинка: Lighty, ваш умный помощник',
     title: 'Ваш сайт,',
     titleHighlight: 'за 60 секунд',
     subtitle: 'Расскажите Lighty, что вам нужно, и он создаст сайт.',
-    audience: 'Для бизнеса, мероприятия, лендинга - для любой идеи',
-    cta: 'Создать сайт бесплатно',
-    secondary: 'Посмотреть примеры сайтов',
-    trust: {
-      card: 'Без банковской карты и обязательств',
-      plus: '60 дней Lightor+ в подарок',
-      languages: 'На 6 языках',
-      search: 'Виден в Google и в ИИ-поиске'
+    // LT-997: the wizard's own first question and answers (lightor-register, guided.kind.*), word for word.
+    hi: 'Здравствуйте!',
+    ask: 'Для чего сайт?',
+    kinds: {
+      salon: 'Парикмахерская',
+      shop: 'Интернет-магазин',
+      food: 'Еда и рестораны',
+      beauty: 'Маникюр и красота',
+      fitness: 'Фитнес и тренировки',
+      therapy: 'Терапия и консультации',
+      event: 'Мероприятие'
     },
+    write: 'Или напишите своими словами',
+    cta: 'Создать сайт бесплатно',
+    trust: 'Сначала видите сайт, потом регистрируетесь. Без банковской карты.',
     lightyAlt: 'Lighty, персонаж Lightor, машет рукой',
     guard: 'Lighty-воин - нажмите, и он нанесёт удар'
   },

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import {
   AnimationMixer,
   Group,
@@ -22,6 +22,8 @@ type Clip = 'idle' | 'wave' | 'cheer';
 interface Lighty3DProps {
   /** Called once the model has drawn its first frame — the still can go. */
   onReady?: () => void;
+  /** What is tapped to make him cheer: his own box, not all of this one, which has room around him for his wave (LT-997). */
+  tapOn: RefObject<HTMLElement>;
   className?: string;
 }
 
@@ -43,7 +45,7 @@ const clamp1 = (v: number) => Math.max(-1, Math.min(1, v));
  * he is off screen. Without WebGL, or if the model fails, nothing appears and
  * the still in front of him stays.
  */
-export default function Lighty3D({ onReady, className = '' }: Lighty3DProps) {
+export default function Lighty3D({ onReady, tapOn, className = '' }: Lighty3DProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const onReadyRef = useRef(onReady);
   onReadyRef.current = onReady;
@@ -153,9 +155,10 @@ export default function Lighty3D({ onReady, className = '' }: Lighty3DProps) {
     };
     const onLeave = () => { pointer = null; };
     const onTap = () => play('cheer', true);
+    const figure = tapOn.current;
     window.addEventListener('pointermove', onPointer, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
-    host.addEventListener('click', onTap);
+    figure?.addEventListener('click', onTap);
 
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
@@ -189,11 +192,11 @@ export default function Lighty3D({ onReady, className = '' }: Lighty3DProps) {
       ro.disconnect();
       window.removeEventListener('pointermove', onPointer);
       document.documentElement.removeEventListener('pointerleave', onLeave);
-      host.removeEventListener('click', onTap);
+      figure?.removeEventListener('click', onTap);
       renderer.dispose();
       canvas.remove();
     };
-  }, []);
+  }, [tapOn]);
 
-  return <div ref={hostRef} className={`cursor-pointer ${className}`} aria-hidden="true" />;
+  return <div ref={hostRef} className={className} aria-hidden="true" />;
 }

@@ -7,6 +7,20 @@ import type { Lang } from '../i18n/languages';
  */
 export const registerUrl = (lang: Lang): string => `https://register.lightor.app/?lang=${lang}`;
 
+/**
+ * LT-997: the home page asks the wizard's first question on its own first
+ * screen. The answers to tap, by the wizard's own keys and in its order
+ * (lightor-register src/lib/guided.ts, KIND_KEYS).
+ */
+export const START_KINDS = ['salon', 'shop', 'food', 'beauty', 'fitness', 'therapy', 'event'] as const;
+export type StartKind = (typeof START_KINDS)[number];
+
+/** The wizard with its first question answered: it opens on the second (lightor-register src/lib/homeAnswer.ts). */
+export const kindUrl = (lang: Lang, kind: StartKind): string => `${registerUrl(lang)}&kind=${kind}`;
+
+/** The wizard with the visitor's own words, which it builds from at once: in the fragment, that no server and no other page is told. */
+export const sayUrl = (lang: Lang, words: string): string => `${registerUrl(lang)}#${new URLSearchParams({ say: words })}`;
+
 export const dashboardUrl = (lang: Lang): string => `https://dashboard.lightor.app/?lang=${lang}`;
 
 /** LT-944: the account settings in the dashboard, where a plan is bought, changed and cancelled. */

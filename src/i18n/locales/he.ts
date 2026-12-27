@@ -17,19 +17,24 @@ export default {
     language: 'שפה'
   },
   hero: {
-    badge: 'בניית אתר עם AI, בעברית',
     title: 'האתר שלך,',
     titleHighlight: 'תוך 60 שניות',
     subtitle: 'מספרים ל-Lighty מה רוצים, והוא בונה את האתר.',
-    audience: 'לעסק, לאירוע, לדף נחיתה - לכל רעיון',
-    cta: 'לבניית האתר שלי - בחינם',
-    secondary: 'לראות אתרים שנבנו',
-    trust: {
-      card: 'ללא אשראי וללא התחייבות',
-      plus: '60 יום של Lightor+ במתנה',
-      languages: 'ב-6 שפות',
-      search: 'מופיעים בגוגל וב-AI'
+    // LT-997: the wizard's own first question and answers (lightor-register, guided.kind.*), word for word.
+    hi: 'היי!',
+    ask: 'על מה האתר?',
+    kinds: {
+      salon: 'מספרה',
+      shop: 'חנות אונליין',
+      food: 'אוכל ומסעדות',
+      beauty: 'ציפורניים וקוסמטיקה',
+      fitness: 'כושר ואימונים',
+      therapy: 'טיפול וייעוץ',
+      event: 'אירוע'
     },
+    write: 'או כתבו במילים שלכם',
+    cta: 'לבניית האתר שלי - בחינם',
+    trust: 'רואים את האתר לפני שנרשמים. בלי כרטיס אשראי.',
     lightyAlt: 'Lighty, הדמות של לייטור, מנופף לשלום',
     guard: 'Lighty הלוחם - לחצו כדי שיתקוף'
   },

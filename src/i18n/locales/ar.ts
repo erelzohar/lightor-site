@@ -17,19 +17,24 @@ export default {
     language: 'اللغة'
   },
   hero: {
-    badge: 'جديد: Lighty، مساعدك الذكي',
     title: 'موقعك،',
     titleHighlight: 'خلال 60 ثانية',
     subtitle: 'أخبر Lighty بما تريد، وهو يبني الموقع.',
-    audience: 'لعمل أو حدث أو صفحة هبوط - لأي فكرة',
-    cta: 'ابنِ موقعي - مجانًا',
-    secondary: 'شاهد مواقع بنيناها',
-    trust: {
-      card: 'بدون بطاقة ائتمان، بدون التزام',
-      plus: '60 يومًا من Lightor+ مجانًا',
-      languages: 'بست لغات',
-      search: 'يظهر في Google والذكاء الاصطناعي'
+    // LT-997: the wizard's own first question and answers (lightor-register, guided.kind.*), word for word.
+    hi: 'مرحبًا!',
+    ask: 'لماذا الموقع؟',
+    kinds: {
+      salon: 'صالون شعر',
+      shop: 'متجر إلكتروني',
+      food: 'طعام ومطاعم',
+      beauty: 'أظافر وتجميل',
+      fitness: 'لياقة وتدريب',
+      therapy: 'علاج واستشارة',
+      event: 'مناسبة'
     },
+    write: 'أو اكتب بكلماتك',
+    cta: 'ابنِ موقعي - مجانًا',
+    trust: 'شاهد موقعك قبل التسجيل. بدون بطاقة ائتمان.',
     lightyAlt: 'Lighty، شخصية لايتور، يلوّح بالتحية',
     guard: 'Lighty المحارب - انقروا ليهاجم'
   },

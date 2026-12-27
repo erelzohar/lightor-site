@@ -78,6 +78,8 @@ test('Russian is written in Russian, not left in English', () => {
   assert.deepEqual(left, []);
 });
 
+/** Six, as each language writes it in the title of its list of languages. */
+const SIX = { he: 'שש', en: 'Six', ar: 'ست', fr: 'Six', es: 'Seis', ru: 'Шесть' };
 /** Each language's words for English and for Russian, as its lists of languages write them. */
 const ENGLISH = { he: 'אנגלית', en: 'English', ar: 'الإنجليزية', fr: 'Anglais', es: 'Inglés', ru: 'Английский' };
 const RUSSIAN = { he: 'רוסית', en: 'Russian', ar: 'والروسية', fr: 'russe', es: 'ruso', ru: 'русский' };
@@ -85,9 +87,8 @@ const RUSSIAN = { he: 'רוסית', en: 'Russian', ar: 'والروسية', fr: '
 test('LT-793/794: every language says six languages, English first and Russian included', () => {
   for (const lang of LANGS) {
     const locale = LOCALES[lang];
-    // Six as a figure, or as Arabic writes it here ("بست لغات", as it wrote "بخمس" before).
-    assert.match(locale.hero.trust.languages, lang === 'ar' ? /ست/ : /6/, `${lang}: hero.trust.languages`);
-    assert.doesNotMatch(locale.hero.trust.languages, /5|خمس/, `${lang}: hero.trust.languages`);
+    const { title } = locale.features.items.languages;
+    assert.ok(title.split(' ').includes(SIX[lang]), `${lang}: features.items.languages.title: "${title}"`);
     const lists = {
       'features.items.languages.text': locale.features.items.languages.text,
       // The answer to "which languages", the one that opens with a language.

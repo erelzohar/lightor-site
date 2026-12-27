@@ -69,7 +69,7 @@ const Showcase = () => {
   const On = rtl ? ChevronLeft : ChevronRight;
 
   return (
-    <section id="showcase" className="bg-violet-50 py-14 sm:py-16 lg:py-20 dark:bg-gray-950" aria-labelledby="showcase-title">
+    <section id="showcase" className="bg-violet-50 pb-14 pt-11 sm:py-16 lg:py-20 dark:bg-gray-950" aria-labelledby="showcase-title">
       {/* Enlarged text: where the title's longest word has no room beside the link, the link goes under it. */}
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <h2

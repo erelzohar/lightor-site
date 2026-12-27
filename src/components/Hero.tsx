@@ -1,13 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentProps, type ComponentType } from 'react';
 import Poof from './Poof';
 import { useTranslation } from 'react-i18next';
-import { isRtl, type Lang } from '../i18n/languages';
-import { registerUrl } from '../lib/crossLinks';
-import { sitesUrl } from '../lib/siteLinks';
-import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { useStill } from '../hooks/useA11yPrefs';
-import { SplashButton } from './ui/splash-button';
+import HeroAsk from './HeroAsk';
+import './hero.css';
 
 // three.js and the model load in their own chunk, after the page is up.
 // A chunk that fails to load — a tab opened before a deploy asks for a hash
@@ -41,10 +37,14 @@ const useLiveLighty = (): boolean => {
   return mount;
 };
 
+/**
+ * The opening. LT-997 (Erel): the visitor begins right here. Lighty asks what
+ * the site is for, and an answer, tapped or typed, goes on in the wizard
+ * (HeroAsk). Its look is hero.css.
+ */
 const Hero = () => {
-  const { t, i18n } = useTranslation();
-  const isRTL = isRtl(i18n.language);
-  const Arrow = isRTL ? ArrowLeft : ArrowRight;
+  const { t } = useTranslation();
+  const lighty = useRef<HTMLDivElement>(null);
   // LT-357: "stop animations" in the accessibility menu puts the still back.
   const still = useStill();
   const mount3d = useLiveLighty() && !still;
@@ -93,117 +93,56 @@ const Hero = () => {
   const showLighty = form === 'lighty';
 
   return (
-    <section id="home" className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24" aria-labelledby="hero-title">
-      {/* Glows are radial gradients, not blur filters: a 64px blur on a
-          ~540px circle made iPhone Safari stall ~0.9 s whenever the menu
-          opened over it (LT-328, measured in the simulator). */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-56 start-[30%] h-[38rem] w-[38rem] bg-[radial-gradient(closest-side,rgba(167,139,250,0.32),rgba(167,139,250,0.176)_55%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(109,40,217,0.32),rgba(109,40,217,0.176)_55%,transparent)]" />
-        <div className="absolute top-16 -end-48 h-[34rem] w-[34rem] bg-[radial-gradient(closest-side,rgba(221,214,254,0.45),rgba(221,214,254,0.248)_55%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(91,33,182,0.26),rgba(91,33,182,0.143)_55%,transparent)]" />
-      </div>
-
-      <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:px-8">
-        <div className="order-2 text-center lg:order-1 lg:text-start">
-          <motion.a
-            href="#lighty"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            /* LT-409: plain text, not a pill (Erel: it looked like a button);
-               still the way down to Lighty, underlined on hover. */
-            className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 underline-offset-4 hover:underline dark:text-violet-300"
-          >
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
-            {t('hero.badge')}
-          </motion.a>
-
-          <motion.h1
-            id="hero-title"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            className="mt-6 text-balance text-4xl font-bold leading-[1.1] tracking-tight text-gray-950 sm:text-5xl lg:text-6xl dark:text-white"
-          >
-            {t('hero.title')}{' '}
-            <span className="inline-block whitespace-nowrap text-violet-600 dark:text-violet-400">
-              {t('hero.titleHighlight')}
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mx-auto mt-5 max-w-2xl text-lg text-gray-600 sm:text-xl lg:mx-0 dark:text-gray-300"
-          >
-            {t('hero.subtitle')}
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="mx-auto mt-3 max-w-2xl text-base font-semibold text-gray-800 lg:mx-0 dark:text-gray-200"
-          >
-            {t('hero.audience')}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
-          >
-            {/* LT-605: Erel's 3D button, the same one festive's sites have. */}
-            <SplashButton id="opening-start" href={registerUrl(i18n.language as Lang)} icon={<Arrow className="h-5 w-5" aria-hidden="true" />} joined={i18n.language === 'ar'} className="w-full sm:w-auto">
-              {t('hero.cta')}
-            </SplashButton>
-            <a
-              href={sitesUrl(i18n.language as Lang)}
-              className="relative z-[1] inline-flex w-full items-center justify-center rounded-full border border-gray-300 bg-white/70 px-7 py-4 text-lg font-semibold text-gray-800 transition hover:border-gray-400 hover:bg-white sm:w-auto dark:border-gray-700 dark:bg-white/5 dark:text-gray-100 dark:hover:bg-white/10"
-            >
-              {t('hero.secondary')}
-            </a>
-          </motion.div>
-
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-gray-600 lg:justify-start dark:text-gray-400">
-            {(['card', 'plus', 'search', 'languages'] as const).map((k) => (
-              <li key={k} className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-violet-600 dark:text-violet-400" aria-hidden="true" />
-                {t(`hero.trust.${k}`)}
-              </li>
-            ))}
-          </ul>
+    <section id="home" className="lt-open" aria-labelledby="hero-title">
+      <div className="lt-open-grid px-4 sm:px-6 lg:px-8">
+        <div className="lt-open-head">
+          <h1 id="hero-title" className="lt-open-title">
+            {t('hero.title')} <span>{t('hero.titleHighlight')}</span>
+          </h1>
+          <p className="lt-open-lead">{t('hero.subtitle')}</p>
         </div>
 
-        <div onClick={onLightyTap} className="relative order-1 mx-auto h-[230px] w-[230px] sm:h-[320px] sm:w-[320px] lg:order-2 lg:h-[520px] lg:w-[520px]">
-          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(closest-side,rgba(196,181,253,0.4),rgba(221,214,254,0.2)_65%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(124,58,237,0.32),rgba(91,33,182,0.12)_65%,transparent)]" />
-          <img
-            src="/lighty-wave.webp"
-            alt={t('hero.lightyAlt')}
-            width={900}
-            height={900}
-            className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${live || !showLighty ? 'opacity-0' : 'opacity-100'}`}
-          />
-          {mount3d && showLighty && (
-            <Suspense fallback={null}>
-              <Lighty3D
-                onReady={() => setLive(true)}
-                className={`absolute inset-0 transition-opacity duration-500 ${live ? 'opacity-100' : 'opacity-0'}`}
+        <div className="lt-who">
+          <div ref={lighty} onClick={onLightyTap} className={`lt-lighty ${mount3d ? 'cursor-pointer' : ''}`}>
+            <div className="lt-lighty-stage">
+              <div aria-hidden="true" className="lt-lighty-glow absolute inset-0 bg-[radial-gradient(closest-side,rgba(196,181,253,0.4),rgba(221,214,254,0.2)_65%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(124,58,237,0.32),rgba(91,33,182,0.12)_65%,transparent)]" />
+              <img
+                src="/lighty-wave.webp"
+                alt={t('hero.lightyAlt')}
+                width={1000}
+                height={1000}
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${live || !showLighty ? 'opacity-0' : 'opacity-100'}`}
               />
-            </Suspense>
-          )}
-          {loadWarrior && (
-            <Suspense fallback={null}>
-              <LightyWarrior
-                onReady={() => setWarriorUp(true)}
-                onStrike={stillPlaying}
-                active={form === 'warrior'}
-                className={`absolute inset-0 z-10 transition-transform duration-300 ${form === 'warrior' && warriorUp ? 'scale-100' : 'pointer-events-none invisible scale-75'}`}
-              />
-            </Suspense>
-          )}
-          {poofKey > 0 && <Poof key={poofKey} />}
+              {mount3d && showLighty && (
+                <Suspense fallback={null}>
+                  <Lighty3D
+                    onReady={() => setLive(true)}
+                    tapOn={lighty}
+                    className={`absolute inset-0 transition-opacity duration-500 ${live ? 'opacity-100' : 'opacity-0'}`}
+                  />
+                </Suspense>
+              )}
+              {loadWarrior && (
+                <Suspense fallback={null}>
+                  <LightyWarrior
+                    onReady={() => setWarriorUp(true)}
+                    onStrike={stillPlaying}
+                    active={form === 'warrior'}
+                    className={`absolute inset-0 z-10 transition-transform duration-300 ${form === 'warrior' && warriorUp ? 'pointer-events-auto scale-100' : 'pointer-events-none invisible scale-75'}`}
+                  />
+                </Suspense>
+              )}
+              {poofKey > 0 && <Poof key={poofKey} />}
+            </div>
+          </div>
+          <p id="hero-ask" className="lt-bubble">
+            <span>{t('hero.hi')}</span> <span>{t('hero.ask')}</span>
+          </p>
+        </div>
+
+        <div className="lt-open-ask">
+          <HeroAsk askedBy="hero-ask" />
+          <p className="lt-trust">{t('hero.trust')}</p>
         </div>
       </div>
     </section>

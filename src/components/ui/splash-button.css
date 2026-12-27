@@ -175,6 +175,12 @@
   .lt-splash *, .lt-splash *::before { animation: none !important; transition: none !important; }
 }
 
+/* LT-997: in the box of the home page's opening. */
+.lt-splash-box { --d: 0.34rem; --side: 85 33 171; border-radius: 1.15rem; }
+.lt-splash-box .lt-splash-side { box-shadow: 0 0.46rem 1.6rem rgb(76 29 149 / 0.2); }
+.lt-splash-box .lt-splash-face { padding: 0.86rem 1.6rem; font-size: 1.2rem; font-weight: 800; background-image: linear-gradient(rgb(139 75 245), rgb(var(--p))); }
+@media (hover: hover) { .lt-splash-box:hover .lt-splash-face { background-image: linear-gradient(rgb(var(--p)), rgb(var(--p-hover))); } }
+
 .lt-splash-light .lt-splash-face { background-image: none; background-color: #fff; }
 .lt-splash-light .lt-splash-glow { background: radial-gradient(closest-side, rgb(255 255 255 / 0.45), transparent); }
 .lt-splash-light .lt-splash-burst path { stroke: #fff; }

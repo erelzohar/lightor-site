@@ -59,8 +59,8 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
   // half of it, below the bar), the phone bar's one waits. Once the visitor
   // has gone past it, the bar's one comes in and stays for good. Where the
   // first screen ends above it (a short phone) the bar's one comes in too, but
-  // only when the page has taken its shape: the opening slides in, and its
-  // font can still change the lines above.
+  // only when the page has taken its shape: a landing page's opening slides in,
+  // and the font can still change the lines above.
   const [waiting, setWaiting] = useState(openingStart);
   useEffect(() => {
     if (!waiting) return;

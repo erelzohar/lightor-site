@@ -17,19 +17,24 @@ export default {
     language: 'Language'
   },
   hero: {
-    badge: 'New: Lighty, your smart assistant',
     title: 'Your website,',
     titleHighlight: 'in 60 seconds',
     subtitle: 'Tell Lighty what you want, and he builds the site.',
-    audience: 'For a business, an event, a landing page - any idea',
-    cta: 'Build my site - free',
-    secondary: 'See sites we built',
-    trust: {
-      card: 'No credit card, no commitment',
-      plus: '60 days of Lightor+ on us',
-      languages: 'In 6 languages',
-      search: 'Found on Google and AI'
+    // LT-997: the wizard's own first question and answers (lightor-register, guided.kind.*), word for word.
+    hi: 'Hi!',
+    ask: 'What is the site for?',
+    kinds: {
+      salon: 'Hair salon',
+      shop: 'Online shop',
+      food: 'Food & restaurants',
+      beauty: 'Nails & beauty',
+      fitness: 'Fitness & training',
+      therapy: 'Therapy & coaching',
+      event: 'An event'
     },
+    write: 'Or write it in your own words',
+    cta: 'Build my site - free',
+    trust: 'See your site before you sign up. No credit card.',
     lightyAlt: 'Lighty, the Lightor character, waving hello',
     guard: 'Lighty the warrior - click to make him strike'
   },
