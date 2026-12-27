@@ -376,7 +376,7 @@ describes Lightor as a product for small businesses.
   its updates over the air, LT-608; lightor-dashboard `pages/Products.tsx`
   hides only its upgrade link in the apps).
 
-## Payments on business sites (סליקה באתר; LT-574, LT-766, LT-784, LT-789, LT-790, LT-802)
+## Payments on business sites (סליקה באתר; LT-574, LT-766, LT-784, LT-789, LT-790, LT-802, LT-995)
 **Live for Israeli businesses since 2026-12-13 (LT-784)**: Erel "תעלה את
 האופציה לסליקה עם תקבול רק בארץ". The LT-678…743 branches were merged to
 main (BE `1056cc1`, EDGE `3e43eda`, DASH `4a5b9a7`, CLI `c25d051`) and
@@ -390,9 +390,17 @@ switched on in production for every business in Israel. What it does:
   plans are sold in the app too").
 - **Israel only, in shekels.** The gate is the business's country (its
   business phone): Israel -> Takbull, an Israeli terminal, clearing by Upay.
-  A business outside Israel, in another currency or with no business phone
-  sees no payments anywhere. **A US or Canadian business cannot take
-  payments.** In plain facts (a post, an English page, llms.txt) never say
+  A business in another currency or with no business phone sees no payments
+  anywhere. **A US or Canadian business cannot take payments.** Since
+  2026-12-27 (LT-995) its dashboard menu shows "Payments & orders" marked
+  "Soon", and the page behind it has one button, "I want this": pressing it
+  only tells Lightor that the business is interested, and the page promises
+  an email when payments open in its country. Nothing can be bought, set up
+  or paid there, and no date is given (checked in lightor-dashboard
+  `components/payments/PaymentsRequestCard.tsx`). **So a post never says that
+  payments are coming to the US or Canada, not "soon" and not by any date**;
+  a guide that shows that menu says what the button does and no more.
+  In plain facts (a post, an English page, llms.txt) never say
   payments work outside Israel; the home page says payments without the
   country (Erel 2026-12-13), the terms and the pricing page say Israel only.
 - **Each business gets its own terminal**, opened under Lightor's dealer
@@ -472,8 +480,8 @@ and neither page says that selling needs the add-on (₪39 a month plus
   cart, the checkout, pickup or delivery, stock, the order page, the
   customer's cancel, the owner's orders page), only as "Selling products on
   the site" below says, and only for Israeli businesses with the add-on:
-  never that it works in the US or Canada, in another currency or without
-  the add-on, and none of its "Not there" items. (Until 2026-12-15 the rule
+  never that it works in the US or Canada or is coming there, in another
+  currency or without the add-on, and none of its "Not there" items. (Until 2026-12-15 the rule
   was "never describe a cart or checkout step by step": superseded.) Never
   name the payment provider, wallets or card brands. A post about selling
   online links to the store page in its language. Never write that there is
