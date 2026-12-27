@@ -2,6 +2,7 @@
 title: כמה עולה דף נחיתה, ועל מה בעצם משלמים
 description: כמה עולה דף נחיתה? תלוי במי בונה, מי כותב ומה הדף צריך לעשות. כל סעיפי המחיר, מה משלמים אחרי שהדף באוויר, ונוסח מוכן לבקשת הצעת מחיר.
 date: 2026-12-24
+updated: 2026-12-27
 keyword: כמה עולה דף נחיתה
 tags: דף נחיתה, מחירים, לידים
 related: website-cost-small-business, how-to-build-a-landing-page, landing-page-design-tips

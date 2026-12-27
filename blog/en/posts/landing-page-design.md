@@ -2,6 +2,7 @@
 title: "Landing page design: what works on a phone"
 description: Landing page design for small businesses, phone first - the first screen, the headline, proof, one button and a short form, with a 10-minute test to run yourself.
 date: 2026-12-16
+updated: 2026-12-27
 keyword: landing page design
 tags: Websites, Small business
 related: landing-page-examples, how-to-build-a-website-for-your-business, how-to-choose-an-ai-website-builder

@@ -4,6 +4,7 @@ seo_title: "Website builder app: edit your site from your phone"
 description: Build a website on your phone by describing your business to Lighty, then run it from the Lightor app for iPhone and Android, with bookings, inquiries and alerts.
 keyword: website builder app, build a website on your phone, edit website from phone
 date: 2026-12-14
+updated: 2026-12-27
 eyebrow: Website builder app
 shots: confetti-comet, larkspur-yoga-loft, coral-lacquer
 related: how-to-build-a-website-for-your-business, how-to-choose-an-ai-website-builder, booking-system-for-small-business

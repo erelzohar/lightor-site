@@ -3,7 +3,7 @@ title: הודעת תזכורת ללקוחות לפני תור: מתי לשלוח
 seo_title: הודעת תזכורת ללקוחות לפני תור: מתי לשלוח ומה לכתוב | לייטור
 description: כמה זמן לפני התור לשלוח תזכורת, ב-SMS או בוואטסאפ, ומה לכתוב כדי שלקוחות יגיעו או יבטלו בזמן. כולל נוסחים מוכנים להעתקה לקוסמטיקאיות ולמטפלות.
 date: 2026-10-21
-updated: 2026-11-08
+updated: 2026-12-27
 keyword: הודעת תזכורת ללקוחות
 tags: קוסמטיקה, תורים, תזכורות
 related: booking-system-for-cosmetician, website-for-cosmetician, facial-clinic-website-checklist

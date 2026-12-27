@@ -4,6 +4,7 @@ seo_title: "Small business website: affordable, built free with AI"
 description: What a small business website needs, what it should cost, and how to build an affordable one free with AI, with booking, a contact form and your own address.
 keyword: small business website, affordable small business website, cheap website builder for small business
 date: 2026-12-08
+updated: 2026-12-27
 eyebrow: Small business website
 shots: tin-lantern-barber, larkspur-yoga-loft, coral-lacquer
 related: how-to-build-a-website-for-your-business, booking-system-for-small-business, free-website-builder-for-small-business

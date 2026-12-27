@@ -3,7 +3,7 @@ title: בניית אתר עם סליקה: אתר שמקבל תשלומים, בל
 description: בונים אתר עם סליקה בלי מפתח ובלי תוסף. Lighty בונה את האתר בדקה, ומסוף תשלומים נפתח על שם העסק. ₪39 לחודש ועוד ₪149 הקמה, לעסקים בישראל.
 keyword: בניית אתר עם סליקה, אתר עם סליקה, בניית אתר אינטרנט עם סליקה, סליקה באתר, חיבור סליקה לאתר
 date: 2026-12-13
-updated: 2026-12-25
+updated: 2026-12-27
 eyebrow: אתר עם סליקה
 shots: noga-nails, hakise-barbershop, neshima-yoga
 related: how-to-build-a-website, cancellation-policy-text, website-cost-small-business

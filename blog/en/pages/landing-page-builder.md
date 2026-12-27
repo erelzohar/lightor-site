@@ -4,6 +4,7 @@ seo_title: "Free landing page builder with AI: one page, one goal"
 description: Build a landing page free with AI. Describe your offer to Lighty and get a page with a form or online booking, ready to publish, in about a minute.
 keyword: free landing page builder, ai landing page builder, ai landing page generator, landing page builder
 date: 2026-12-08
+updated: 2026-12-27
 eyebrow: Landing page builder
 shots: confetti-comet, coral-lacquer, tin-lantern-barber
 related: free-website-builder-for-small-business, how-to-build-a-website-for-your-business

@@ -2,6 +2,7 @@
 title: איך פותחים חנות אונליין: מדריך לעסק קטן, צעד אחר צעד
 description: איך פותחים חנות אונליין לעסק קטן: שלוש דרכים להתחיל, מה מכינים לפני, איך כותבים עמוד מוצר שמוכר ואיך מגיעים ללקוחות הראשונים.
 date: 2026-11-23
+updated: 2026-12-27
 keyword: איך פותחים חנות אונליין
 tags: חנות אונליין, מוצרים, אתר לעסק
 related: website-cost-small-business, link-in-bio-instagram, google-business-profile

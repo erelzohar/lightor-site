@@ -3,7 +3,7 @@ title: "מערכת לידים לעסק קטן: ניהול לידים, טופס �
 description: מערכת לידים חינמית שמחוברת לאתר שלכם - טופס פניות עם שאלות משלכם, ניהול לידים עם סטטוס לכל פנייה, והתראה על כל ליד חדש. מתחילים בחינם, בלי אשראי.
 keyword: מערכת לידים, ניהול לידים, מערכת לידים חינמית
 date: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-27
 eyebrow: מערכת לידים
 shots: shulchan-aruch, balonim-vesimcha, or-rach
 related: workshop-registration-form, guide-leads, event-landing-page

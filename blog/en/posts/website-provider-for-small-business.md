@@ -2,6 +2,7 @@
 title: "Best website provider for small business: 7 things to check"
 description: The best website provider for small business covers hosting, the security certificate and support in one plan and leaves the domain in your name. Seven checks.
 date: 2026-12-23
+updated: 2026-12-27
 keyword: best website provider for small business
 tags: Websites, Small business
 related: best-website-builder-for-small-business, free-website-builder-for-small-business, how-to-build-a-website-for-your-business

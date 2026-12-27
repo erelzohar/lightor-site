@@ -3,6 +3,7 @@ title: בניית דף נחיתה בחינם עם AI, מוכן תוך דקה
 description: בונים דף נחיתה בחינם עם AI: מספרים ל-Lighty על העסק או על ההצעה, ותוך כדקה יש דף עם טופס לידים או קביעת תורים, בכתובת משלכם. בלי ידע טכני ובלי אשראי.
 keyword: דף נחיתה, דף נחיתה בחינם, בניית דף נחיתה, דף נחיתה לעסק, דף נחיתה מקצועי, דף נחיתה עם סליקה
 date: 2026-12-08
+updated: 2026-12-27
 eyebrow: בניית דף נחיתה
 shots: balonim-vesimcha, or-rach, noga-nails
 related: what-is-landing-page, brochure-vs-landing-page, event-landing-page

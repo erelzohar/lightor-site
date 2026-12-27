@@ -2,6 +2,7 @@
 title: "Best AI website builder: 9 things to check before you choose"
 description: The best AI website builder for your business is the one that passes nine checks - editing, limits, your domain, booking and forms, phones, search and real price.
 date: 2026-12-09
+updated: 2026-12-27
 keyword: best ai website builder
 tags: Websites, Small business
 related: free-website-builder-for-small-business, how-to-build-a-website-for-your-business, booking-system-for-small-business

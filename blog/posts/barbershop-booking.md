@@ -2,6 +2,7 @@
 title: מערכת תורים לספרים: אפליקציה לזימון תורים או אתר עם תורים?
 description: מערכת תורים לספרים ולמספרות: אפליקציה שהלקוח מוריד או קישור שנפתח בדפדפן, מה עושים עם מי שנכנס בלי תור, תזכורות, ונוסחים מוכנים להעתקה.
 date: 2026-11-26
+updated: 2026-12-27
 keyword: מערכת תורים לספרים
 tags: מספרה, תורים, תזכורות
 related: appointment-reminder-message, cancellation-policy-text, guide-calendar

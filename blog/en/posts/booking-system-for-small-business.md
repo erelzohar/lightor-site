@@ -3,6 +3,7 @@ title: "Booking system for small business: 10 things to check before you pick"
 seo_title: "Booking system for small business: 10 things to check"
 description: What to look for in an online booking system for a small business - hours, services, reminders, cancellations, cost - and how to set one up in a day.
 date: 2026-11-24
+updated: 2026-12-27
 keyword: booking system for small business
 tags: Bookings, Small business
 related: appointment-reminder-text-templates, free-website-builder-for-small-business

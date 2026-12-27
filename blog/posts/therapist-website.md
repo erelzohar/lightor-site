@@ -2,6 +2,7 @@
 title: אתר למטפלים: מה לכתוב, מה לא, ואיך קובעים פגישה ראשונה
 description: מה לכתוב באתר למטפלים ומה להשאיר בחוץ, איך שומרים על דיסקרטיות בטופס ובהודעות, ואיך נותנים לקבוע פגישה ראשונה בלי עשר הודעות.
 date: 2026-11-18
+updated: 2026-12-27
 keyword: אתר למטפלים
 tags: מטפלים, אתר לעסק, תורים
 related: cancellation-policy-text, guide-booking-setup, google-business-profile

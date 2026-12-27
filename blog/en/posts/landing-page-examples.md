@@ -2,6 +2,7 @@
 title: "Landing page examples: 4 real pages and what each part does"
 description: Four landing page examples for small businesses, taken apart section by section - headline, proof, steps, questions and the one button - with a checklist to copy.
 date: 2026-12-13
+updated: 2026-12-27
 keyword: landing page examples
 tags: Websites, Small business
 related: how-to-build-a-website-for-your-business, how-to-choose-an-ai-website-builder, booking-system-for-small-business

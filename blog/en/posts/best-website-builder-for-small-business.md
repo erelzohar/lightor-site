@@ -2,6 +2,7 @@
 title: "Best website builder for small business: what to look for"
 description: The best website builder for small business is the one that fits the job your site has to do. A scorecard, the real costs and the warning signs to check first.
 date: 2026-12-20
+updated: 2026-12-27
 keyword: best website builder for small business
 tags: Websites, Small business
 related: how-to-choose-an-ai-website-builder, free-website-builder-for-small-business, how-to-build-a-website-for-your-business

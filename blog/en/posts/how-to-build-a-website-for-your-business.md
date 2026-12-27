@@ -2,6 +2,7 @@
 title: How to build a website for your business in 7 steps
 description: The 7 steps to build a website for your business - what to gather, how to build it, your domain, what to write, booking or a form, and a test before you share it.
 date: 2026-11-30
+updated: 2026-12-27
 keyword: how to build a website for my business
 tags: Websites, Small business
 related: free-website-builder-for-small-business, booking-system-for-small-business

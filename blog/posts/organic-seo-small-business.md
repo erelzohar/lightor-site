@@ -2,6 +2,7 @@
 title: קידום אורגני לעסק קטן: מה אפשר לעשות לבד, בלי לשלם
 description: מה זה קידום אורגני, מה עסק קטן יכול לעשות בעצמו ובחינם כדי להופיע בגוגל, כמה זמן זה לוקח, ורשימה של שבעה צעדים עם דוגמאות.
 date: 2026-12-01
+updated: 2026-12-27
 keyword: קידום אורגני
 tags: גוגל, קידום, עסק קטן
 related: google-business-profile, google-reviews, how-to-build-a-website
