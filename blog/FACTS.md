@@ -715,12 +715,12 @@ lightor-dashboard `pages/Orders.tsx`, `pages/OrderDetail.tsx`,
   Product on each product page), its own sitemap, change notices to search engines (IndexNow: Bing and others, not
   Google), is open to AI search crawlers, and is linked from lightor.app/sites.
 - LT-913: lightor.app/sites is in six languages (/sites Hebrew, /en/sites,
-  /ar/sites, /fr/sites, /es/sites, /ru/sites). Every page but the Arabic one
-  lists every site; the English page puts the sites written in English first
-  (LT-988). The Arabic page lists only the sites written in Arabic. The
-  English and Arabic pages end with example sites, marked as such. An owner
-  can take the site off these pages (Settings, next to the category: "Show my
-  site in the Lightor directory"); it stays in Google.
+  /ar/sites, /fr/sites, /es/sites, /ru/sites). Every page lists every site,
+  with a search, the trades and a map. The English and Arabic pages put the
+  sites written in their own language first (LT-988, LT-996) and end with
+  example sites, marked as such. An owner can take the site off these pages
+  (Settings, next to the category: "Show my site in the Lightor directory");
+  it stays in Google.
 - LT-913 (opened 2026-12-23): a sites directory by country, trade and city:
   lightor.app/sites/il/... in Hebrew, /en/sites/us/... and /en/sites/ca/...
   in English (for example /sites/il/tel-aviv/beauty, /en/sites/us/austin-tx).
