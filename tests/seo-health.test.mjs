@@ -5,12 +5,13 @@ import { join } from 'node:path';
 import { LANGS } from '../src/i18n/languages.ts';
 import { SEO, localizeHtml, summaryHtml } from '../src/i18n/seo.ts';
 import { BLOG_LANGS } from '../scripts/blog/languages.mjs';
-import { TITLE_LIMIT, charCount, docTitle } from '../scripts/blog/template.mjs';
+import { TITLE_LIMIT, charCount, docTitle, esc, inlineCta } from '../scripts/blog/template.mjs';
 
 /**
  * LT-800: OpenSEO's site health on lightor.app. Every page has one h1, and a
  * <title> of at most 60 characters (Google cuts longer ones), counted as
- * characters, not bytes. The dist/ check runs after `npm run build`.
+ * characters, not bytes. LT-1012: and no page shows the code of a character
+ * instead of the character. The dist/ checks run after `npm run build`.
  */
 
 const LIMIT = 60;
@@ -20,7 +21,8 @@ const titleOf = (html) => {
   const m = html.match(/<title>([^<]*)<\/title>/);
   return m ? unescape(m[1]) : null;
 };
-const h1Count = (html) => (html.match(/<h1[\s>]/g) || []).length;
+/** LT-1012: the page for an address we do not have carries itself in the other languages too, each in a <template>: they are no part of it. */
+const h1Count = (html) => (html.replace(/<template\b[\s\S]*?<\/template>/g, '').match(/<h1[\s>]/g) || []).length;
 
 test('the home titles are at most 60 characters and keep "Lightor | " first', () => {
   assert.equal(TITLE_LIMIT, LIMIT);
@@ -49,6 +51,12 @@ test('a blog title keeps the brand when it fits, drops it when not, and seo_titl
   for (const L of BLOG_LANGS) assert.ok(charCount(L.indexTitle) <= LIMIT, `${L.code} blog index: "${L.indexTitle}"`);
 });
 
+test("LT-1012: a post's own words over the start button are escaped once: Marked has written them as HTML already", () => {
+  const en = BLOG_LANGS.find((L) => L.code === 'en');
+  assert.match(inlineCta('Your business&#39;s site, &amp; more', en), /<p>Your business&#39;s site, &amp; more<\/p>/);
+  assert.ok(inlineCta(undefined, en).includes(`<p>${esc(en.ctaText)}</p>`), 'the usual words when a post has none of its own');
+});
+
 test('the static pages: one h1 and a title of at most 60 characters', () => {
   for (const name of readdirSync('public').filter((n) => n.endsWith('.html'))) {
     const html = readFileSync(join('public', name), 'utf8');
@@ -65,7 +73,14 @@ const walk = (dir) =>
     return statSync(path).isDirectory() ? walk(path) : path.endsWith('.html') ? [path] : [];
   });
 
-test('every built page: one h1 and a title of at most 60 characters', { skip: !existsSync('dist/index.html') && 'no dist/: run `npm run build` first' }, () => {
+const skip = !existsSync('dist/index.html') && 'no dist/: run `npm run build` first';
+
+test('LT-1012: no built page shows the code of a character, like &#39;, to a reader', { skip }, () => {
+  const twice = walk('dist').filter((file) => /&amp;(?:#\d+|#x[\da-f]+|[a-z]+);/i.test(readFileSync(file, 'utf8')));
+  assert.deepEqual(twice, []);
+});
+
+test('every built page: one h1 and a title of at most 60 characters', { skip }, () => {
   const pages = walk('dist');
   assert.ok(pages.length > 50, `only ${pages.length} pages in dist/`);
   const bad = [];

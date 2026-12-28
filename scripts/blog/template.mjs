@@ -109,11 +109,12 @@ const crumbsLd = (items) => ({
 /**
  * `[[cta]]` on its own line in an article: a short invitation mid-way, in the
  * post's language; on a landing page that names an entry (LT-766, `for:`), the
- * wizard opens on it.
+ * wizard opens on it. `html`: the post's own sentence, as Marked wrote it: it is
+ * HTML already ("business&#39;s"), so it is not escaped again.
  */
-export const inlineCta = (text, L = HE, entry) => `
+export const inlineCta = (html, L = HE, entry) => `
 <div class="cta-inline">
-  <p>${esc(text || L.ctaText)}</p>
+  <p>${html || esc(L.ctaText)}</p>
   <a class="btn" href="${esc(registerUrlFor(L, entry))}">${L.ctaButton}</a>
 </div>`;
 
