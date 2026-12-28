@@ -332,7 +332,8 @@ export default {
     profiles: "Les profils de Lightor",
     profile: "Lightor sur {{network}}",
     product: 'Produit',
-    account: 'Compte',
+    build: 'Ce que vous pouvez créer',
+    help: 'Aide',
     legal: 'Infos',
     links: {
       how: 'Comment ça marche',
@@ -344,12 +345,15 @@ export default {
       start: 'Commencer gratuitement',
       signIn: 'Se connecter',
       pricing: 'Tarifs',
-      support: 'Assistance',
+      support: 'Aide et contact',
+      about: 'Qui sommes-nous',
       privacy: 'Politique de confidentialité',
       terms: 'Conditions d\'utilisation',
       refund: 'Politique de remboursement',
       accessibility: "Déclaration d'accessibilité"
     },
+    // LT-1012: right before our address (Footer).
+    ask: 'Lightor est une plateforme israélienne de création de sites. Une question\u00a0?',
     copyright: '© 2026 Lightor. Tous droits réservés.'
   }
 };

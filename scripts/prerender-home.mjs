@@ -12,6 +12,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { keepMail } from './keep-mail.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -67,7 +68,7 @@ for (const lang of LANGS) {
   // LT-717: English and Arabic have their own sites page (lightor-edge); no
   // link on those pages may send a reader to the Hebrew one (LT-913: nor on
   // the French, Spanish and Russian pages, each with its own).
-  const html = withFaq.replace(EMPTY_ROOT, () => `<div id="root">${body}</div>`);
+  const html = keepMail(withFaq.replace(EMPTY_ROOT, () => `<div id="root">${body}</div>`));
   const sitesPage = SITES_PAGE_OF[lang];
   if (sitesPage) {
     if (html.includes('href="https://lightor.app/sites"')) fail(`the ${lang} page links the Hebrew sites page (https://lightor.app/sites)`);

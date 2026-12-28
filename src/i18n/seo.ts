@@ -1,5 +1,5 @@
 import { LANGS, X_DEFAULT_LANG, NATIVE_NAME, isRtl, pathFor, type Lang } from './languages';
-import { dashboardUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
+import { aboutUrl, dashboardUrl, helpUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
 import { blogPath, otherBlogPath, sitesUrl } from '../lib/siteLinks';
 import { profileUrls } from '../lib/socialProfiles.mjs';
 import { DRAWN_IN, PRICES, priceText } from '../pricing/prices';
@@ -121,6 +121,7 @@ interface Summary {
     signIn: string;
     pricing: string;
     support: string;
+    about: string;
     privacy: string;
     terms: string;
     refund: string;
@@ -154,7 +155,8 @@ export const SUMMARY: Record<Lang, Summary> = {
       blog: 'בלוג',
       signIn: 'כניסה',
       pricing: 'מחירים',
-      support: 'תמיכה',
+      support: 'עזרה ויצירת קשר',
+      about: 'מי אנחנו',
       privacy: 'מדיניות פרטיות',
       terms: 'תנאי שימוש',
       refund: 'מדיניות החזרים',
@@ -186,7 +188,8 @@ export const SUMMARY: Record<Lang, Summary> = {
       blog: 'Blog',
       signIn: 'Sign in',
       pricing: 'Pricing',
-      support: 'Support',
+      support: 'Help and contact',
+      about: 'About us',
       privacy: 'Privacy Policy',
       terms: 'Terms of Service',
       refund: 'Refund Policy',
@@ -218,7 +221,8 @@ export const SUMMARY: Record<Lang, Summary> = {
       blog: 'المدونة',
       signIn: 'تسجيل الدخول',
       pricing: 'الأسعار',
-      support: 'الدعم',
+      support: 'المساعدة والتواصل',
+      about: 'من نحن',
       privacy: 'سياسة الخصوصية',
       terms: 'شروط الخدمة',
       refund: 'سياسة الاسترداد',
@@ -250,7 +254,8 @@ export const SUMMARY: Record<Lang, Summary> = {
       blog: 'Blog',
       signIn: 'Connexion',
       pricing: 'Tarifs',
-      support: 'Assistance',
+      support: 'Aide et contact',
+      about: 'Qui sommes-nous',
       privacy: 'Politique de confidentialité',
       terms: "Conditions d'utilisation",
       refund: 'Politique de remboursement',
@@ -282,7 +287,8 @@ export const SUMMARY: Record<Lang, Summary> = {
       blog: 'Blog',
       signIn: 'Iniciar sesión',
       pricing: 'Precios',
-      support: 'Soporte',
+      support: 'Ayuda y contacto',
+      about: 'Quiénes somos',
       privacy: 'Política de privacidad',
       terms: 'Términos del servicio',
       refund: 'Política de reembolso',
@@ -314,7 +320,8 @@ export const SUMMARY: Record<Lang, Summary> = {
       blog: 'Блог (на английском)',
       signIn: 'Войти',
       pricing: 'Цены',
-      support: 'Поддержка',
+      support: 'Помощь и контакты',
+      about: 'О нас',
       privacy: 'Политика конфиденциальности',
       terms: 'Условия использования',
       refund: 'Политика возврата',
@@ -395,7 +402,8 @@ export const summaryHtml = (lang: Lang, blogLangs: readonly string[] = ['he']): 
     [`${ORIGIN}${blogPath(lang, blogLangs) ?? otherBlogPath(lang, blogLangs)}`, sum.links.blog],
     [dashboardUrl(lang), sum.links.signIn],
     [pricingUrl(lang, ORIGIN), sum.links.pricing],
-    [legalUrl(`${ORIGIN}/support.html`, lang), sum.links.support],
+    [helpUrl(lang, ORIGIN), sum.links.support],
+    [aboutUrl(lang, ORIGIN), sum.links.about],
     [legalUrl(`${ORIGIN}/privacy.html`, lang), sum.links.privacy],
     [legalUrl(`${ORIGIN}/terms.html`, lang), sum.links.terms],
     [legalUrl(`${ORIGIN}/refund.html`, lang), sum.links.refund],
@@ -429,8 +437,9 @@ export const summaryHtml = (lang: Lang, blogLangs: readonly string[] = ['he']): 
 /**
  * The built page in `lang`: the <html> lang/dir, the title, the description,
  * the canonical URL, the share card, the hreflang links, the crawlable
- * summary, the social profiles (LT-773) and the prices in the data (LT-944):
- * everything a crawler reads before scripts. `html` is the Hebrew build (index.html).
+ * summary, the social profiles (LT-773), the contact page's address (LT-1012)
+ * and the prices in the data (LT-944): everything a crawler reads before
+ * scripts. `html` is the Hebrew build (index.html).
  */
 export const localizeHtml = (html: string, lang: Lang, blogLangs: readonly string[] = ['he']): string => {
   const seo = SEO[lang];
@@ -459,6 +468,8 @@ export const localizeHtml = (html: string, lang: Lang, blogLangs: readonly strin
   set(/<noscript>[\s\S]*?<\/noscript>/, summaryHtml(lang, blogLangs));
   // LT-773: the Organization's social profiles, Hebrew or English by the page's language.
   set(/"sameAs": \[\n/, `"sameAs": [\n${profileUrls(lang).map((href) => `          ${JSON.stringify(href)},\n`).join('')}`);
+  // LT-1012: the Organization's contact page, in the page's language.
+  set(/"url": "https:\/\/lightor\.app\/support\.html"/, `"url": ${JSON.stringify(helpUrl(lang, ORIGIN))}`);
   // LT-944: what the plans cost, and the same currency on the free phone apps.
   set(/"offers": \[\]/, `"offers": [\n${offersOf(lang).map((offer) => `          ${JSON.stringify(offer)}`).join(',\n')}\n        ]`);
   set(/"price": "0", "priceCurrency": "ILS"/g, `"price": "0", "priceCurrency": "${PRICES[DRAWN_IN[lang]].plans.plus.month.currency}"`);

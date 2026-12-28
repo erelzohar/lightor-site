@@ -174,6 +174,12 @@ test('the site`s font stack reads Russian, and is valid CSS', () => {
   // An unquoted name is a run of identifiers; one that starts with a digit
   // ("3") makes the whole declaration invalid, and the page falls to serif.
   for (const family of stack) assert.ok(/^(["']).+\1$/.test(family) || family.split(' ').every((word) => /^-?[A-Za-z_][\w-]*$/.test(word)), family);
-  for (const file of ['index.html', 'blog.html', 'pricing.html']) assert.match(readFileSync(file, 'utf8'), /family=Assistant:[^"]*&family=Source\+Sans\+3:/, file);
+  for (const file of ['index.html', 'blog.html', 'pricing.html', 'page.html']) assert.match(readFileSync(file, 'utf8'), /family=Assistant:[^"]*&family=Source\+Sans\+3:/, file);
+});
+
+test('LT-1012: only the inner pages load the letters of their headline', () => {
+  const extra = /family=(?:Fredoka|Baloo\+Bhaijaan\+2|Nunito):/g;
+  assert.deepEqual(readFileSync('page.html', 'utf8').match(extra), ['family=Fredoka:', 'family=Baloo+Bhaijaan+2:', 'family=Nunito:']);
+  for (const file of ['index.html', 'blog.html', 'pricing.html']) assert.doesNotMatch(readFileSync(file, 'utf8'), extra, file);
 });
 

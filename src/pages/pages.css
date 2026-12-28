@@ -1,0 +1,269 @@
+/*
+ * LT-1012: the inner pages: "Help and contact" and "About us". In the manner
+ * of the pricing page's (src/pricing/pricing.css): the phone's layout is
+ * written first and the wider ones are added over it; the page asks its own
+ * width (@container), whose rem grows with the accessibility menu's larger
+ * text, so enlarged text moves to a roomier layout by itself; sizes are rem, %
+ * or a share of the screen. Nothing here moves.
+ */
+.pg {
+  --pg-ink: #0b0718;
+  --pg-story: #2b2540;
+  --pg-text: #3b3454;
+  --pg-soft: #5b5670;
+  --pg-name: #4b4463;
+  --pg-link: #6d28d9;
+  --pg-sign: #7c3aed;
+  --pg-line: #e6def8;
+  --pg-rule: #dccffa;
+  /* The cards. */
+  --pg-lavender: #f3eeff;
+  --pg-peach: #fde4cf;
+  --pg-mint: #d3f0e0;
+  --pg-blue: #d9e6ff;
+  --pg-lilac: #e9defd;
+  --pg-sand: #f4e3c4;
+  /* The top. Its lightest violet still carries white words. */
+  --pg-violet: radial-gradient(50rem 30rem at 70% -10%, #8b4bf5, #7c3aed 55%, #6d28d9);
+  --pg-arch: #efe7ff;
+  /* The side padding. Enlarged text does not widen a phone's: the words need the room. */
+  --pg-side: clamp(min(1rem, 5vw), 4vw, 2.5rem);
+  container-type: inline-size;
+  padding-bottom: 2.6rem;
+  color: var(--pg-ink);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+.dark .pg {
+  --pg-ink: #fff;
+  --pg-story: #e5e7eb;
+  --pg-text: #d1d5db;
+  --pg-soft: #d1d5db;
+  --pg-name: #d1d5db;
+  --pg-link: #c4b5fd;
+  --pg-sign: #c4b5fd;
+  --pg-line: #2f2849;
+  --pg-rule: #3a3160;
+  --pg-lavender: #1d1636;
+  --pg-peach: #35200f;
+  --pg-mint: #0d3021;
+  --pg-blue: #132345;
+  --pg-lilac: #271c49;
+  --pg-sand: #33280f;
+  --pg-violet: radial-gradient(50rem 30rem at 70% -10%, #7c3aed, #6d28d9 55%, #5b21b6);
+  --pg-arch: #ddd0fb;
+}
+/* The accessibility menu's high contrast: no muted words. */
+.a11y-contrast .pg {
+  --pg-story: #000;
+  --pg-text: #000;
+  --pg-soft: #000;
+  --pg-name: #000;
+  --pg-link: #4c1d95;
+  --pg-sign: #4c1d95;
+  --pg-line: #4b5563;
+  --pg-rule: #4b5563;
+  --pg-violet: #4c1d95;
+}
+.a11y-contrast.dark .pg {
+  --pg-story: #fff;
+  --pg-text: #fff;
+  --pg-soft: #fff;
+  --pg-name: #fff;
+  --pg-link: #ddd6fe;
+  --pg-sign: #ddd6fe;
+  --pg-line: #d1d5db;
+  --pg-rule: #d1d5db;
+}
+
+.pg-wrap { width: min(100%, 75rem); margin-inline: auto; padding-inline: var(--pg-side); }
+.pg-section { padding-top: 2.2rem; }
+.pg-title { font-size: min(clamp(1.7rem, 1.35rem + 1.6vw, 2.6rem), 9vw); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+/* Arabic letters are joined, and stand taller. */
+[lang='ar'] .pg-title { line-height: 1.35; letter-spacing: normal; }
+
+.pg-lavender { background: var(--pg-lavender); }
+.pg-peach { background: var(--pg-peach); }
+.pg-mint { background: var(--pg-mint); }
+.pg-blue { background: var(--pg-blue); }
+.pg-lilac { background: var(--pg-lilac); }
+.pg-sand { background: var(--pg-sand); }
+
+.pg a:focus-visible,
+.pg summary:focus-visible { outline: 0.1875rem solid var(--pg-link); outline-offset: 0.1875rem; box-shadow: none; }
+/* Over violet the ring is white: in the top, and on the bar while it has no
+   background of its own (Navbar, data-on), its open panels apart. */
+.pg .pg-top a:focus-visible,
+header nav[data-on='violet'] :focus-visible:not(.lt-ui, .lt-ui *, #language-menu *) { outline: 0.1875rem solid #fff !important; outline-offset: 0.1875rem !important; box-shadow: none; }
+
+/* A link that stands alone, at the end of a card or a row: what a thumb can hit is taller than its words. */
+.pg-go { display: inline-block; margin-block: 0.2rem -0.6rem; padding-block: 0.6rem; color: var(--pg-link); font-size: 1.08rem; font-weight: 700; }
+.pg-go:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* ─── The top ───────────────────────────────────────────────────────── */
+/* It starts behind the fixed navbar, which is 4.75rem tall. */
+.pg-top { padding-top: 4.75rem; border-radius: 0 0 2.2rem 2.2rem; background: var(--pg-violet); color: #fff; text-align: center; }
+/* The letters of the signup wizard's headline (LT-883: lightor-register,
+   src/index.css, .lt-bubble-hl), white turning lavender toward the bottom of
+   each line; its tube and its bolt stay there. Not !important, so the
+   accessibility menu's readable font wins. No bigger than the longest word
+   has room for on a phone, whatever the text size. */
+.pg-h1 {
+  --pg-h1: 10.6vw;
+  --pg-h1-most: 14vw;
+  font-family: 'Fredoka', 'Assistant', sans-serif;
+  font-size: min(clamp(1.9rem, var(--pg-h1), 4.9rem), var(--pg-h1-most));
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.pg-h1 span {
+  color: transparent;
+  background-image: linear-gradient(180deg, #fff 0%, #fff 60%, #f3f0ff 71%, #e6dffd 80%, #d2c7fb 92%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+[lang='ar'] .pg-h1 { font-family: 'Baloo Bhaijaan 2', 'Assistant', sans-serif; font-weight: 800; }
+[lang='ru'] .pg-h1 { --pg-h1: 9.6vw; --pg-h1-most: 9.6vw; font-family: 'Nunito', 'Assistant', 'Source Sans 3', sans-serif; font-weight: 900; }
+/* High contrast, the menu's and the system's own: plain letters. */
+.a11y-contrast .pg-h1 span { color: #fff; background: none; }
+@media (forced-colors: active) { .pg-h1 span { color: #fff; background: none; } }
+
+.pg-lead { max-width: 46rem; margin: 0.7rem auto 0; font-size: clamp(1.12rem, 1.05rem + 0.4vw, 1.35rem); text-wrap: balance; }
+/* The address, a white card that is one link; its letters no wider than a phone. */
+.pg-mail { display: block; width: fit-content; max-width: 100%; margin: 1.2rem auto 0; padding: 1.05rem min(1.9rem, 8vw); border-radius: 1.2rem; background: #fff; color: #4c1d95; box-shadow: 0 0.34rem 0 #cdb8f7; font-size: min(1.25rem, 7.2vw); font-weight: 800; }
+.pg-mail span { display: block; margin-bottom: 0.1rem; color: #6d5a99; font-size: 1rem; font-weight: 600; }
+.a11y-contrast .pg-mail span { color: #000; }
+.pg-hint { max-width: 34rem; margin: 1.15rem auto 0; font-size: 1.05rem; text-wrap: balance; }
+/* It stands on the violet's lower edge, between its round corners at any text
+   size. Lighty stands on that edge too; the logo, on the about page, is in the
+   middle of the arch, whole (7rem wide, on a computer 12.4rem). */
+.pg-arch { width: min(11rem, 62vw); height: min(9.6rem, 54.1vw); margin: 1.5rem auto 0; padding: 1rem 1rem 0; border-radius: 5.5rem 5.5rem 0 0; background: var(--pg-arch); }
+.pg-arch img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; }
+.pg-about .pg-arch { display: grid; place-items: center; padding: min(1.5rem, 8.45vw) min(1.5rem, 8.45vw) min(1.1rem, 6.2vw); }
+.pg-about .pg-arch img { width: 87.5%; height: auto; }
+
+/* ─── A coloured card with a title and a few words ──────────────────── */
+.pg-card { padding: 1.25rem min(1.2rem, 5vw); border-radius: 1.5rem; }
+.pg-card-title { font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+.pg-card p { margin-top: 0.35rem; color: var(--pg-text); font-size: 1.08rem; text-wrap: pretty; }
+[lang='ar'] .pg-card-title { line-height: 1.4; }
+
+/* ─── Help ──────────────────────────────────────────────────────────── */
+.pg-ways { display: grid; gap: 0.8rem; margin-top: 1.4rem; }
+
+/* The photo guides: each card shows a piece of the page it is about. */
+.pg-guides { display: grid; gap: 0.8rem; margin-top: 1.1rem; }
+.pg-guide { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 1.4rem; }
+.pg-guide b { padding: 0.95rem 0.95rem 0.7rem; font-size: 1.1rem; font-weight: 700; line-height: 1.2; }
+.pg-guide span { height: 7.2rem; margin-block-start: auto; margin-inline-start: 0.95rem; overflow: hidden; border-start-start-radius: 0.8rem; background: #fff; box-shadow: 0 0.4rem 1.4rem rgba(0, 0, 0, 0.13); }
+.pg-guide img { width: 100%; height: 100%; object-fit: cover; object-position: right top; }
+.pg-more { margin-top: 1rem; color: var(--pg-text); font-size: 1.08rem; }
+.pg-more a { display: inline-block; margin-block: -0.6rem; padding-block: 0.6rem; color: var(--pg-link); font-weight: 700; }
+.pg-more a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* The questions: the site's own card (QuestionCard), drawn here as plain
+   lines with a "+" that turns to a "-" once open. A question stays where it is
+   when it opens. */
+.pg-questions { margin-top: -0.34rem; }
+.pg .pg-questions details[class] { border: 0; border-bottom: 0.08rem solid var(--pg-line); border-radius: 0; background: none; }
+.pg .pg-questions summary { gap: 1rem; padding: 1rem 0.1rem; border-radius: 0.4rem; }
+.pg .pg-questions details[open] > summary { padding-bottom: 0; }
+.pg .pg-questions h3 { display: grid; align-content: center; min-height: 2.32rem; color: var(--pg-ink); font-size: 1.13rem; font-weight: 700; line-height: 1.45; }
+.pg .pg-questions summary svg { display: none; }
+.pg .pg-questions summary::after {
+  content: '';
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  background:
+    linear-gradient(var(--pg-sign) 0 0) center / 100% 0.11rem no-repeat,
+    linear-gradient(var(--pg-sign) 0 0) center / 0.11rem 100% no-repeat;
+}
+.pg .pg-questions details[open] > summary::after { background-size: 100% 0.11rem, 0 0; }
+.pg .pg-questions summary + div { padding: 0 0.1rem 1rem; color: var(--pg-text); font-size: 1.13rem; font-weight: 500; }
+.pg .pg-questions summary + div p { line-height: 1.45; text-wrap: pretty; }
+.pg .pg-questions summary + div p + p { margin-top: 0.35rem; }
+.pg .pg-questions summary + div a { margin-block: -0.6rem; padding-block: 0.6rem; color: var(--pg-link); font-weight: 700; }
+/* The system's own colours leave no "+": its arrow comes back. */
+@media (forced-colors: active) {
+  .pg .pg-questions summary svg { display: block; }
+  .pg .pg-questions summary::after { content: none; }
+}
+.pg-end { margin-top: 1.4rem; font-size: 1.1rem; }
+.pg-end a { padding-block: 0.7rem; color: var(--pg-link); font-weight: 700; }
+.pg-end a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.pg-end + .pg-go { margin-top: 0.6rem; }
+
+/* ─── About ─────────────────────────────────────────────────────────── */
+.pg-story { display: grid; gap: 1.6rem; padding-top: 2.4rem; }
+.pg-story p { margin-top: 0.9rem; color: var(--pg-story); font-size: clamp(1.12rem, 1.05rem + 0.3vw, 1.3rem); line-height: 1.6; text-wrap: pretty; }
+
+/* A name and its value on one line, or the value under the name where there is no room. */
+.pg-facts { align-self: start; margin-top: 0.4rem; padding: 0.4rem min(1.2rem, 5vw); border-radius: 1.5rem; }
+.pg-facts dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-block: 0.85rem; font-size: min(1.1rem, 6.4vw); }
+.pg-facts dl > div + div { border-top: 0.08rem solid var(--pg-rule); }
+.pg-facts dl > .pg-long { display: block; }
+.pg-facts dt { color: var(--pg-name); }
+.pg-facts dd { font-weight: 700; }
+.pg-long dd { margin-top: 0.15rem; }
+.pg-facts a { padding-block: 0.7rem; }
+.pg-facts a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.pg-promises { display: grid; gap: 0.8rem; margin-top: 1.1rem; }
+
+/* The sites: a strip a finger moves sideways, from edge to edge of a phone. */
+.pg-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+.pg-head .pg-go { margin-block: -0.65rem; padding-block: 0.65rem; font-size: 1.05rem; }
+.pg-strip {
+  display: flex;
+  gap: 0.9rem;
+  margin: 0.8rem calc(-1 * var(--pg-side)) 0;
+  padding: 0.3rem var(--pg-side);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pg-side);
+  scrollbar-width: none;
+}
+.pg-strip::-webkit-scrollbar { display: none; }
+.pg-strip > li { flex: 0 0 63%; min-width: 0; scroll-snap-align: start; }
+.pg-site { display: block; border-radius: 1.6rem; }
+.pg-tile { display: block; height: 15rem; padding: 1.1rem 1.1rem 0; overflow: hidden; border-radius: 1.6rem; background: var(--pg-tile); }
+.pg-tile img { width: 100%; height: auto; border-radius: 1.15rem 1.15rem 0 0; box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.2); }
+.pg-site b { display: block; margin-top: 0.65rem; font-size: 1.12rem; font-weight: 700; line-height: 1.2; }
+.pg-site b + span { color: var(--pg-soft); }
+
+/* ─── Wider ─────────────────────────────────────────────────────────── */
+@container (min-width: 19rem) {
+  .pg-guides { grid-template-columns: 1fr 1fr; }
+}
+@container (min-width: 46rem) {
+  .pg-ways,
+  .pg-promises { grid-template-columns: 1fr 1fr; }
+  .pg-guides { grid-template-columns: repeat(4, 1fr); }
+  .pg-strip { margin-inline: 0; padding-inline: 0; overflow: visible; }
+  .pg-strip > li { flex: 1; }
+}
+@container (min-width: 60rem) {
+  .pg-section { padding-top: 3.2rem; }
+
+  .pg-top { padding-top: 5.95rem; border-radius: 0 0 3rem 3rem; }
+  .pg-mail { padding-inline: 2.6rem; font-size: 1.5rem; }
+  .pg-arch { width: 16.5rem; height: 12.5rem; padding: 1.3rem 1.6rem 0; border-radius: 12rem 12rem 0 0; }
+  .pg-about .pg-arch { width: 21.5rem; height: 17rem; margin-top: 1.7rem; padding: 2.6rem 2rem 1.6rem; }
+  .pg-about .pg-arch img { width: 12.4rem; }
+
+  .pg-ways { gap: 1.2rem; margin-top: 2rem; }
+  .pg-ways .pg-card { padding: 1.7rem 1.8rem; }
+  .pg-ways .pg-card-title { font-size: 1.6rem; }
+  .pg-guides { gap: 1.2rem; }
+  .pg-guide span { height: 10rem; }
+  .pg-faq { display: grid; grid-template-columns: 1fr 1.7fr; gap: 3rem; }
+
+  .pg-story { grid-template-columns: 1.45fr 1fr; gap: 4rem; padding-top: 3.4rem; }
+  .pg-promises { grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+  .pg-promises .pg-card { padding: 1.5rem 1.4rem; }
+}

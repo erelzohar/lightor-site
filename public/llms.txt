@@ -2,7 +2,7 @@
 
 > Lightor is an AI website builder for anyone who needs a website, a booking system or an online store: you describe the business, event or idea to Lighty, its AI assistant, in a conversation, and Lighty writes the texts, picks a design and shows the site in about a minute.
 
-Lightor needs no technical knowledge and no installation, and it is free to start. Every site gets its own address, <name>.lightor.app. A site takes bookings or collects inquiries, and any site can also show products. Owners manage their site in a web dashboard, which is also a phone app for Android and iPhone. Lightor is run by EZ Webs, an Israeli business.
+Lightor needs no technical knowledge and no installation, and it is free to start. Every site gets its own address, <name>.lightor.app. A site takes bookings or collects inquiries, and any site can also show products. Owners manage their site in a web dashboard, which is also a phone app for Android and iPhone.
 
 ## What Lightor is
 
@@ -74,10 +74,11 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 - [Blog in Arabic](https://lightor.app/ar/blog/)
 - [Sites built with Lightor](https://lightor.app/sites) (also [in English](https://lightor.app/en/sites), [in Arabic](https://lightor.app/ar/sites), [in French](https://lightor.app/fr/sites), [in Spanish](https://lightor.app/es/sites) and [in Russian](https://lightor.app/ru/sites)): real sites with a picture of each, a filter by trade, and a map of the businesses
 - The sites directory, by country, trade and city: [Israel](https://lightor.app/sites/il) (in Hebrew), [the United States](https://lightor.app/en/sites/us) and [Canada](https://lightor.app/en/sites/ca) (in English), each page listing the sites of one trade, one city or both, with what each site offers; every page is in the [directory sitemap](https://lightor.app/sitemap-directory.xml)
-- [Support](https://lightor.app/support.html)
+- [Help and contact](https://lightor.app/en/support/) (also [in Hebrew](https://lightor.app/support.html), [in Arabic](https://lightor.app/ar/support/), [in French](https://lightor.app/fr/support/), [in Spanish](https://lightor.app/es/support/) and [in Russian](https://lightor.app/ru/support/)): how to write to us, and answers on signing up, passwords, domains, notifications, prices, cancelling and deleting an account
+- [About us](https://lightor.app/en/about/) (also [in Hebrew](https://lightor.app/about/), [in Arabic](https://lightor.app/ar/about/), [in French](https://lightor.app/fr/about/), [in Spanish](https://lightor.app/es/about/) and [in Russian](https://lightor.app/ru/about/)): why Lightor was built, and what to expect from us
 
 ## Company
 
-- Lightor is run by EZ Webs, an Israeli business.
+- Lightor is an Israeli website builder.
 - Contact and support: support@lightor.app
 - [Terms of Service](https://lightor.app/terms.html#english), [Privacy Policy](https://lightor.app/privacy.html#english), [Refund Policy](https://lightor.app/refund.html#english)

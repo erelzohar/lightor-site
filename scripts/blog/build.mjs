@@ -42,6 +42,7 @@ import sharp from 'sharp';
 import { ORIGIN, TITLE_LIMIT, articleHead, charCount, dateLabel, docTitle, esc, indexHead, inlineCta, landingAlternates, landingHead } from './template.mjs';
 import { BLOG_LANG, BLOG_LANGS, ENTRIES, pagesDir, postsDir } from './languages.mjs';
 import { blurStyle, blurWebp } from '../blur.mjs';
+import { keepMail } from '../keep-mail.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const HE = BLOG_LANG.he;
@@ -65,15 +66,17 @@ const EYEBROW_MAX = 40;
 /**
  * Names at the site's root a landing page may never take: what the build
  * writes there later (blog), what another part of lightor.app answers on
- * (sites: the edge Worker; the language folders) and the language codes the
- * site reads from the path. Anything else already in dist/ is checked too.
+ * (sites: the edge Worker; the language folders), the "About us" page
+ * (src/pages) and the language codes the site reads from the path. Anything
+ * else already in dist/ is checked too.
  */
-const RESERVED_ROOT = new Set(['blog', 'sites', 'he', 'en', 'ar', 'fr', 'es', 'ru', 'assets', 'showcase', 'api', 'app-updates']);
+const RESERVED_ROOT = new Set(['blog', 'sites', 'about', 'he', 'en', 'ar', 'fr', 'es', 'ru', 'assets', 'showcase', 'api', 'app-updates']);
 /**
  * LT-766: the same under a language's folder (/en/): its blog, its showcase
- * (lightor-edge) and, since LT-944, its pricing page (src/pricing).
+ * (lightor-edge), since LT-944 its pricing page (src/pricing) and since
+ * LT-1012 its help and about pages (src/pages).
  */
-const RESERVED_IN_LANG = new Set(['blog', 'sites', 'pricing']);
+const RESERVED_IN_LANG = new Set(['blog', 'sites', 'pricing', 'support', 'about']);
 const TITLE_MAX = 70;
 /**
  * LT-800: the <title> a search engine shows (docTitle: the headline, with the
@@ -531,7 +534,7 @@ const relatedFor = (post, posts) => {
 };
 
 /** LT-698: a link to a folder at the site's root (`/<name>/`) other than these must be a landing page. */
-const ROOT_FOLDERS = new Set(['blog', 'en', 'ar', 'fr', 'es', 'ru']);
+const ROOT_FOLDERS = new Set(['blog', 'about', 'en', 'ar', 'fr', 'es', 'ru']);
 
 /**
  * A link to an article of any language's blog: `/blog/<slug>/` (Hebrew) or
@@ -559,7 +562,7 @@ const checkLinks = (posts, pages = []) => {
       const root = href.match(/^(?:https:\/\/lightor\.app)?\/([a-z0-9-]+)(\/?)(?:[#?].*)?$/);
       if (root && root[2] && !ROOT_FOLDERS.has(root[1]) && !landing.has(root[1])) fail(p.file, `links to ${href}, which is not a landing page (blog/pages/)`);
       if (root && !root[2] && landing.has(root[1])) fail(p.file, `link ${href} needs the trailing "/" (the landing page's URL)`);
-      // LT-766: /en/<name>/ (any folder but the blog, the showcase and the pricing page) must be an English landing page.
+      // LT-766: /en/<name>/ (any folder but the ones above) must be an English landing page.
       const inLang = href.match(/^(?:https:\/\/lightor\.app)?\/(en|ar)\/([a-z0-9-]+)(\/?)(?:[#?].*)?$/);
       if (inLang && inLang[3] && !RESERVED_IN_LANG.has(inLang[2]) && !landingIn.has(`${inLang[1]}/${inLang[2]}`))
         fail(p.file, `links to ${href}, which is not a landing page (blog/${inLang[1]}/pages/)`);
@@ -842,11 +845,13 @@ const main = async () => {
   // LT-715: render() sets the page's language first, so it is awaited.
   const page = async (head, data, html, L = HE) => {
     const body = await render(data, html);
-    return shell
-      .replace(SHELL_HTML, () => `<html lang="${L.code}" dir="${L.dir}">`)
-      .replace(MARKS[0], () => head)
-      .replace(MARKS[1], () => body)
-      .replace(MARKS[2], () => `<script type="application/json" id="lt-blog-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`);
+    return keepMail(
+      shell
+        .replace(SHELL_HTML, () => `<html lang="${L.code}" dir="${L.dir}">`)
+        .replace(MARKS[0], () => head)
+        .replace(MARKS[1], () => body)
+        .replace(MARKS[2], () => `<script type="application/json" id="lt-blog-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`),
+    );
   };
 
   /** Where a post is built: its address without the leading "/". */

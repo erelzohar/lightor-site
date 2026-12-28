@@ -126,27 +126,36 @@ export const priceNames = (lang: Lang): Record<string, string> => {
   return names;
 };
 
-/** Marks that isolate a left-to-right run. They are for the eye only, never for a title or for search data. */
-const ISOLATES = /[\u2066\u2069]/g;
-export const plain = (text: string): string => text.replace(ISOLATES, '');
+/**
+ * Marks that isolate a left-to-right run, and the one that keeps two words on
+ * one line (src/pages/page.ts). They are for the eye only, never for a title
+ * or for search data.
+ */
+const MARKS = /[\u2060\u2066\u2069]/g;
+export const plain = (text: string): string => text.replace(MARKS, '');
 
 /** "Lightor+" in a Hebrew or Arabic text, kept together left to right: its "+" would jump to the word's other side. */
 export const keepPlus = (text: string, lang: Lang): string => (isRtl(lang) ? text.replace(/Lightor\+/g, '\u2066Lightor+\u2069') : text);
 
+/** A page's words, each text passed through `change`. */
+export const mapText = <T>(words: T, change: (text: string) => string): T => {
+  const walk = (value: unknown): unknown => {
+    if (typeof value === 'string') return change(value);
+    if (Array.isArray(value)) return value.map(walk);
+    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, walk(inner)]));
+    return value;
+  };
+  return walk(words) as T;
+};
+
 /** A page's words with every price written in. */
 export const fillText = <T>(text: T, lang: Lang): T => {
   const names = priceNames(lang);
-  const fill = (value: unknown): unknown => {
-    if (typeof value === 'string') {
-      const written = value.replace(/\{([a-z]+\.[A-Za-z]+)\}/g, (_, name: string) => {
-        if (names[name] === undefined) throw new Error(`LT-944: no price is called {${name}} (${lang})`);
-        return names[name];
-      });
-      return keepPlus(written, lang);
-    }
-    if (Array.isArray(value)) return value.map(fill);
-    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, fill(inner)]));
-    return value;
-  };
-  return fill(text) as T;
+  return mapText(text, (words) => {
+    const written = words.replace(/\{([a-z]+\.[A-Za-z]+)\}/g, (_, name: string) => {
+      if (names[name] === undefined) throw new Error(`LT-944: no price is called {${name}} (${lang})`);
+      return names[name];
+    });
+    return keepPlus(written, lang);
+  });
 };

@@ -11,6 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { keepMail } from './keep-mail.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -74,7 +75,7 @@ for (const lang of LANGS) {
   if (unfilled) fail(`the ${lang} page prints ${unfilled[0]} and not a price`);
   // The page's own address is its place in dist: /en/pricing/ is a folder's index.html.
   const rel = pricingUrl(lang).slice(1).replace(/\/$/, '/index.html');
-  pages.push([rel, html, words]);
+  pages.push([rel, keepMail(html), words]);
 }
 for (const [rel, html, words] of pages) {
   mkdirSync(dirname(join(DIST, rel)), { recursive: true });

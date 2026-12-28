@@ -44,7 +44,7 @@ test('the inline style draws the preview by its address', () => {
 
 test('the sharpen script is small and the same in every page shell', () => {
   assert.ok(Buffer.byteLength(BLUR_SCRIPT) <= 500, `${Buffer.byteLength(BLUR_SCRIPT)} bytes`);
-  for (const shell of ['index.html', 'blog.html', 'pricing.html']) {
+  for (const shell of ['index.html', 'blog.html', 'pricing.html', 'page.html']) {
     const html = readFileSync(shell, 'utf8');
     const head = html.slice(0, html.indexOf('</head>'));
     assert.ok(head.includes(`<script>${BLUR_SCRIPT}</script>`), `${shell}: the head lost the LT-898 script or it differs from scripts/blur.mjs`);
@@ -116,10 +116,10 @@ test("a built post draws its cover and a guide's screenshots from preview files"
 });
 
 test('the built pages carry the sharpen script, and every showcase phone has its preview file', { skip }, async () => {
-  for (const page of ['dist/index.html', 'dist/en/index.html', 'dist/blog/index.html', 'dist/pricing.html', 'dist/en/pricing/index.html']) {
+  for (const page of ['dist/index.html', 'dist/en/index.html', 'dist/blog/index.html', 'dist/pricing.html', 'dist/en/pricing/index.html', 'dist/support.html', 'dist/en/about/index.html']) {
     assert.ok(readFileSync(page, 'utf8').includes(`<script>${BLUR_SCRIPT}</script>`), page);
   }
-  // The landing pages' and the pricing page's phones, and the home page's (LT-969).
+  // The landing pages' and the pricing page's phones, and those of the home and the about page (LT-969, LT-1012).
   for (const folder of ['showcase', 'showcase/live']) {
     const shots = readdirSync(join('dist', folder)).filter((n) => n.endsWith('.webp') && !n.endsWith('.blur.webp'));
     assert.ok(shots.length > 0, `no screenshots in dist/${folder}`);

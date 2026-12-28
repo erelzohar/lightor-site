@@ -191,6 +191,23 @@ html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-spacing) .grid > * { min
 .lt-slash { opacity: 0; animation: lt-slash 520ms ease-out forwards; filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.9)); }
 @keyframes lt-slash { 0% { opacity: 0; transform: scale(0.6); } 20% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0; transform: scale(1.15); } }
 
+/* ─── LT-1012: the footer's groups ───────────────────────────────────
+   Two in a row on a phone, the brand over them; on a computer all in one row,
+   the brand at its start. The footer asks its own width (@container): there a
+   rem grows with the accessibility menu's larger text, so enlarged text has
+   fewer in a row by itself. */
+.lt-foot { container-type: inline-size; }
+.lt-foot-groups { display: grid; gap: 1.8rem 1.2rem; }
+@container (min-width: 19rem) {
+  .lt-foot-groups { grid-template-columns: 1fr 1fr; }
+  .lt-foot-groups > :first-child { grid-column: 1 / -1; }
+}
+@container (min-width: 42rem) { .lt-foot-groups { grid-template-columns: repeat(var(--groups), 1fr); } }
+@container (min-width: 60rem) {
+  .lt-foot-groups { grid-template-columns: 1.4fr repeat(var(--groups), 1fr); }
+  .lt-foot-groups > :first-child { grid-column: auto; }
+}
+
 /* ─── LT-898: blur-up pictures ───────────────────────────────────────
    A content picture is drawn first as its small blurred copy (its own inline
    background, data-lt-blur="wait"); the head script drops the copy when the

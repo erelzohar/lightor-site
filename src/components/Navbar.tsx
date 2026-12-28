@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { LanguageLinks, LanguageMenu } from './LanguageMenu';
 import AccessibilityMenu from './AccessibilityMenu';
-import { dashboardUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
+import { aboutUrl, dashboardUrl, helpUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
 import { blogPath, sitesUrl } from '../lib/siteLinks';
 import { pathFor, type Lang } from '../i18n/languages';
 
@@ -20,27 +20,57 @@ const BARS = {
 };
 const BAR_OF: Record<Lang, keyof typeof BARS> = { en: 'short', he: 'short', ar: 'short', fr: 'longest', es: 'long', ru: 'long' };
 
+/** The pages that are the same page in every language: from them the language switch opens that page, from any other a language's home. */
+const PATH_OF = { pricing: pricingUrl, help: helpUrl, about: aboutUrl };
+
+/**
+ * LT-1012: the bar's colours: everywhere, and over a violet top, where it is
+ * white and its start buttons are white with violet words. There a hover
+ * darkens: a lighter violet would leave white words too little contrast.
+ */
+const LOOKS = {
+  plain: {
+    brand: 'text-gray-950 dark:text-white',
+    icon: 'rounded-xl p-2 text-gray-700 transition-colors hover:bg-black/5 dark:text-gray-200 dark:hover:bg-white/10',
+    burger: 'shrink-0',
+    link: 'text-gray-700 hover:text-black dark:text-gray-300 dark:hover:text-white',
+    signIn: 'text-gray-700 hover:text-black xl:px-3 dark:text-gray-300 dark:hover:text-white',
+    start: 'bg-violet-600 px-4 py-2.5 font-semibold text-white shadow-md shadow-violet-600/20 transition hover:bg-violet-700 hover:shadow-lg xl:px-5',
+    startShort: 'bg-violet-600 font-semibold text-white shadow-md shadow-violet-600/20 transition hover:bg-violet-700 hover:shadow-lg',
+  },
+  violet: {
+    brand: 'text-white',
+    icon: 'rounded-xl p-2 text-white transition-colors hover:bg-black/10',
+    burger: 'shrink-0 bg-white/15',
+    link: 'text-white hover:bg-black/10',
+    signIn: 'text-white hover:bg-black/10 xl:px-3',
+    start: 'bg-white px-4 py-2.5 font-semibold text-violet-700 shadow-md shadow-violet-950/20 transition hover:bg-violet-50 hover:shadow-lg xl:px-5',
+    startShort: 'bg-white font-semibold text-violet-700 shadow-md shadow-violet-950/20 transition hover:bg-violet-50 hover:shadow-lg',
+  },
+};
+
 interface NavbarProps {
   darkMode: boolean;
   toggleDarkMode: () => void;
   /** LT-430: "" on the home page, "/" elsewhere, before the section anchors. */
   home?: string;
-  current?: 'blog' | 'pricing';
+  current?: 'blog' | 'pricing' | 'help' | 'about';
   /** LT-766: a landing page's entry into the wizard (`?for=shop|booking`), for its start buttons too. */
   entry?: 'shop' | 'booking';
   /** LT-976: the page has a start button of its own in its opening (SiteShell). */
   openingStart?: boolean;
+  /** LT-1012: the page opens on violet, right behind the bar (SiteShell). */
+  top?: 'violet';
 }
 
-const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingStart = false }: NavbarProps) => {
+const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingStart = false, top }: NavbarProps) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as Lang;
   // LT-710: the wizard and the dashboard open in the page's language.
   const REGISTER_URL = `${registerUrl(lang)}${entry ? `&for=${entry}` : ''}`;
   const DASHBOARD_URL = dashboardUrl(lang);
   const blog = blogPath(lang);
-  // LT-944: the pricing page is the same page in every language; from any other page a language opens its home.
-  const pathOf = current === 'pricing' ? (l: Lang) => pricingUrl(l) : pathFor;
+  const pathOf = current && current !== 'blog' ? (l: Lang) => PATH_OF[current](l) : pathFor;
   const bar = BARS[BAR_OF[lang]];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -130,8 +160,10 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
     ...(blog ? [{ href: blog, label: t('nav.blog'), current: current === 'blog' }] : []),
   ];
 
-  const iconButton =
-    'rounded-xl p-2 text-gray-700 transition-colors hover:bg-black/5 dark:text-gray-200 dark:hover:bg-white/10';
+  // LT-1012: the bar is white over a violet top until it has a background of
+  // its own: scrolled, or with the menu open. The drawn HTML is neither.
+  const onViolet = top === 'violet' && !scrolled && !open;
+  const look = LOOKS[onViolet ? 'violet' : 'plain'];
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6">
@@ -142,6 +174,7 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
       <nav
         ref={barRef}
         aria-label={t('nav.main')}
+        data-on={onViolet ? 'violet' : undefined}
         className={`mx-auto max-w-7xl rounded-2xl transition-[background-color,box-shadow] duration-300 ${
           open
             ? 'bg-white shadow-[0_8px_30px_rgba(0,0,0,0.08)] dark:bg-gray-950'
@@ -157,7 +190,7 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
           <div className="min-w-9 flex-1 lg:flex-none">
             <a href={`${home}#home`} className="flex h-12 w-fit max-w-full flex-wrap content-start items-center gap-x-2.5 overflow-hidden" aria-label={t('nav.home')}>
               <img src="/lightor-logo.webp?v=2" alt="" width={36} height={36} className="my-1.5 h-9 w-9 shrink-0" />
-              <span className="nav-brand-name text-xl font-bold text-gray-950 dark:text-white">Lightor</span>
+              <span className={`nav-brand-name text-xl font-bold ${look.brand}`}>Lightor</span>
             </a>
           </div>
 
@@ -172,7 +205,7 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
                 href={l.href}
                 aria-current={l.current ? 'page' : undefined}
                 className={`whitespace-nowrap rounded-lg py-2 font-medium transition-colors ${bar.link} ${
-                  l.current ? 'text-violet-700 dark:text-violet-300' : 'text-gray-700 hover:text-black dark:text-gray-300 dark:hover:text-white'
+                  l.current ? 'text-violet-700 dark:text-violet-300' : look.link
                 }`}
               >
                 {l.label}
@@ -181,17 +214,17 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
           </div>
 
           <div className={`nav-desktop hidden items-center gap-0.5 xl:gap-1.5 ${bar.full}`}>
-            <AccessibilityMenu buttonClass={iconButton} />
-            <button onClick={toggleDarkMode} className={iconButton} aria-label={darkMode ? t('nav.lightMode') : t('nav.darkMode')}>
+            <AccessibilityMenu buttonClass={look.icon} />
+            <button onClick={toggleDarkMode} className={look.icon} aria-label={darkMode ? t('nav.lightMode') : t('nav.darkMode')}>
               {darkMode ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
             </button>
-            <LanguageMenu buttonClass={iconButton} pathOf={pathOf} />
-            <a href={DASHBOARD_URL} className="whitespace-nowrap rounded-lg px-2 py-2 font-medium text-gray-700 hover:text-black xl:px-3 dark:text-gray-300 dark:hover:text-white">
+            <LanguageMenu buttonClass={look.icon} pathOf={pathOf} />
+            <a href={DASHBOARD_URL} className={`whitespace-nowrap rounded-lg px-2 py-2 font-medium ${look.signIn}`}>
               {t('nav.signIn')}
             </a>
             <a
               href={REGISTER_URL}
-              className="whitespace-nowrap rounded-full bg-violet-600 px-4 py-2.5 font-semibold text-white shadow-md shadow-violet-600/20 transition hover:bg-violet-700 hover:shadow-lg xl:px-5"
+              className={`whitespace-nowrap rounded-full ${look.start}`}
             >
               {t('nav.start')}
             </a>
@@ -202,21 +235,21 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
             <a
               href={REGISTER_URL}
               data-waiting={open || waiting || (openingStart ? false : undefined)}
-              className="nav-start rounded-full bg-violet-600 font-semibold text-white shadow-md shadow-violet-600/20 transition hover:bg-violet-700 hover:shadow-lg"
+              className={`nav-start rounded-full ${look.startShort}`}
             >
               {t('nav.startShort')}
             </a>
             <button
               ref={buttonRef}
               onClick={() => setOpen((v) => !v)}
-              className={`${iconButton} shrink-0`}
+              className={`${look.icon} ${look.burger}`}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={t('nav.menu')}
             >
               {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
             </button>
-            <AccessibilityMenu buttonClass={iconButton} />
+            <AccessibilityMenu buttonClass={look.icon} />
           </div>
         </div>
 
@@ -252,7 +285,8 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
             >
               {t('nav.start')}
             </a>
-            <button onClick={toggleDarkMode} className={iconButton} aria-label={darkMode ? t('nav.lightMode') : t('nav.darkMode')}>
+            {/* On the open menu's own background, never on violet. */}
+            <button onClick={toggleDarkMode} className={LOOKS.plain.icon} aria-label={darkMode ? t('nav.lightMode') : t('nav.darkMode')}>
               {darkMode ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
             </button>
           </div>

@@ -102,11 +102,12 @@
         ]
       }
     </script>
-    <!-- LT-618: who is behind Lightor, for search and answer engines: the
-         operator (as the terms name it), the logo, the store listings and the
-         way to reach us. The blog's pages carry the same @id as publisher.
-         LT-773: the build puts the page language's social profiles at the
-         head of sameAs (localizeHtml, from src/lib/socialProfiles.mjs). -->
+    <!-- LT-618: what Lightor is, for search and answer engines: the logo, the
+         store listings and the way to reach us. The blog's pages carry the
+         same @id as publisher, the help and about pages (src/pages) too.
+         LT-773, LT-1012: the build puts the page language's social profiles at
+         the head of sameAs, and the contact page's address in that language
+         (localizeHtml in src/i18n/seo.ts). -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -114,7 +115,6 @@
         "@id": "https://lightor.app/#organization",
         "name": "Lightor",
         "alternateName": ["לייטור", "لايتور", "Лайтор"],
-        "legalName": "EZ Webs",
         "url": "https://lightor.app/",
         "logo": { "@type": "ImageObject", "url": "https://lightor.app/lightor192.png", "width": 192, "height": 192 },
         "email": "support@lightor.app",
@@ -198,7 +198,8 @@
           <a href="https://lightor.app/blog/">Blog</a> &middot;
           <a href="https://dashboard.lightor.app/?lang=he">Sign in</a> &middot;
           <a href="https://lightor.app/pricing.html">Pricing</a> &middot;
-          <a href="https://lightor.app/support.html">Support</a> &middot;
+          <a href="https://lightor.app/support.html">Help and contact</a> &middot;
+          <a href="https://lightor.app/about/">About us</a> &middot;
           <a href="https://lightor.app/privacy.html">Privacy Policy</a> &middot;
           <a href="https://lightor.app/terms.html">Terms of Service</a> &middot;
           <a href="https://lightor.app/refund.html">Refund Policy</a>

@@ -48,6 +48,31 @@ describes Lightor as a product for small businesses.
   Spanish pages: the cart and orders (Israel), the WhatsApp agent (Israel, the
   United States and Canada).
 
+## Help and contact, About us, and the footer (LT-1012)
+- **The rule (Erel, 2026-12-28)**: the public pages say "Lightor is an Israeli
+  website builder" ("Lightor היא מערכת ישראלית לבניית אתרים"; "the app" is only
+  the phone app) and name no person and no company. EZ Webs is named only in
+  the legal documents and on the pricing page's last line. The one way to reach
+  us is support@lightor.app: no phone number and no street address.
+- "עזרה ויצירת קשר" / "Help and contact": `/support.html` in Hebrew,
+  `/en/support/`, `/ar/support/`, `/fr/support/`, `/es/support/`,
+  `/ru/support/`. How to write to us (we usually answer within one business
+  day), where to start, "דיווח על בעיה" in the dashboard, and nine short
+  answers: opening an account, a forgotten password, editing the site,
+  connecting a domain, notifications, the price, cancelling a subscription,
+  deleting an account, and a customer's own booking. The Hebrew page also links
+  the photo guides (`src/pages/guides.ts`).
+- "מי אנחנו" / "About us": `/about/` in Hebrew, `/en/about/`, `/ar/about/`,
+  `/fr/about/`, `/es/about/`, `/ru/about/`. Why Lightor was built, a short
+  table (languages, contact, when we answer, the phone app), what to expect
+  from us, and four customers' sites.
+- Their words are in `src/pages/text/<lang>.ts`. The answers name buttons of
+  the dashboard and the app: when one is renamed, or a step changes, change
+  the answer in all six languages in the same mission. When the languages of
+  the product change, the table on the about page changes too.
+- The footer of every page has four groups (the product, what can be built,
+  help, the legal pages), and under them that sentence with the address.
+
 ## Building the site
 - The owner tells Lighty, the AI assistant, about the business, event or idea
   in plain words (register.lightor.app), or taps a starting chip (מספרה,
@@ -787,7 +812,8 @@ Paddle.
   booking, change and cancellation goes to the owner's Google Calendar.
   Checked 2026-11-09 (LT-621) from the card and the code; no real Google
   account was connected in the guides batch.
-- Support: "דיווח על בעיה" in the dashboard, support@lightor.app.
+- Support: "דיווח על בעיה" in the dashboard, support@lightor.app, and the
+  help page (`/support.html`, `/en/support/`; "Help and contact" above).
 - No Instagram integration: the owner shares the site link (bio, stories,
   WhatsApp status, Google business profile). The dashboard's home offers the
   link, WhatsApp sharing and a QR code.

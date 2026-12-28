@@ -13,9 +13,9 @@ export const dashboardUrl = (lang: Lang): string => `https://dashboard.lightor.a
 export const accountUrl = (lang: Lang): string => `https://dashboard.lightor.app/account?lang=${lang}`;
 
 /**
- * The two-language pages (terms, privacy, refund, support, accessibility):
- * Hebrew as they are, any other language at their English part, the
- * `#english` section each of them has.
+ * The two-language pages (terms, privacy, refund, data deletion,
+ * accessibility): Hebrew as they are, any other language at their English
+ * part, the `#english` section each of them has.
  */
 export const legalUrl = (href: string, lang: Lang): string => (lang === 'he' ? href : `${href}#english`);
 
@@ -24,6 +24,17 @@ export const legalUrl = (href: string, lang: Lang): string => (lang === 'he' ? h
  * The Hebrew one keeps the address it always had.
  */
 export const pricingUrl = (lang: Lang, origin = ''): string => (lang === 'he' ? `${origin}/pricing.html` : `${origin}/${lang}/pricing/`);
+
+/**
+ * LT-1012: "Help and contact" and "About us" in `lang`, one page per language
+ * (src/pages). The Hebrew help page has the address of the support page it
+ * took the place of.
+ */
+export const helpUrl = (lang: Lang, origin = ''): string => (lang === 'he' ? `${origin}/support.html` : `${origin}/${lang}/support/`);
+export const aboutUrl = (lang: Lang, origin = ''): string => (lang === 'he' ? `${origin}/about/` : `${origin}/${lang}/about/`);
+
+/** LT-1012: the one way to reach us, in every language. In a page it is written with src/components/MailLink.tsx. */
+export const SUPPORT_MAIL = 'support@lightor.app';
 
 /** LT-656: Lightor's app on Google Play (the address Erel gave): one page for every country. */
 export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=app.lightor.dashboard';

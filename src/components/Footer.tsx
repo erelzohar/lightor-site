@@ -1,8 +1,10 @@
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaFacebook, FaInstagram, FaLinkedin, FaTiktok } from 'react-icons/fa6';
+import MailLink from './MailLink';
 import StoreLinks from './StoreLinks';
 import type { Lang } from '../i18n/languages';
-import { dashboardUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
+import { aboutUrl, dashboardUrl, helpUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
 import { blogPath, otherBlogPath, sitesUrl } from '../lib/siteLinks';
 import { profilesFor } from '../lib/socialProfiles.mjs';
 
@@ -25,12 +27,17 @@ const PROFILES = [
  */
 type FooterLink = { key: string; href: string; own?: boolean };
 
-const LINKS: Record<'product' | 'account' | 'legal', readonly FooterLink[]> = {
+/** LT-1012: what the site is, what can be built with it (a language with no pages of its own shows no such group), help, and the legal pages. */
+const LINKS: Record<'product' | 'build' | 'help' | 'legal', readonly FooterLink[]> = {
   product: [
     { key: 'how', href: '#how' },
     { key: 'lighty', href: '#lighty' },
     { key: 'features', href: '#features' },
-    { key: 'faq', href: '#faq' },
+    { key: 'sites', href: 'https://lightor.app/sites' },
+    { key: 'pricing', href: 'https://lightor.app/pricing.html' },
+    { key: 'blog', href: 'https://lightor.app/blog/' },
+  ],
+  build: [
     { key: 'freeSite', href: 'https://lightor.app/free-website-builder/', own: true },
     { key: 'landingPage', href: 'https://lightor.app/landing-page/', own: true },
     { key: 'bookingSystem', href: 'https://lightor.app/booking-system/', own: true },
@@ -47,19 +54,18 @@ const LINKS: Record<'product' | 'account' | 'legal', readonly FooterLink[]> = {
     { key: 'onlineBookingSystem', href: 'https://lightor.app/en/booking-system/', own: true },
     // LT-807: the English page on building and running a site from the phone.
     { key: 'websiteBuilderApp', href: 'https://lightor.app/en/website-builder-app/', own: true },
-    { key: 'sites', href: 'https://lightor.app/sites' },
-    { key: 'blog', href: 'https://lightor.app/blog/' },
   ],
-  account: [
-    // LT-710: these two and the legal row take the page's language (`hrefFor`).
+  help: [
+    // LT-710: these (the questions apart) and the legal pages take the page's language (`hrefFor`).
+    { key: 'support', href: 'https://lightor.app/support.html' },
+    { key: 'about', href: 'https://lightor.app/about/' },
+    { key: 'faq', href: '#faq' },
     { key: 'start', href: 'https://register.lightor.app' },
     { key: 'signIn', href: 'https://dashboard.lightor.app' },
   ],
   legal: [
-    { key: 'pricing', href: 'https://lightor.app/pricing.html' },
-    { key: 'support', href: 'https://lightor.app/support.html' },
-    { key: 'privacy', href: 'https://lightor.app/privacy.html' },
     { key: 'terms', href: 'https://lightor.app/terms.html' },
+    { key: 'privacy', href: 'https://lightor.app/privacy.html' },
     { key: 'refund', href: 'https://lightor.app/refund.html' },
     { key: 'accessibility', href: 'https://lightor.app/accessibility.html' },
   ],
@@ -81,14 +87,20 @@ const Footer = ({ home = '' }: { home?: string }) => {
     if (key === 'blog') return `https://lightor.app${ownBlog ?? otherBlogPath(lang)}`;
     if (key === 'sites') return sitesUrl(lang);
     if (key === 'pricing') return pricingUrl(lang, 'https://lightor.app');
+    if (key === 'support') return helpUrl(lang, 'https://lightor.app');
+    if (key === 'about') return aboutUrl(lang, 'https://lightor.app');
     return group === 'legal' ? legalUrl(href, lang) : href;
   };
   const labelFor = ({ key }: FooterLink): string => (key === 'blog' && ownBlog && lang !== 'he' ? t('nav.blog') : t(`footer.links.${key}`));
+  const groups = (Object.keys(LINKS) as (keyof typeof LINKS)[])
+    .map((group) => ({ group, links: LINKS[group].filter(shown) }))
+    .filter(({ links }) => links.length > 0);
 
   return (
-    <footer className="bg-black text-white" role="contentinfo">
+    <footer className="lt-foot bg-black text-[1.05rem] text-white" role="contentinfo">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        {/* LT-1012: how many stand in a row is in index.css, `.lt-foot-groups`. */}
+        <div className="lt-foot-groups" style={{ '--groups': groups.length } as CSSProperties}>
           <div>
             <a href={`${home}#home`} className="inline-flex items-center gap-2.5" aria-label="Lightor">
               <img src="/lightor-logo.webp?v=2" alt="" width={36} height={36} className="h-9 w-9" />
@@ -114,13 +126,13 @@ const Footer = ({ home = '' }: { home?: string }) => {
             <p className="mt-6 text-sm font-semibold text-gray-300">{t('stores.footer')}</p>
             <StoreLinks tone="dark" className="mt-3" />
           </div>
-          {(Object.keys(LINKS) as (keyof typeof LINKS)[]).map((group) => (
+          {groups.map(({ group, links }) => (
             <nav key={group} aria-label={t(`footer.${group}`)}>
-              <h3 className="font-semibold">{t(`footer.${group}`)}</h3>
-              <ul className="mt-4 space-y-2.5">
-                {LINKS[group].filter(shown).map((link) => (
+              <h3 className="text-[1.1rem] font-bold">{t(`footer.${group}`)}</h3>
+              <ul className="mt-2">
+                {links.map((link) => (
                   <li key={link.key}>
-                    <a href={hrefFor(group, link)} className="text-gray-400 transition-colors hover:text-white">
+                    <a href={hrefFor(group, link)} className="block py-[0.32rem] text-gray-400 transition-colors hover:text-white">
                       {labelFor(link)}
                     </a>
                   </li>
@@ -129,7 +141,13 @@ const Footer = ({ home = '' }: { home?: string }) => {
             </nav>
           ))}
         </div>
-        <p className="mt-12 border-t border-white/10 pt-8 text-center text-sm text-gray-400">{t('footer.copyright')}</p>
+        {/* LT-1012: what Lightor is and the one way to reach us. It names no person and no company (Erel, 2026-12-28). */}
+        <div className="mt-[1.6rem] border-t border-white/10 pt-[1.1rem] text-center leading-[1.7] text-gray-400">
+          <p>
+            {t('footer.ask')} <MailLink className="whitespace-nowrap py-2 underline underline-offset-4 transition-colors hover:text-white" />
+          </p>
+          <p>{t('footer.copyright')}</p>
+        </div>
       </div>
     </footer>
   );

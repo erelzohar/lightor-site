@@ -331,7 +331,8 @@ export default {
     profiles: "حسابات لايتور",
     profile: "لايتور على {{network}}",
     product: 'المنتج',
-    account: 'الحساب',
+    build: 'ماذا يمكنك أن تبني',
+    help: 'المساعدة',
     legal: 'معلومات',
     links: {
       how: 'كيف يعمل',
@@ -343,12 +344,15 @@ export default {
       start: 'ابدأ مجانًا',
       signIn: 'تسجيل الدخول',
       pricing: 'الأسعار',
-      support: 'الدعم',
+      support: 'المساعدة والتواصل',
+      about: 'من نحن',
       privacy: 'سياسة الخصوصية',
       terms: 'شروط الخدمة',
       refund: 'سياسة الاسترداد',
       accessibility: 'بيان إمكانية الوصول'
     },
+    // LT-1012: right before our address (Footer).
+    ask: 'لايتور منصة إسرائيلية لبناء المواقع. لديك سؤال؟',
     copyright: '© 2026 Lightor. جميع الحقوق محفوظة.'
   }
 };

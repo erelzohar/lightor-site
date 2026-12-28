@@ -335,7 +335,8 @@ export default {
     profiles: "Профили Lightor",
     profile: "Lightor в {{network}}",
     product: 'Продукт',
-    account: 'Аккаунт',
+    build: 'Что можно создать',
+    help: 'Помощь',
     legal: 'Информация',
     links: {
       how: 'Как это работает',
@@ -348,12 +349,15 @@ export default {
       start: 'Начать бесплатно',
       signIn: 'Войти',
       pricing: 'Цены',
-      support: 'Поддержка',
+      support: 'Помощь и контакты',
+      about: 'О нас',
       privacy: 'Политика конфиденциальности',
       terms: 'Условия использования',
       refund: 'Политика возврата',
       accessibility: 'Заявление о доступности'
     },
+    // LT-1012: right before our address (Footer).
+    ask: 'Lightor - израильская платформа для создания сайтов. Есть вопрос?',
     copyright: '© 2026 Lightor. Все права защищены.'
   }
 };

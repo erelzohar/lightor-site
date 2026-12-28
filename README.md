@@ -43,6 +43,16 @@ The pricing page (`/pricing.html`, `/en/pricing/` and one per language) is in
 `src/pricing/`: its words in `text/<lang>.ts`, every amount in `prices.ts`,
 drawn into HTML by `scripts/prerender-pricing.mjs`.
 
+The other pages inside the site's frame share one shell (`page.html`) and one
+folder, `src/pages/`: "Help and contact" (`/support.html`, `/en/support/`) and
+"About us" (`/about/`, `/en/about/`), each in every language, with their words
+in `text/<lang>.ts`, drawn by `scripts/prerender-pages.mjs`. What a new kind of
+page needs is listed at the top of `src/pages/page.ts`.
+
+An email address stands in a page only through `src/components/MailLink.tsx`:
+the build marks those links (`scripts/keep-mail.mjs`), so that Cloudflare does
+not rewrite them.
+
 ## History
 
 Adapted from an unused commercial agency site. Two things were removed rather

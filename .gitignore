@@ -12,6 +12,7 @@ dist
 dist-ssr
 dist-ssr-home
 dist-ssr-pricing
+dist-ssr-pages
 # LT-898: the showcase phones' blur previews, written by scripts/showcase-blur.mjs at build time
 public/showcase/*.blur.webp
 public/showcase/live/*.blur.webp

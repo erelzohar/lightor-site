@@ -338,7 +338,8 @@ export default {
     profiles: "Lightor's profiles",
     profile: "Lightor on {{network}}",
     product: 'Product',
-    account: 'Account',
+    build: 'What you can build',
+    help: 'Help',
     legal: 'Info',
     links: {
       how: 'How it works',
@@ -357,12 +358,15 @@ export default {
       start: 'Start free',
       signIn: 'Sign in',
       pricing: 'Pricing',
-      support: 'Support',
+      support: 'Help and contact',
+      about: 'About us',
       privacy: 'Privacy Policy',
       terms: 'Terms of Service',
       refund: 'Refund Policy',
       accessibility: 'Accessibility statement'
     },
+    // LT-1012: right before our address (Footer).
+    ask: 'Lightor is an Israeli website builder. Questions?',
     copyright: '© 2026 Lightor. All rights reserved.'
   }
 };

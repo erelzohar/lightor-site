@@ -22,10 +22,14 @@ const ORIGIN = 'https://lightor.app';
 
 /** LT-944: the pricing page's own files. Not its prices: the home writes them too, so a new price dates both. */
 const PRICING_ONLY = ['PricingApp.tsx', 'data.ts', 'entry-client.tsx', 'entry-server.ts', 'page.ts', 'pricing.css', 'text'].map((file) => `:(exclude)src/pricing/${file}`);
-/** What each page is made of. The home pages are the site's code and texts, the blog's and the pricing page's own code apart. */
-const HOME = ['index.html', 'src', ':(exclude)src/blog', ...PRICING_ONLY, 'vite.config.ts', 'scripts/prerender-home.mjs'];
+/** LT-1012: the help and about pages' own files, and what they share with the pricing page alone. */
+const PAGES_ONLY = [':(exclude)src/pages', ':(exclude)src/i18n/pageHead.ts'];
+/** What each page is made of. The home pages are the site's code and texts, the blog's, the pricing page's and the inner pages' own code apart. */
+const HOME = ['index.html', 'src', ':(exclude)src/blog', ...PRICING_ONLY, ...PAGES_ONLY, 'vite.config.ts', 'scripts/prerender-home.mjs'];
 /** LT-944: the pricing page, in every language. */
-const PRICING = ['pricing.html', 'src/pricing', 'scripts/prerender-pricing.mjs'];
+const PRICING = ['pricing.html', 'src/pricing', 'src/i18n/pageHead.ts', 'scripts/prerender-pricing.mjs'];
+/** LT-1012: the help and about pages, in every language. */
+const PAGES = ['page.html', 'src/pages', 'src/i18n/pageHead.ts', 'public/pages', 'scripts/prerender-pages.mjs'];
 const SOURCES = {
   '/': HOME,
   '/en/': HOME,
@@ -39,7 +43,18 @@ const SOURCES = {
   '/fr/pricing/': PRICING,
   '/es/pricing/': PRICING,
   '/ru/pricing/': PRICING,
-  '/support.html': ['public/support.html'],
+  '/support.html': PAGES,
+  '/en/support/': PAGES,
+  '/ar/support/': PAGES,
+  '/fr/support/': PAGES,
+  '/es/support/': PAGES,
+  '/ru/support/': PAGES,
+  '/about/': PAGES,
+  '/en/about/': PAGES,
+  '/ar/about/': PAGES,
+  '/fr/about/': PAGES,
+  '/es/about/': PAGES,
+  '/ru/about/': PAGES,
   '/privacy.html': ['public/privacy.html'],
   '/terms.html': ['public/terms.html'],
   '/refund.html': ['public/refund.html'],

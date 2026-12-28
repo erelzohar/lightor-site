@@ -14,8 +14,8 @@ interface SiteShellProps {
    * to them.
    */
   home?: string;
-  /** The page the navbar marks as current. */
-  current?: 'blog' | 'pricing';
+  /** The page the navbar marks as current. LT-1012: the help and the about page have no item in it to mark. */
+  current?: 'blog' | 'pricing' | 'help' | 'about';
   /** LT-766: a landing page's entry into the wizard, for the navbar's start buttons. */
   entry?: 'shop' | 'booking';
   /**
@@ -24,14 +24,17 @@ interface SiteShellProps {
    * screen. Without it the bar has one from the start.
    */
   openingStart?: boolean;
+  /** LT-1012: the page opens on violet, right behind the navbar, which is white over it. */
+  top?: 'violet';
 }
 
 /**
  * The frame every lightor.app page shares: skip link, navbar, footer, dark
- * mode, the visitor's motion choice. The home page (App), the blog (src/blog)
- * and the pricing page (src/pricing) all render inside it.
+ * mode, the visitor's motion choice. The home page (App), the blog (src/blog),
+ * the pricing page (src/pricing) and the inner pages (src/pages) all render
+ * inside it.
  */
-const SiteShell = ({ children, home = '', current, entry, openingStart }: SiteShellProps) => {
+const SiteShell = ({ children, home = '', current, entry, openingStart, top }: SiteShellProps) => {
   const { t, i18n } = useTranslation();
   const still = useStill();
   const [darkMode, setDarkMode] = React.useState(false);
@@ -60,7 +63,7 @@ const SiteShell = ({ children, home = '', current, entry, openingStart }: SiteSh
           <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white dark:focus:bg-black focus:text-black dark:focus:text-white">
             {t('a11y.skip')}
           </a>
-          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} home={home} current={current} entry={entry} openingStart={openingStart} />
+          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} home={home} current={current} entry={entry} openingStart={openingStart} top={top} />
           <main id="main-content" tabIndex={-1}>
             {children}
           </main>

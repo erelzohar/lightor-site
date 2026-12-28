@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { LANGS, pathFor } from '../src/i18n/languages.ts';
-import { pricingUrl, registerUrl } from '../src/lib/crossLinks.ts';
+import { aboutUrl, helpUrl, pricingUrl, registerUrl } from '../src/lib/crossLinks.ts';
 import { BLOG_LANGS, pagesDir, postsDir, registerUrlFor } from '../scripts/blog/languages.mjs';
 import he from '../src/i18n/locales/he.ts';
 import en from '../src/i18n/locales/en.ts';
@@ -70,8 +70,8 @@ test('each landing page the same, both buttons on the entry the page names', { s
   for (const { path, href } of pages) assert.deepEqual(startsOf(path), waits(href), path);
 });
 
-test('pricing, the blog and its articles have the button in the bar from the start', { skip }, () => {
-  for (const lang of LANGS) assert.deepEqual(startsOf(pricingUrl(lang)), isThere(registerUrl(lang)), pricingUrl(lang));
+test('pricing, help, about, the blog and its articles have the button in the bar from the start', { skip }, () => {
+  for (const lang of LANGS) for (const path of [pricingUrl(lang), helpUrl(lang), aboutUrl(lang)]) assert.deepEqual(startsOf(path), isThere(registerUrl(lang)), path);
   for (const L of BLOG_LANGS) {
     const [article] = published(postsDir('.', L));
     for (const path of [L.base, `${L.base}${article.slug}/`]) assert.deepEqual(startsOf(path), isThere(L.registerUrl), path);

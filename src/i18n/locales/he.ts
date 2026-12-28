@@ -338,7 +338,8 @@ export default {
     profiles: "הפרופילים של לייטור",
     profile: "לייטור ב-{{network}}",
     product: 'המוצר',
-    account: 'חשבון',
+    build: 'מה בונים',
+    help: 'עזרה',
     legal: 'מידע',
     links: {
       how: 'איך זה עובד',
@@ -357,12 +358,15 @@ export default {
       start: 'התחלה בחינם',
       signIn: 'כניסה',
       pricing: 'מחירים',
-      support: 'תמיכה',
+      support: 'עזרה ויצירת קשר',
+      about: 'מי אנחנו',
       privacy: 'מדיניות פרטיות',
       terms: 'תנאי שימוש',
       refund: 'מדיניות ביטולים והחזרים',
       accessibility: 'הצהרת נגישות'
     },
+    // LT-1012: right before our address (Footer).
+    ask: 'Lightor היא מערכת ישראלית לבניית אתרים. שאלה?',
     copyright: '© 2026 לייטור. כל הזכויות שמורות.'
   }
 };
