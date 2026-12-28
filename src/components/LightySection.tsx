@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type ComponentProps, type 
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { MessagesSquare, MousePointerClick, Wand2 } from 'lucide-react';
+import { HeadFold } from './ui/fold';
 import { useStill } from '../hooks/useA11yPrefs';
 import { isRtl } from '../i18n/languages';
 
@@ -121,7 +122,7 @@ const LightySection = () => {
   ] as const;
 
   return (
-    <section id="lighty" className="relative overflow-hidden bg-[#140b2e] py-20 text-white sm:py-28" aria-labelledby="lighty-title">
+    <section id="lighty" className="lt-folds relative overflow-hidden bg-[#140b2e] py-20 text-white sm:py-28" aria-labelledby="lighty-title">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -top-40 start-[-14%] h-[32rem] w-[32rem] bg-[radial-gradient(closest-side,rgba(124,58,237,0.38),rgba(124,58,237,0.209)_55%,transparent)]" />
         <div className="absolute bottom-[-10rem] end-[-10%] h-[30rem] w-[30rem] bg-[radial-gradient(closest-side,rgba(167,139,250,0.24),rgba(167,139,250,0.132)_55%,transparent)]" />
@@ -137,7 +138,7 @@ const LightySection = () => {
             className="text-center lg:text-start"
           >
             <p className="text-sm font-bold tracking-wide text-violet-300">{t('lighty.eyebrow')}</p>
-            <h2 id="lighty-title" className="text-balance mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{t('lighty.title')}</h2>
+            <h2 id="lighty-title" className="text-balance mt-3 text-3xl font-bold sm:text-4xl">{t('lighty.title')}</h2>
             <p className="mt-4 text-lg text-violet-100/90">{t('lighty.subtitle')}</p>
             <LightyArrival />
           </motion.div>
@@ -150,17 +151,20 @@ const LightySection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.45, delay: i * 0.08 }}
-                className="rounded-3xl border border-white/10 bg-white/[0.08] p-6 sm:p-7"
+                className="lt-fold-card relative rounded-3xl border border-white/10 bg-white/[0.08] p-5 [@container_(min-width:48rem)]:p-7"
               >
-                <div className="flex items-start gap-4">
+                <div className="flex flex-wrap items-start gap-4">
                   <span className="inline-flex shrink-0 rounded-2xl bg-violet-600 p-3" aria-hidden="true">
                     <Icon className="h-6 w-6" />
                   </span>
-                  <div>
-                    <h3 className="text-xl font-bold">{t(`lighty.${id}.title`)}</h3>
-                    <p className="mt-1.5 text-violet-100/85">{t(`lighty.${id}.text`)}</p>
+                  {/* Beside the icon, or under it where words this large would be squeezed. */}
+                  <div className="min-w-0 grow basis-40">
+                    <div className="lt-fold-title">
+                      <h3 id={`lighty-${id}`} className="text-xl font-bold">{t(`lighty.${id}.title`)}</h3>
+                    </div>
+                    <p className="lt-folded mt-1.5 text-violet-100/85">{t(`lighty.${id}.text`)}</p>
                     {id === 'ask' && (
-                      <ul className="mt-4 flex flex-wrap gap-2" aria-label={t('lighty.ask.title')}>
+                      <ul className="lt-folded mt-4 flex flex-wrap gap-2" aria-label={t('lighty.ask.title')}>
                         {examples.map((q) => (
                           <li key={q} className="rounded-2xl rounded-ss-sm bg-white px-3.5 py-1.5 text-sm font-semibold text-violet-900">
                             {q}
@@ -170,6 +174,8 @@ const LightySection = () => {
                     )}
                   </div>
                 </div>
+                {/* LT-1011: on a phone, drawers. What the opening has told by then is closed; what is new is open. */}
+                <HeadFold titleId={`lighty-${id}`} open={id === 'ask'} className="text-violet-200" />
               </motion.article>
             ))}
           </div>

@@ -29,19 +29,14 @@ export default {
       '60 يومًا من Lightor+ مجانًا',
       'يظهر على Google وفي الذكاء الاصطناعي'
     ],
-    // LT-1002: what reaches an owner, on the cards round Lighty.
-    cards: {
-      booking: { title: 'موعد جديد', text: 'مايا، الثلاثاء الساعة 10:00' },
-      agent: { title: 'وكيل واتساب', ask: 'هل يوجد موعد غدًا؟', answer: 'نعم، الساعة 12:30 متاحة' },
-      shop: { title: 'طلب جديد', price: '165 ₪' },
-      lead: { title: 'استفسار جديد', text: 'نور: أودّ تفاصيل عن الورشة' }
-    },
     lightyAlt: 'Lighty، شخصية لايتور، يلوّح بالتحية',
     guard: 'Lighty المحارب - انقروا ليهاجم'
   },
   kinds: {
     eyebrow: 'ماذا يمكنك أن تبني',
     title: 'كل ما تريد الترويج له، في موقع خاص به',
+    // LT-1011: the handle of a drawer on a phone, here and in #features.
+    details: 'كل التفاصيل',
     uses: ['عمل تجاري', 'موقع تعريفي', 'كتالوج منتجات', 'صفحة هبوط', 'حدث', 'ورشة أو دورة', 'مشروع شخصي'],
     site: {
       title: 'كل موقع',
@@ -208,13 +203,12 @@ export default {
     }
   },
   how: {
-    eyebrow: 'كيف يعمل',
-    title: 'على الإنترنت خلال دقائق',
+    title: 'كيف يعمل',
     subtitle: 'ثلاث خطوات، دون أي معرفة تقنية',
     steps: [
       {
-        title: 'أخبر Lighty بما تريد',
-        text: 'عملك أو حدثك أو فكرتك - بكلمات بسيطة، دون نماذج.'
+        title: 'محادثة قصيرة مع Lighty',
+        text: 'عن عملك أو حدثك أو فكرتك - بكلمات بسيطة، دون نماذج.'
       },
       {
         title: 'موقعك ينطلق',
@@ -222,9 +216,12 @@ export default {
       },
       {
         title: 'شارك الرابط',
-        text: 'أرسله للجميع واظهر على Google. كل استفسار وحجز يصلك مع تنبيه.'
+        text: 'أرسله للجميع. كل استفسار وكل حجز يصلك مع تنبيه.'
       }
-    ]
+    ],
+    // LT-1011: the steps drawn, on one studio: what it told Lighty, and what reaches it at the end.
+    told: 'استوديو خزف، مع ورشات',
+    alert: { title: 'موعد جديد', text: 'مايا، الثلاثاء الساعة 10:00' }
   },
   showcase: {
     title: 'مواقع تعمل الآن',

@@ -119,9 +119,9 @@ export const SceneBox = ({ scene, delay = 0, className = '' }: { scene: FeatureS
  * plan). Where there is no room the tag falls under the title, at its start;
  * it is not part of the heading's text.
  */
-export const CardTitle = ({ tag, className = '', children }: { tag?: ReactNode; className?: string; children: ReactNode }) => (
+export const CardTitle = ({ id, tag, className = '', children }: { id?: string; tag?: ReactNode; className?: string; children: ReactNode }) => (
   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-    <h3 className={`min-w-0 font-bold ${className}`}>{children}</h3>
+    <h3 id={id} className={`min-w-0 font-bold ${className}`}>{children}</h3>
     {tag && (
       <span className="rounded-full bg-violet-100 px-[0.65rem] py-[0.1rem] text-[0.85rem] font-bold leading-[1.6] text-violet-800 dark:bg-violet-900/70 dark:text-violet-100">
         {tag}
@@ -235,10 +235,12 @@ const weekdays = (lang: string) => WEEKDAYS[lang as Lang] ?? WEEKDAYS.he;
 
 // The hours give their room to the names in a card narrower than a phone's
 // (three in a row on a small computer), and with enlarged text the type stops
-// at the width of a day. The first of two sizes is for a browser without cqi.
+// at the width of a day. The first of two sizes is for a browser without cqi;
+// the other is behind supports-, for without it the plain class comes later in
+// the stylesheet and wins.
 const HOURS = 'hidden w-12 [@container_(max-width:21.4rem)]:hidden';
-const SMALL = 'text-xs text-[length:min(0.75rem,3.5cqi)]';
-const BOOKED = `flex h-full items-center rounded-lg px-1.5 px-[min(0.375rem,1.7cqi)] font-semibold ${SMALL}`;
+const SMALL = 'text-xs supports-[width:1cqi]:text-[length:min(0.75rem,4.2cqi)]';
+const BOOKED = `flex h-full items-center rounded-lg px-1.5 supports-[width:1cqi]:px-[min(0.375rem,1.7cqi)] font-semibold ${SMALL}`;
 
 const CalendarScene = ({ step }: { step: number }) => {
   const { t, i18n } = useTranslation();
@@ -306,7 +308,7 @@ const CalendarScene = ({ step }: { step: number }) => {
           </motion.div>
 
           <motion.p
-            className="absolute inset-x-0 bottom-2 z-20 mx-auto flex w-max items-center gap-1.5 rounded-full bg-gray-950 px-3.5 py-1.5 text-sm text-[length:min(0.875rem,5.5cqi)] font-semibold text-white shadow-lg dark:bg-white dark:text-gray-950"
+            className="absolute inset-x-0 bottom-2 z-20 mx-auto flex w-max items-center gap-1.5 rounded-full bg-gray-950 px-3.5 py-1.5 text-sm supports-[width:1cqi]:text-[length:min(0.875rem,5.5cqi)] font-semibold text-white shadow-lg dark:bg-white dark:text-gray-950"
             initial={false}
             animate={appear(step >= STEP.drop)}
             transition={SOFT}

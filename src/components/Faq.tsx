@@ -43,7 +43,7 @@ const Faq = () => {
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <p className="text-sm font-bold tracking-wide text-violet-600 dark:text-violet-400">{t('faq.eyebrow')}</p>
-          <h2 id="faq-title" className="text-balance mt-3 text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl dark:text-white">
+          <h2 id="faq-title" className="text-balance mt-3 text-3xl font-bold text-gray-950 sm:text-4xl dark:text-white">
             {t('faq.title')}
           </h2>
           <p className="mt-3 text-lg text-gray-600 dark:text-gray-400">{t('faq.subtitle')}</p>

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentProps, type ComponentType, type RefObject } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentProps, type ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStill } from '../hooks/useA11yPrefs';
 import Poof from './Poof';
@@ -35,33 +35,13 @@ const useLiveLighty = (): boolean => {
   return mount;
 };
 
-/**
- * LT-1011: the home page has two places for him, beside the words on a
- * computer (HeroShow) and on the live sites on a phone and a tablet (Showcase),
- * and hero.css shows one of the two. Only the one that is shown comes to life.
- */
-const useShown = (place: RefObject<HTMLElement>): boolean => {
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const el = place.current;
-    if (!el) return;
-    const look = () => setShown(el.getClientRects().length > 0);
-    look();
-    const size = new ResizeObserver(look);
-    size.observe(el);
-    return () => size.disconnect();
-  }, [place]);
-  return shown;
-};
-
 /** Lighty himself: the still, the live one over it, and the guardian he turns into. */
 const Lighty = () => {
   const { t } = useTranslation();
   const lighty = useRef<HTMLDivElement>(null);
   // LT-357: "stop animations" in the accessibility menu puts the still back.
   const still = useStill();
-  const shown = useShown(lighty);
-  const mount3d = useLiveLighty() && !still && shown;
+  const mount3d = useLiveLighty() && !still;
   const [live, setLive] = useState(false);
   useEffect(() => { if (!mount3d) setLive(false); }, [mount3d]);
 
@@ -89,7 +69,7 @@ const Lighty = () => {
     idle.current = window.setTimeout(backToLighty, 30_000);
   }, [backToLighty]);
   useEffect(() => () => window.clearTimeout(idle.current), []);
-  useEffect(() => { if ((still || !shown) && form === 'warrior') backToLighty(); }, [still, shown, form, backToLighty]);
+  useEffect(() => { if (still && form === 'warrior') backToLighty(); }, [still, form, backToLighty]);
   const onLightyTap = (e: React.MouseEvent) => {
     if (still || form !== 'lighty' || !mount3d) return;
     // When the tap happened, not when it was handled: loading the guardian

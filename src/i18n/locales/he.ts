@@ -29,19 +29,14 @@ export default {
       '60 יום של Lightor+ במתנה',
       'מופיעים בגוגל וב-AI'
     ],
-    // LT-1002: what reaches an owner, on the cards round Lighty.
-    cards: {
-      booking: { title: 'תור חדש', text: 'יעל, יום ג\' בשעה 10:00' },
-      agent: { title: 'סוכן וואטסאפ', ask: 'יש מקום מחר?', answer: 'כן, ב-12:30 פנוי' },
-      shop: { title: 'הזמנה חדשה', price: '₪165' },
-      lead: { title: 'פנייה חדשה', text: 'דנה: אשמח לפרטים על הסדנה' }
-    },
     lightyAlt: 'Lighty, הדמות של לייטור, מנופף לשלום',
     guard: 'Lighty הלוחם - לחצו כדי שיתקוף'
   },
   kinds: {
     eyebrow: 'מה אפשר לבנות',
     title: 'כל דבר שרוצים לקדם - באתר משלו',
+    // LT-1011: the handle of a drawer on a phone, here and in #features.
+    details: 'כל הפרטים',
     uses: ['עסק', 'אתר תדמית', 'קטלוג מוצרים', 'דף נחיתה', 'אירוע', 'סדנה או קורס', 'פרויקט אישי'],
     site: {
       title: 'כל אתר',
@@ -215,12 +210,11 @@ export default {
     }
   },
   how: {
-    eyebrow: 'איך זה עובד',
-    title: 'באוויר תוך דקות',
+    title: 'איך זה עובד',
     subtitle: 'שלושה צעדים, בלי שום ידע טכני',
     steps: [
       {
-        title: 'מספרים ל-Lighty מה רוצים',
+        title: 'שיחה קצרה עם Lighty',
         text: 'על העסק, האירוע או הרעיון - במילים פשוטות, בלי טפסים.'
       },
       {
@@ -229,9 +223,12 @@ export default {
       },
       {
         title: 'משתפים את הקישור',
-        text: 'שולחים לכולם ומופיעים בגוגל. כל פנייה ותור מגיעים אליכם עם התראה.'
+        text: 'שולחים לכולם. כל פנייה וכל תור מגיעים אליכם עם התראה.'
       }
-    ]
+    ],
+    // LT-1011: the steps drawn, on one studio: what it told Lighty, and what reaches it at the end.
+    told: 'סטודיו לקרמיקה, עם סדנאות',
+    alert: { title: 'תור חדש', text: 'יעל, יום ג\' בשעה 10:00' }
   },
   showcase: {
     title: 'באוויר עכשיו',

@@ -18,6 +18,21 @@ body {
   background-color: #000;
 }
 
+/* LT-1012 (Erel: the same on every page): the headlines are in the letters of
+   the signup wizard's headline: Fredoka, in Arabic Baloo Bhaijaan 2, in
+   Russian Nunito. Each page's font link brings them, in the one weight the
+   wizard has. Not !important, so the accessibility menu's readable font wins. */
+h1,
+h2 {
+  font-family: Fredoka, Assistant, 'Source Sans 3', system-ui, sans-serif;
+}
+:is(h1, h2):lang(ar) {
+  font-family: 'Baloo Bhaijaan 2', system-ui, sans-serif;
+}
+:is(h1, h2):lang(ru) {
+  font-family: Nunito, 'Source Sans 3', system-ui, sans-serif;
+}
+
 /* LT-263: a section reached by its link (#how, #lighty…) lands below the
    fixed navbar, not under it. */
 section[id] {
@@ -199,6 +214,29 @@ html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-spacing) .grid > * { min
 @keyframes lt-poof-star { 0% { transform: translate(0, 0) scale(0.2) rotate(0deg); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(160deg); opacity: 0; } }
 .lt-slash { opacity: 0; animation: lt-slash 520ms ease-out forwards; filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.9)); }
 @keyframes lt-slash { 0% { opacity: 0; transform: scale(0.6); } 20% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0; transform: scale(1.15); } }
+
+/* ─── LT-1011: a phone's drawers (components/ui/fold.tsx) ────────────
+   A section with `lt-folds` asks its own width: with room for one card in a
+   row, a card's `lt-folded` part is closed until its handle is tapped; from
+   48rem on there is no handle and all is open, and so it is in a browser that
+   knows neither @container nor :has(). */
+.lt-folds { container: lt-folds / inline-size; }
+.lt-fold { display: none; }
+@container lt-folds (max-width: 47.99rem) {
+  .lt-fold { display: block; }
+  .lt-fold-card:has(.lt-fold:not([open])) .lt-folded { display: none; }
+  /* A small card: its icon and its title in one row, and room at the end for the mark. */
+  .lt-fold-title { display: flex; align-items: center; min-height: 3rem; padding-inline-end: 1.75rem; }
+}
+/* Its handle is all of the card while it is closed, and its head once it is open. */
+.lt-fold-over { position: absolute; inset: 0 0 auto; height: 5.5rem; }
+.lt-fold-over:not([open]) { bottom: 0; height: auto; }
+.lt-fold-over > summary { position: absolute; inset: 0; }
+/* Where the words go under the icon, being too large to stand beside it, the mark stays up there, and the title has all of its line. */
+@container lt-folds (max-width: 18.49rem) {
+  .lt-fold-title { min-height: 0; padding-inline-end: 0; }
+  .lt-fold-over > summary { align-items: flex-start; padding-top: 2.1rem; }
+}
 
 /* ─── LT-1012: the footer's groups ───────────────────────────────────
    Two in a row on a phone, the brand over them; on a computer all in one row,

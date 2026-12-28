@@ -1,12 +1,8 @@
-/* LT-1002: the opening of the home page: the words, and beside them a show of
-   what Lightor does, Lighty on a violet panel with five cards round him.
-   LT-1011: that is on a computer. On a phone and a tablet the words are all of
-   it, and Lighty stands on the live sites that come right after (Showcase,
-   .lt-sites). Which of the two is asked of the section's own width
-   (@container), not the screen's: a container's rem grows with the
-   accessibility menu's enlarged text, so enlarged text goes back to one column
-   by itself, and so does a browser with no container queries. Every size here
-   is rem, %, clamp or a share of the width. */
+/* LT-1002: the opening of the home page: the words, and beside them how it works, Lighty on a violet panel with the
+   three steps under him (LT-1011). On a phone and a tablet the panel comes under the words. Which of the two is asked of
+   the section's own width (@container), not the screen's: a container's rem grows with the accessibility menu's enlarged
+   text, so enlarged text goes back to one column by itself, and so does a browser with no container queries. Every size
+   here is rem, %, clamp or a share of the width. */
 
 /* What it is drawn in until Assistant arrives: Arial, or Roboto on Android, narrowed to Assistant's width. The lines
    break in the same places, so the box does not move under a finger when the font comes in. (Each share was picked
@@ -22,9 +18,9 @@
 
 .lt-open {
   position: relative;
-  container-type: inline-size;
+  container: lt-open / inline-size;
   font-family: Assistant, 'Source Sans 3', 'Until Assistant', 'Until Assistant in Hebrew', 'Until Assistant on Android', system-ui, sans-serif;
-  overflow-x: clip; /* only sideways: a card's shadow falls on the section after it */
+  overflow-x: clip; /* only sideways: the panel's shadows fall on the section after it */
   padding-top: 5.3rem;
   color: #0b0718; /* of the title, and of the frame the accessibility menu can draw round the main button */
   /* It ends in the colour of the section after it (Showcase: violet-50, gray-950), so the two read as one.
@@ -103,7 +99,7 @@
 .lt-trust { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.9rem; margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.4; color: #4b4463; }
 .lt-trust li { display: flex; gap: 0.4rem; margin-top: 0.45rem; }
 /* Two and two where there is room, never three and one: an empty item as wide as the list ends the first line. */
-@container (min-width: 30rem) {
+@container lt-open (min-width: 30rem) {
   .lt-trust::before { content: ''; order: 1; flex-basis: 100%; }
   .lt-trust li:nth-child(n + 3) { order: 2; }
 }
@@ -123,86 +119,107 @@
 /* The guardian (LT-388) stands where Lighty stood, as tall as him, and he is wider. */
 .lt-guardian { position: absolute; bottom: -5%; left: -16.5%; width: 133%; height: 90%; }
 
-/* ─── One column: he stands on the live sites, beside their title ──── */
-/* Only sideways: the empty margin round him goes past the edge of a phone. */
-.lt-sites { container-type: inline-size; overflow-x: clip; }
-/* Where the title's longest word has no room beside him (enlarged text), he drops to a line of his own, still on the phones. */
-.lt-sites-head { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 1.5rem; padding-top: 0.75rem; }
-.lt-sites-words { flex: 1 1 auto; width: min-content; }
-.lt-sites-words h2 { margin-bottom: 0.15rem; }
-/* The strip of phones begins above the phones themselves, by 2rem and by 2.5rem on a wide screen (.lt-live, index.css): that is how
-   far down he goes. A wide screen in one column is one with enlarged text. */
-.lt-sites-lighty { flex: none; width: 8.6rem; margin-block-end: -2.05rem; margin-inline: auto -0.35rem; }
-@media (min-width: 1024px) { .lt-sites-lighty { margin-block-end: -2.55rem; } }
-/* When he arrives he waves and tips to the right, a fifth of his width past his box: that is the room he has on the way to the
-   edge of the screen, from left to right, and on the way to the title, from right to left. */
-[dir='ltr'] .lt-sites-lighty { margin-inline-end: 0.75rem; }
-.lt-sites-lighty .lt-lighty { position: relative; }
-/* Inwards, so that the edge of the screen cuts none of him. */
-.lt-sites-lighty .lt-guardian { left: auto; inset-inline-end: 0; }
+/* ─── How it works: Lighty on a violet panel, and the three steps he stands on ─── */
+/* The violet is light behind him and deep behind the words, which are read on it. */
+.lt-how {
+  --him: min(38cqi, 10rem); /* Lighty's width, and the middle of the light behind him */
+  --lighty: calc(var(--him) / 2 + 0.6rem);
+  --light: min(9rem, var(--him) * 0.95); /* it ends before the words, on the narrowest phone too */
+  position: relative;
+  margin-top: 3.2rem;
+  padding: 1.15rem 0.7rem 0.7rem;
+  border-radius: 2rem;
+  background: radial-gradient(circle var(--light) at calc(100% - var(--lighty)) 1rem, #b9a5fd, transparent), linear-gradient(165deg, #7c3aed, #5b21b6);
+  color: #fff;
+}
+[dir='rtl'] .lt-how { background-image: radial-gradient(circle var(--light) at var(--lighty) 1rem, #b9a5fd, transparent), linear-gradient(165deg, #7c3aed, #5b21b6); }
+.dark .lt-how { background-image: radial-gradient(circle var(--light) at calc(100% - var(--lighty)) 1rem, #7357cf, transparent), linear-gradient(165deg, #4c1d95, #2e1065); }
+[dir='rtl'].dark .lt-how { background-image: radial-gradient(circle var(--light) at var(--lighty) 1rem, #7357cf, transparent), linear-gradient(165deg, #4c1d95, #2e1065); }
 
-/* ─── The show, on a computer: the panel, and the cards in front of Lighty ─── */
-.lt-show { display: none; }
-.lt-show::before { content: ''; position: absolute; background: linear-gradient(165deg, #a78bfa, #6d28d9 70%); }
-.dark .lt-show::before { background: linear-gradient(165deg, #7357cf, #3b1a83 70%); }
-.lt-cards { position: relative; pointer-events: none; }
-.lt-card {
+.lt-how-head { display: flex; align-items: flex-end; }
+.lt-how-words { flex: 1 0 auto; width: min-content; padding: 0 0.5rem 0.8rem; }
+.lt-how-words h2 { font-size: min(7cqi, clamp(1.75rem, 0.55rem + 1.9vw, 2.3rem)); font-weight: 700; line-height: 1.15; }
+.lt-how-words p { margin-top: 0.25rem; font-size: 1.05rem; line-height: 1.4; text-wrap: balance; }
+/* He stands on the first step, just behind its edge: with z-index 0 all that is drawn in his box, the guardian and the puff
+   too, stays behind the steps. A word too long for its place beside him makes him smaller, and never runs under him. */
+.lt-how .lt-lighty { position: relative; z-index: 0; flex: 0 1 auto; width: var(--him); margin-block: -4.4rem -0.5rem; margin-inline: auto 0.1rem; }
+
+.lt-steps { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; container: lt-steps / inline-size; }
+.lt-step {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  max-width: 100%;
-  padding: 0.95rem 1.15rem;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem 0.95rem;
+  padding-inline-start: 0.85rem;
   border-radius: 1.4rem;
   background: #fff;
   box-shadow: 0 0.9rem 2rem -0.8rem rgb(46 16 101 / 0.45);
-  line-height: 1.35;
-  overflow-wrap: break-word;
   color: #14101f;
 }
-.lt-card :is(div, b) { min-width: 0; }
-.lt-card :is(b, small) { text-wrap: balance; }
-.lt-card b { display: block; font-size: 1.12rem; font-weight: 700; }
-.lt-card small { display: block; font-size: 1rem; color: #514a66; }
-.lt-tile { flex: none; display: grid; place-items: center; width: 2.7rem; aspect-ratio: 1; border-radius: 0.8rem; background: #ede9fe; color: #6d28d9; }
-.lt-tile svg { width: 1.3rem; height: 1.3rem; }
-.lt-card-agent .lt-tile { background: #d7f5e3; color: #0f7a43; }
-.lt-card-shop .lt-tile { background: #d9f3e6; color: #0f766e; }
-.lt-card-lead .lt-tile { background: #ffe4cc; color: #b4480b; }
+.lt-step > div { flex: 1; min-width: 0; }
+.lt-step h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.lt-step p { margin-top: 0.1rem; line-height: 1.4; text-wrap: pretty; color: #514a66; }
+.lt-step-turn { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 0.85rem; background: #ede9fe; font: 700 1.5rem/1 Fredoka, Assistant, system-ui, sans-serif; color: #6d28d9; }
+.lt-step:nth-child(2) .lt-step-turn { background: #d7f5e3; color: #0f7a43; }
+.lt-step:nth-child(3) .lt-step-turn { background: #ffe4cc; color: #b4480b; }
 
-.lt-card-agent, .lt-card-shop { flex-direction: column; align-items: stretch; gap: 0.5rem; }
-.lt-card-head { display: flex; align-items: center; gap: 0.5rem; }
-/* The customer asks, and the agent answers from the other side. */
-.lt-card-agent p { align-self: flex-end; padding: 0.3rem 0.7rem; border-radius: 0.9rem; border-end-end-radius: 0.2rem; background: #7c3aed; font-size: 1.02rem; text-wrap: pretty; color: #fff; }
-.lt-card-agent p + p { align-self: flex-start; border-radius: 0.9rem; border-end-start-radius: 0.2rem; background: #f1ecff; color: inherit; }
-.lt-goods { flex: 1; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0.4rem; }
-.lt-goods span { flex: 1 1 2rem; display: grid; place-items: center; max-width: 4rem; height: 3.1rem; border-radius: 0.7rem; background: #e0f2fe; }
-.lt-goods span + span { background: #fef3c7; }
-.lt-goods svg { width: 2rem; max-width: 80%; }
-.lt-goods strong { margin-inline-start: auto; font-size: 1.1rem; font-weight: 700; color: #6d28d9; }
-
-.dark .lt-card { background: #1a1230; box-shadow: 0 0.9rem 2rem -0.8rem rgb(0 0 0 / 0.7), 0 0 0 0.07rem #4a3683; color: #fff; }
-.dark .lt-card small { color: #c9c1de; }
-.dark .lt-tile { background: #32246a; color: #c4b5fd; }
-.dark .lt-card-agent .lt-tile { background: #0f3d2a; color: #86efac; }
-.dark .lt-card-shop .lt-tile { background: #0c3b36; color: #5eead4; }
-.dark .lt-card-lead .lt-tile { background: #4c270f; color: #fdba74; }
-.dark .lt-card-agent p + p { background: #32264f; }
-.dark .lt-goods span { background: #173a57; }
-.dark .lt-goods span + span { background: #4a3713; }
-.dark .lt-goods strong { color: #c4b5fd; }
-
-/* The cards come in one after another, once, and are all at rest within a second and a half. */
-@media (prefers-reduced-motion: no-preference) {
-  .lt-card { animation: lt-card-in 0.5s calc(0.15s + var(--i, 0) * 0.17s) cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
-  .lt-card-booking { --i: 1; }
-  .lt-card-agent { --i: 2; }
-  .lt-card-shop { --i: 3; }
-  .lt-card-lead { --i: 4; }
+/* The largest text on the narrowest phone: he stands under the words, with no light behind them, and each number over its step. */
+@container lt-open (max-width: 15.5rem) {
+  .lt-how { --him: 7rem; --light: 0rem; }
+  .lt-how-head { flex-wrap: wrap; }
+  .lt-how .lt-lighty { flex: none; margin-top: 0; }
+  .lt-step { flex-direction: column; }
 }
-@keyframes lt-card-in { from { opacity: 0; transform: translateY(1rem) scale(0.95); } }
 
-/* ─── Two columns: the show beside the words ───────────────────────── */
-@container (min-width: 62.5rem) {
+/* Each step drawn, where its card has room beside the words. */
+.lt-step > .lt-step-show { display: none; flex: none; width: 10rem; }
+.lt-step .lt-told { margin: 0; padding: 0.5rem 0.8rem; border-radius: 1rem; border-start-end-radius: 0.2rem; background: #7c3aed; font-size: 1rem; line-height: 1.35; text-wrap: balance; color: #fff; }
+.lt-made { overflow: hidden; border-radius: 0.8rem; background: #f1ecff; box-shadow: 0 0 0 0.07rem #ddd3fb; }
+.lt-made bdi { display: block; padding: 0.25rem 0.5rem; background: #fff; font-size: 0.8rem; text-align: center; white-space: nowrap; color: #514a66; }
+.lt-made div { display: flex; gap: 0.4rem; padding: 0.4rem; }
+.lt-made span { flex: 1; display: grid; place-items: center; height: 2.6rem; border-radius: 0.5rem; background: #e0f2fe; }
+.lt-made span + span { background: #fef3c7; }
+.lt-made svg { width: 2rem; }
+.lt-alert { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.6rem; border-radius: 0.9rem; background: #f6f3ff; box-shadow: 0 0 0 0.07rem #ddd3fb; line-height: 1.3; }
+.lt-alert > svg { flex: none; width: 1.3rem; height: 1.3rem; color: #6d28d9; }
+.lt-alert > div { min-width: 0; }
+.lt-alert b { display: block; font-size: 0.95rem; font-weight: 700; }
+.lt-alert small { display: block; font-size: 0.85rem; text-wrap: balance; color: #514a66; }
+@container lt-steps (min-width: 30rem) {
+  .lt-step { align-items: center; gap: 1rem; padding: 1rem 1.2rem; }
+  .lt-step > .lt-step-show { display: block; }
+}
+/* From a tablet on, the panel stands in from the sides, and the steps hang over its edges, one to each side in turn. */
+@container lt-open (min-width: 40rem) {
+  .lt-how { margin-inline: 1.6rem; padding: 1.6rem 1.4rem 1.6rem; border-radius: 3rem; }
+  .lt-steps { gap: 0.9rem; }
+  .lt-step:nth-child(odd) { margin-inline: -2.5rem 1.1rem; }
+  .lt-step:nth-child(even) { margin-inline: 1.1rem -2.5rem; }
+}
+
+.dark .lt-step { background: #1a1230; box-shadow: 0 0.9rem 2rem -0.8rem rgb(0 0 0 / 0.7), 0 0 0 0.07rem #4a3683; color: #fff; }
+.dark .lt-step p { color: #c9c1de; }
+.dark .lt-step-turn { background: #32246a; color: #c4b5fd; }
+.dark .lt-step:nth-child(2) .lt-step-turn { background: #0f3d2a; color: #86efac; }
+.dark .lt-step:nth-child(3) .lt-step-turn { background: #4c270f; color: #fdba74; }
+.dark .lt-step .lt-told { color: #fff; }
+.dark .lt-made { background: #2a1f4d; box-shadow: 0 0 0 0.07rem #4a3683; }
+.dark .lt-made bdi { background: #120b24; color: #c9c1de; }
+.dark .lt-made span { background: #173a57; }
+.dark .lt-made span + span { background: #4a3713; }
+.dark .lt-alert { background: #2a1f4d; box-shadow: 0 0 0 0.07rem #4a3683; }
+.dark .lt-alert > svg { color: #c4b5fd; }
+.dark .lt-alert small { color: #c9c1de; }
+
+/* The steps come in one after another, once, and are at rest within a second and a half. */
+@media (prefers-reduced-motion: no-preference) {
+  .lt-step { animation: lt-step-in 0.5s 0.25s cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+  .lt-step:nth-child(2) { animation-delay: 0.55s; }
+  .lt-step:nth-child(3) { animation-delay: 0.85s; }
+}
+@keyframes lt-step-in { from { opacity: 0; transform: translateY(1rem) scale(0.95); } }
+
+/* ─── Two columns: the panel beside the words ──────────────────────── */
+@container lt-open (min-width: 62.5rem) {
   .lt-open-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 3rem; align-items: center; padding-bottom: 2.5rem; max-width: 80rem; }
   .lt-open-go { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 1.9rem; }
   /* Slimmer on a narrow computer, so that both still share a line there. */
@@ -212,40 +229,21 @@
   .lt-trust { column-gap: clamp(0.9rem, 2.4vw - 0.76rem, 1.4rem); margin-top: 1.2rem; font-size: 1.05rem; }
   .lt-trust li { margin-top: 0.5rem; }
 
-  .lt-show { display: block; position: relative; }
-  .lt-show::before { inset: 2.9rem 4.4rem 2.6rem; border-radius: 3rem; }
-  /* He is a share of the show's width, and his feet stay in their place, 23.65rem down, just behind the cards: with z-index 0
-     all that is drawn in his box, the guardian and the puff too, stays behind them. */
-  .lt-show .lt-lighty { --w: min(17.25rem, 23.62cqi - 1.65rem); position: absolute; z-index: 0; top: calc(23.65rem - 0.914 * var(--w)); left: 0.78rem; right: 0; width: var(--w); margin-inline: auto; }
-
-  /* The site and the booking share the top edge of the panel. Under them, the agent on one side; on the other the store, and the inquiry below it. */
-  .lt-cards { display: grid; grid-template-columns: min(15.5rem, 47%) minmax(0, 1fr); gap: 0.95rem 0; padding-top: 21.5rem; margin-bottom: -0.41rem; }
-  .lt-cards-top { position: absolute; top: 0.4rem; inset-inline: 0.6rem 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.3rem; }
-  .lt-cards-top .lt-card { flex: 0 1 auto; }
-  .lt-card-site small { white-space: nowrap; }
-  .lt-card-booking { margin-top: 4.2rem; }
-  /* He leans the same way in every language: from left to right this card is on the side of his higher ring, and stays above it. */
-  [dir='ltr'] .lt-cards-top { gap: 0.8rem; }
-  [dir='ltr'] .lt-card-booking { margin-top: 2.3rem; }
-  .lt-card-booking:lang(ar) { margin-top: 3.5rem; } /* wider than the Hebrew one, and still clear of his ring */
-  .lt-card-agent { grid-row: span 2; align-self: start; }
-  .lt-card-shop { justify-self: end; width: min(14.4rem, 100% - 0.7rem); }
-  .lt-card-lead { justify-self: start; }
-
-  /* And the title of the live sites is a line again, with the link and the arrows at its end. */
-  .lt-sites-head { display: block; padding-top: 5rem; }
-  .lt-sites-words { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; width: auto; }
-  .lt-sites-words h2 { flex: 1; margin-bottom: 0; }
-  .lt-sites-lighty { display: none; }
+  /* He is slimmer on a narrow computer, so that the words have room beside him. */
+  .lt-how { --him: clamp(11.5rem, 17cqi, 13.5rem); --lighty: calc(var(--him) / 2 + 2rem); margin-top: 4.5rem; padding-top: 1.8rem; }
+  .lt-how-words { padding-inline: 0.6rem 0.4rem; padding-bottom: 1.4rem; }
+  .lt-how-words p { font-size: 1.15rem; }
+  .lt-how .lt-lighty { width: var(--him); margin-block: -6rem -0.6rem; margin-inline-end: 0.6rem; }
 }
 
 /* ─── High contrast (the accessibility menu, index.css) ────────────── */
-html.a11y-contrast :is(.lt-open-lead, .lt-open-for, .lt-open-sites, .lt-trust, .lt-card small, .lt-goods strong) { color: #000; }
+html.a11y-contrast :is(.lt-open-lead, .lt-open-for, .lt-open-sites, .lt-trust, .lt-step p, .lt-step small, .lt-made bdi) { color: #000; }
 html.a11y-contrast .lt-rise-line + .lt-rise-line { color: #4c1d95; }
 html.a11y-contrast .lt-open-sites { border-color: #4b5563; background: #fff; }
-html.a11y-contrast .lt-card { box-shadow: 0 0 0 0.1rem #4b5563; }
-html.a11y-contrast .lt-card-agent p:first-of-type { background: #4c1d95; }
-html.a11y-contrast.dark :is(.lt-open-lead, .lt-open-for, .lt-open-sites, .lt-trust, .lt-card small, .lt-goods strong) { color: #fff; }
+html.a11y-contrast .lt-how { background: #4c1d95; }
+html.a11y-contrast .lt-step { box-shadow: 0 0 0 0.1rem #4b5563; }
+html.a11y-contrast .lt-step .lt-told { background: #4c1d95; color: #fff; }
+html.a11y-contrast.dark :is(.lt-open-lead, .lt-open-for, .lt-open-sites, .lt-trust, .lt-step p, .lt-step small, .lt-made bdi) { color: #fff; }
 html.a11y-contrast.dark .lt-rise-line + .lt-rise-line { color: #ddd6fe; }
 html.a11y-contrast.dark .lt-open-sites { border-color: #d1d5db; background: #000; }
-html.a11y-contrast.dark .lt-card { box-shadow: 0 0 0 0.1rem #d1d5db; }
+html.a11y-contrast.dark .lt-step { box-shadow: 0 0 0 0.1rem #d1d5db; }

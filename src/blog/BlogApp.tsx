@@ -219,7 +219,7 @@ const Cta = ({ title, text, entry }: { title?: string; text?: string; entry?: La
     className="relative mt-14 grid items-center gap-6 overflow-hidden rounded-[2rem] bg-violet-600 px-6 py-10 text-white sm:px-10 md:grid-cols-[1fr_auto]"
   >
     <div className="text-center md:text-start">
-      <h2 id="blog-cta-title" className="text-balance text-2xl font-bold tracking-tight sm:text-3xl">
+      <h2 id="blog-cta-title" className="text-balance text-2xl font-bold sm:text-3xl">
         {title || w.cta.title}
       </h2>
       <p className="mt-3 text-lg text-white/90">
@@ -257,7 +257,7 @@ const Cta = ({ title, text, entry }: { title?: string; text?: string; entry?: La
 const Related = ({ posts, title, className = 'pb-20 pt-12' }: { posts: PostCard[]; title: string; className?: string }) =>
   posts.length > 0 ? (
     <section aria-labelledby="related-title" className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${className}`}>
-      <h2 id="related-title" className="text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl dark:text-white">{title}</h2>
+      <h2 id="related-title" className="text-2xl font-bold text-gray-950 sm:text-3xl dark:text-white">{title}</h2>
       <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((p) => <Card key={p.slug} post={p} />)}
       </ul>
@@ -279,7 +279,7 @@ const Article = ({ post, related, html }: { post: ArticlePost; related: PostCard
               {post.tags.map((t) => <Chip key={t}>{t}</Chip>)}
             </div>
           )}
-          <h1 className="text-balance mt-4 text-3xl font-bold leading-tight tracking-tight text-gray-950 sm:text-5xl sm:leading-tight dark:text-white">
+          <h1 className="text-balance mt-4 text-3xl font-bold leading-tight text-gray-950 sm:text-5xl sm:leading-tight dark:text-white">
             {post.title}
           </h1>
           <p className="mt-4 text-lg text-gray-600 sm:text-xl dark:text-gray-400">{post.description}</p>
@@ -388,7 +388,7 @@ const LandingPage = ({ page, related, html, lang }: { page: Landing; related: Po
         <Glows />
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <p className="text-sm font-bold tracking-wide text-violet-600 dark:text-violet-400">{page.eyebrow}</p>
-          <h1 className="text-balance mt-4 text-3xl font-bold leading-tight tracking-tight text-gray-950 sm:text-5xl sm:leading-tight dark:text-white">
+          <h1 className="text-balance mt-4 text-3xl font-bold leading-tight text-gray-950 sm:text-5xl sm:leading-tight dark:text-white">
             {page.title}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-gray-600 sm:text-xl dark:text-gray-400">{page.description}</p>
@@ -450,7 +450,7 @@ const Index = ({ posts }: { posts: PostCard[] }) => {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div>
             <Crumbs />
-            <h1 id="blog-title" className="text-balance mt-6 text-4xl font-bold tracking-tight text-gray-950 sm:text-6xl dark:text-white">
+            <h1 id="blog-title" className="text-balance mt-6 text-4xl font-bold text-gray-950 sm:text-6xl dark:text-white">
               <span className="text-violet-600 dark:text-violet-400">{w.index.title}</span>
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-gray-600 sm:text-xl dark:text-gray-400">
@@ -474,7 +474,7 @@ const Index = ({ posts }: { posts: PostCard[] }) => {
         </section>
         {guides.length > 0 && (
           <section id="guides" aria-labelledby="guides-title" className="mt-14">
-            <h2 id="guides-title" className="text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl dark:text-white">{w.index.guides}</h2>
+            <h2 id="guides-title" className="text-2xl font-bold text-gray-950 sm:text-3xl dark:text-white">{w.index.guides}</h2>
             <p className="mt-2 text-gray-600 dark:text-gray-400">{w.index.guidesIntro}</p>
             <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {guides.map((p) => <Card key={p.slug} post={p} />)}
@@ -483,7 +483,7 @@ const Index = ({ posts }: { posts: PostCard[] }) => {
         )}
         {articles.length > 0 && (
           <section id="articles" aria-labelledby="articles-title" className="mt-14">
-            <h2 id="articles-title" className="text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl dark:text-white">{w.index.articles}</h2>
+            <h2 id="articles-title" className="text-2xl font-bold text-gray-950 sm:text-3xl dark:text-white">{w.index.articles}</h2>
             <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {articles.map((p) => <Card key={p.slug} post={p} />)}
             </ul>

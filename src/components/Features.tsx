@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Accessibility, Check, CreditCard, ImagePlus, LayoutDashboard, PenLine, Smartphone, TrendingUp, Users } from 'lucide-react';
 import { CardTitle, FeatureCard, addressScene, chatScene, languagesScene, visitorScene } from './ui/feature';
+import { Fold, HeadFold } from './ui/fold';
 
 /** What a feature comes with: an add-on, in the page's language, or a plan, by its name. */
 type Tag = 'addon' | 'Lightor+' | 'Pro';
@@ -41,7 +42,8 @@ const EXTRAS = [
  *
  * The columns follow the section's own width (@container): 40, 48 and 64rem
  * are Tailwind's sm, md and lg, and with the accessibility menu's enlarged
- * text they come later, as they do when the browser zooms.
+ * text they come later, as they do when the browser zooms. LT-1011: under
+ * 48rem, on a phone, the small cards are drawers (ui/fold.tsx).
  */
 const Features = () => {
   const { t } = useTranslation();
@@ -49,7 +51,7 @@ const Features = () => {
   const tagText = (tag: Tag) => (tag === 'addon' ? t('features.addon') : <bdi dir="ltr">{tag}</bdi>);
 
   return (
-    <section id="features" className="bg-gray-50 py-14 [container-type:inline-size] lg:py-24 dark:bg-gray-950" aria-labelledby="features-title">
+    <section id="features" className="lt-folds bg-gray-50 py-14 lg:py-24 dark:bg-gray-950" aria-labelledby="features-title">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -59,7 +61,7 @@ const Features = () => {
           className="mx-auto max-w-3xl text-center"
         >
           <p className="text-sm font-bold tracking-wide text-violet-600 dark:text-violet-400">{t('features.eyebrow')}</p>
-          <h2 id="features-title" className="text-balance mt-3 text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl dark:text-white">
+          <h2 id="features-title" className="text-balance mt-3 text-3xl font-bold text-gray-950 sm:text-4xl dark:text-white">
             {t('features.title')}
           </h2>
         </motion.div>
@@ -85,18 +87,21 @@ const Features = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className={`flex flex-wrap items-start gap-4 rounded-3xl border border-gray-200 bg-white p-5 sm:block sm:p-6 dark:border-gray-800 dark:bg-black ${'className' in extra ? extra.className : ''}`}
+              className={`lt-fold-card relative flex flex-wrap items-start gap-4 rounded-3xl border border-gray-200 bg-white p-5 [@container_(min-width:48rem)]:block [@container_(min-width:48rem)]:p-6 dark:border-gray-800 dark:bg-black ${'className' in extra ? extra.className : ''}`}
             >
               <span className="inline-flex shrink-0 rounded-2xl bg-violet-50 p-3 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300" aria-hidden="true">
                 <Icon className="h-6 w-6" />
               </span>
               {/* Beside the icon, or under it where words this large would be squeezed. */}
-              <div className="min-w-0 grow basis-40 sm:mt-4">
-                <CardTitle tag={'tag' in extra && tagText(extra.tag)} className="text-lg text-gray-950 dark:text-white">
-                  {t(`features.items.${id}.title`)}
-                </CardTitle>
-                <p className="mt-1 text-gray-600 sm:mt-2 dark:text-gray-400">{t(`features.items.${id}.text`)}</p>
+              <div className="min-w-0 grow basis-40 [@container_(min-width:48rem)]:mt-4">
+                <div className="lt-fold-title">
+                  <CardTitle id={`feature-${id}`} tag={'tag' in extra && tagText(extra.tag)} className="text-lg text-gray-950 dark:text-white">
+                    {t(`features.items.${id}.title`)}
+                  </CardTitle>
+                </div>
+                <p className="lt-folded mt-1 text-gray-600 [@container_(min-width:48rem)]:mt-2 dark:text-gray-400">{t(`features.items.${id}.text`)}</p>
               </div>
+              <HeadFold titleId={`feature-${id}`} className="text-violet-600 dark:text-violet-400" />
             </motion.article>
           ))}
         </div>
@@ -106,7 +111,7 @@ const Features = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.4 }}
-          className="mt-4 rounded-3xl border border-violet-200 bg-violet-50 p-7 lg:mt-5 lg:p-9 dark:border-violet-900/60 dark:bg-violet-950/40"
+          className="lt-fold-card mt-4 rounded-3xl border border-violet-200 bg-violet-50 p-7 lg:mt-5 lg:p-9 dark:border-violet-900/60 dark:bg-violet-950/40"
         >
           {/* LT-354: search and AI answers, with Lighty riding the growth arrow. */}
           <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_14rem] lg:gap-10">
@@ -118,14 +123,19 @@ const Features = () => {
               <h3 className="text-balance mt-3 text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl dark:text-white">{t('features.seo.title')}</h3>
               <p className="text-balance mt-3 text-gray-700 dark:text-gray-300">{t('features.seo.text')}</p>
             </div>
-            <ul className="grid min-w-0 gap-3">
-              {seoPoints.map((p) => (
-                <li key={p} className="flex items-start gap-3 rounded-2xl bg-white/80 px-4 py-3 font-medium text-gray-800 dark:bg-black/40 dark:text-gray-200">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-violet-600 dark:text-violet-400" aria-hidden="true" />
-                  {p}
-                </li>
-              ))}
-            </ul>
+            <div className="min-w-0">
+              <Fold of={t('features.seo.title')} className="text-violet-800 [&>summary]:bg-white/80 dark:text-violet-200 dark:[&>summary]:bg-black/40">
+                {t('kinds.details')}
+              </Fold>
+              <ul className="lt-folded mt-3 grid gap-3 [@container_(min-width:48rem)]:mt-0">
+                {seoPoints.map((p) => (
+                  <li key={p} className="flex items-start gap-3 rounded-2xl bg-white/80 px-4 py-3 font-medium text-gray-800 dark:bg-black/40 dark:text-gray-200">
+                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-violet-600 dark:text-violet-400" aria-hidden="true" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <img
               src="/lighty-growth.webp"
               alt={t('features.seo.imageAlt')}

@@ -20,23 +20,18 @@ import ru from '../src/i18n/locales/ru.ts';
  */
 const LOCALES = { he, en, ar, fr, es, ru };
 
-/** What the five cards beside the words say, on a computer: the site, a booking, the WhatsApp agent, the store, an inquiry. */
-const cardWords = (lang) => {
-  const { booking, agent, shop, lead } = LOCALES[lang].hero.cards;
-  return [
-    LOCALES[lang].features.demo.live,
-    ...[booking.title, booking.text],
-    ...[agent.title, agent.ask, agent.answer],
-    ...[shop.title, shop.price],
-    ...[lead.title, lead.text],
-  ];
+/** How it works, on the panel beside the words: its title, the three steps, and the words of their drawings. */
+const panelWords = (lang) => {
+  const { title, subtitle, steps, told, alert } = LOCALES[lang].how;
+  return { read: [title, subtitle, ...steps.flatMap((step) => [step.title, step.text])], drawn: [told, alert.title, alert.text] };
 };
 
 test('every language has all the opening\'s words, with four promises', () => {
   for (const lang of LANGS) {
     const { title, titleHighlight, subtitle, audience, cta, sites, trust, lightyAlt } = LOCALES[lang].hero;
     assert.equal(trust.length, 4, lang);
-    const words = [title, titleHighlight, subtitle, audience, cta, sites, ...trust, lightyAlt, ...cardWords(lang)];
+    assert.equal(LOCALES[lang].how.steps.length, 3, lang);
+    const words = [title, titleHighlight, subtitle, audience, cta, sites, ...trust, lightyAlt, ...Object.values(panelWords(lang)).flat()];
     for (const text of words) assert.ok(text?.trim(), `${lang}: an empty text`);
     // French sets a space before the mark: one that does not break, or a narrow line drops the mark to a line of its own.
     for (const text of words) assert.doesNotMatch(text, / [?!:]/, lang);
@@ -57,8 +52,14 @@ const elementAt = (html, from) => {
     if (depth === 0) return html.slice(from, from + tag.index + tag[0].length);
   }
 };
+/** The words that are read: without the drawings a screen reader skips. */
+const readOf = (html) => {
+  let rest = html;
+  for (let at; (at = rest.search(/<div\b[^>]* aria-hidden="true"/)) >= 0;) rest = rest.slice(0, at) + rest.slice(at + elementAt(rest, at).length);
+  return wordsOf(rest);
+};
 const pageOf = (lang) => readFileSync(`dist${pathFor(lang)}index.html`, 'utf8');
-const openingOf = (html) => html.match(/<section id="home"[\s\S]*?<\/section>/)[0];
+const openingOf = (html) => elementAt(html, html.indexOf('<section id="home"'));
 
 test('each built home says what Lightor is, for whom, and makes its four promises', { skip }, () => {
   for (const lang of LANGS) {
@@ -101,11 +102,13 @@ test('its words are in the page once, whole, and its letters are a drawing of th
   }
 });
 
-test('the letters move only for whoever did not ask for less motion', () => {
+test('the letters and the steps move only for whoever did not ask for less motion', () => {
   const style = readFileSync('src/components/hero.css', 'utf8');
   const moving = style.match(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g).join('\n');
-  assert.equal(style.split('animation: lt-letter-in').length - 1, 1);
-  assert.ok(moving.includes('animation: lt-letter-in'));
+  for (const motion of ['animation: lt-letter-in', 'animation: lt-step-in']) {
+    assert.equal(style.split(motion).length - 1, 1, motion);
+    assert.ok(moving.includes(motion), motion);
+  }
 });
 
 test('its two links are plain ones, to the wizard and to the sites, and it asks nothing', { skip }, () => {
@@ -127,37 +130,35 @@ test('its two links are plain ones, to the wizard and to the sites, and it asks 
   }
 });
 
-test('the five cards are a drawing a screen reader skips, and Lighty beside them is a picture with a name', { skip }, () => {
-  for (const lang of LANGS) {
-    const opening = openingOf(pageOf(lang));
-    const cards = elementAt(opening, opening.indexOf('<div class="lt-cards"'));
-    assert.equal(attr(cards.match(/^<[^>]*>/)[0], 'aria-hidden'), 'true', lang);
-    assert.deepEqual([...cards.matchAll(/class="lt-card lt-card-(\w+)"/g)].map(([, name]) => name), ['site', 'booking', 'agent', 'shop', 'lead'], lang);
-    for (const text of cardWords(lang)) assert.ok(wordsOf(cards).includes(text), `${lang}: "${text}" is not on its card`);
-    assert.doesNotMatch(cards, /<(?:a|button|img)\b/, lang);
-
-    const pictures = opening.replace(cards, '').match(/<img\b[^>]*>/g);
-    assert.deepEqual(pictures.map((tag) => attr(tag, 'alt')), [LOCALES[lang].hero.lightyAlt], lang);
-  }
-});
-
 /*
- * LT-1011: under the words, on a phone, the panel with the five cards said in
- * short what the page tells in full right after it (Erel). There Lighty stands
- * on the live sites instead, and each width shows one of the two.
+ * LT-1011 (Erel): the violet panel with Lighty stays, on a phone too, and says
+ * what the page tells nowhere else: how it works. It was a section of its own
+ * far below, and the menu's link still finds it.
  */
-test('Lighty has one place beside the words and one on the live sites, and each width shows one of them', { skip }, () => {
+test('the panel is how it works: three steps to read, each with a drawing a screen reader skips, and Lighty by his name', { skip }, () => {
   for (const lang of LANGS) {
     const html = pageOf(lang);
-    const head = elementAt(html, html.indexOf('<div class="lt-sites-head'));
-    assert.deepEqual(head.match(/<img\b[^>]*>/g).map((tag) => attr(tag, 'alt')), [LOCALES[lang].hero.lightyAlt], lang);
-    assert.ok(wordsOf(head).startsWith(LOCALES[lang].showcase.title), lang);
-    assert.equal(html.split(' class="lt-lighty ').length - 1, 2, lang);
+    const panel = elementAt(html, html.indexOf('<section id="how"'));
+    assert.ok(openingOf(html).includes(panel), lang);
+    assert.equal(html.split(' id="how"').length - 1, 1, lang);
+    assert.ok(html.includes('href="#how"'), `${lang}: the menu's link`);
+
+    const drawings = [...panel.matchAll(/<div class="lt-step-show"/g)].map(({ index }) => elementAt(panel, index));
+    assert.equal(drawings.length, 3, lang);
+    for (const drawing of drawings) {
+      assert.equal(attr(drawing.match(/^<[^>]*>/)[0], 'aria-hidden'), 'true', lang);
+      assert.doesNotMatch(drawing, /<(?:a|button|img)\b/, lang);
+    }
+    const { read, drawn } = panelWords(lang);
+    for (const text of drawn) assert.equal(wordsOf(drawings.join('')).split(text).length - 1, 1, `${lang}: "${text}" is drawn`);
+
+    const rest = drawings.reduce((left, drawing) => left.replace(drawing, ''), panel);
+    const turns = [...rest.matchAll(/<span class="lt-step-turn" aria-hidden="true">(\d)<\/span>/g)].map(([, turn]) => turn);
+    assert.deepEqual(turns, ['1', '2', '3'], lang);
+    // Read in this order, and none of it anywhere else on the page.
+    assert.equal(wordsOf(rest.replace(/<span class="lt-step-turn"[^>]*>\d<\/span>/g, '')), read.join(''), lang);
+    const all = readOf(html);
+    for (const { title, text } of LOCALES[lang].how.steps) for (const line of [title, text]) assert.equal(all.split(line).length - 1, 1, `${lang}: "${line}"`);
+    assert.deepEqual(rest.match(/<img\b[^>]*>/g).map((tag) => attr(tag, 'alt')), [LOCALES[lang].hero.lightyAlt], lang);
   }
-  const style = readFileSync('src/components/hero.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  const [narrow, wide] = style.split('@container (min-width: 62.5rem) {');
-  assert.match(narrow, /\.lt-show \{ display: none; \}/);
-  assert.doesNotMatch(narrow, /\.lt-sites-lighty \{[^}]*display/);
-  assert.match(wide, /\.lt-show \{ display: block;/);
-  assert.match(wide, /\.lt-sites-lighty \{ display: none; \}/);
 });

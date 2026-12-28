@@ -22,7 +22,7 @@ const Contact = () => {
         className="relative mx-auto grid max-w-6xl items-center gap-6 overflow-hidden rounded-[2rem] bg-violet-600 px-6 py-12 text-white sm:px-12 md:grid-cols-[1fr_auto]"
       >
         <div className="text-center md:text-start">
-          <h2 id="start-title" className="text-balance text-3xl font-bold tracking-tight sm:text-5xl">{t('contact.title')}</h2>
+          <h2 id="start-title" className="text-balance text-3xl font-bold sm:text-5xl">{t('contact.title')}</h2>
           <p className="mt-4 text-lg text-white/90 sm:text-xl">{t('contact.subtitle')}</p>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row md:justify-start">
             {/* LT-605: the hero's 3D button, white on the band. */}

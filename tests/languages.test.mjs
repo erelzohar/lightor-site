@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import i18n from '../src/i18n/index.ts';
@@ -177,9 +177,17 @@ test('the site`s font stack reads Russian, and is valid CSS', () => {
   for (const file of ['index.html', 'blog.html', 'pricing.html', 'page.html']) assert.match(readFileSync(file, 'utf8'), /family=Assistant:[^"]*&family=Source\+Sans\+3:/, file);
 });
 
-test('LT-1012: only the home and the inner pages load the letters of their headline', () => {
-  const extra = /family=(?:Fredoka|Baloo\+Bhaijaan\+2|Nunito):/g;
-  for (const file of ['index.html', 'page.html']) assert.deepEqual(readFileSync(file, 'utf8').match(extra), ['family=Fredoka:', 'family=Baloo+Bhaijaan+2:', 'family=Nunito:'], file);
-  for (const file of ['blog.html', 'pricing.html']) assert.doesNotMatch(readFileSync(file, 'utf8'), extra, file);
+test('LT-1012: every page draws its headlines in the letters of the signup wizard\'s, and loads them', () => {
+  const extra = /family=(?:Fredoka|Baloo\+Bhaijaan\+2|Nunito):wght@\d+/g;
+  for (const file of ['index.html', 'page.html', 'blog.html', 'pricing.html']) {
+    assert.deepEqual(readFileSync(file, 'utf8').match(extra), ['family=Fredoka:wght@700', 'family=Baloo+Bhaijaan+2:wght@800', 'family=Nunito:wght@900'], file);
+  }
+  const style = readFileSync('src/index.css', 'utf8');
+  assert.match(style, /\nh1,\nh2 \{\n  font-family: Fredoka,/);
+  assert.match(style, /\n:is\(h1, h2\):lang\(ar\) \{\n  font-family: 'Baloo Bhaijaan 2',/);
+  assert.match(style, /\n:is\(h1, h2\):lang\(ru\) \{\n  font-family: Nunito,/);
+  // They are wide letters as they are: no headline squeezes them.
+  const files = readdirSync('src', { recursive: true }).filter((file) => file.endsWith('.tsx'));
+  for (const file of files) for (const [tag] of readFileSync(`src/${file}`, 'utf8').matchAll(/<h[12]\b[^>]*>/g)) assert.doesNotMatch(tag, /tracking-/, `${file}: ${tag}`);
 });
 

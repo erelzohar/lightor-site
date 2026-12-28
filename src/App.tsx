@@ -6,7 +6,6 @@ import Showcase from './components/Showcase';
 import SiteKinds from './components/SiteKinds';
 import LightySection from './components/LightySection';
 import Features from './components/Features';
-import HowItWorks from './components/HowItWorks';
 import Faq from './components/Faq';
 import Contact from './components/Contact';
 import './i18n';
@@ -42,7 +41,6 @@ export function Home() {
       <SiteKinds />
       <LightySection />
       <Features />
-      <HowItWorks />
       <Faq />
       <Contact />
     </SiteShell>

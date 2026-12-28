@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { isRtl, type Lang } from '../i18n/languages';
 import { SceneBox, calendarScene, leadsScene, productsScene, siteScene } from './ui/feature';
+import { Fold } from './ui/fold';
 
 /** Each card's scene, and the ground behind it. The site's has none: its card's own violet shows. */
 const CARDS = [
@@ -51,6 +52,7 @@ const moreLinks = (lang: string, id: CardId, text: unknown): { href: string; lab
  * spans the row, and the three choices sit side by side under it.
  * LT-1002: each of the four is told here once and whole, a moving scene from
  * the product (ui/feature.tsx) with every line of it; #features has the rest.
+ * LT-1011: on a phone the lines are in the card's drawer (ui/fold.tsx).
  *
  * The columns follow the section's own width (@container): 48 and 64rem are
  * Tailwind's md and lg, and with the accessibility menu's enlarged text they
@@ -63,7 +65,7 @@ const SiteKinds = () => {
   const Arrow = isRtl(i18n.language) ? ArrowLeft : ArrowRight;
 
   return (
-    <section id="kinds" className="bg-white py-14 [container-type:inline-size] lg:py-24 dark:bg-black" aria-labelledby="kinds-title">
+    <section id="kinds" className="lt-folds bg-white py-14 lg:py-24 dark:bg-black" aria-labelledby="kinds-title">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -73,7 +75,7 @@ const SiteKinds = () => {
           className="mx-auto max-w-3xl text-center"
         >
           <p className="text-sm font-bold tracking-wide text-violet-600 dark:text-violet-400">{t('kinds.eyebrow')}</p>
-          <h2 id="kinds-title" className="text-balance mt-3 text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl dark:text-white">
+          <h2 id="kinds-title" className="text-balance mt-3 text-3xl font-bold text-gray-950 sm:text-4xl dark:text-white">
             {t('kinds.title')}
           </h2>
           <ul className="mt-6 flex flex-wrap justify-center gap-2">
@@ -102,7 +104,7 @@ const SiteKinds = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className={`overflow-hidden rounded-3xl [container-type:inline-size] ${
+                className={`lt-fold-card overflow-hidden rounded-3xl [container-type:inline-size] ${
                   lead
                     ? 'col-span-full bg-violet-700 text-white shadow-xl shadow-violet-900/20'
                     : `border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-950 ${last ? '[@container_(min-width:48rem)]:col-span-2 [@container_(min-width:64rem)]:col-span-1' : ''}`
@@ -117,31 +119,36 @@ const SiteKinds = () => {
                   <div className="p-6 pb-7 [@container_(min-width:58rem)]:p-10">
                     <h3 className={`text-2xl font-bold ${lead ? '' : 'text-gray-950 dark:text-white'}`}>{t(`kinds.${id}.title`)}</h3>
                     <p className={`mt-1 ${lead ? 'text-violet-100' : 'text-gray-600 dark:text-gray-400'}`}>{t(`kinds.${id}.lead`)}</p>
-                    <ul className="mt-6 grid gap-3 [@container_(min-width:58rem)]:grid-cols-2">
-                      {points.map((p) => (
-                        <li key={p} className={`flex items-start gap-3 ${lead ? '' : 'text-gray-800 dark:text-gray-200'}`}>
-                          <Check className={`mt-0.5 h-5 w-5 shrink-0 ${lead ? 'text-violet-200' : 'text-violet-600 dark:text-violet-400'}`} aria-hidden="true" />
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                    {more.length > 0 && (
-                      <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-                        {more.map(({ href, label }) => (
-                          <li key={href}>
-                            <a
-                              href={href}
-                              className={`inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline ${
-                                lead ? 'text-white' : 'text-violet-700 dark:text-violet-300'
-                              }`}
-                            >
-                              {label}
-                              <Arrow className="h-4 w-4" aria-hidden="true" />
-                            </a>
+                    <Fold of={t(`kinds.${id}.title`)} className={`mt-4 ${lead ? 'text-white [&>summary]:bg-white/15' : 'text-violet-800 [&>summary]:bg-violet-100/80 dark:text-violet-200 dark:[&>summary]:bg-violet-900/40'}`}>
+                      {t('kinds.details')}
+                    </Fold>
+                    <div className="lt-folded">
+                      <ul className="mt-6 grid gap-3 [@container_(min-width:58rem)]:grid-cols-2">
+                        {points.map((p) => (
+                          <li key={p} className={`flex items-start gap-3 ${lead ? '' : 'text-gray-800 dark:text-gray-200'}`}>
+                            <Check className={`mt-0.5 h-5 w-5 shrink-0 ${lead ? 'text-violet-200' : 'text-violet-600 dark:text-violet-400'}`} aria-hidden="true" />
+                            {p}
                           </li>
                         ))}
                       </ul>
-                    )}
+                      {more.length > 0 && (
+                        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                          {more.map(({ href, label }) => (
+                            <li key={href}>
+                              <a
+                                href={href}
+                                className={`inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline ${
+                                  lead ? 'text-white' : 'text-violet-700 dark:text-violet-300'
+                                }`}
+                              >
+                                {label}
+                                <Arrow className="h-4 w-4" aria-hidden="true" />
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   </div>
                 </div>
               </motion.article>

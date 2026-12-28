@@ -95,9 +95,9 @@
 
 .pg-wrap { width: min(100%, 75rem); margin-inline: auto; padding-inline: var(--pg-side); }
 .pg-section { padding-top: 2.2rem; }
-.pg-title { font-size: min(clamp(1.7rem, 1.35rem + 1.6vw, 2.6rem), 9vw); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+.pg-title { font-size: min(clamp(1.7rem, 1.35rem + 1.6vw, 2.6rem), 9vw); font-weight: 700; line-height: 1.12; text-wrap: balance; }
 /* Arabic letters are joined, and stand taller. */
-[lang='ar'] .pg-title { line-height: 1.35; letter-spacing: normal; }
+[lang='ar'] .pg-title { line-height: 1.35; }
 
 .pg-lavender { background: var(--pg-lavender); }
 .pg-peach { background: var(--pg-peach); }

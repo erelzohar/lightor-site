@@ -36,14 +36,14 @@ describes Lightor as a product for small businesses.
 - The company's own site: it tells what the system does and asks nothing. The
   asking is the wizard's (register.lightor.app), one button away. (A question
   that stood on the first screen on 2026-12-27 is gone: never describe it.)
-- Its first screen says what Lightor does, and Lighty is on it. On a computer he
-  stands among what reaches an owner: a site on the air, a booking, the WhatsApp
-  agent, the shop and an inquiry. On a phone he stands on the live sites, which
-  come right after the words (LT-1011). Under it every ability is told once, in
-  full (LT-1002): the site, bookings, inquiries and the online
-  store, then the WhatsApp agent, the address, the languages, Lighty for
-  visitors, payments, the dashboard, a card per customer, the blog, AI
-  pictures, accessibility, the phone app, and Google and AI search.
+- Its first screen says what Lightor does, and beside the words (under them on a
+  phone) Lighty stands on a violet panel with how it works, in three steps: a
+  short chat with him, the site goes live, share the link (LT-1011). Under it
+  are live sites, and then every ability is told once, in full (LT-1002): the
+  site, bookings, inquiries and the online store, then the WhatsApp agent, the
+  address, the languages, Lighty for visitors, payments, the dashboard, a card
+  per customer, the blog, AI pictures, accessibility, the phone app, and Google
+  and AI search. On a phone the long lists are in drawers that open with a tap.
 - What is sold in some countries only is said so on the English, French and
   Spanish pages: the cart and orders (Israel), the WhatsApp agent (Israel, the
   United States and Canada).

@@ -1,53 +1,78 @@
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
+import { CalendarCheck } from 'lucide-react';
+import Lighty from './Lighty';
 
 interface Step {
   title: string;
   text: string;
 }
 
-/** LT-260: three steps, from describing the business to the first booking or inquiry. */
+const Bowl = () => (
+  <svg viewBox="0 0 48 32">
+    <path d="M4 8h40c0 12-9 20-20 20S4 20 4 8Z" fill="#3b82f6" />
+    <ellipse cx="24" cy="8" rx="20" ry="4.6" fill="#1d4ed8" />
+  </svg>
+);
+const Mug = () => (
+  <svg viewBox="0 0 48 32">
+    <path d="M8 5h24v18a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6Z" fill="#f59e0b" />
+    <path d="M32 10h4a5 5 0 0 1 0 11h-4" fill="none" stroke="#f59e0b" strokeWidth="3.4" />
+    <ellipse cx="20" cy="5" rx="12" ry="3" fill="#b45309" />
+  </svg>
+);
+
+/**
+ * LT-260: three steps, from describing the business to the first booking or
+ * inquiry. LT-1011 (Erel): they are what the opening shows, on the violet panel
+ * with Lighty: beside the words on a computer, under them on a phone. The panel
+ * had said in short what the page tells right after it, and the steps, a
+ * section far below, told the opening again: now each is told once. Where a
+ * step has room it is drawn too, on one studio; a screen reader skips the
+ * drawing. Its look is hero.css.
+ */
 const HowItWorks = () => {
   const { t } = useTranslation();
   const steps = t('how.steps', { returnObjects: true }) as Step[];
 
-  return (
-    <section id="how" className="bg-white py-20 sm:py-28 dark:bg-black" aria-labelledby="how-title">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto max-w-3xl text-center"
-        >
-          <p className="text-sm font-bold tracking-wide text-violet-600 dark:text-violet-400">{t('how.eyebrow')}</p>
-          <h2 id="how-title" className="text-balance mt-3 text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl dark:text-white">
-            {t('how.title')}
-          </h2>
-          <p className="mt-3 text-lg text-gray-600 dark:text-gray-400">{t('how.subtitle')}</p>
-        </motion.div>
-
-        <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-          <div aria-hidden="true" className="absolute inset-x-[16%] top-8 hidden h-px bg-violet-200 md:block dark:bg-violet-900" />
-          {steps.map((step, i) => (
-            <motion.li
-              key={step.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.45, delay: i * 0.1 }}
-              className="relative text-center"
-            >
-              <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-violet-600 text-2xl font-bold text-white shadow-lg shadow-violet-600/25">
-                {i + 1}
-              </span>
-              <h3 className="mt-5 text-xl font-bold text-gray-950 dark:text-white">{step.title}</h3>
-              <p className="mx-auto mt-2 max-w-xs text-gray-600 dark:text-gray-400">{step.text}</p>
-            </motion.li>
-          ))}
-        </ol>
+  const drawings = [
+    <p className="lt-told">{t('how.told')}</p>,
+    <div className="lt-made">
+      <bdi dir="ltr">studio-ora.lightor.app</bdi>
+      <div>
+        <span><Bowl /></span>
+        <span><Mug /></span>
       </div>
+    </div>,
+    <div className="lt-alert">
+      <CalendarCheck />
+      <div>
+        <b>{t('how.alert.title')}</b>
+        <small>{t('how.alert.text')}</small>
+      </div>
+    </div>,
+  ];
+
+  return (
+    <section id="how" className="lt-how" aria-labelledby="how-title">
+      <div className="lt-how-head">
+        <div className="lt-how-words">
+          <h2 id="how-title">{t('how.title')}</h2>
+          <p>{t('how.subtitle')}</p>
+        </div>
+        <Lighty />
+      </div>
+      <ol className="lt-steps">
+        {steps.map((step, i) => (
+          <li key={step.title} className="lt-step">
+            <span className="lt-step-turn" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+            <div className="lt-step-show" aria-hidden="true">{drawings[i]}</div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 };

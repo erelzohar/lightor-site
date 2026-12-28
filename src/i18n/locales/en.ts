@@ -29,20 +29,14 @@ export default {
       '60 days of Lightor+ on us',
       'Found on Google and in AI search'
     ],
-    // LT-1002: what reaches an owner, on the cards round Lighty.
-    cards: {
-      booking: { title: 'New booking', text: 'Maya, Tuesday at 10:00\u00a0AM' },
-      agent: { title: 'WhatsApp agent', ask: 'Free tomorrow?', answer: 'Yes, at 12:30\u00a0PM' },
-      // Orders are for businesses in Israel for now: this page shows the store itself.
-      shop: { title: 'In your store', price: 'from $14' },
-      lead: { title: 'New inquiry', text: 'Dana: I\'d love details on the workshop' }
-    },
     lightyAlt: 'Lighty, the Lightor character, waving hello',
     guard: 'Lighty the warrior - click to make him strike'
   },
   kinds: {
     eyebrow: 'What you can build',
     title: 'Whatever you want to promote, on a site of its own',
+    // LT-1011: the handle of a drawer on a phone, here and in #features.
+    details: 'All the details',
     uses: ['A business', 'A brochure site', 'A product catalog', 'A landing page', 'An event', 'A workshop or course', 'A personal project'],
     site: {
       title: 'Every site',
@@ -215,13 +209,12 @@ export default {
     }
   },
   how: {
-    eyebrow: 'How it works',
-    title: 'Online in minutes',
+    title: 'How it works',
     subtitle: 'Three steps, no technical knowledge at all',
     steps: [
       {
-        title: 'Tell Lighty what you want',
-        text: 'Your business, your event or your idea - in plain words, no forms.'
+        title: 'A short chat with Lighty',
+        text: 'About your business, event or idea - in plain words, no forms.'
       },
       {
         title: 'Your site goes live',
@@ -229,9 +222,12 @@ export default {
       },
       {
         title: 'Share the link',
-        text: 'Send it to everyone and show up on Google. Every inquiry and booking reaches you with an alert.'
+        text: 'Send it to everyone. Every inquiry and booking reaches you with an alert.'
       }
-    ]
+    ],
+    // LT-1011: the steps drawn, on one studio: what it told Lighty, and what reaches it at the end.
+    told: 'A ceramics studio, with workshops',
+    alert: { title: 'New booking', text: 'Maya, Tuesday at 10:00\u00a0AM' }
   },
   showcase: {
     title: 'Live right now',

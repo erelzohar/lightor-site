@@ -29,20 +29,14 @@ export default {
       '60 jours de Lightor+ offerts',
       'Visible sur Google et dans les moteurs IA'
     ],
-    // LT-1002: what reaches an owner, on the cards round Lighty.
-    cards: {
-      booking: { title: 'Nouveau rendez-vous', text: 'Emma, mardi à 10:00' },
-      agent: { title: 'Agent WhatsApp', ask: 'De la place demain\u00a0?', answer: 'Oui, à 12:30' },
-      // Orders are for businesses in Israel for now: this page shows the store itself.
-      shop: { title: 'En boutique', price: 'dès 12\u00a0€' },
-      lead: { title: 'Nouvelle demande', text: 'Léa\u00a0: j\'aimerais des infos sur l\'atelier' }
-    },
     lightyAlt: 'Lighty, le personnage de Lightor, qui fait coucou',
     guard: "Lighty le guerrier - cliquez pour qu'il frappe"
   },
   kinds: {
     eyebrow: 'Ce que vous pouvez créer',
     title: 'Tout ce que vous voulez promouvoir, sur un site à lui',
+    // LT-1011: the handle of a drawer on a phone, here and in #features.
+    details: 'Tous les détails',
     uses: ['Une entreprise', 'Un site vitrine', 'Un catalogue de produits', 'Une page d\'atterrissage', 'Un événement', 'Un atelier ou un cours', 'Un projet personnel'],
     site: {
       title: 'Chaque site',
@@ -209,13 +203,12 @@ export default {
     }
   },
   how: {
-    eyebrow: 'Comment ça marche',
-    title: 'En ligne en quelques minutes',
+    title: 'Comment ça marche',
     subtitle: 'Trois étapes, aucune connaissance technique',
     steps: [
       {
-        title: 'Dites à Lighty ce que vous voulez',
-        text: 'Votre entreprise, votre événement ou votre idée - avec vos mots, sans formulaires.'
+        title: 'Une courte discussion avec Lighty',
+        text: 'Sur votre entreprise, votre événement ou votre idée - avec vos mots, sans formulaires.'
       },
       {
         title: 'Votre site est en ligne',
@@ -223,9 +216,12 @@ export default {
       },
       {
         title: 'Partagez le lien',
-        text: 'Envoyez-le à tout le monde et apparaissez sur Google. Chaque demande et rendez-vous vous arrive avec une alerte.'
+        text: 'Envoyez-le à tout le monde. Chaque demande et chaque rendez-vous vous arrive avec une alerte.'
       }
-    ]
+    ],
+    // LT-1011: the steps drawn, on one studio: what it told Lighty, and what reaches it at the end.
+    told: 'Un studio de céramique, avec des ateliers',
+    alert: { title: 'Nouveau rendez-vous', text: 'Emma, mardi à 10:00' }
   },
   showcase: {
     title: 'En ligne en ce moment',

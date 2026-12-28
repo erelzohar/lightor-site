@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { DEFAULT_LANG, isRtl, LANGS, type Lang } from '../i18n/languages';
 import { LIVE_SITES, liveBlurSrc, liveShotSrc } from './liveSites';
-import Lighty from './Lighty';
 import { sitesUrl } from '../lib/siteLinks';
 
 const ARROW =
@@ -17,9 +16,7 @@ const ARROW =
  * The strip is a plain sideways scroll that a finger, a trackpad and the Tab
  * key move on their own; it is all there before any script runs, and nothing
  * in it moves by itself. The arrows, for a mouse, only push it. Its look is
- * `.lt-live` and `.lt-phone` in index.css. LT-1011: on a phone and a tablet
- * Lighty stands on the phones, beside the title (`.lt-sites` in hero.css); on a
- * computer he is in the opening.
+ * `.lt-live` and `.lt-phone` in index.css.
  */
 const Showcase = () => {
   const { t, i18n } = useTranslation();
@@ -72,36 +69,32 @@ const Showcase = () => {
   const On = rtl ? ChevronLeft : ChevronRight;
 
   return (
-    <section id="showcase" className="lt-sites bg-violet-50 pb-14 sm:pb-16 lg:pb-20 dark:bg-gray-950" aria-labelledby="showcase-title">
-      <div className="lt-sites-head mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="lt-sites-words">
-          <h2
-            id="showcase-title"
-            className="text-balance text-[clamp(1.9rem,1.35rem_+_2.3vw,3.1rem)] font-bold leading-[1.1] tracking-tight text-gray-950 dark:text-white"
+    <section id="showcase" className="bg-violet-50 pb-14 pt-11 sm:py-16 lg:py-20 dark:bg-gray-950" aria-labelledby="showcase-title">
+      {/* Enlarged text: where the title's longest word has no room beside the link, the link goes under it. */}
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <h2
+          id="showcase-title"
+          className="flex-1 text-balance text-[clamp(1.9rem,1.35rem_+_2.3vw,3.1rem)] font-bold leading-[1.1] text-gray-950 dark:text-white"
+        >
+          {t('showcase.title')}
+        </h2>
+        <div className="flex shrink-0 items-center gap-5">
+          <a
+            href={sitesUrl(lang)}
+            className="rounded-lg py-2.5 text-lg font-bold text-violet-700 transition hover:text-violet-900 dark:text-violet-300 dark:hover:text-violet-200"
           >
-            {t('showcase.title')}
-          </h2>
-          <div className="flex shrink-0 items-center gap-5">
-            <a
-              href={sitesUrl(lang)}
-              className="rounded-lg py-2.5 text-lg font-bold text-violet-700 transition hover:text-violet-900 dark:text-violet-300 dark:hover:text-violet-200"
-            >
-              {t('showcase.all')}
-            </a>
-            {!(at.start && at.end) && (
-              <div className="hidden gap-2.5 md:flex">
-                <button type="button" onClick={() => push(-1)} aria-disabled={at.start} aria-label={t('showcase.prev')} className={ARROW}>
-                  <Back className="h-5 w-5" aria-hidden="true" />
-                </button>
-                <button type="button" onClick={() => push(1)} aria-disabled={at.end} aria-label={t('showcase.next')} className={ARROW}>
-                  <On className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-        <div className="lt-sites-lighty">
-          <Lighty />
+            {t('showcase.all')}
+          </a>
+          {!(at.start && at.end) && (
+            <div className="hidden gap-2.5 md:flex">
+              <button type="button" onClick={() => push(-1)} aria-disabled={at.start} aria-label={t('showcase.prev')} className={ARROW}>
+                <Back className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button type="button" onClick={() => push(1)} aria-disabled={at.end} aria-label={t('showcase.next')} className={ARROW}>
+                <On className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

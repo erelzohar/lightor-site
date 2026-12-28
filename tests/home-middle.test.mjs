@@ -55,9 +55,12 @@ const skip = !existsSync('dist/index.html') && 'no dist/: run `npm run build` fi
 const unescape = (text) => text.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const VOID = new Set(['img', 'br', 'input', 'hr']);
 
-/** A section's words in order, as { text, hidden, card }: whether they stand in an aria-hidden part, and in which card (0 before the first). */
+/** A section, whole. */
+const sectionOf = (html, id) => html.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`))[0].replace(/<!--[\s\S]*?-->/g, '');
+
+/** A section's words in order, as { text, hidden, card }: whether they stand in an aria-hidden part, and in which card (0 before the first). The handles of the drawers are not among them. */
 const wordsOf = (html, id) => {
-  const section = html.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`))[0].replace(/<!--[\s\S]*?-->/g, '');
+  const section = sectionOf(html, id).replace(/<details\b[\s\S]*?<\/details>/g, '');
   const words = [];
   const open = [];
   let cards = 0;
@@ -127,4 +130,43 @@ test('the moving scenes are in the page before any script, and only as decoratio
     const read = [...inKinds, ...inFeatures].filter((word) => !word.hidden).map(({ text }) => text);
     for (const text of strings(demo)) assert.ok(!read.includes(text), `${lang}: "${text}" is read out`);
   }
+});
+
+/*
+ * LT-1011 (Erel: drawers, and nothing taken off the page): on a phone the long
+ * cards are closed until they are tapped.
+ */
+test('each long card has one drawer, called by its title, and only Lighty\'s newest card starts open', { skip }, () => {
+  for (const lang of LANGS) {
+    const html = readFileSync(`dist${pathFor(lang)}index.html`, 'utf8');
+    const { kinds, features, lighty } = LOCALES[lang];
+    const drawers = (id) => {
+      const section = sectionOf(html, id);
+      const cards = section.match(/<article\b[\s\S]*?<\/article>/g).filter((card) => card.includes('<details'));
+      return cards.map((card) => {
+        assert.equal(card.split('<details').length - 1, 1, `${lang}: one handle in a card of #${id}`);
+        assert.match(card, /^<article class="lt-fold-card /, lang);
+        assert.match(card, /class="lt-folded[ "]/, `${lang}: something to open in #${id}`);
+        const [, attrs, handle] = card.match(/<details\b([^>]*)>([\s\S]*?)<\/details>/);
+        const by = handle.match(/ aria-labelledby="([^"]+)"/)?.[1];
+        const name = by ? section.match(new RegExp(`<h3 id="${by}"[^>]*>([\\s\\S]*?)</h3>`))[1] : handle;
+        return { name: plain(unescape(name.replace(/<[^>]*>/g, ''))), open: / open(?:=|\b)/.test(attrs) };
+      });
+    };
+    const closed = (names) => names.map((name) => ({ name: plain(name), open: false }));
+    assert.deepEqual(drawers('kinds'), closed(KINDS.map((id) => `${kinds.details}: ${kinds[id].title}`)), lang);
+    assert.deepEqual(drawers('lighty'), [...closed([lighty.build.title, lighty.edit.title]), { name: plain(lighty.ask.title), open: true }], lang);
+    const small = ['payments', 'dashboard', 'customers', 'blog', 'pictures', 'access', 'mobile'].map((id) => features.items[id].title);
+    assert.deepEqual(drawers('features'), closed([...small, `${kinds.details}: ${features.seo.title}`]), lang);
+  }
+});
+
+test('the drawers are closed on a phone alone: anywhere else, and in a browser that does not know how, all is open', () => {
+  const style = readFileSync('src/index.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const phone = style.match(/@container lt-folds \(max-width: 47\.99rem\) \{[\s\S]*?\n\}/)[0];
+  const rest = style.replace(phone, '');
+  assert.match(phone, /\.lt-fold-card:has\(\.lt-fold:not\(\[open\]\)\) \.lt-folded \{ display: none; \}/);
+  assert.match(phone, /\.lt-fold \{ display: block; \}/);
+  assert.match(rest, /\.lt-fold \{ display: none; \}/);
+  assert.doesNotMatch(rest, /\.lt-folded/);
 });

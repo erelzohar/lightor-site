@@ -4,13 +4,13 @@ import type { Lang } from '../i18n/languages';
 import { registerUrl } from '../lib/crossLinks';
 import { sitesUrl } from '../lib/siteLinks';
 import { SplashButton } from './ui/splash-button';
-import HeroShow from './HeroShow';
+import HowItWorks from './HowItWorks';
 import RisingTitle from './RisingTitle';
 import './hero.css';
 
 /**
  * The opening. LT-1002 (Erel): the home is the company's own site, so its
- * first screen says what Lightor does and shows it (HeroShow), and one button
+ * first screen says what Lightor does and shows how (HowItWorks), and one button
  * goes to the wizard, which asks its own questions. Its look is hero.css.
  */
 const Hero = () => {
@@ -44,7 +44,7 @@ const Hero = () => {
             ))}
           </ul>
         </div>
-        <HeroShow />
+        <HowItWorks />
       </div>
     </section>
   );
