@@ -71,6 +71,43 @@ test('each built home says what Lightor is, for whom, and makes its four promise
   }
 });
 
+/*
+ * LT-1011 (Erel): the headline is two lines with no comma between them, in the
+ * middle, and its letters rise into their places one after another.
+ */
+test('the headline has no mark at the end of a line', () => {
+  for (const lang of LANGS) for (const line of [LOCALES[lang].hero.title, LOCALES[lang].hero.titleHighlight]) assert.match(line, /[\p{L}\p{N}]$/u, `${lang}: "${line}"`);
+});
+
+test('its words are in the page once, whole, and its letters are a drawing of them', { skip }, () => {
+  for (const lang of LANGS) {
+    const { title, titleHighlight } = LOCALES[lang].hero;
+    const h1 = openingOf(pageOf(lang)).match(/<h1\b[\s\S]*?<\/h1>/)[0];
+    assert.equal(wordsOf(h1).trim(), `${title} ${titleHighlight}`, lang);
+
+    const drawing = elementAt(h1, h1.indexOf('<span class="lt-rise"'));
+    assert.equal(attr(drawing.match(/^<[^>]*>/)[0], 'aria-hidden'), 'true', lang);
+    const partsOf = (html) => [...html.matchAll(/<span data-part="([^"]*)" style="--i:(\d+)"><\/span>/g)];
+    const drawn = drawing.split('<span class="lt-rise-line">').slice(1).map((line) => line.split('<span class="lt-rise-word">').slice(1).map((word) => partsOf(word).map(([, part]) => unescape(part)).join('')).join(' '));
+    assert.deepEqual(drawn, [title, titleHighlight], lang);
+
+    // Each has its turn, in the order they are read. A number is one, and so is a word in Arabic, whose letters are joined.
+    const parts = partsOf(drawing);
+    assert.deepEqual(parts.map(([, , turn]) => Number(turn)), parts.map((_, i) => i), lang);
+    assert.equal(drawing.match(/--turns:(\d+)/)[1], String(parts.length), lang);
+    assert.ok(parts.some(([, part]) => part === '60'), lang);
+    if (lang === 'ar') assert.deepEqual(parts.map(([, part]) => part), `${title} ${titleHighlight}`.split(' '));
+    else assert.ok(parts.every(([, part]) => part === '60' || [...part].length === 1), lang);
+  }
+});
+
+test('the letters move only for whoever did not ask for less motion', () => {
+  const style = readFileSync('src/components/hero.css', 'utf8');
+  const moving = style.match(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g).join('\n');
+  assert.equal(style.split('animation: lt-letter-in').length - 1, 1);
+  assert.ok(moving.includes('animation: lt-letter-in'));
+});
+
 test('its two links are plain ones, to the wizard and to the sites, and it asks nothing', { skip }, () => {
   for (const lang of LANGS) {
     const html = pageOf(lang);

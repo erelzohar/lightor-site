@@ -40,21 +40,38 @@
 }
 
 .lt-open-grid { margin-inline: auto; padding-bottom: 1.25rem; max-width: 40rem; }
+.lt-open-words { text-align: center; }
 
+/* The letters of the signup wizard's headline, in the page's own colours (Erel: without the wizard's violet tube and its
+   bolt): Fredoka, in Arabic Baloo Bhaijaan 2, in Russian Nunito (index.html). Not !important, so the accessibility menu's
+   readable font wins. No bigger than the longest word has room for on a phone, whatever the text size. */
 .lt-open-title {
-  font-size: clamp(2.55rem, 1.8rem + 3.3vw, 4.6rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  font-family: Fredoka, Assistant, 'Until Assistant', 'Until Assistant in Hebrew', 'Until Assistant on Android', system-ui, sans-serif;
+  font-size: min(clamp(2.7rem, 1.9rem + 3.4vw, 4.9rem), 14vw);
+  font-weight: 700;
+  line-height: 1.12;
 }
-.lt-open-title > span { display: block; color: #7c3aed; }
-.dark .lt-open-title > span { color: #a78bfa; }
+.lt-open-title:lang(ar) { font-family: 'Baloo Bhaijaan 2', system-ui, sans-serif; font-weight: 800; }
+.lt-open-title:lang(ru) { font-family: Nunito, 'Source Sans 3', 'Until Assistant', 'Until Assistant on Android', system-ui, sans-serif; font-weight: 900; }
+.lt-rise-line { display: block; }
+.lt-rise-line + .lt-rise-line { color: #7c3aed; }
+.dark .lt-rise-line + .lt-rise-line { color: #a78bfa; }
+
+/* The letters rise one after another, in the order they are read (RisingTitle), once. The last is in its place a second and a
+   half after the first picture, however many there are. They start no lower than half a letter, clear of the words below. */
+.lt-rise-word { display: inline-block; white-space: nowrap; }
+.lt-rise-word > span { display: inline-block; transform-origin: 50% 80%; }
+.lt-rise-word > span::before { content: attr(data-part); }
+@media (prefers-reduced-motion: no-preference) {
+  .lt-rise-word > span { animation: lt-letter-in 0.6s calc(0.1s + 0.8s * var(--i) / var(--turns)) cubic-bezier(0.2, 1.5, 0.4, 1) backwards; }
+}
+@keyframes lt-letter-in { from { opacity: 0; transform: translateY(0.5em) scale(0.5); } }
 
 .lt-open-lead {
   margin-top: 0.8rem;
   font-size: clamp(1.12rem, 1.05rem + 0.4vw, 1.4rem);
   line-height: 1.45;
-  text-wrap: pretty;
+  text-wrap: balance;
   color: #3b3454;
 }
 .dark .lt-open-lead { color: #d1d5db; }
@@ -62,7 +79,7 @@
 .lt-open-for { margin-top: 0.7rem; font-size: 1.05rem; font-weight: 700; text-wrap: balance; color: #241a3f; }
 .dark .lt-open-for { color: #ede9fe; }
 /* On a phone 402 wide the English line fits in one of the two fonts only: up to there it is two lines in both. */
-@media (max-width: 25.4rem) { .lt-open-for:lang(en) { max-width: 22rem; } }
+@media (max-width: 25.4rem) { .lt-open-for:lang(en) { max-width: 22rem; margin-inline: auto; } }
 
 /* The raised button brings the room under it that its side stands on. */
 .lt-open-go { display: grid; gap: 0.8rem; margin-top: 1.2rem; }
@@ -83,7 +100,7 @@
 .dark .lt-open-sites { border-color: #7a66b5; background: rgb(255 255 255 / 0.07); color: #fff; }
 @media (hover: hover) { .dark .lt-open-sites:hover { border-color: #a78bfa; background: rgb(255 255 255 / 0.14); } }
 
-.lt-trust { display: flex; flex-wrap: wrap; column-gap: 0.9rem; margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.4; color: #4b4463; }
+.lt-trust { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.9rem; margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.4; color: #4b4463; }
 .lt-trust li { display: flex; gap: 0.4rem; margin-top: 0.45rem; }
 /* Two and two where there is room, never three and one: an empty item as wide as the list ends the first line. */
 @container (min-width: 30rem) {
@@ -187,7 +204,7 @@
 /* ─── Two columns: the show beside the words ───────────────────────── */
 @container (min-width: 62.5rem) {
   .lt-open-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 3rem; align-items: center; padding-bottom: 2.5rem; max-width: 80rem; }
-  .lt-open-go { display: flex; flex-wrap: wrap; margin-top: 1.9rem; }
+  .lt-open-go { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 1.9rem; }
   /* Slimmer on a narrow computer, so that both still share a line there. */
   .lt-open-go .lt-splash-face { padding-inline: clamp(1.4rem, 2.25vw, 2rem); }
   .lt-open-sites { padding-inline: clamp(1.1rem, 2.4vw - 0.36rem, 1.8rem); }
@@ -224,11 +241,11 @@
 
 /* ─── High contrast (the accessibility menu, index.css) ────────────── */
 html.a11y-contrast :is(.lt-open-lead, .lt-open-for, .lt-open-sites, .lt-trust, .lt-card small, .lt-goods strong) { color: #000; }
-html.a11y-contrast .lt-open-title > span { color: #4c1d95; }
+html.a11y-contrast .lt-rise-line + .lt-rise-line { color: #4c1d95; }
 html.a11y-contrast .lt-open-sites { border-color: #4b5563; background: #fff; }
 html.a11y-contrast .lt-card { box-shadow: 0 0 0 0.1rem #4b5563; }
 html.a11y-contrast .lt-card-agent p:first-of-type { background: #4c1d95; }
 html.a11y-contrast.dark :is(.lt-open-lead, .lt-open-for, .lt-open-sites, .lt-trust, .lt-card small, .lt-goods strong) { color: #fff; }
-html.a11y-contrast.dark .lt-open-title > span { color: #ddd6fe; }
+html.a11y-contrast.dark .lt-rise-line + .lt-rise-line { color: #ddd6fe; }
 html.a11y-contrast.dark .lt-open-sites { border-color: #d1d5db; background: #000; }
 html.a11y-contrast.dark .lt-card { box-shadow: 0 0 0 0.1rem #d1d5db; }

@@ -177,9 +177,9 @@ test('the site`s font stack reads Russian, and is valid CSS', () => {
   for (const file of ['index.html', 'blog.html', 'pricing.html', 'page.html']) assert.match(readFileSync(file, 'utf8'), /family=Assistant:[^"]*&family=Source\+Sans\+3:/, file);
 });
 
-test('LT-1012: only the inner pages load the letters of their headline', () => {
+test('LT-1012: only the home and the inner pages load the letters of their headline', () => {
   const extra = /family=(?:Fredoka|Baloo\+Bhaijaan\+2|Nunito):/g;
-  assert.deepEqual(readFileSync('page.html', 'utf8').match(extra), ['family=Fredoka:', 'family=Baloo+Bhaijaan+2:', 'family=Nunito:']);
-  for (const file of ['index.html', 'blog.html', 'pricing.html']) assert.doesNotMatch(readFileSync(file, 'utf8'), extra, file);
+  for (const file of ['index.html', 'page.html']) assert.deepEqual(readFileSync(file, 'utf8').match(extra), ['family=Fredoka:', 'family=Baloo+Bhaijaan+2:', 'family=Nunito:'], file);
+  for (const file of ['blog.html', 'pricing.html']) assert.doesNotMatch(readFileSync(file, 'utf8'), extra, file);
 });
 

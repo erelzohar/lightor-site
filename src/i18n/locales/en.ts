@@ -17,7 +17,7 @@ export default {
     language: 'Language'
   },
   hero: {
-    title: 'Your website,',
+    title: 'Your website',
     titleHighlight: 'in 60 seconds',
     subtitle: 'Tell Lighty what you want, and he builds the site. Bookings, an online store, inquiries and customer cards are all built in.',
     audience: 'For a business, an event, a landing page\u00a0- any idea',

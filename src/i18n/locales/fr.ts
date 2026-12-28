@@ -17,7 +17,7 @@ export default {
     language: 'Langue'
   },
   hero: {
-    title: 'Votre site,',
+    title: 'Votre site',
     titleHighlight: 'en 60 secondes',
     subtitle: 'Dites à Lighty ce que vous voulez, et il crée le site. Rendez-vous, boutique, demandes et fiches clients\u00a0: tout y est déjà.',
     audience: 'Pour une entreprise, un événement, une page d\'atterrissage\u00a0- pour toutes vos idées',

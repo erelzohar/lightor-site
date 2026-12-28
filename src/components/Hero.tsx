@@ -5,6 +5,7 @@ import { registerUrl } from '../lib/crossLinks';
 import { sitesUrl } from '../lib/siteLinks';
 import { SplashButton } from './ui/splash-button';
 import HeroShow from './HeroShow';
+import RisingTitle from './RisingTitle';
 import './hero.css';
 
 /**
@@ -20,9 +21,9 @@ const Hero = () => {
   return (
     <section id="home" className="lt-open" aria-labelledby="hero-title">
       <div className="lt-open-grid px-4 sm:px-6 lg:px-8">
-        <div>
+        <div className="lt-open-words">
           <h1 id="hero-title" className="lt-open-title">
-            {t('hero.title')} <span>{t('hero.titleHighlight')}</span>
+            <RisingTitle lines={[t('hero.title'), t('hero.titleHighlight')]} joined={lang === 'ar'} />
           </h1>
           <p className="lt-open-lead">{t('hero.subtitle')}</p>
           <p className="lt-open-for">{t('hero.audience')}</p>
