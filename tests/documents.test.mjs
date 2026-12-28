@@ -244,6 +244,15 @@ test('a place a link leads to stops under the fixed bar', () => {
   assert.match(css, /\n\.pg-text,\n\.pg-text \[id\] \{ scroll-margin-top: [\d.]+rem; \}/);
 });
 
+test("the headlines are in the letters of every page's, and nothing squeezes them", () => {
+  const css = readFileSync('src/pages/pages.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(css, /letter-spacing/);
+  // Which letters, src/index.css says for every h1 and h2; what stands in for them until they arrive is as heavy.
+  const [, rule] = css.match(/\n\.pg-text h2 \{([^}]*)\}/);
+  assert.match(rule, / font-weight: 700;/);
+  assert.doesNotMatch(rule, /font-family/);
+});
+
 /* ---------- the quiet frame ---------- */
 
 /** The prices, the wizard and the dashboard, and every page of ours that sells. */
@@ -337,6 +346,8 @@ test('no link in the code still leads to the English part of a Hebrew document',
 
 const fileOf = (path) => join('dist', path.endsWith('/') ? `${path}index.html` : path);
 const skip = !PAGES.every(({ path }) => existsSync(fileOf(path))) && 'no dist/: run `npm run build` first';
+/** The way to the letters of the page, the headlines' too, as the shell has it. */
+const LETTERS = readFileSync('page.html', 'utf8').match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0];
 
 test('the built pages: their words once, as the browser draws them, and the Hebrew ones with both texts for who runs no script', { skip }, () => {
   for (const { name, lang, where, path, data, html, head } of PAGES) {
@@ -353,6 +364,7 @@ test('the built pages: their words once, as the browser draws them, and the Hebr
     const headline = lang === 'en' && nameIn(name) ? `<h2>${data.title}</h2>` : '';
     assert.equal(wordsOf(headline + texts.en.words), wordsOf(SOURCES[name].en), `${where}: the English text`);
     if (lang === 'he') assert.equal(wordsOf(texts.he.words), wordsOf(SOURCES[name].he), `${where}: the Hebrew text`);
+    assert.ok(built.includes(LETTERS), `${where}: its letters`);
     assert.equal(built.split('<script src="/google-analytics.js" defer></script>').length, 2, `${where}: Google Analytics, once`);
     assert.doesNotMatch(built, /meta-pixel\.js|<!--lt-page|[\u2014\u2015]/, where);
   }

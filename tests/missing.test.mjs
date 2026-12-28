@@ -137,6 +137,7 @@ test('the built file: the Hebrew page in place, the other five waiting, each wit
   const html = readFileSync('dist/404.html', 'utf8');
   assert.match(html, /<html lang="he" dir="rtl">/);
   assert.ok(html.includes(MISSING_HEAD));
+  assert.ok(html.includes(readFileSync('page.html', 'utf8').match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0]), 'the letters of its headlines');
   assert.ok(html.indexOf(PICK) < html.indexOf('</head>') && html.indexOf(SWAP) > html.lastIndexOf('</template>'), 'the language is chosen first, and its drawing put in place last');
   const templates = [...html.matchAll(/<template lang="(\w+)" dir="(\w+)" title="([^"]+)">([\s\S]*?)<\/template>/g)];
   assert.deepEqual(templates.map(([, lang, dir, title]) => [lang, dir, decode(title)]), LANGS.filter((l) => l !== 'he').map((lang) => [lang, isRtl(lang) ? 'rtl' : 'ltr', missingTitle(lang)]));

@@ -256,10 +256,11 @@ header nav[data-on='violet'] :focus-visible:not(.lt-ui, .lt-ui *, #language-menu
 
 /* ─── The documents ─────────────────────────────────────────────────── */
 /* A low top: the name and the date. The longest word of any of the names,
-   the Russian "конфиденциальности", has room on the narrowest phone. */
+   the Russian "конфиденциальности", has room on the narrowest phone, with the
+   accessibility menu's wider spacing too. */
 .pg-document .pg-top { padding-bottom: 1.6rem; }
 .pg-document .pg-h1 { --pg-h1: 7.6vw; padding-top: 0.6rem; font-size: min(clamp(1.7rem, var(--pg-h1), 3.1rem), 11vw); }
-[lang='ru'] .pg-document .pg-h1 { font-size: min(clamp(1.5rem, 7vw, 3.1rem), 7.4vw); }
+[lang='ru'] .pg-document .pg-h1 { font-size: min(clamp(1.5rem, 7vw, 3.1rem), 7.2vw); }
 .pg-date { margin-top: 0.25rem; font-size: 1.05rem; }
 
 .pg-doc { max-width: calc(46rem + 2 * var(--pg-side)); padding-top: 1.1rem; }
@@ -274,7 +275,7 @@ header nav[data-on='violet'] :focus-visible:not(.lt-ui, .lt-ui *, #language-menu
 .pg-text + .pg-text { margin-top: 2.6rem; padding-top: 2.4rem; border-top: 0.08rem solid var(--pg-rule); }
 .pg-text,
 .pg-text [id] { scroll-margin-top: 0.85rem; }
-.pg-text h2 { margin-top: 2.1rem; color: var(--pg-ink); font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem); font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.pg-text h2 { margin-top: 2.1rem; color: var(--pg-ink); font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem); font-weight: 700; line-height: 1.25; text-wrap: balance; }
 .pg-text h3 { margin-top: 1.5rem; color: var(--pg-ink); font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
 .pg-text p,
 .pg-text :is(ul, ol) { margin-top: 0.7rem; }
