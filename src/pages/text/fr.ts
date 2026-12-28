@@ -103,7 +103,7 @@ const fr: PagesText = {
     story: {
       title: 'Pourquoi nous avons créé Lightor',
       text: [
-        'Lightor est conçu pour tous ceux qui ont besoin d’un site, d’un système de rendez-vous ou d’une boutique en ligne, mais pas le temps de les créer seuls\u00a0: choisir un modèle, écrire les textes, disposer les images et tout relier.',
+        'Lightor est conçu pour tous ceux qui ont besoin d’un site, d’un système de rendez-vous ou d’une boutique en ligne, mais n’ont pas le temps de les créer seuls\u00a0: choisir un modèle, écrire les textes, disposer les images et tout relier.',
         'À la place, il y a une courte conversation. Lighty écrit les textes, choisit le design et les images, et en une minute environ vous voyez un site terminé. Ensuite, vous changez ce que vous voulez, vous-même ou avec lui.',
         'Et le site n’est que le début. Chaque jour, depuis le même tableau de bord, sur l’ordinateur ou dans l’application, vous gérez votre agenda, répondez aux demandes et mettez à jour vos produits et vos prix.',
       ],

@@ -5,7 +5,8 @@
  * stays idle, so a page never loads a broken pixel.
  *
  * The check at the end is the one that matters: every page meant to carry the
- * pixel does, and the pages that must not (the legal pages) do not.
+ * pixel does, and the pages that must not (the legal, help and about pages)
+ * do not.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { loadEnv } from 'vite';
@@ -15,19 +16,18 @@ const PLACEHOLDER = '%VITE_META_PIXEL_ID%';
 const TAG = '<script src="/meta-pixel.js" defer></script>';
 
 // Pages a visitor from an ad may land on or browse: the home page in every
-// language, the pricing page, the blog, and (LT-1012) the help and about
-// pages. Not the legal pages.
-const WITH_PIXEL = [
-  'dist/index.html',
-  'dist/en/index.html',
-  'dist/pricing.html',
-  'dist/en/pricing/index.html',
+// language, the pricing page, the blog. Not the legal pages, nor the help and
+// about pages: the privacy policy says where the pixel runs, word for word.
+const WITH_PIXEL = ['dist/index.html', 'dist/en/index.html', 'dist/pricing.html', 'dist/en/pricing/index.html'];
+const WITHOUT_PIXEL = [
+  'dist/privacy.html',
+  'dist/terms.html',
+  'dist/data-deletion.html',
   'dist/support.html',
   'dist/en/support/index.html',
   'dist/about/index.html',
   'dist/en/about/index.html',
 ];
-const WITHOUT_PIXEL = ['dist/privacy.html', 'dist/terms.html', 'dist/data-deletion.html'];
 
 const id = (loadEnv('production', process.cwd(), '').VITE_META_PIXEL_ID ?? '').trim();
 if (id && !/^\d+$/.test(id)) {
