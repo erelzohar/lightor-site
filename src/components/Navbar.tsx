@@ -162,11 +162,12 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
 
   // LT-1012: the bar is white over a violet top until it has a background of
   // its own: scrolled, or with the menu open. The drawn HTML is neither.
-  const onViolet = top === 'violet' && !scrolled && !open;
+  const overViolet = top === 'violet' && !scrolled;
+  const onViolet = overViolet && !open;
   const look = LOOKS[onViolet ? 'violet' : 'plain'];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6">
+    <header data-over={overViolet ? 'violet' : undefined} className="lt-head fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6">
       {/* The open menu is solid, never blurred, and only colour and shadow
           animate. At the top of the page the bar used to fade a backdrop-blur
           in over the live 3D Lighty right behind it, and phones froze while

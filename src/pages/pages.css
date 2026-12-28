@@ -53,6 +53,23 @@
   --pg-violet: radial-gradient(50rem 30rem at 70% -10%, #7c3aed, #6d28d9 55%, #5b21b6);
   --pg-arch: #ddd0fb;
 }
+/* Safari on an iPhone (iOS 26) paints the strip behind the clock with the
+   background colour of what is fixed at the top of the page, so the bar's
+   header has one for that alone: clipped to its letters, it is not seen on the
+   page. At the top it is the violet's first colour, further down the page's
+   own. On a phone and a tablet the violet runs straight down, one colour from
+   side to side, so the strip and the page meet without a line. */
+:root { --pg-violet-top: #8444f1; }
+.dark { --pg-violet-top: #7734e6; }
+.a11y-contrast,
+.a11y-contrast .dark { --pg-violet-top: #4c1d95; }
+.lt-head { background-color: #fff; background-clip: text; -webkit-background-clip: text; }
+.dark .lt-head { background-color: #000; }
+.lt-head[data-over='violet'] { background-color: var(--pg-violet-top); }
+@media not all and (min-width: 64rem) {
+  .pg { --pg-violet: linear-gradient(var(--pg-violet-top), #7c3aed 13rem, #6d28d9 27rem); }
+  .dark .pg { --pg-violet: linear-gradient(var(--pg-violet-top), #6d28d9 13rem, #5b21b6 27rem); }
+}
 /* The accessibility menu's high contrast: no muted words. */
 .a11y-contrast .pg {
   --pg-story: #000;

@@ -11,6 +11,13 @@ body {
   @apply overflow-x-hidden;
 }
 
+/* LT-1012: what lies behind the page. Safari on an iPhone paints the strip
+   behind the clock and the glow under its own bar with it (iOS 26), and in
+   the dark both were white. */
+.dark body {
+  background-color: #000;
+}
+
 /* LT-263: a section reached by its link (#how, #lighty…) lands below the
    fixed navbar, not under it. */
 section[id] {

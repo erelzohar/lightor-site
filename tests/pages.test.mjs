@@ -459,3 +459,14 @@ test('no size on these pages is in px, and nothing on them moves', () => {
   assert.doesNotMatch(css, /\d\s*px\b/);
   assert.doesNotMatch(css, /animation|transition|@keyframes/);
 });
+
+test("the strip behind a phone's clock goes on from the violet: the bar's header has its first colour, at the top of the page only, and shows none of it", async () => {
+  const css = readFileSync('src/pages/pages.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(css, /^\.lt-head \{ background-color: #fff; background-clip: text; -webkit-background-clip: text; \}$/m);
+  assert.match(css, /^\.lt-head\[data-over='violet'\] \{ background-color: var\(--pg-violet-top\); \}$/m);
+  for (const { where, data } of PAGES) assert.match(await render(data), /<header data-over="violet" class="lt-head fixed /, where);
+  const [, phone] = css.match(/@media not all and \(min-width: 64rem\) \{([\s\S]*?)\n\}/);
+  const tops = [...phone.matchAll(/--pg-violet: ([^;]+);/g)].map(([, violet]) => violet);
+  assert.equal(tops.length, 2, 'light and dark');
+  for (const violet of tops) assert.match(violet, /^linear-gradient\(var\(--pg-violet-top\), /);
+});
