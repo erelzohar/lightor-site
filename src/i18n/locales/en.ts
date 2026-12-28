@@ -214,7 +214,7 @@ export default {
     steps: [
       {
         title: 'A short chat with Lighty',
-        text: 'About your business, event or idea - in plain words, no forms.'
+        text: 'About your business, event or idea\u00a0- in plain words, no forms.'
       },
       {
         title: 'Your site goes live',
@@ -224,10 +224,7 @@ export default {
         title: 'Share the link',
         text: 'Send it to everyone. Every inquiry and booking reaches you with an alert.'
       }
-    ],
-    // LT-1011: the steps drawn, on one studio: what it told Lighty, and what reaches it at the end.
-    told: 'A ceramics studio, with workshops',
-    alert: { title: 'New booking', text: 'Maya, Tuesday at 10:00\u00a0AM' }
+    ]
   },
   showcase: {
     title: 'Live right now',

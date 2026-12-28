@@ -208,7 +208,7 @@ export default {
     steps: [
       {
         title: 'محادثة قصيرة مع Lighty',
-        text: 'عن عملك أو حدثك أو فكرتك - بكلمات بسيطة، دون نماذج.'
+        text: 'عن عملك أو حدثك أو فكرتك\u00a0- بكلمات بسيطة، دون نماذج.'
       },
       {
         title: 'موقعك ينطلق',
@@ -218,10 +218,7 @@ export default {
         title: 'شارك الرابط',
         text: 'أرسله للجميع. كل استفسار وكل حجز يصلك مع تنبيه.'
       }
-    ],
-    // LT-1011: the steps drawn, on one studio: what it told Lighty, and what reaches it at the end.
-    told: 'استوديو خزف، مع ورشات',
-    alert: { title: 'موعد جديد', text: 'مايا، الثلاثاء الساعة 10:00' }
+    ]
   },
   showcase: {
     title: 'مواقع تعمل الآن',

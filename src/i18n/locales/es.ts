@@ -208,7 +208,7 @@ export default {
     steps: [
       {
         title: 'Una charla breve con Lighty',
-        text: 'Sobre tu negocio, tu evento o tu idea - con tus palabras, sin formularios.'
+        text: 'Sobre tu negocio, tu evento o tu idea\u00a0- con tus palabras, sin formularios.'
       },
       {
         title: 'Tu sitio se publica',
@@ -218,10 +218,7 @@ export default {
         title: 'Comparte el enlace',
         text: 'Envíalo a todos. Cada consulta y cada reserva te llega con un aviso.'
       }
-    ],
-    // LT-1011: the steps drawn, on one studio: what it told Lighty, and what reaches it at the end.
-    told: 'Un estudio de cerámica, con talleres',
-    alert: { title: 'Nueva reserva', text: 'Ana, el martes a las 10:00\u00a0AM' }
+    ]
   },
   showcase: {
     title: 'En línea ahora mismo',

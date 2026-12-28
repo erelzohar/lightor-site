@@ -20,10 +20,10 @@ import ru from '../src/i18n/locales/ru.ts';
  */
 const LOCALES = { he, en, ar, fr, es, ru };
 
-/** How it works, on the panel beside the words: its title, the three steps, and the words of their drawings. */
+/** How it works, on the panel beside the words: its title and the three steps, in the order they are read. */
 const panelWords = (lang) => {
-  const { title, subtitle, steps, told, alert } = LOCALES[lang].how;
-  return { read: [title, subtitle, ...steps.flatMap((step) => [step.title, step.text])], drawn: [told, alert.title, alert.text] };
+  const { title, subtitle, steps } = LOCALES[lang].how;
+  return [title, subtitle, ...steps.flatMap((step) => [step.title, step.text])];
 };
 
 test('every language has all the opening\'s words, with four promises', () => {
@@ -31,7 +31,7 @@ test('every language has all the opening\'s words, with four promises', () => {
     const { title, titleHighlight, subtitle, audience, cta, sites, trust, lightyAlt } = LOCALES[lang].hero;
     assert.equal(trust.length, 4, lang);
     assert.equal(LOCALES[lang].how.steps.length, 3, lang);
-    const words = [title, titleHighlight, subtitle, audience, cta, sites, ...trust, lightyAlt, ...Object.values(panelWords(lang)).flat()];
+    const words = [title, titleHighlight, subtitle, audience, cta, sites, ...trust, lightyAlt, ...panelWords(lang)];
     for (const text of words) assert.ok(text?.trim(), `${lang}: an empty text`);
     // French sets a space before the mark: one that does not break, or a narrow line drops the mark to a line of its own.
     for (const text of words) assert.doesNotMatch(text, / [?!:]/, lang);
@@ -135,7 +135,7 @@ test('its two links are plain ones, to the wizard and to the sites, and it asks 
  * what the page tells nowhere else: how it works. It was a section of its own
  * far below, and the menu's link still finds it.
  */
-test('the panel is how it works: three steps to read, each with a drawing a screen reader skips, and Lighty by his name', { skip }, () => {
+test('the panel is how it works: three steps in words, with no picture but Lighty, by his name', { skip }, () => {
   for (const lang of LANGS) {
     const html = pageOf(lang);
     const panel = elementAt(html, html.indexOf('<section id="how"'));
@@ -143,22 +143,12 @@ test('the panel is how it works: three steps to read, each with a drawing a scre
     assert.equal(html.split(' id="how"').length - 1, 1, lang);
     assert.ok(html.includes('href="#how"'), `${lang}: the menu's link`);
 
-    const drawings = [...panel.matchAll(/<div class="lt-step-show"/g)].map(({ index }) => elementAt(panel, index));
-    assert.equal(drawings.length, 3, lang);
-    for (const drawing of drawings) {
-      assert.equal(attr(drawing.match(/^<[^>]*>/)[0], 'aria-hidden'), 'true', lang);
-      assert.doesNotMatch(drawing, /<(?:a|button|img)\b/, lang);
-    }
-    const { read, drawn } = panelWords(lang);
-    for (const text of drawn) assert.equal(wordsOf(drawings.join('')).split(text).length - 1, 1, `${lang}: "${text}" is drawn`);
-
-    const rest = drawings.reduce((left, drawing) => left.replace(drawing, ''), panel);
-    const turns = [...rest.matchAll(/<span class="lt-step-turn" aria-hidden="true">(\d)<\/span>/g)].map(([, turn]) => turn);
+    const turns = [...panel.matchAll(/<span class="lt-step-turn" aria-hidden="true">(\d)<\/span>/g)].map(([, turn]) => turn);
     assert.deepEqual(turns, ['1', '2', '3'], lang);
     // Read in this order, and none of it anywhere else on the page.
-    assert.equal(wordsOf(rest.replace(/<span class="lt-step-turn"[^>]*>\d<\/span>/g, '')), read.join(''), lang);
+    assert.equal(wordsOf(panel.replace(/<span class="lt-step-turn"[^>]*>\d<\/span>/g, '')), panelWords(lang).join(''), lang);
     const all = readOf(html);
     for (const { title, text } of LOCALES[lang].how.steps) for (const line of [title, text]) assert.equal(all.split(line).length - 1, 1, `${lang}: "${line}"`);
-    assert.deepEqual(rest.match(/<img\b[^>]*>/g).map((tag) => attr(tag, 'alt')), [LOCALES[lang].hero.lightyAlt], lang);
+    assert.deepEqual(panel.match(/<(?:img|svg)\b[^>]*>/g).map((tag) => attr(tag, 'alt')), [LOCALES[lang].hero.lightyAlt], lang);
   }
 });

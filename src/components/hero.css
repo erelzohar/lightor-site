@@ -126,8 +126,8 @@
   --lighty: calc(var(--him) / 2 + 0.6rem);
   --light: min(9rem, var(--him) * 0.95); /* it ends before the words, on the narrowest phone too */
   position: relative;
-  margin-top: 3.2rem;
-  padding: 1.15rem 0.7rem 0.7rem;
+  margin: 3.2rem 0.6rem 0;
+  padding: 1.15rem 0.7rem 1.1rem;
   border-radius: 2rem;
   background: radial-gradient(circle var(--light) at calc(100% - var(--lighty)) 1rem, #b9a5fd, transparent), linear-gradient(165deg, #7c3aed, #5b21b6);
   color: #fff;
@@ -155,40 +155,28 @@
   box-shadow: 0 0.9rem 2rem -0.8rem rgb(46 16 101 / 0.45);
   color: #14101f;
 }
+/* They hang over the panel's edges, one to each side in turn: on a phone, up to the line the buttons stand on. */
+.lt-step:nth-child(odd) { margin-inline: -1.3rem 0.9rem; }
+.lt-step:nth-child(even) { margin-inline: 0.9rem -1.3rem; }
 .lt-step > div { flex: 1; min-width: 0; }
 .lt-step h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
-.lt-step p { margin-top: 0.1rem; line-height: 1.4; text-wrap: pretty; color: #514a66; }
+.lt-step p { margin-top: 0.1rem; line-height: 1.4; text-wrap: balance; color: #514a66; }
 .lt-step-turn { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 0.85rem; background: #ede9fe; font: 700 1.5rem/1 Fredoka, Assistant, system-ui, sans-serif; color: #6d28d9; }
 .lt-step:nth-child(2) .lt-step-turn { background: #d7f5e3; color: #0f7a43; }
 .lt-step:nth-child(3) .lt-step-turn { background: #ffe4cc; color: #b4480b; }
 
-/* The largest text on the narrowest phone: he stands under the words, with no light behind them, and each number over its step. */
-@container lt-open (max-width: 15.5rem) {
+/* The largest text on a narrow phone: he stands under the words, with no light behind them, and each number over its step. */
+@container lt-open (max-width: 16rem) {
   .lt-how { --him: 7rem; --light: 0rem; }
   .lt-how-head { flex-wrap: wrap; }
   .lt-how .lt-lighty { flex: none; margin-top: 0; }
   .lt-step { flex-direction: column; }
 }
 
-/* Each step drawn, where its card has room beside the words. */
-.lt-step > .lt-step-show { display: none; flex: none; width: 10rem; }
-.lt-step .lt-told { margin: 0; padding: 0.5rem 0.8rem; border-radius: 1rem; border-start-end-radius: 0.2rem; background: #7c3aed; font-size: 1rem; line-height: 1.35; text-wrap: balance; color: #fff; }
-.lt-made { overflow: hidden; border-radius: 0.8rem; background: #f1ecff; box-shadow: 0 0 0 0.07rem #ddd3fb; }
-.lt-made bdi { display: block; padding: 0.25rem 0.5rem; background: #fff; font-size: 0.8rem; text-align: center; white-space: nowrap; color: #514a66; }
-.lt-made div { display: flex; gap: 0.4rem; padding: 0.4rem; }
-.lt-made span { flex: 1; display: grid; place-items: center; height: 2.6rem; border-radius: 0.5rem; background: #e0f2fe; }
-.lt-made span + span { background: #fef3c7; }
-.lt-made svg { width: 2rem; }
-.lt-alert { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.6rem; border-radius: 0.9rem; background: #f6f3ff; box-shadow: 0 0 0 0.07rem #ddd3fb; line-height: 1.3; }
-.lt-alert > svg { flex: none; width: 1.3rem; height: 1.3rem; color: #6d28d9; }
-.lt-alert > div { min-width: 0; }
-.lt-alert b { display: block; font-size: 0.95rem; font-weight: 700; }
-.lt-alert small { display: block; font-size: 0.85rem; text-wrap: balance; color: #514a66; }
 @container lt-steps (min-width: 30rem) {
   .lt-step { align-items: center; gap: 1rem; padding: 1rem 1.2rem; }
-  .lt-step > .lt-step-show { display: block; }
 }
-/* From a tablet on, the panel stands in from the sides, and the steps hang over its edges, one to each side in turn. */
+/* From a tablet on, the panel stands in further from the sides, and the steps hang out further. */
 @container lt-open (min-width: 40rem) {
   .lt-how { margin-inline: 1.6rem; padding: 1.6rem 1.4rem 1.6rem; border-radius: 3rem; }
   .lt-steps { gap: 0.9rem; }
@@ -201,14 +189,6 @@
 .dark .lt-step-turn { background: #32246a; color: #c4b5fd; }
 .dark .lt-step:nth-child(2) .lt-step-turn { background: #0f3d2a; color: #86efac; }
 .dark .lt-step:nth-child(3) .lt-step-turn { background: #4c270f; color: #fdba74; }
-.dark .lt-step .lt-told { color: #fff; }
-.dark .lt-made { background: #2a1f4d; box-shadow: 0 0 0 0.07rem #4a3683; }
-.dark .lt-made bdi { background: #120b24; color: #c9c1de; }
-.dark .lt-made span { background: #173a57; }
-.dark .lt-made span + span { background: #4a3713; }
-.dark .lt-alert { background: #2a1f4d; box-shadow: 0 0 0 0.07rem #4a3683; }
-.dark .lt-alert > svg { color: #c4b5fd; }
-.dark .lt-alert small { color: #c9c1de; }
 
 /* The steps come in one after another, once, and are at rest within a second and a half. */
 @media (prefers-reduced-motion: no-preference) {
@@ -237,13 +217,12 @@
 }
 
 /* ─── High contrast (the accessibility menu, index.css) ────────────── */
-html.a11y-contrast :is(.lt-open-lead, .lt-open-for, .lt-open-sites, .lt-trust, .lt-step p, .lt-step small, .lt-made bdi) { color: #000; }
+html.a11y-contrast :is(.lt-open-lead, .lt-open-for, .lt-open-sites, .lt-trust, .lt-step p) { color: #000; }
 html.a11y-contrast .lt-rise-line + .lt-rise-line { color: #4c1d95; }
 html.a11y-contrast .lt-open-sites { border-color: #4b5563; background: #fff; }
 html.a11y-contrast .lt-how { background: #4c1d95; }
 html.a11y-contrast .lt-step { box-shadow: 0 0 0 0.1rem #4b5563; }
-html.a11y-contrast .lt-step .lt-told { background: #4c1d95; color: #fff; }
-html.a11y-contrast.dark :is(.lt-open-lead, .lt-open-for, .lt-open-sites, .lt-trust, .lt-step p, .lt-step small, .lt-made bdi) { color: #fff; }
+html.a11y-contrast.dark :is(.lt-open-lead, .lt-open-for, .lt-open-sites, .lt-trust, .lt-step p) { color: #fff; }
 html.a11y-contrast.dark .lt-rise-line + .lt-rise-line { color: #ddd6fe; }
 html.a11y-contrast.dark .lt-open-sites { border-color: #d1d5db; background: #000; }
 html.a11y-contrast.dark .lt-step { box-shadow: 0 0 0 0.1rem #d1d5db; }

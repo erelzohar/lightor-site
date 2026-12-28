@@ -208,7 +208,7 @@ export default {
     steps: [
       {
         title: 'Une courte discussion avec Lighty',
-        text: 'Sur votre entreprise, votre événement ou votre idée - avec vos mots, sans formulaires.'
+        text: 'Sur votre entreprise, votre événement ou votre idée\u00a0- avec vos mots, sans formulaires.'
       },
       {
         title: 'Votre site est en ligne',
@@ -218,10 +218,7 @@ export default {
         title: 'Partagez le lien',
         text: 'Envoyez-le à tout le monde. Chaque demande et chaque rendez-vous vous arrive avec une alerte.'
       }
-    ],
-    // LT-1011: the steps drawn, on one studio: what it told Lighty, and what reaches it at the end.
-    told: 'Un studio de céramique, avec des ateliers',
-    alert: { title: 'Nouveau rendez-vous', text: 'Emma, mardi à 10:00' }
+    ]
   },
   showcase: {
     title: 'En ligne en ce moment',
