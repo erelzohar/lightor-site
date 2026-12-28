@@ -20,7 +20,7 @@ import ru from '../src/i18n/locales/ru.ts';
  */
 const LOCALES = { he, en, ar, fr, es, ru };
 
-/** What the five cards say: the site, a booking, the WhatsApp agent, the store, an inquiry. */
+/** What the five cards beside the words say, on a computer: the site, a booking, the WhatsApp agent, the store, an inquiry. */
 const cardWords = (lang) => {
   const { booking, agent, shop, lead } = LOCALES[lang].hero.cards;
   return [
@@ -102,4 +102,25 @@ test('the five cards are a drawing a screen reader skips, and Lighty beside them
     const pictures = opening.replace(cards, '').match(/<img\b[^>]*>/g);
     assert.deepEqual(pictures.map((tag) => attr(tag, 'alt')), [LOCALES[lang].hero.lightyAlt], lang);
   }
+});
+
+/*
+ * LT-1011: under the words, on a phone, the panel with the five cards said in
+ * short what the page tells in full right after it (Erel). There Lighty stands
+ * on the live sites instead, and each width shows one of the two.
+ */
+test('Lighty has one place beside the words and one on the live sites, and each width shows one of them', { skip }, () => {
+  for (const lang of LANGS) {
+    const html = pageOf(lang);
+    const head = elementAt(html, html.indexOf('<div class="lt-sites-head'));
+    assert.deepEqual(head.match(/<img\b[^>]*>/g).map((tag) => attr(tag, 'alt')), [LOCALES[lang].hero.lightyAlt], lang);
+    assert.ok(wordsOf(head).startsWith(LOCALES[lang].showcase.title), lang);
+    assert.equal(html.split(' class="lt-lighty ').length - 1, 2, lang);
+  }
+  const style = readFileSync('src/components/hero.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const [narrow, wide] = style.split('@container (min-width: 62.5rem) {');
+  assert.match(narrow, /\.lt-show \{ display: none; \}/);
+  assert.doesNotMatch(narrow, /\.lt-sites-lighty \{[^}]*display/);
+  assert.match(wide, /\.lt-show \{ display: block;/);
+  assert.match(wide, /\.lt-sites-lighty \{ display: none; \}/);
 });

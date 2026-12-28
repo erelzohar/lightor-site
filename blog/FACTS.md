@@ -36,9 +36,11 @@ describes Lightor as a product for small businesses.
 - The company's own site: it tells what the system does and asks nothing. The
   asking is the wizard's (register.lightor.app), one button away. (A question
   that stood on the first screen on 2026-12-27 is gone: never describe it.)
-- Its first screen shows Lighty and what reaches an owner: a site on the air, a
-  booking, the WhatsApp agent, the shop and an inquiry. Under it every ability
-  is told once, in full (LT-1002): the site, bookings, inquiries and the online
+- Its first screen says what Lightor does, and Lighty is on it. On a computer he
+  stands among what reaches an owner: a site on the air, a booking, the WhatsApp
+  agent, the shop and an inquiry. On a phone he stands on the live sites, which
+  come right after the words (LT-1011). Under it every ability is told once, in
+  full (LT-1002): the site, bookings, inquiries and the online
   store, then the WhatsApp agent, the address, the languages, Lighty for
   visitors, payments, the dashboard, a card per customer, the blog, AI
   pictures, accessibility, the phone app, and Google and AI search.

@@ -1,10 +1,12 @@
 /* LT-1002: the opening of the home page: the words, and beside them a show of
    what Lightor does, Lighty on a violet panel with five cards round him.
-   One column on a phone and a tablet, two on a computer. Which of the two is
-   asked of the opening's own width (@container), not the screen's: a
-   container's rem grows with the accessibility menu's enlarged text, so
-   enlarged text goes back to one column by itself. Every size here is rem, %,
-   clamp or a share of the width. */
+   LT-1011: that is on a computer. On a phone and a tablet the words are all of
+   it, and Lighty stands on the live sites that come right after (Showcase,
+   .lt-sites). Which of the two is asked of the section's own width
+   (@container), not the screen's: a container's rem grows with the
+   accessibility menu's enlarged text, so enlarged text goes back to one column
+   by itself, and so does a browser with no container queries. Every size here
+   is rem, %, clamp or a share of the width. */
 
 /* What it is drawn in until Assistant arrives: Arial, or Roboto on Android, narrowed to Assistant's width. The lines
    break in the same places, so the box does not move under a finger when the font comes in. (Each share was picked
@@ -23,7 +25,7 @@
   container-type: inline-size;
   font-family: Assistant, 'Source Sans 3', 'Until Assistant', 'Until Assistant in Hebrew', 'Until Assistant on Android', system-ui, sans-serif;
   overflow-x: clip; /* only sideways: a card's shadow falls on the section after it */
-  padding-block: 5.3rem 2.5rem;
+  padding-top: 5.3rem;
   color: #0b0718; /* of the title, and of the frame the accessibility menu can draw round the main button */
   /* It ends in the colour of the section after it (Showcase: violet-50, gray-950), so the two read as one.
      A gradient, not a blur filter: a blurred glow made iPhone Safari stall when the menu opened over it (LT-328). */
@@ -37,7 +39,7 @@
   .dark .lt-open { background-image: radial-gradient(84rem 46rem at 62% -12%, #3f1d86 0, #1c0f3d 50%, #030712 100%); }
 }
 
-.lt-open-grid { margin-inline: auto; max-width: 40rem; }
+.lt-open-grid { margin-inline: auto; padding-bottom: 1.25rem; max-width: 40rem; }
 
 .lt-open-title {
   font-size: clamp(2.55rem, 1.8rem + 3.3vw, 4.6rem);
@@ -92,20 +94,9 @@
 .dark .lt-trust { color: #d1d5db; }
 .dark .lt-trust svg { color: #a78bfa; }
 
-/* ─── The show: the panel, Lighty, and the cards in front of him ───── */
-.lt-show { position: relative; margin-top: 5rem; padding: 7.7rem 0.9rem 0.9rem; }
-.lt-show::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 2rem;
-  background: linear-gradient(165deg, #a78bfa, #6d28d9 70%);
-}
-.dark .lt-show::before { background: linear-gradient(165deg, #7357cf, #3b1a83 70%); }
-
-/* His own box: what is tapped. His feet are just behind the first card, and with z-index 0 all that is drawn in the
-   box, the guardian and the puff too, stays behind the cards. */
-.lt-lighty { position: absolute; z-index: 0; top: -1.89rem; left: 0.5rem; right: 0; width: 10.86rem; margin-inline: auto; aspect-ratio: 639 / 584; }
+/* ─── Lighty ───────────────────────────────────────────────────────── */
+/* His own box: what is tapped. Where it stands, and how wide it is, is said by the place that holds him. */
+.lt-lighty { aspect-ratio: 639 / 584; }
 /* His picture and the live Lighty are drawn in a square with room for his
    wave (Lighty3D). He fills 63.9% x 58.4% of it, from 19.5% and 39.2% in:
    the square hangs out of his box by the rest, and lets taps through. */
@@ -115,17 +106,36 @@
 /* The guardian (LT-388) stands where Lighty stood, as tall as him, and he is wider. */
 .lt-guardian { position: absolute; bottom: -5%; left: -16.5%; width: 133%; height: 90%; }
 
-/* The small cards, the agent and the store, share a line where both fit: a card is never narrower than its longest word. */
-.lt-cards { position: relative; display: flex; flex-wrap: wrap; gap: 0.7rem; pointer-events: none; }
-.lt-cards-top { flex: 1 1 100%; display: grid; gap: 0.7rem; }
+/* ─── One column: he stands on the live sites, beside their title ──── */
+/* Only sideways: the empty margin round him goes past the edge of a phone. */
+.lt-sites { container-type: inline-size; overflow-x: clip; }
+/* Where the title's longest word has no room beside him (enlarged text), he drops to a line of his own, still on the phones. */
+.lt-sites-head { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 1.5rem; padding-top: 0.75rem; }
+.lt-sites-words { flex: 1 1 auto; width: min-content; }
+.lt-sites-words h2 { margin-bottom: 0.15rem; }
+/* The strip of phones begins above the phones themselves, by 2rem and by 2.5rem on a wide screen (.lt-live, index.css): that is how
+   far down he goes. A wide screen in one column is one with enlarged text. */
+.lt-sites-lighty { flex: none; width: 8.6rem; margin-block-end: -2.05rem; margin-inline: auto -0.35rem; }
+@media (min-width: 1024px) { .lt-sites-lighty { margin-block-end: -2.55rem; } }
+/* When he arrives he waves and tips to the right, a fifth of his width past his box: that is the room he has on the way to the
+   edge of the screen, from left to right, and on the way to the title, from right to left. */
+[dir='ltr'] .lt-sites-lighty { margin-inline-end: 0.75rem; }
+.lt-sites-lighty .lt-lighty { position: relative; }
+/* Inwards, so that the edge of the screen cuts none of him. */
+.lt-sites-lighty .lt-guardian { left: auto; inset-inline-end: 0; }
+
+/* ─── The show, on a computer: the panel, and the cards in front of Lighty ─── */
+.lt-show { display: none; }
+.lt-show::before { content: ''; position: absolute; background: linear-gradient(165deg, #a78bfa, #6d28d9 70%); }
+.dark .lt-show::before { background: linear-gradient(165deg, #7357cf, #3b1a83 70%); }
+.lt-cards { position: relative; pointer-events: none; }
 .lt-card {
-  flex: 1 1 100%;
   display: flex;
   align-items: center;
   gap: 0.6rem;
   max-width: 100%;
-  padding: 0.75rem clamp(0.5rem, 3.3vw, 0.8rem);
-  border-radius: 1.2rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 1.4rem;
   background: #fff;
   box-shadow: 0 0.9rem 2rem -0.8rem rgb(46 16 101 / 0.45);
   line-height: 1.35;
@@ -134,18 +144,18 @@
 }
 .lt-card :is(div, b) { min-width: 0; }
 .lt-card :is(b, small) { text-wrap: balance; }
-.lt-card b { display: block; font-size: clamp(0.9rem, 4.1vw, 1rem); font-weight: 700; }
-.lt-card small { display: block; font-size: 0.88rem; color: #514a66; }
-.lt-tile { flex: none; display: grid; place-items: center; width: clamp(2.1rem, 9.85vw, 2.4rem); aspect-ratio: 1; border-radius: 0.8rem; background: #ede9fe; color: #6d28d9; }
+.lt-card b { display: block; font-size: 1.12rem; font-weight: 700; }
+.lt-card small { display: block; font-size: 1rem; color: #514a66; }
+.lt-tile { flex: none; display: grid; place-items: center; width: 2.7rem; aspect-ratio: 1; border-radius: 0.8rem; background: #ede9fe; color: #6d28d9; }
 .lt-tile svg { width: 1.3rem; height: 1.3rem; }
 .lt-card-agent .lt-tile { background: #d7f5e3; color: #0f7a43; }
 .lt-card-shop .lt-tile { background: #d9f3e6; color: #0f766e; }
 .lt-card-lead .lt-tile { background: #ffe4cc; color: #b4480b; }
 
-.lt-card-agent, .lt-card-shop { flex: 1 1 8.8rem; flex-direction: column; align-items: stretch; gap: 0.5rem; }
+.lt-card-agent, .lt-card-shop { flex-direction: column; align-items: stretch; gap: 0.5rem; }
 .lt-card-head { display: flex; align-items: center; gap: 0.5rem; }
 /* The customer asks, and the agent answers from the other side. */
-.lt-card-agent p { align-self: flex-end; padding: 0.3rem 0.7rem; border-radius: 0.9rem; border-end-end-radius: 0.2rem; background: #7c3aed; font-size: 0.92rem; text-wrap: pretty; color: #fff; }
+.lt-card-agent p { align-self: flex-end; padding: 0.3rem 0.7rem; border-radius: 0.9rem; border-end-end-radius: 0.2rem; background: #7c3aed; font-size: 1.02rem; text-wrap: pretty; color: #fff; }
 .lt-card-agent p + p { align-self: flex-start; border-radius: 0.9rem; border-end-start-radius: 0.2rem; background: #f1ecff; color: inherit; }
 .lt-goods { flex: 1; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0.4rem; }
 .lt-goods span { flex: 1 1 2rem; display: grid; place-items: center; max-width: 4rem; height: 3.1rem; border-radius: 0.7rem; background: #e0f2fe; }
@@ -176,7 +186,7 @@
 
 /* ─── Two columns: the show beside the words ───────────────────────── */
 @container (min-width: 62.5rem) {
-  .lt-open-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 3rem; align-items: center; max-width: 80rem; }
+  .lt-open-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 3rem; align-items: center; padding-bottom: 2.5rem; max-width: 80rem; }
   .lt-open-go { display: flex; flex-wrap: wrap; margin-top: 1.9rem; }
   /* Slimmer on a narrow computer, so that both still share a line there. */
   .lt-open-go .lt-splash-face { padding-inline: clamp(1.4rem, 2.25vw, 2rem); }
@@ -185,16 +195,11 @@
   .lt-trust { column-gap: clamp(0.9rem, 2.4vw - 0.76rem, 1.4rem); margin-top: 1.2rem; font-size: 1.05rem; }
   .lt-trust li { margin-top: 0.5rem; }
 
-  .lt-show { margin: 0; padding: 0; }
+  .lt-show { display: block; position: relative; }
   .lt-show::before { inset: 2.9rem 4.4rem 2.6rem; border-radius: 3rem; }
-  /* He is a share of the show's width, and his feet stay in their place: 23.65rem down. */
-  .lt-lighty { --w: min(17.25rem, 23.62cqi - 1.65rem); top: calc(23.65rem - 0.914 * var(--w)); left: 0.78rem; width: var(--w); }
-
-  .lt-card { padding: 0.95rem 1.15rem; border-radius: 1.4rem; }
-  .lt-card b { font-size: 1.12rem; }
-  .lt-card small { font-size: 1rem; }
-  .lt-tile { width: 2.7rem; }
-  .lt-card-agent p { font-size: 1.02rem; }
+  /* He is a share of the show's width, and his feet stay in their place, 23.65rem down, just behind the cards: with z-index 0
+     all that is drawn in his box, the guardian and the puff too, stays behind them. */
+  .lt-show .lt-lighty { --w: min(17.25rem, 23.62cqi - 1.65rem); position: absolute; z-index: 0; top: calc(23.65rem - 0.914 * var(--w)); left: 0.78rem; right: 0; width: var(--w); margin-inline: auto; }
 
   /* The site and the booking share the top edge of the panel. Under them, the agent on one side; on the other the store, and the inquiry below it. */
   .lt-cards { display: grid; grid-template-columns: min(15.5rem, 47%) minmax(0, 1fr); gap: 0.95rem 0; padding-top: 21.5rem; margin-bottom: -0.41rem; }
@@ -209,13 +214,12 @@
   .lt-card-agent { grid-row: span 2; align-self: start; }
   .lt-card-shop { justify-self: end; width: min(14.4rem, 100% - 0.7rem); }
   .lt-card-lead { justify-self: start; }
-}
-/* A browser with no container queries goes by the screen: the words, and beside them the show as on a phone. */
-@supports not (container-type: inline-size) {
-  @media (min-width: 64rem) {
-    .lt-open-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; max-width: 80rem; }
-    .lt-show { margin-top: 2rem; }
-  }
+
+  /* And the title of the live sites is a line again, with the link and the arrows at its end. */
+  .lt-sites-head { display: block; padding-top: 5rem; }
+  .lt-sites-words { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; width: auto; }
+  .lt-sites-words h2 { flex: 1; margin-bottom: 0; }
+  .lt-sites-lighty { display: none; }
 }
 
 /* ─── High contrast (the accessibility menu, index.css) ────────────── */
