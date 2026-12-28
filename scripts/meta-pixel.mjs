@@ -5,8 +5,8 @@
  * stays idle, so a page never loads a broken pixel.
  *
  * The check at the end is the one that matters: every page meant to carry the
- * pixel does, and the pages that must not (the legal, help and about pages)
- * do not.
+ * pixel does, and the pages that must not (the documents, in every language,
+ * the help and about pages, the page for an address we do not have) do not.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { loadEnv } from 'vite';
@@ -16,13 +16,13 @@ const PLACEHOLDER = '%VITE_META_PIXEL_ID%';
 const TAG = '<script src="/meta-pixel.js" defer></script>';
 
 // Pages a visitor from an ad may land on or browse: the home page in every
-// language, the pricing page, the blog. Not the legal pages, nor the help and
+// language, the pricing page, the blog. Not the documents, nor the help and
 // about pages: the privacy policy says where the pixel runs, word for word.
 const WITH_PIXEL = ['dist/index.html', 'dist/en/index.html', 'dist/pricing.html', 'dist/en/pricing/index.html'];
+const DOCUMENTS = ['terms', 'privacy', 'refund', 'data-deletion', 'accessibility'];
 const WITHOUT_PIXEL = [
-  'dist/privacy.html',
-  'dist/terms.html',
-  'dist/data-deletion.html',
+  ...DOCUMENTS.flatMap((name) => [`dist/${name}.html`, ...['en', 'ar', 'fr', 'es', 'ru'].map((lang) => `dist/${lang}/${name}/index.html`)]),
+  'dist/404.html',
   'dist/support.html',
   'dist/en/support/index.html',
   'dist/about/index.html',
@@ -46,8 +46,8 @@ for (const page of WITH_PIXEL) {
   }
 }
 for (const page of WITHOUT_PIXEL) {
-  if (existsSync(page) && readFileSync(page, 'utf8').includes('meta-pixel.js')) {
-    throw new Error(`LT-674: ${page} must not load the pixel`);
+  if (!existsSync(page) || readFileSync(page, 'utf8').includes('meta-pixel.js')) {
+    throw new Error(`LT-674: ${page} must be there, and must not load the pixel`);
   }
 }
 

@@ -348,6 +348,8 @@ export default {
       privacy: 'Политика конфиденциальности',
       terms: 'Условия использования',
       refund: 'Политика возврата',
+      // LT-1012: only the documents' own footer links it.
+      'data-deletion': 'Удаление данных',
       accessibility: 'Заявление о доступности'
     },
     // LT-1012: right before our address (Footer).

@@ -13,11 +13,15 @@ export const dashboardUrl = (lang: Lang): string => `https://dashboard.lightor.a
 export const accountUrl = (lang: Lang): string => `https://dashboard.lightor.app/account?lang=${lang}`;
 
 /**
- * The two-language pages (terms, privacy, refund, data deletion,
- * accessibility): Hebrew as they are, any other language at their English
- * part, the `#english` section each of them has.
+ * LT-1012: the documents, by the name of their file in public/, where their
+ * words are, in Hebrew and in English. The build puts them into the site's
+ * frame, one page per language (src/pages/documents.ts). The Hebrew one keeps
+ * the address the stores, Google, Meta and AWS have.
  */
-export const legalUrl = (href: string, lang: Lang): string => (lang === 'he' ? href : `${href}#english`);
+export const DOCUMENTS = ['terms', 'privacy', 'refund', 'data-deletion', 'accessibility'] as const;
+export type DocumentName = (typeof DOCUMENTS)[number];
+export const isDocument = (name: string | undefined): name is DocumentName => (DOCUMENTS as readonly (string | undefined)[]).includes(name);
+export const legalUrl = (name: DocumentName, lang: Lang, origin = ''): string => (lang === 'he' ? `${origin}/${name}.html` : `${origin}/${lang}/${name}/`);
 
 /**
  * LT-944: the pricing page in `lang`, one page per language (src/pricing).

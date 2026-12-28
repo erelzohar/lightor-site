@@ -5,6 +5,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import { useStill } from '../hooks/useA11yPrefs';
 import { isRtl } from '../i18n/languages';
+import type { DocumentName } from '../lib/crossLinks';
 
 interface SiteShellProps {
   children: React.ReactNode;
@@ -14,8 +15,8 @@ interface SiteShellProps {
    * to them.
    */
   home?: string;
-  /** The page the navbar marks as current. LT-1012: the help and the about page have no item in it to mark. */
-  current?: 'blog' | 'pricing' | 'help' | 'about';
+  /** The page the navbar marks as current. LT-1012: the help and the about page and the documents have no item in it to mark. */
+  current?: 'blog' | 'pricing' | 'help' | 'about' | DocumentName;
   /** LT-766: a landing page's entry into the wizard, for the navbar's start buttons. */
   entry?: 'shop' | 'booking';
   /**
@@ -26,6 +27,14 @@ interface SiteShellProps {
   openingStart?: boolean;
   /** LT-1012: the page opens on violet, right behind the navbar, which is white over it. */
   top?: 'violet';
+  /**
+   * LT-1012: a document's frame (terms, privacy). The phone apps open these
+   * pages from their buying screen, and the stores allow no way from there to
+   * our prices: so the bar has the logo and the visitor's own choices alone,
+   * and the footer how to reach us and the documents. Nothing in either leads
+   * to the prices, the wizard or the dashboard.
+   */
+  quiet?: boolean;
 }
 
 /**
@@ -34,7 +43,7 @@ interface SiteShellProps {
  * the pricing page (src/pricing) and the inner pages (src/pages) all render
  * inside it.
  */
-const SiteShell = ({ children, home = '', current, entry, openingStart, top }: SiteShellProps) => {
+const SiteShell = ({ children, home = '', current, entry, openingStart, top, quiet }: SiteShellProps) => {
   const { t, i18n } = useTranslation();
   const still = useStill();
   const [darkMode, setDarkMode] = React.useState(false);
@@ -63,11 +72,11 @@ const SiteShell = ({ children, home = '', current, entry, openingStart, top }: S
           <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white dark:focus:bg-black focus:text-black dark:focus:text-white">
             {t('a11y.skip')}
           </a>
-          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} home={home} current={current} entry={entry} openingStart={openingStart} top={top} />
+          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} home={home} current={current} entry={entry} openingStart={openingStart} top={top} quiet={quiet} />
           <main id="main-content" tabIndex={-1}>
             {children}
           </main>
-          <Footer home={home} />
+          <Footer home={home} quiet={quiet} />
         </div>
       </div>
     </MotionConfig>

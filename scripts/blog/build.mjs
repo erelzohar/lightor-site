@@ -74,9 +74,9 @@ const RESERVED_ROOT = new Set(['blog', 'sites', 'about', 'he', 'en', 'ar', 'fr',
 /**
  * LT-766: the same under a language's folder (/en/): its blog, its showcase
  * (lightor-edge), since LT-944 its pricing page (src/pricing) and since
- * LT-1012 its help and about pages (src/pages).
+ * LT-1012 its help and about pages and the documents (src/pages).
  */
-const RESERVED_IN_LANG = new Set(['blog', 'sites', 'pricing', 'support', 'about']);
+const RESERVED_IN_LANG = new Set(['blog', 'sites', 'pricing', 'support', 'about', 'terms', 'privacy', 'refund', 'data-deletion', 'accessibility']);
 const TITLE_MAX = 70;
 /**
  * LT-800: the <title> a search engine shows (docTitle: the headline, with the

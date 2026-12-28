@@ -247,7 +247,7 @@ const PlansTable = ({ text }: { text: PricingText }) => {
 const Questions = ({ faq, lang }: { faq: PricingText['faq']; lang: Lang }) => {
   const { t } = useTranslation();
   const links: Record<AnswerLink, QuestionLink> = {
-    refund: { href: legalUrl('/refund.html', lang), label: t('footer.links.refund') },
+    refund: { href: legalUrl('refund', lang), label: t('footer.links.refund') },
     play: { href: FAQ_LINKS.play(lang), label: t('faq.links.play'), store: true },
     appStore: { href: FAQ_LINKS.appStore(lang), label: t('faq.links.appStore'), store: true },
   };

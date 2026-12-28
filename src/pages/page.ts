@@ -1,11 +1,11 @@
 import i18n from '../i18n';
 import { LIVE_SITES, liveBlurSrc, liveShotSrc } from '../components/liveSites';
 import { DEFAULT_LANG, LANGS, type Lang } from '../i18n/languages';
-import { crumbsData, englishRedirect, pageHead, questionsData, webPageData } from '../i18n/pageHead';
+import { crumbsData, pageHead, questionsData, webPageData } from '../i18n/pageHead';
 import { ORIGIN } from '../i18n/seo';
 import { SUPPORT_MAIL, aboutUrl, helpUrl } from '../lib/crossLinks';
 import { fillText, mapText } from '../pricing/prices';
-import type { AboutSite, PageData } from './data';
+import type { AboutData, AboutSite, HelpData } from './data';
 import { GUIDES } from './guides';
 import type { PageId, PagesText } from './types';
 import ar from './text/ar';
@@ -18,7 +18,9 @@ import ru from './text/ru';
 /**
  * LT-1012: an inner page's facts and its <head>, used only while the site is
  * built (entry-server.ts) and by the tests. The browser never loads this
- * file, so the six languages' words are not in its bundle.
+ * file, so the six languages' words are not in its bundle. The documents'
+ * facts are in documents.ts, those of the page for an address we do not have
+ * in missing.ts.
  *
  * A new kind of page is an id and its words in types.ts and text/, its
  * address here, what it carries (data.ts, `pageData`), its structured data
@@ -57,7 +59,7 @@ const sitesOf = (lang: Lang): AboutSite[] =>
 /** "ה-AI", "e-mail", "6-digit": a browser may end a line after such a hyphen, and leave a letter or two there alone. This invisible mark keeps them with their word. */
 const keepPrefix = (text: string): string => text.replace(/([\u05d0-\u05ea]-|(?<![\p{L}\p{N}])[\p{L}\p{N}]-)(?=[\p{L}\p{N}])/gu, '$1\u2060');
 
-export const pageData = (page: PageId, lang: Lang): PageData => {
+export const pageData = (page: PageId, lang: Lang): HelpData | AboutData => {
   // The same reading as the pricing page's words: "Lightor+" keeps its plus in Hebrew and Arabic.
   const text = mapText(fillText(TEXTS[lang], lang), keepPrefix);
   return page === 'help'
@@ -87,7 +89,7 @@ const organization = (lang: Lang): object => ({
 });
 
 /** The page's <head> lines, with its structured data word for word as the page shows it. */
-export const headOf = (data: PageData): string => {
+export const headOf = (data: HelpData | AboutData): string => {
   const { page, lang } = data;
   const { seo } = data.text;
   const urlOf = URL_OF[page];
@@ -107,6 +109,3 @@ export const headOf = (data: PageData): string => {
         : [{ ...webPageData('AboutPage', lang, url, seo), mainEntity: organization(lang) }, crumbsData(lang, url, t('footer.links.about'))],
   });
 };
-
-/** Old links to the English part the support page used to have. */
-export const ENGLISH_REDIRECT = englishRedirect(helpUrl('en'));

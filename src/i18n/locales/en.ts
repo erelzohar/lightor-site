@@ -356,6 +356,8 @@ export default {
       privacy: 'Privacy Policy',
       terms: 'Terms of Service',
       refund: 'Refund Policy',
+      // LT-1012: only the documents' own footer links it.
+      'data-deletion': 'Data Deletion Instructions',
       accessibility: 'Accessibility statement'
     },
     // LT-1012: right before our address (Footer).

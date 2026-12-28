@@ -4,7 +4,7 @@ import { FaFacebook, FaInstagram, FaLinkedin, FaTiktok } from 'react-icons/fa6';
 import MailLink from './MailLink';
 import StoreLinks from './StoreLinks';
 import type { Lang } from '../i18n/languages';
-import { aboutUrl, dashboardUrl, helpUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
+import { aboutUrl, dashboardUrl, helpUrl, isDocument, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
 import { blogPath, otherBlogPath, sitesUrl } from '../lib/siteLinks';
 import { profilesFor } from '../lib/socialProfiles.mjs';
 
@@ -24,10 +24,12 @@ const PROFILES = [
  * `own`: shown only in a language that has its text (LT-698: the landing
  * pages are written per language, so each language shows its own: the Hebrew
  * ones in Hebrew, since LT-766 the English ones in English).
+ * `quiet`: LT-1012: 'too' is in a document's quiet footer as well (SiteShell),
+ * 'only' is in no other.
  */
-type FooterLink = { key: string; href: string; own?: boolean };
+type FooterLink = { key: string; href: string; own?: boolean; quiet?: 'too' | 'only' };
 
-/** LT-1012: what the site is, what can be built with it (a language with no pages of its own shows no such group), help, and the legal pages. */
+/** LT-1012: what the site is, what can be built with it (a language with no pages of its own shows no such group), help, and the documents (named as their files are). */
 const LINKS: Record<'product' | 'build' | 'help' | 'legal', readonly FooterLink[]> = {
   product: [
     { key: 'how', href: '#how' },
@@ -56,31 +58,33 @@ const LINKS: Record<'product' | 'build' | 'help' | 'legal', readonly FooterLink[
     { key: 'websiteBuilderApp', href: 'https://lightor.app/en/website-builder-app/', own: true },
   ],
   help: [
-    // LT-710: these (the questions apart) and the legal pages take the page's language (`hrefFor`).
-    { key: 'support', href: 'https://lightor.app/support.html' },
-    { key: 'about', href: 'https://lightor.app/about/' },
+    // LT-710: these (the questions apart) and the documents take the page's language (`hrefFor`).
+    { key: 'support', href: 'https://lightor.app/support.html', quiet: 'too' },
+    { key: 'about', href: 'https://lightor.app/about/', quiet: 'too' },
     { key: 'faq', href: '#faq' },
     { key: 'start', href: 'https://register.lightor.app' },
     { key: 'signIn', href: 'https://dashboard.lightor.app' },
   ],
   legal: [
-    { key: 'terms', href: 'https://lightor.app/terms.html' },
-    { key: 'privacy', href: 'https://lightor.app/privacy.html' },
-    { key: 'refund', href: 'https://lightor.app/refund.html' },
-    { key: 'accessibility', href: 'https://lightor.app/accessibility.html' },
+    { key: 'terms', href: 'https://lightor.app/terms.html', quiet: 'too' },
+    { key: 'privacy', href: 'https://lightor.app/privacy.html', quiet: 'too' },
+    { key: 'refund', href: 'https://lightor.app/refund.html', quiet: 'too' },
+    { key: 'data-deletion', href: 'https://lightor.app/data-deletion.html', quiet: 'only' },
+    { key: 'accessibility', href: 'https://lightor.app/accessibility.html', quiet: 'too' },
   ],
 };
 
-/** LT-430: `home` is "" on the home page and "/" elsewhere, before its section anchors. */
-const Footer = ({ home = '' }: { home?: string }) => {
+/** LT-430: `home` is "" on the home page and "/" elsewhere, before its section anchors. LT-1012: `quiet` on a document (SiteShell). */
+const Footer = ({ home = '', quiet = false }: { home?: string; quiet?: boolean }) => {
   const { t, i18n } = useTranslation();
-  const shown = ({ key, own }: FooterLink) => !own || !!i18n.getResource(i18n.language, 'translation', `footer.links.${key}`);
+  const shown = ({ key, own, quiet: inQuiet }: FooterLink) =>
+    quiet ? !!inQuiet : inQuiet !== 'only' && (!own || !!i18n.getResource(i18n.language, 'translation', `footer.links.${key}`));
   const lang = i18n.language as Lang;
   // LT-715: a language with a blog of its own links it, named as in the navbar; the rest link the Hebrew one, marked as Hebrew
   // (LT-793: Russian the English one, marked as English).
   const ownBlog = blogPath(lang);
   const profiles = profilesFor(lang);
-  const hrefFor = (group: keyof typeof LINKS, { key, href }: FooterLink): string => {
+  const hrefFor = ({ key, href }: FooterLink): string => {
     if (href.startsWith('#')) return `${home}${href}`;
     if (key === 'start') return registerUrl(lang);
     if (key === 'signIn') return dashboardUrl(lang);
@@ -89,7 +93,7 @@ const Footer = ({ home = '' }: { home?: string }) => {
     if (key === 'pricing') return pricingUrl(lang, 'https://lightor.app');
     if (key === 'support') return helpUrl(lang, 'https://lightor.app');
     if (key === 'about') return aboutUrl(lang, 'https://lightor.app');
-    return group === 'legal' ? legalUrl(href, lang) : href;
+    return isDocument(key) ? legalUrl(key, lang, 'https://lightor.app') : href;
   };
   const labelFor = ({ key }: FooterLink): string => (key === 'blog' && ownBlog && lang !== 'he' ? t('nav.blog') : t(`footer.links.${key}`));
   const groups = (Object.keys(LINKS) as (keyof typeof LINKS)[])
@@ -132,7 +136,7 @@ const Footer = ({ home = '' }: { home?: string }) => {
               <ul className="mt-2">
                 {links.map((link) => (
                   <li key={link.key}>
-                    <a href={hrefFor(group, link)} className="block py-[0.32rem] text-gray-400 transition-colors hover:text-white">
+                    <a href={hrefFor(link)} className="block py-[0.32rem] text-gray-400 transition-colors hover:text-white">
                       {labelFor(link)}
                     </a>
                   </li>

@@ -18,9 +18,6 @@ const TOGGLES: { key: ToggleKey; icon: LucideIcon }[] = [
   { key: 'still', icon: PauseCircle },
 ];
 
-/** The statement: a plain page beside the privacy policy and the terms. */
-export const STATEMENT_URL = '/accessibility.html';
-
 /**
  * LT-357: lightor.app's accessibility menu, the same one every customer site
  * has (lightor-front, LT-346). Every choice is a class on <html>
@@ -136,7 +133,7 @@ const AccessibilityMenu = ({ buttonClass }: { buttonClass: string }) => {
           </div>
 
           <a
-            href={legalUrl(STATEMENT_URL, i18n.language as Lang)}
+            href={legalUrl('accessibility', i18n.language as Lang)}
             className="block py-1 text-center text-sm text-violet-700 underline underline-offset-2 dark:text-violet-300"
           >
             {t('a11y.menu.statement')}

@@ -72,6 +72,16 @@ describes Lightor as a product for small businesses.
   the product change, the table on the about page changes too.
 - The footer of every page has four groups (the product, what can be built,
   help, the legal pages), and under them that sentence with the address.
+- The documents stand in the site's own frame since 2026-12-28: the terms, the
+  privacy policy, the refund policy, how data is deleted, and the accessibility
+  statement. In Hebrew `/terms.html`, `/privacy.html`, `/refund.html`,
+  `/data-deletion.html` and `/accessibility.html`, with the English text under
+  the Hebrew one; in English `/en/terms/`, `/en/privacy/` and so on. The other
+  languages (`/fr/terms/`) have the English text, in a frame of their own
+  language. An article links the one in its language. The words are in
+  `public/<name>.html` alone.
+- An address that does not exist opens a page in the visitor's language with
+  three ways on: the home page, the sites, and help and contact.
 
 ## Building the site
 - The owner tells Lighty, the AI assistant, about the business, event or idea

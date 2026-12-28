@@ -64,8 +64,8 @@ const HelpPage = ({ lang, text, guides }: HelpData) => {
   const hrefs: Record<HelpLink, string | null> = {
     dashboard: dashboardUrl(lang),
     pricing: pricingUrl(lang),
-    refund: legalUrl('/refund.html', lang),
-    deletion: legalUrl('/data-deletion.html', lang),
+    refund: legalUrl('refund', lang),
+    deletion: legalUrl('data-deletion', lang),
     guideEditor: guide('guide-site-editor'),
     guideDomain: guide('guide-connect-domain'),
     guideAlerts: guide('guide-owner-alerts'),

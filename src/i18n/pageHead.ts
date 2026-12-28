@@ -9,7 +9,7 @@ import { ORIGIN, SEO, esc } from './seo';
  * file.
  */
 
-/** A page's address in a language (src/lib/crossLinks.ts): `pricingUrl`, `helpUrl`, `aboutUrl`. */
+/** A page's address in a language (src/lib/crossLinks.ts): `pricingUrl`, `helpUrl`, `aboutUrl`, a document's `legalUrl`. */
 type UrlOf = (lang: Lang, origin?: string) => string;
 
 interface SeoWords {
@@ -22,9 +22,9 @@ const HOME_CRUMB: Partial<Record<Lang, string>> = { he: 'לייטור', ar: 'ل�
 
 const jsonLd = (value: object): string => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...value }).replace(/</g, '\\u003c')}</script>`;
 
-/** The six versions and x-default (English, LT-921): the same list on every one of them and in the sitemap. */
-export const versionsOf = (urlOf: UrlOf): [hreflang: string, href: string][] => [
-  ...LANGS.map((l): [string, string] => [l, urlOf(l, ORIGIN)]),
+/** The page's versions, one per language in `langs`, and x-default (English, LT-921): the same list on every one of them and in the sitemap. */
+export const versionsOf = (urlOf: UrlOf, langs: readonly Lang[] = LANGS): [hreflang: string, href: string][] => [
+  ...langs.map((l): [string, string] => [l, urlOf(l, ORIGIN)]),
   ['x-default', urlOf(X_DEFAULT_LANG, ORIGIN)],
 ];
 
@@ -61,21 +61,31 @@ export const crumbsData = (lang: Lang, url: string, name: string): object => {
   return { '@type': 'BreadcrumbList', itemListElement: steps.map(([step, item], at) => ({ '@type': 'ListItem', position: at + 1, name: step, item })) };
 };
 
+interface PageHead {
+  lang: Lang;
+  urlOf: UrlOf;
+  /** The languages the page is written in, when not in all six: in any other it is the English one again, and says so (canonical). */
+  langs?: readonly Lang[];
+  seo: SeoWords;
+  data: object[];
+}
+
 /** The page's <head> lines: title, description, canonical, versions, share card, and the structured data. */
-export const pageHead = ({ lang, urlOf, seo, data }: { lang: Lang; urlOf: UrlOf; seo: SeoWords; data: object[] }): string => {
+export const pageHead = ({ lang, urlOf, langs = LANGS, seo, data }: PageHead): string => {
   const url = urlOf(lang, ORIGIN);
+  const isVersion = langs.includes(lang);
   const title = plain(seo.title);
   const description = plain(seo.description);
   const { ogLocale, image, imageAlt } = SEO[lang];
   return [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
-    `<link rel="canonical" href="${url}" />`,
-    ...versionsOf(urlOf).map(([hreflang, href]) => `<link rel="alternate" hreflang="${hreflang}" href="${href}" />`),
+    `<link rel="canonical" href="${isVersion ? url : urlOf(X_DEFAULT_LANG, ORIGIN)}" />`,
+    ...(isVersion ? versionsOf(urlOf, langs) : []).map(([hreflang, href]) => `<link rel="alternate" hreflang="${hreflang}" href="${href}" />`),
     '<meta property="og:type" content="website" />',
     '<meta property="og:site_name" content="Lightor" />',
     `<meta property="og:locale" content="${ogLocale}" />`,
-    ...LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${SEO[l].ogLocale}" />`),
+    ...langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${SEO[l].ogLocale}" />`),
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
@@ -93,8 +103,9 @@ export const pageHead = ({ lang, urlOf, seo, data }: { lang: Lang; urlOf: UrlOf;
 
 /**
  * Old links reach the English part the pricing and the support page used to
- * have (#english): they open the English page (`path`), with the query an ad
- * or an email put on them (?utm_source=...). In the Hebrew page only, before
- * anything else in its <head>, so nothing of the Hebrew page is seen on the way.
+ * have, and the documents still have (#english): they open the English page
+ * (`path`), with the query an ad or an email put on them (?utm_source=...). In
+ * the Hebrew page only, before anything else in its <head>, so nothing of the
+ * Hebrew page is seen on the way.
  */
 export const englishRedirect = (path: string): string => `<script>if(location.hash==='#english')location.replace('${path}'+location.search)</script>`;

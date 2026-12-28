@@ -11,21 +11,23 @@ import Navbar from '../src/components/Navbar.tsx';
 import { LIVE_SITES } from '../src/components/liveSites.ts';
 import i18n from '../src/i18n/index.ts';
 import { LANGS } from '../src/i18n/languages.ts';
-import { versionsOf } from '../src/i18n/pageHead.ts';
+import { englishRedirect, versionsOf } from '../src/i18n/pageHead.ts';
 import { localizeHtml } from '../src/i18n/seo.ts';
-import { GOOGLE_PLAY_URL, aboutUrl, appStoreUrl, dashboardUrl, helpUrl, registerUrl } from '../src/lib/crossLinks.ts';
+import { DOCUMENTS, GOOGLE_PLAY_URL, aboutUrl, appStoreUrl, dashboardUrl, helpUrl, legalUrl, registerUrl } from '../src/lib/crossLinks.ts';
 import { sitesUrl } from '../src/lib/siteLinks.ts';
 import { render } from '../src/pages/entry-server.ts';
 import { GUIDES } from '../src/pages/guides.ts';
-import { ENGLISH_REDIRECT, PAGE_IDS, TEXTS, URL_OF, headOf, pageData } from '../src/pages/page.ts';
+import { missingData } from '../src/pages/missing.ts';
+import { PAGE_IDS, TEXTS, URL_OF, headOf, pageData } from '../src/pages/page.ts';
 import { plain } from '../src/pricing/prices.ts';
 
 /**
  * LT-1012: "Help and contact" and "About us" in six languages, the footer
  * that links them from every page, and our address, which Cloudflare must
  * leave as it is. The dashboard's labels and what Lightor is are written here
- * by hand: words that change by mistake fail. The dist/ checks run after
- * `npm run build`.
+ * by hand: words that change by mistake fail. The documents are in
+ * documents.test.mjs, the page for an address we do not have in
+ * missing.test.mjs. The dist/ checks run after `npm run build`.
  */
 
 const ORIGIN = 'https://lightor.app';
@@ -87,7 +89,8 @@ const shown = (html, between = '') => plain(decode(html.replace(/<[^>]+>/g, betw
 const part = (tag) => (html) => html.match(new RegExp(`<${tag}\\b[\\s\\S]*?</${tag}>`))[0];
 const barOf = part('nav');
 const mainOf = part('main');
-const footerOf = part('footer');
+/** The site's own footer: a document's text can have one too. */
+const footerOf = (html) => html.match(/<footer class="lt-foot [\s\S]*?<\/footer>/)[0];
 const hrefsOf = (html) => [...html.matchAll(/<a\b[^>]*? href="([^"]*)"/g)].map(([, href]) => decode(href));
 
 /** An address of ours in the open, and not only "@lightor.app": the footer links tiktok.com/@lightor.app. */
@@ -177,7 +180,7 @@ test('the links of the help page, in their order: in its language, the guides in
   const expected = (lang) =>
     lang === 'he'
       ? [MAIL, register('he'), dashboard('he'), ...guides, dashboard('he'), '/blog/guide-site-editor/', '/blog/guide-connect-domain/', '/blog/guide-owner-alerts/', '/pricing.html', '/refund.html', '/data-deletion.html', MAIL, '/#faq']
-      : [MAIL, register(lang), dashboard(lang), dashboard(lang), `/${lang}/pricing/`, '/refund.html#english', '/data-deletion.html#english', MAIL, `/${lang}/#faq`];
+      : [MAIL, register(lang), dashboard(lang), dashboard(lang), `/${lang}/pricing/`, `/${lang}/refund/`, `/${lang}/data-deletion/`, MAIL, `/${lang}/#faq`];
   for (const lang of LANGS) {
     const main = mainOf(await render(pageData('help', lang)));
     assert.deepEqual(hrefsOf(main), expected(lang), lang);
@@ -207,13 +210,14 @@ test('each guide on the help page is a post of the blog', () => {
 
 test("the pages' own pictures are there, in the size the page says, and say nothing to a screen reader", async () => {
   const drawn = new Set();
-  for (const { id, where, data } of PAGES) {
+  const first = { help: '/pages/lighty-cheer.webp', about: '/pages/lightor-logo.webp', missing: '/pages/lighty-cast.webp' };
+  for (const { id, where, data } of [...PAGES, { id: 'missing', where: 'the 404', data: missingData('en') }]) {
     const pictures = [...mainOf(await render(data)).matchAll(/<img\b[^>]*>/g)];
     for (const [at, [img]] of pictures.entries()) {
       const { src, width, height, alt } = Object.fromEntries([...img.matchAll(/ ([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value]));
       assert.equal(alt, '', `${where}: ${src}`);
       // First the one in the top's arch: Lighty, or our logo on the about page. Everything after it waits until it is near.
-      if (at === 0) assert.equal(src, id === 'help' ? '/pages/lighty-cheer.webp' : '/pages/lightor-logo.webp', where);
+      if (at === 0) assert.equal(src, first[id], where);
       assert.equal(/ loading="lazy"/.test(img), at > 0, `${where}: ${src}`);
       if (drawn.has(src)) continue;
       drawn.add(src);
@@ -247,7 +251,11 @@ test('the footer: its groups, every link it has a name for, both pages, and unde
     const groups = [...html.matchAll(/<nav aria-label="([^"]*)">([\s\S]*?)<\/nav>/g)].map(([, name, links]) => ({ name: decode(name), links }));
     assert.deepEqual(groups.map(({ name }) => name), GROUPS[lang], lang);
     const names = groups.flatMap(({ links }) => [...links.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map(([, name]) => shown(name)));
-    assert.deepEqual(names.sort(), Object.values(i18n.getResourceBundle(lang, 'translation').footer.links).sort(), `${lang}: no link is lost`);
+    // The data deletion instructions are linked from the documents' own footer only.
+    const { 'data-deletion': deletion, ...links } = i18n.getResourceBundle(lang, 'translation').footer.links;
+    assert.ok(deletion && !names.includes(deletion), lang);
+    assert.deepEqual(names.sort(), Object.values(links).sort(), `${lang}: no link is lost`);
+    assert.deepEqual(hrefsOf(groups.at(-1).links), DOCUMENTS.filter((name) => name !== 'data-deletion').map((name) => legalUrl(name, lang, ORIGIN)), lang);
     const help = groups.at(-2);
     assert.deepEqual(hrefsOf(help.links), [helpUrl(lang, ORIGIN), aboutUrl(lang, ORIGIN), '/#faq', registerUrl(lang), dashboardUrl(lang)], lang);
     const [ask, copyright] = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([, words]) => shown(words));
@@ -375,7 +383,7 @@ test("the home page tells of the same Lightor, and sends to its language's help 
 });
 
 test('an old link to the English part of the support page opens the English page, and keeps its query', () => {
-  const code = ENGLISH_REDIRECT.match(/^<script>(.*)<\/script>$/)[1];
+  const code = englishRedirect(helpUrl('en')).match(/^<script>(.*)<\/script>$/)[1];
   const opened = (link) => {
     const { search, hash } = new URL(link, ORIGIN);
     const pages = [];
@@ -442,12 +450,13 @@ test('in every page of the frame our address is out of reach of Cloudflare: alwa
   }
 });
 
-test('in the built site the bar is white on the twelve pages alone, and only the legal pages and the pricing page name the company', { skip }, () => {
+test('in the built site the bar is white on the pages that open on violet alone, and only the documents and the pricing page name the company', { skip }, () => {
   const pages = builtPages();
   const white = pages.filter(([, html]) => / data-on="violet"/.test(html)).map(([file]) => file);
-  assert.deepEqual(white.sort(), PAGES.map(({ path }) => fileOf(path)).sort());
+  const documents = (names) => names.flatMap((name) => LANGS.map((lang) => legalUrl(name, lang)));
+  assert.deepEqual(white.sort(), [...PAGES.map(({ path }) => path), ...documents(DOCUMENTS), '/404.html'].map(fileOf).sort());
   const named = pages.filter(([, html]) => /EZ\s*Webs/i.test(html)).map(([file]) => file);
-  const allowed = ['/terms.html', '/privacy.html', '/refund.html', '/accessibility.html', '/pricing.html', ...LANGS.filter((lang) => lang !== 'he').map((lang) => `/${lang}/pricing/`)].map(fileOf);
+  const allowed = [...documents(DOCUMENTS.filter((name) => name !== 'data-deletion')), '/pricing.html', ...LANGS.filter((lang) => lang !== 'he').map((lang) => `/${lang}/pricing/`)].map(fileOf);
   assert.deepEqual(named.filter((file) => !allowed.includes(file)), []);
   assert.doesNotMatch(readFileSync('dist/llms.txt', 'utf8'), /EZ\s*Webs/i);
 });

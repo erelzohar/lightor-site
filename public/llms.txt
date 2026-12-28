@@ -81,4 +81,4 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 
 - Lightor is an Israeli website builder.
 - Contact and support: support@lightor.app
-- [Terms of Service](https://lightor.app/terms.html#english), [Privacy Policy](https://lightor.app/privacy.html#english), [Refund Policy](https://lightor.app/refund.html#english)
+- [Terms of Service](https://lightor.app/en/terms/), [Privacy Policy](https://lightor.app/en/privacy/), [Refund Policy](https://lightor.app/en/refund/) (in Hebrew: [terms](https://lightor.app/terms.html), [privacy](https://lightor.app/privacy.html), [refunds](https://lightor.app/refund.html))

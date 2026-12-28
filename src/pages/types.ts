@@ -1,7 +1,9 @@
 /**
  * LT-1012: the site's inner pages: "Help and contact" and "About us". Each is
  * one page per language, drawn to HTML when the site is built
- * (scripts/prerender-pages.mjs), like the pricing page.
+ * (scripts/prerender-pages.mjs), like the pricing page. The same build draws
+ * the documents (documents.ts) and the page for an address we do not have
+ * (missing.ts).
  */
 export type PageId = 'help' | 'about';
 
@@ -60,7 +62,15 @@ export interface AboutText {
   sites: { title: string; all: string };
 }
 
+/** The page for an address we do not have. The names of its other two cards are the bar's and the footer's. */
+export interface MissingText {
+  h1: string;
+  lead: string;
+  home: string;
+}
+
 export interface PagesText {
   help: HelpText;
   about: AboutText;
+  missing: MissingText;
 }

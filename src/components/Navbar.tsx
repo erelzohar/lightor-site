@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { LanguageLinks, LanguageMenu } from './LanguageMenu';
 import AccessibilityMenu from './AccessibilityMenu';
-import { aboutUrl, dashboardUrl, helpUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
+import { aboutUrl, dashboardUrl, helpUrl, isDocument, legalUrl, pricingUrl, registerUrl, type DocumentName } from '../lib/crossLinks';
 import { blogPath, sitesUrl } from '../lib/siteLinks';
 import { pathFor, type Lang } from '../i18n/languages';
 
@@ -20,8 +20,12 @@ const BARS = {
 };
 const BAR_OF: Record<Lang, keyof typeof BARS> = { en: 'short', he: 'short', ar: 'short', fr: 'longest', es: 'long', ru: 'long' };
 
-/** The pages that are the same page in every language: from them the language switch opens that page, from any other a language's home. */
+/** The pages that are the same page in every language, the documents too: from them the language switch opens that page, from any other a language's home. */
 const PATH_OF = { pricing: pricingUrl, help: helpUrl, about: aboutUrl };
+const pathOfPage = (current: NavbarProps['current']): ((lang: Lang) => string) => {
+  if (isDocument(current)) return (lang) => legalUrl(current, lang);
+  return current && current !== 'blog' ? (lang) => PATH_OF[current](lang) : pathFor;
+};
 
 /**
  * LT-1012: the bar's colours: everywhere, and over a violet top, where it is
@@ -54,23 +58,35 @@ interface NavbarProps {
   toggleDarkMode: () => void;
   /** LT-430: "" on the home page, "/" elsewhere, before the section anchors. */
   home?: string;
-  current?: 'blog' | 'pricing' | 'help' | 'about';
+  current?: 'blog' | 'pricing' | 'help' | 'about' | DocumentName;
   /** LT-766: a landing page's entry into the wizard (`?for=shop|booking`), for its start buttons too. */
   entry?: 'shop' | 'booking';
   /** LT-976: the page has a start button of its own in its opening (SiteShell). */
   openingStart?: boolean;
   /** LT-1012: the page opens on violet, right behind the bar (SiteShell). */
   top?: 'violet';
+  /** LT-1012: a document's bar: no links, no sign-in, no start button (SiteShell). */
+  quiet?: boolean;
 }
 
-const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingStart = false, top }: NavbarProps) => {
+/** Dark mode, on and off: in the wide bar, in the phone's menu and in a document's bar. */
+const DarkButton = ({ darkMode, toggleDarkMode, className }: Pick<NavbarProps, 'darkMode' | 'toggleDarkMode'> & { className: string }) => {
+  const { t } = useTranslation();
+  return (
+    <button onClick={toggleDarkMode} className={className} aria-label={darkMode ? t('nav.lightMode') : t('nav.darkMode')}>
+      {darkMode ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
+    </button>
+  );
+};
+
+const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingStart = false, top, quiet = false }: NavbarProps) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as Lang;
   // LT-710: the wizard and the dashboard open in the page's language.
   const REGISTER_URL = `${registerUrl(lang)}${entry ? `&for=${entry}` : ''}`;
   const DASHBOARD_URL = dashboardUrl(lang);
   const blog = blogPath(lang);
-  const pathOf = current && current !== 'blog' ? (l: Lang) => PATH_OF[current](l) : pathFor;
+  const pathOf = pathOfPage(current);
   const bar = BARS[BAR_OF[lang]];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -195,104 +211,113 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
             </a>
           </div>
 
-          {/* LT-357: the full bar from lg. With the accessibility button it no
-              longer fits a 768px tablet, and in French and Spanish it never
-              did: "start free" ran off the edge. Tablets get the phone bar.
-              LT-944: in some languages from xl (BARS). */}
-          <div className={`nav-desktop hidden items-center ${bar.links} ${bar.full}`}>
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                aria-current={l.current ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-lg py-2 font-medium transition-colors ${bar.link} ${
-                  l.current ? 'text-violet-700 dark:text-violet-300' : look.link
-                }`}
-              >
-                {l.label}
-              </a>
-            ))}
-          </div>
+          {quiet ? (
+            // Its looks are with the other pages' that open on violet (src/pages/pages.css).
+            <div className="nav-quiet">
+              <AccessibilityMenu buttonClass={look.icon} />
+              <DarkButton darkMode={darkMode} toggleDarkMode={toggleDarkMode} className={look.icon} />
+              <LanguageMenu buttonClass={look.icon} pathOf={pathOf} />
+            </div>
+          ) : (
+            <>
+              {/* LT-357: the full bar from lg. With the accessibility button it no
+                  longer fits a 768px tablet, and in French and Spanish it never
+                  did: "start free" ran off the edge. Tablets get the phone bar.
+                  LT-944: in some languages from xl (BARS). */}
+              <div className={`nav-desktop hidden items-center ${bar.links} ${bar.full}`}>
+                {links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    aria-current={l.current ? 'page' : undefined}
+                    className={`whitespace-nowrap rounded-lg py-2 font-medium transition-colors ${bar.link} ${
+                      l.current ? 'text-violet-700 dark:text-violet-300' : look.link
+                    }`}
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </div>
 
-          <div className={`nav-desktop hidden items-center gap-0.5 xl:gap-1.5 ${bar.full}`}>
-            <AccessibilityMenu buttonClass={look.icon} />
-            <button onClick={toggleDarkMode} className={look.icon} aria-label={darkMode ? t('nav.lightMode') : t('nav.darkMode')}>
-              {darkMode ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
-            </button>
-            <LanguageMenu buttonClass={look.icon} pathOf={pathOf} />
-            <a href={DASHBOARD_URL} className={`whitespace-nowrap rounded-lg px-2 py-2 font-medium ${look.signIn}`}>
-              {t('nav.signIn')}
-            </a>
-            <a
-              href={REGISTER_URL}
-              className={`whitespace-nowrap rounded-full ${look.start}`}
-            >
-              {t('nav.start')}
-            </a>
-          </div>
+              <div className={`nav-desktop hidden items-center gap-0.5 xl:gap-1.5 ${bar.full}`}>
+                <AccessibilityMenu buttonClass={look.icon} />
+                <DarkButton darkMode={darkMode} toggleDarkMode={toggleDarkMode} className={look.icon} />
+                <LanguageMenu buttonClass={look.icon} pathOf={pathOf} />
+                <a href={DASHBOARD_URL} className={`whitespace-nowrap rounded-lg px-2 py-2 font-medium ${look.signIn}`}>
+                  {t('nav.signIn')}
+                </a>
+                <a
+                  href={REGISTER_URL}
+                  className={`whitespace-nowrap rounded-full ${look.start}`}
+                >
+                  {t('nav.start')}
+                </a>
+              </div>
 
-          <div className={`nav-phone flex items-center gap-1 ${bar.phone}`}>
-            {/* It rests while the menu is open: the menu has the big one. */}
-            <a
-              href={REGISTER_URL}
-              data-waiting={open || waiting || (openingStart ? false : undefined)}
-              className={`nav-start rounded-full ${look.startShort}`}
-            >
-              {t('nav.startShort')}
-            </a>
-            <button
-              ref={buttonRef}
-              onClick={() => setOpen((v) => !v)}
-              className={`${look.icon} ${look.burger}`}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label={t('nav.menu')}
-            >
-              {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
-            </button>
-            <AccessibilityMenu buttonClass={look.icon} />
-          </div>
+              <div className={`nav-phone flex items-center gap-1 ${bar.phone}`}>
+                {/* It rests while the menu is open: the menu has the big one. */}
+                <a
+                  href={REGISTER_URL}
+                  data-waiting={open || waiting || (openingStart ? false : undefined)}
+                  className={`nav-start rounded-full ${look.startShort}`}
+                >
+                  {t('nav.startShort')}
+                </a>
+                <button
+                  ref={buttonRef}
+                  onClick={() => setOpen((v) => !v)}
+                  className={`${look.icon} ${look.burger}`}
+                  aria-expanded={open}
+                  aria-controls="mobile-menu"
+                  aria-label={t('nav.menu')}
+                >
+                  {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+                </button>
+                <AccessibilityMenu buttonClass={look.icon} />
+              </div>
+            </>
+          )}
         </div>
 
-        <div
-          ref={menuRef}
-          id="mobile-menu"
-          hidden={!open}
-          className={`nav-phone-menu border-t border-gray-200/70 px-4 pb-4 pt-2 dark:border-gray-800 ${bar.phone}`}
-        >
-          <ul className="space-y-1">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  aria-current={l.current ? 'page' : undefined}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-base font-medium text-gray-800 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10"
-                >
-                  {l.label}
+        {!quiet && (
+          <div
+            ref={menuRef}
+            id="mobile-menu"
+            hidden={!open}
+            className={`nav-phone-menu border-t border-gray-200/70 px-4 pb-4 pt-2 dark:border-gray-800 ${bar.phone}`}
+          >
+            <ul className="space-y-1">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    aria-current={l.current ? 'page' : undefined}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-lg px-3 py-2.5 text-base font-medium text-gray-800 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={DASHBOARD_URL} className="block rounded-lg px-3 py-2.5 text-base font-medium text-gray-800 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10">
+                  {t('nav.signIn')}
                 </a>
               </li>
-            ))}
-            <li>
-              <a href={DASHBOARD_URL} className="block rounded-lg px-3 py-2.5 text-base font-medium text-gray-800 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10">
-                {t('nav.signIn')}
+            </ul>
+            <div className="mt-3 flex items-center gap-2">
+              <a
+                href={REGISTER_URL}
+                className="flex-1 rounded-full bg-violet-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-violet-700"
+              >
+                {t('nav.start')}
               </a>
-            </li>
-          </ul>
-          <div className="mt-3 flex items-center gap-2">
-            <a
-              href={REGISTER_URL}
-              className="flex-1 rounded-full bg-violet-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-violet-700"
-            >
-              {t('nav.start')}
-            </a>
-            {/* On the open menu's own background, never on violet. */}
-            <button onClick={toggleDarkMode} className={LOOKS.plain.icon} aria-label={darkMode ? t('nav.lightMode') : t('nav.darkMode')}>
-              {darkMode ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
-            </button>
+              {/* On the open menu's own background, never on violet. */}
+              <DarkButton darkMode={darkMode} toggleDarkMode={toggleDarkMode} className={LOOKS.plain.icon} />
+            </div>
+            <LanguageLinks pathOf={pathOf} />
           </div>
-          <LanguageLinks pathOf={pathOf} />
-        </div>
+        )}
       </nav>
     </header>
   );

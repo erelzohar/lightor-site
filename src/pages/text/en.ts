@@ -122,6 +122,11 @@ const en: PagesText = {
     },
     sites: { title: 'Sites built here', all: 'See all the sites' },
   },
+  missing: {
+    h1: 'Page not found',
+    lead: 'The link may have changed, or it may have a typo.',
+    home: 'Home page',
+  },
 };
 
 export default en;

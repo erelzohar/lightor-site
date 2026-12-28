@@ -395,8 +395,8 @@ export const summaryHtml = (lang: Lang, blogLangs: readonly string[] = ['he']): 
   const sum = SUMMARY[lang];
   const li = (items: readonly string[]) => items.map((item) => `<li>${esc(item)}</li>`).join('\n          ');
   const links: [string, string][] = [
-    // LT-710: the wizard and the dashboard in the page's language, the
-    // two-language pages at their English part for every language but Hebrew.
+    // LT-710: the wizard and the dashboard in the page's language, and
+    // since LT-1012 the documents too.
     [registerUrl(lang), sum.links.build],
     [sitesUrl(lang), sum.links.sites],
     [`${ORIGIN}${blogPath(lang, blogLangs) ?? otherBlogPath(lang, blogLangs)}`, sum.links.blog],
@@ -404,9 +404,9 @@ export const summaryHtml = (lang: Lang, blogLangs: readonly string[] = ['he']): 
     [pricingUrl(lang, ORIGIN), sum.links.pricing],
     [helpUrl(lang, ORIGIN), sum.links.support],
     [aboutUrl(lang, ORIGIN), sum.links.about],
-    [legalUrl(`${ORIGIN}/privacy.html`, lang), sum.links.privacy],
-    [legalUrl(`${ORIGIN}/terms.html`, lang), sum.links.terms],
-    [legalUrl(`${ORIGIN}/refund.html`, lang), sum.links.refund],
+    [legalUrl('privacy', lang, ORIGIN), sum.links.privacy],
+    [legalUrl('terms', lang, ORIGIN), sum.links.terms],
+    [legalUrl('refund', lang, ORIGIN), sum.links.refund],
   ];
   const others = LANGS.filter((l) => l !== lang).map(
     (l) => `<a href="${ORIGIN}${pathFor(l)}" hreflang="${l}" lang="${l}">${esc(NATIVE_NAME[l])}</a>`,

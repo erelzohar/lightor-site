@@ -44,10 +44,22 @@ The pricing page (`/pricing.html`, `/en/pricing/` and one per language) is in
 drawn into HTML by `scripts/prerender-pricing.mjs`.
 
 The other pages inside the site's frame share one shell (`page.html`) and one
-folder, `src/pages/`: "Help and contact" (`/support.html`, `/en/support/`) and
-"About us" (`/about/`, `/en/about/`), each in every language, with their words
-in `text/<lang>.ts`, drawn by `scripts/prerender-pages.mjs`. What a new kind of
-page needs is listed at the top of `src/pages/page.ts`.
+folder, `src/pages/`, and are drawn by `scripts/prerender-pages.mjs`:
+
+- "Help and contact" (`/support.html`, `/en/support/`) and "About us"
+  (`/about/`, `/en/about/`), each in every language, with their words in
+  `text/<lang>.ts`. What a new kind of page needs is listed at the top of
+  `page.ts`.
+- The documents: terms, privacy, refund, data deletion and accessibility. Their
+  words are in `public/<name>.html` alone, in Hebrew and in English: change
+  them there, both languages and the date. The build puts them into the frame
+  (`documents.ts`): `/<name>.html`, the address the stores, Google, Meta and
+  AWS have, shows both texts, and `/<lang>/<name>/` the English one. The phone
+  apps open these pages from their buying screen, so their bar and footer lead
+  to no price, to no signup and to no dashboard (`quiet` in
+  `src/components/SiteShell.tsx`).
+- The page for an address we do not have (`missing.ts`): `dist/404.html`, one
+  file with all the languages in it, opens in the visitor's own.
 
 An email address stands in a page only through `src/components/MailLink.tsx`:
 the build marks those links (`scripts/keep-mail.mjs`), so that Cloudflare does

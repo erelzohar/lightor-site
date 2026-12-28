@@ -357,6 +357,8 @@ export default {
       privacy: 'מדיניות פרטיות',
       terms: 'תנאי שימוש',
       refund: 'מדיניות ביטולים והחזרים',
+      // LT-1012: only the documents' own footer links it.
+      'data-deletion': 'הוראות מחיקת נתונים',
       accessibility: 'הצהרת נגישות'
     },
     // LT-1012: right before our address (Footer).

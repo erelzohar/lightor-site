@@ -343,6 +343,8 @@ export default {
       privacy: 'سياسة الخصوصية',
       terms: 'شروط الخدمة',
       refund: 'سياسة الاسترداد',
+      // LT-1012: only the documents' own footer links it.
+      'data-deletion': 'تعليمات حذف البيانات',
       accessibility: 'بيان إمكانية الوصول'
     },
     // LT-1012: right before our address (Footer).

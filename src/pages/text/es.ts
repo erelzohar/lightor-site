@@ -122,6 +122,11 @@ const es: PagesText = {
     },
     sites: { title: 'Sitios creados aquí', all: 'Ver todos los sitios' },
   },
+  missing: {
+    h1: 'Página no encontrada',
+    lead: 'Puede que el enlace haya cambiado o que tenga un error.',
+    home: 'Página de inicio',
+  },
 };
 
 export default es;

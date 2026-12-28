@@ -28,8 +28,11 @@ const PAGES_ONLY = [':(exclude)src/pages', ':(exclude)src/i18n/pageHead.ts'];
 const HOME = ['index.html', 'src', ':(exclude)src/blog', ...PRICING_ONLY, ...PAGES_ONLY, 'vite.config.ts', 'scripts/prerender-home.mjs'];
 /** LT-944: the pricing page, in every language. */
 const PRICING = ['pricing.html', 'src/pricing', 'src/i18n/pageHead.ts', 'scripts/prerender-pricing.mjs'];
-/** LT-1012: the help and about pages, in every language. */
-const PAGES = ['page.html', 'src/pages', 'src/i18n/pageHead.ts', 'public/pages', 'scripts/prerender-pages.mjs'];
+/** LT-1012: the help and about pages, in every language. The documents and the 404 are drawn by files of their own beside theirs. */
+const NOT_THEIRS = ['DocumentPage.tsx', 'documents.ts', 'MissingPage.tsx', 'missing.ts'].map((file) => `:(exclude)src/pages/${file}`);
+const PAGES = ['page.html', 'src/pages', ...NOT_THEIRS, 'src/i18n/pageHead.ts', 'public/pages', 'scripts/prerender-pages.mjs'];
+/** LT-1012: a document is its words, in one file for Hebrew and English: a change of its frame is no news of it. */
+const documents = (...names) => Object.fromEntries(names.flatMap((name) => [`/${name}.html`, `/en/${name}/`].map((path) => [path, [`public/${name}.html`]])));
 const SOURCES = {
   '/': HOME,
   '/en/': HOME,
@@ -55,10 +58,7 @@ const SOURCES = {
   '/fr/about/': PAGES,
   '/es/about/': PAGES,
   '/ru/about/': PAGES,
-  '/privacy.html': ['public/privacy.html'],
-  '/terms.html': ['public/terms.html'],
-  '/refund.html': ['public/refund.html'],
-  '/accessibility.html': ['public/accessibility.html'],
+  ...documents('privacy', 'terms', 'refund', 'accessibility'),
 };
 
 const fail = (message) => {

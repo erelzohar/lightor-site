@@ -126,6 +126,11 @@ const fr: PagesText = {
     },
     sites: { title: 'Des sites créés ici', all: 'Voir tous les sites' },
   },
+  missing: {
+    h1: 'Page introuvable',
+    lead: 'Le lien a peut-être changé, ou il contient une faute de frappe.',
+    home: 'Page d’accueil',
+  },
 };
 
 export default fr;

@@ -122,6 +122,11 @@ const he: PagesText = {
     },
     sites: { title: 'אתרים שנבנו כאן', all: 'לכל האתרים' },
   },
+  missing: {
+    h1: 'הדף לא נמצא',
+    lead: 'אולי הקישור השתנה, או שנפלה בו טעות.',
+    home: 'לדף הבית',
+  },
 };
 
 export default he;

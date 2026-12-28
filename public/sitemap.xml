@@ -345,28 +345,77 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://lightor.app/ru/about/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/about/" />
   </url>
+  <!-- LT-1012: the documents, in the two languages they are written in (src/pages/documents.ts). -->
   <url>
     <loc>https://lightor.app/privacy.html</loc>
     <lastmod>2026-10-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://lightor.app/en/privacy/</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/privacy/" />
   </url>
   <url>
     <loc>https://lightor.app/terms.html</loc>
     <lastmod>2026-10-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/terms.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/terms/" />
+  </url>
+  <url>
+    <loc>https://lightor.app/en/terms/</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/terms.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/terms/" />
   </url>
   <url>
     <loc>https://lightor.app/refund.html</loc>
     <lastmod>2026-10-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/refund.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/refund/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/refund/" />
+  </url>
+  <url>
+    <loc>https://lightor.app/en/refund/</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/refund.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/refund/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/refund/" />
   </url>
   <url>
     <loc>https://lightor.app/accessibility.html</loc>
     <lastmod>2026-10-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/accessibility.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/accessibility/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/accessibility/" />
+  </url>
+  <url>
+    <loc>https://lightor.app/en/accessibility/</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://lightor.app/accessibility.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightor.app/en/accessibility/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightor.app/en/accessibility/" />
   </url>
 </urlset>
