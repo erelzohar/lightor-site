@@ -470,3 +470,9 @@ test("the strip behind a phone's clock goes on from the violet: the bar's header
   assert.equal(tops.length, 2, 'light and dark');
   for (const violet of tops) assert.match(violet, /^linear-gradient\(var\(--pg-violet-top\), /);
 });
+
+test('whoever asked for less motion gets no transition at all: a very short one on everything left links unpainted', () => {
+  const css = readFileSync('src/index.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(css, /transition-duration: 0\.01ms/);
+  assert.equal(css.match(/transition: none !important;/g)?.length, 2, "the device's setting and the accessibility menu's choice");
+});

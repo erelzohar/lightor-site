@@ -42,14 +42,17 @@ section[id] {
   @apply bg-violet-600 text-white;
 }
 
-/* Reduced motion preferences */
+/* Reduced motion preferences. No transition at all, rather than a very short
+   one: with a duration and no property named, every element on the page has a
+   transition of everything, and Chrome then sometimes leaves a link's text
+   unpainted (LT-1012, 2 of 36 looks at "About us"). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
@@ -125,8 +128,7 @@ html.a11y-still *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   animation-delay: 0s !important;
-  transition-duration: 0.01ms !important;
-  transition-delay: 0s !important;
+  transition: none !important;
   scroll-behavior: auto !important;
 }
 
