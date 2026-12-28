@@ -32,7 +32,7 @@ interface SiteShellProps {
    * pages from their buying screen, and the stores allow no way from there to
    * our prices: so the bar has the logo and the visitor's own choices alone,
    * and the footer how to reach us and the documents. Nothing in either leads
-   * to the prices, the wizard or the dashboard.
+   * to the prices, the wizard, the dashboard or a store.
    */
   quiet?: boolean;
 }

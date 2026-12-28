@@ -126,9 +126,13 @@ const Footer = ({ home = '', quiet = false }: { home?: string; quiet?: boolean }
                 </li>
               ))}
             </ul>
-            {/* LT-656: the apps, under the profiles. */}
-            <p className="mt-6 text-sm font-semibold text-gray-300">{t('stores.footer')}</p>
-            <StoreLinks tone="dark" className="mt-3" />
+            {/* LT-656: the apps, under the profiles. LT-1012: not on a document: the iPhone app opens it, and Apple allows no other store's name in an app. */}
+            {!quiet && (
+              <>
+                <p className="mt-6 text-sm font-semibold text-gray-300">{t('stores.footer')}</p>
+                <StoreLinks tone="dark" className="mt-3" />
+              </>
+            )}
           </div>
           {groups.map(({ group, links }) => (
             <nav key={group} aria-label={t(`footer.${group}`)}>

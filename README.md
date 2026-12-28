@@ -56,7 +56,7 @@ folder, `src/pages/`, and are drawn by `scripts/prerender-pages.mjs`:
   (`documents.ts`): `/<name>.html`, the address the stores, Google, Meta and
   AWS have, shows both texts, and `/<lang>/<name>/` the English one. The phone
   apps open these pages from their buying screen, so their bar and footer lead
-  to no price, to no signup and to no dashboard (`quiet` in
+  to no price, signup, dashboard or store (`quiet` in
   `src/components/SiteShell.tsx`).
 - The page for an address we do not have (`missing.ts`): `dist/404.html`, one
   file with all the languages in it, opens in the visitor's own.

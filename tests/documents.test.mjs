@@ -255,15 +255,15 @@ test("the headlines are in the letters of every page's, and nothing squeezes the
 
 /* ---------- the quiet frame ---------- */
 
-/** The prices, the wizard and the dashboard, and every page of ours that sells. */
-const SELLS = /pricing|register\.|dashboard\.|#(?:how|lighty|features|faq|showcase)|\/sites|\/blog/;
+/** The prices, the wizard and the dashboard, every page of ours that sells, and the two stores: the iPhone app opens these pages, and may not name another store. */
+const SELLS = /pricing|register\.|dashboard\.|#(?:how|lighty|features|faq|showcase)|\/sites|\/blog|apps\.apple|play\.google/;
 
-test('the frame of a document has no way to the prices, the wizard or the dashboard', () => {
+test('the frame of a document has no way to the prices, the wizard, the dashboard or a store', () => {
   for (const { name, lang, where, frame } of PAGES) {
     const t = i18n.getFixedT(lang);
     const hrefs = hrefsOf(frame);
     assert.deepEqual(hrefs.filter((href) => SELLS.test(href)), [], where);
-    for (const key of ['nav.start', 'nav.startShort', 'nav.signIn', 'nav.pricing', 'nav.menu', 'footer.links.start', 'footer.links.pricing']) assert.ok(!frame.includes(`>${t(key)}<`) && !frame.includes(`"${t(key)}"`), `${where}: ${t(key)}`);
+    for (const key of ['nav.start', 'nav.startShort', 'nav.signIn', 'nav.pricing', 'nav.menu', 'footer.links.start', 'footer.links.pricing', 'stores.footer']) assert.ok(!frame.includes(`>${t(key)}<`) && !frame.includes(`"${t(key)}"`), `${where}: ${t(key)}`);
 
     const [header, footer] = [frame.slice(frame.indexOf('<header'), frame.indexOf('</header>')), frame.slice(frame.indexOf('<footer class="lt-foot '))];
     // The bar: the logo, accessibility, dark mode, and the document in the six languages.
