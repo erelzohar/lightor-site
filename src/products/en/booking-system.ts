@@ -90,7 +90,7 @@ const bookingSystem: ProductWords = {
           {
             tint: 'lilac',
             title: 'Your questions',
-            text: 'A short answer, a long note, an address, a choice or a tick box. Required or not, and only for some services if you like.',
+            text: 'A short answer, a long note, an address, a choice or a tick box, and on paid plans a document. Required or not, and only for some services if you like.',
             shot: 'booking-questions',
           },
           {

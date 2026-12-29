@@ -59,7 +59,7 @@ const landingPageBuilder: ProductWords = {
           shot: 'leads-phone',
           points: [
             '**A status for each:** new, contacted or closed.',
-            '**A type for each question:** short text, an address with suggestions, a long note, a choice of 2 to 10 options, or a tick box.',
+            '**A type for each question:** short text, an address with suggestions, a long note, a choice of 2 to 10 options, or a tick box. On paid plans, a document or a picture too.',
             '**The answers beside the message,** with buttons to call and to write on WhatsApp.',
           ],
         },

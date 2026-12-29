@@ -54,6 +54,7 @@ const freeOnlineStore: ProductWords = {
           shot: 'shop-home',
           points: [
             '**Several photos together.** Each one becomes a draft product.',
+            '**From a CSV file.** A row for each product, with its name and price. Exports from Shopify, Wix and WooCommerce work as they are.',
             '**From your gallery.** Pictures already on your site become products in one step.',
             '**In a chat with Lighty.** Attach up to 6 pictures and ask for a product. It is made when you confirm.',
             '**At your own pace.** Everything stays editable, and a product can stay a draft until you are ready to show it.',
