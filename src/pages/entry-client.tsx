@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import i18n from '../i18n';
 import '../index.css';
+import '../components/question-lines.css';
 import './pages.css';
 import PageApp from './PageApp';
 import { DATA_ID, WORDS_ATTR, type DocumentWords, type PageData } from './data';

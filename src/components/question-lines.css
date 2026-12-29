@@ -1,0 +1,32 @@
+/*
+ * LT-1012: questions, the site's own cards (QuestionCard), drawn as plain
+ * lines with a "+" that turns to a "-" once open. A question stays where it is
+ * when it opens. LT-1020: a file of its own, for the inner pages and the
+ * pricing page; the page gives the colours (--lines-*). The class is said
+ * twice, so that it wins over the card's own look.
+ */
+.lt-lines { margin-top: -0.34rem; }
+.lt-lines.lt-lines details[class] { border: 0; border-bottom: 0.08rem solid var(--lines-line); border-radius: 0; background: none; }
+.lt-lines.lt-lines summary { gap: 1rem; padding: 1rem 0.1rem; border-radius: 0.4rem; }
+.lt-lines.lt-lines details[open] > summary { padding-bottom: 0; }
+.lt-lines.lt-lines h3 { display: grid; align-content: center; min-height: 2.32rem; color: var(--lines-ink); font-size: 1.13rem; font-weight: 700; line-height: 1.45; }
+.lt-lines.lt-lines summary svg { display: none; }
+.lt-lines.lt-lines summary::after {
+  content: '';
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  background:
+    linear-gradient(var(--lines-sign) 0 0) center / 100% 0.11rem no-repeat,
+    linear-gradient(var(--lines-sign) 0 0) center / 0.11rem 100% no-repeat;
+}
+.lt-lines.lt-lines details[open] > summary::after { background-size: 100% 0.11rem, 0 0; }
+.lt-lines.lt-lines summary + div { padding: 0 0.1rem 1rem; color: var(--lines-text); font-size: 1.13rem; font-weight: 500; }
+.lt-lines.lt-lines summary + div p { line-height: 1.45; text-wrap: pretty; }
+.lt-lines.lt-lines summary + div p + p { margin-top: 0.35rem; }
+.lt-lines.lt-lines summary + div a { margin-block: -0.6rem; padding-block: 0.6rem; color: var(--lines-link); font-weight: 700; }
+/* The system's own colours leave no "+": its arrow comes back. */
+@media (forced-colors: active) {
+  .lt-lines.lt-lines summary svg { display: block; }
+  .lt-lines.lt-lines summary::after { content: none; }
+}

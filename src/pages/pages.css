@@ -29,6 +29,12 @@
   --pg-arch: #efe7ff;
   /* The side padding. Enlarged text does not widen a phone's: the words need the room. */
   --pg-side: clamp(min(1rem, 5vw), 4vw, 2.5rem);
+  /* The questions (src/components/question-lines.css). */
+  --lines-ink: var(--pg-ink);
+  --lines-text: var(--pg-text);
+  --lines-line: var(--pg-line);
+  --lines-sign: var(--pg-sign);
+  --lines-link: var(--pg-link);
   container-type: inline-size;
   padding-bottom: 2.6rem;
   color: var(--pg-ink);
@@ -182,34 +188,6 @@ header nav[data-on='violet'] :focus-visible:not(.lt-ui, .lt-ui *, #language-menu
 .pg-more a { display: inline-block; margin-block: -0.6rem; padding-block: 0.6rem; color: var(--pg-link); font-weight: 700; }
 .pg-more a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 
-/* The questions: the site's own card (QuestionCard), drawn here as plain
-   lines with a "+" that turns to a "-" once open. A question stays where it is
-   when it opens. */
-.pg-questions { margin-top: -0.34rem; }
-.pg .pg-questions details[class] { border: 0; border-bottom: 0.08rem solid var(--pg-line); border-radius: 0; background: none; }
-.pg .pg-questions summary { gap: 1rem; padding: 1rem 0.1rem; border-radius: 0.4rem; }
-.pg .pg-questions details[open] > summary { padding-bottom: 0; }
-.pg .pg-questions h3 { display: grid; align-content: center; min-height: 2.32rem; color: var(--pg-ink); font-size: 1.13rem; font-weight: 700; line-height: 1.45; }
-.pg .pg-questions summary svg { display: none; }
-.pg .pg-questions summary::after {
-  content: '';
-  flex: none;
-  width: 0.75rem;
-  height: 0.75rem;
-  background:
-    linear-gradient(var(--pg-sign) 0 0) center / 100% 0.11rem no-repeat,
-    linear-gradient(var(--pg-sign) 0 0) center / 0.11rem 100% no-repeat;
-}
-.pg .pg-questions details[open] > summary::after { background-size: 100% 0.11rem, 0 0; }
-.pg .pg-questions summary + div { padding: 0 0.1rem 1rem; color: var(--pg-text); font-size: 1.13rem; font-weight: 500; }
-.pg .pg-questions summary + div p { line-height: 1.45; text-wrap: pretty; }
-.pg .pg-questions summary + div p + p { margin-top: 0.35rem; }
-.pg .pg-questions summary + div a { margin-block: -0.6rem; padding-block: 0.6rem; color: var(--pg-link); font-weight: 700; }
-/* The system's own colours leave no "+": its arrow comes back. */
-@media (forced-colors: active) {
-  .pg .pg-questions summary svg { display: block; }
-  .pg .pg-questions summary::after { content: none; }
-}
 .pg-end { margin-top: 1.4rem; font-size: 1.1rem; }
 .pg-end a { padding-block: 0.7rem; color: var(--pg-link); font-weight: 700; }
 .pg-end a:hover { text-decoration: underline; text-underline-offset: 0.25em; }

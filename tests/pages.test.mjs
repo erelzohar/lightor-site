@@ -464,9 +464,11 @@ test('in the built site the bar is white on the pages that open on violet alone,
 /* ---------- the style ---------- */
 
 test('no size on these pages is in px, and nothing on them moves', () => {
-  const css = readFileSync('src/pages/pages.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  assert.doesNotMatch(css, /\d\s*px\b/);
-  assert.doesNotMatch(css, /animation|transition|@keyframes/);
+  for (const file of ['src/pages/pages.css', 'src/components/question-lines.css']) {
+    const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.doesNotMatch(css, /\d\s*px\b/, file);
+    assert.doesNotMatch(css, /animation|transition|@keyframes/, file);
+  }
 });
 
 test("the strip behind a phone's clock goes on from the violet: the bar's header has its first colour, at the top of the page only, and shows none of it", async () => {

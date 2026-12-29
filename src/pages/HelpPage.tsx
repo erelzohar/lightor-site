@@ -98,7 +98,7 @@ const HelpPage = ({ lang, text, guides }: HelpData) => {
             {text.faq.title}
           </h2>
           <div>
-            <div className="pg-questions">
+            <div className="lt-lines">
               {text.faq.items.map(({ q, a, links }, at) => (
                 <QuestionCard key={q} q={q} a={a} links={linksOf(links)} open={at === 0 || undefined} />
               ))}
