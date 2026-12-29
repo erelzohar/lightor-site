@@ -3,7 +3,7 @@ title: "מערכת לידים לעסק קטן: ניהול לידים, טופס �
 description: מערכת לידים חינמית שמחוברת לאתר שלכם - טופס פניות עם שאלות משלכם, ניהול לידים עם סטטוס לכל פנייה, והתראה על כל ליד חדש. מתחילים בחינם, בלי אשראי.
 keyword: מערכת לידים, ניהול לידים, מערכת לידים חינמית
 date: 2026-11-24
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 <!-- LT-1022: a product page. Its words are in src/products/he/leads-system.ts (blog/README.md, "Product pages"). -->

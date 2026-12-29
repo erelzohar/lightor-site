@@ -3,7 +3,7 @@ title: "Appointment reminder and confirmation text templates: 16 to copy"
 seo_title: "Appointment reminder text templates: 16 to copy | Lightor"
 description: Ready-to-copy appointment reminder and confirmation texts for small businesses, with when to send each one, what to include and how to ask for consent.
 date: 2026-11-24
-updated: 2026-12-27
+updated: 2026-12-30
 keyword: appointment reminder text templates
 tags: Reminders, Bookings
 related: booking-system-for-small-business, free-website-builder-for-small-business
