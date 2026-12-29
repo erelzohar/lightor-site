@@ -397,7 +397,7 @@ const PricingApp = ({ data }: { data: PricingData }) => {
             {/* A "$" that is not the American one: which dollars they are, once for all the cards (LT-760). */}
             {plans.plus.month.currency === 'CAD' && <p className="pr-dollars">{text.cad}</p>}
           </header>
-          <div className="pr-wrap pr-cards" style={COLUMNS}>
+          <div className={`pr-wrap pr-cards${plans.plus.month.currency === 'ILS' ? ' pr-cards-ils' : ''}`} style={COLUMNS}>
             {PLAN_IDS.map((id) => (
               <PlanCard key={id} id={id} text={text} lang={lang} plans={plans} />
             ))}

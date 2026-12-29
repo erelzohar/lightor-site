@@ -181,7 +181,11 @@
 .pr-cards:is(:lang(en), :lang(fr), :lang(es)) { --pr-size: 0.92rem; }
 .pr-cards:lang(ar) { --pr-amount: 1.9rem; }
 .pr-cards:lang(ru) { --pr-amount: 1.75rem; --pr-size: 0.9rem; }
+/* A visitor from Israel: shekels are wider than the dollars these pages are drawn with, and the rows stay as they are. */
+.pr-cards-ils:lang(en) { --pr-amount: 1.65rem; }
+.pr-cards-ils:lang(es) { --pr-amount: 1.9rem; }
 .pr:has(#pr-year:checked) .pr-cards { --pr-amount: 1.65rem; }
+.pr:has(#pr-year:checked) .pr-cards-ils:is(:lang(fr), :lang(es)) { --pr-amount: 1.5rem; }
 .pr:has(#pr-year:checked) .pr-cards:is(:lang(ar), :lang(ru)) { --pr-amount: 1.45rem; }
 
 .pr-card {
@@ -488,6 +492,7 @@
   .pr-cards { grid-template-columns: repeat(var(--pr-plans), 1fr); }
   /* A year's price and its word stay on one line in the narrowest of these cards too. */
   .pr-price b { font-size: min(3.4rem, 4.25cqi); }
+  .pr-by-year:lang(ar) b { font-size: min(3.05rem, 3.55cqi); }
   .pr-phones img { width: 34%; }
 
   /* All of it in one row: the title over its price, the text, the note. */

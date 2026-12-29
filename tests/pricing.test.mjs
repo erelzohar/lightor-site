@@ -577,8 +577,10 @@ test("the cards print the prices of the visitor's country, in the page's own wri
       assert.deepEqual(dollarsOf(html), canadian ? [text.cad] : [], where);
       assert.ok(cardsOf(html).every((card) => !card.words.includes(text.cad)), where);
       if (canadian) assert.ok(html.indexOf('class="pr-dollars"') < html.indexOf('class="pr-card '), where);
+      // LT-1020: shekels, and only they, have letters of their own size in the cards (pricing.css).
+      assert.equal(html.includes('<div class="pr-wrap pr-cards pr-cards-ils"'), country === ISRAEL, where);
       // The answers and the payments band name every country's prices already: they never change. The agent's band has the visitor's own.
-      const still = (page) => withoutCards(page).replace(bandOf(page, 'whatsapp'), '').replace(DOLLARS_LINE, '');
+      const still = (page) => withoutCards(page).replace(bandOf(page, 'whatsapp'), '').replace(DOLLARS_LINE, '').replace(' pr-cards-ils"', '"');
       assert.equal(still(html), still(drawn), where);
       const agent = shown(bandOf(html, 'whatsapp'));
       assert.ok(agent.includes(`${country === ISRAEL ? AGENT[lang] : canadian ? '$28.60' : '$20.90'} ${text.per.month}`), where);
