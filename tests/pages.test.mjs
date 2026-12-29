@@ -548,10 +548,30 @@ test('in the built site the bar is white on the pages that open on violet alone,
 /* ---------- the style ---------- */
 
 test('no size on these pages is in px, and nothing on them moves', () => {
-  for (const file of ['src/pages/pages.css', 'src/pages/agent.css', 'src/components/how-panel.css', 'src/components/question-lines.css']) {
+  for (const file of ['src/pages/pages.css', 'src/pages/agent.css', 'src/components/how-panel.css', 'src/components/question-lines.css', 'src/components/until-fonts.css']) {
     const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     assert.doesNotMatch(css, /\d\s*px\b/, file);
     assert.doesNotMatch(css, /animation|transition|@keyframes/, file);
+  }
+});
+
+test("what stands in for the letters until they arrive is written once, comes from the device, and is on the home and on the agent's page", { skip }, () => {
+  const faces = readFileSync('src/components/until-fonts.css', 'utf8').match(/^@font-face .*$/gm);
+  const written = new Set(faces.map((face) => face.match(/font-family: '(Until [^']+)'/)[1]));
+  for (const face of faces) {
+    assert.match(face, /src: local\(/, face);
+    assert.doesNotMatch(face, /url\(/, face);
+    // As wide as the letters it stands in for, and for no others: Arabic is the system's own before and after.
+    assert.match(face, /size-adjust: [\d.]+%; unicode-range: (?:U\+0-4FF, U\+2000-206F|U\+590-5FF|U\+400-4FF);/, face);
+  }
+  for (const [file, path] of [['src/components/hero.css', '/'], ['src/pages/agent.css', agentUrl('en')]]) {
+    const css = readFileSync(file, 'utf8');
+    assert.doesNotMatch(css, /@font-face/, file);
+    const named = css.match(/'Until [^']+'/g).map((name) => name.slice(1, -1));
+    assert.ok(named.length > 0, file);
+    assert.deepEqual(named.filter((name) => !written.has(name)), [], file);
+    const loaded = [...readFileSync(fileOf(path), 'utf8').matchAll(/href="(\/assets\/[^"]+\.css)"/g)].map(([, href]) => readFileSync(`dist${href}`, 'utf8')).join('');
+    for (const name of named) assert.match(loaded, new RegExp(`@font-face\\{font-family:["']?${name}["']?;`), `${path}: ${name}`);
   }
 });
 
