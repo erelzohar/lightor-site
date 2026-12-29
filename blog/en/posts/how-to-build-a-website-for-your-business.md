@@ -100,7 +100,7 @@ Then put the link everywhere customers meet you. Add it to your Google Business 
 
 With Lightor, steps 3 to 6 happen in one conversation. You tell Lighty, Lightor's AI assistant, about your business in plain words, and he writes the texts, picks a design and shows you the site in about a minute. You can see it before you sign up, and signing up is free.
 
-- **Building and editing:** ask Lighty for online booking or an inquiry form; any site can also show products. Click any text, picture or section to change it, by hand or with Lighty, try another of the ten designs, and publish in one click.
+- **Building and editing:** ask Lighty for online booking or an inquiry form; any site can also show products. Click any text, picture or section to change it, by hand or with Lighty, try another design, and publish in one click.
 - **Your address:** every site gets yourname.lightor.app. On Lightor+ and Lightor Pro you can connect your own domain: you buy it from any registrar and set one record and one forward there, and the security certificate is set up automatically, usually within minutes, sometimes a few hours. Lightor does not sell domains or email mailboxes.
 - **Your clock:** your time zone follows the state in your business address, so write it in full ("Austin, TX"), and times show on a 12-hour clock.
 - **Bookings:** services with length and price, your hours, breaks and vacations, and your own booking questions. A US customer gets the 6-digit booking code by text, and the confirmation and reminders on WhatsApp, so until Lightor's US text-message sender is live, a customer needs WhatsApp to receive them.

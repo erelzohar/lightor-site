@@ -44,7 +44,7 @@ In Lightor the build is free and takes about a minute, and the site can stay on 
 You describe the business, and Lighty does the technical work:
 
 1. **Tell Lighty about the business** at [register.lightor.app](https://register.lightor.app/?lang=en): what you offer, where, and what customers should do on the site.
-2. **See the site in about a minute**, with its texts written and one of ten designs chosen.
+2. **See the site in about a minute**, with its texts written and its design ready.
 3. **Ask for what it should do**: take bookings, collect inquiries, or show products. Lighty can also create your services with their prices and lengths.
 4. **Sign up free**, and the site goes live at yourname.lightor.app. You can change the name in Settings.
 5. **Finish it in the editor**: click any text, picture or section and change it, by hand or with Lighty, then publish in one click.

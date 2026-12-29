@@ -91,7 +91,8 @@ describes Lightor as a product for small businesses.
   in about a minute, on a computer with a "מחשב" / "טלפון" switch, and says in
   a few words what it did. Under the site: "עריכה" (write to Lighty what to change),
   "פרסום בחינם" (sign up and publish), and above it "עיצוב מחדש", which tries
-  the site in another of the ten designs (LT-659, LT-671). The "what I
+  the same site in another design, made for it (LT-659, LT-671, LT-1016: there is
+  no list of styles, and no number of designs to name). The "what I
   understood" chips are gone since 2026-12-06 (LT-754): never describe them.
   Bookings, inquiries or products are asked of Lighty in the chat, not chosen
   on a chip. Without an account a visitor builds one site and changes it once
@@ -170,9 +171,11 @@ describes Lightor as a product for small businesses.
   about that first. On every paid plan the owner can also connect an own domain
   (see "An own domain").
 - Editing (dashboard, "עיצוב האתר"): click any text, picture or section and
-  change it, by hand or with Lighty; add sections, reorder them, choose one of
-  ten styles, the main colour, fonts, buttons and corners; save and publish in
-  one click. AI pictures in the editor: 10 a month on Lightor+, 40 on Lightor
+  change it, by hand or with Lighty; add sections, reorder them; one button,
+  "עיצוב אחר", gives the whole site another design (LT-1016: the texts, the
+  pictures and the colours stay, the fonts, buttons and corners change with it,
+  and "back" returns the one before); set the main colour, fonts, buttons and
+  corners; save and publish in one click. AI pictures in the editor: 10 a month on Lightor+, 40 on Lightor
   Pro, 100 on Lightor Max; the free plan's 5 are for the site build and for products made from a
   few words (LT-568).
 - Languages (six, LT-793): English, Hebrew, Arabic, French, Spanish and Russian, right-to-left included.

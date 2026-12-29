@@ -20,7 +20,7 @@ With Lightor you can open a free online store: tell Lighty, our AI assistant, wh
 You describe what you sell, and Lighty builds the store. No code and no theme to set up:
 
 1. **Tell Lighty what you sell** at [register.lightor.app](https://register.lightor.app/?lang=en&for=shop): the products, who buys them, and where you are.
-2. **See the store in about a minute.** Lighty writes the texts, picks one of ten designs and adds up to 5 sample products, marked in the dashboard as samples to replace.
+2. **See the store in about a minute.** Lighty writes the texts, designs the store and adds up to 5 sample products, marked in the dashboard as samples to replace.
 3. **Replace the samples with your products**: upload a photo and let Lighty fill in the rest, or write a few words about each one.
 4. **Sign up free**, and the store goes live at its own address, such as yourname.lightor.app.
 5. **Share the link** on your social profiles, your Google Business Profile and in messages to customers.

@@ -32,7 +32,7 @@ Most visitors will open the page on a phone, often from an ad, a social profile 
 You describe the offer in plain words, and Lighty builds the page. There is nothing to install and no template to fill in:
 
 1. **Tell Lighty what the page is for** at [register.lightor.app](https://register.lightor.app/?lang=en): the offer, the people it is for, and the one thing they should do.
-2. **See the page in about a minute.** Lighty writes the headline and the texts and picks one of ten designs.
+2. **See the page in about a minute.** Lighty writes the headline and the texts and designs the page.
 3. **Choose what the page collects**: bookings in a calendar, or inquiries through a form.
 4. **Try another look** with the "Redesign" button, which shows the same page in another design.
 5. **Sign up free**, and the page goes live at its own address.

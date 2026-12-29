@@ -19,9 +19,9 @@ Lightor is a free AI website builder: you tell Lighty, its AI assistant, about y
 You describe the business, the AI writes and designs the site, and then you change whatever you want. No code, no templates to fill in and nothing to install. Here is the whole path:
 
 1. **Describe your business** to Lighty at [register.lightor.app](https://register.lightor.app/?lang=en): what you do, who you serve, where you work, and what you want visitors to do.
-2. **See the site in about a minute.** Lighty writes the texts for every section and picks one of ten designs.
+2. **See the site in about a minute.** Lighty writes the texts for every section and designs the site.
 3. **Check the site.** If something is off, press "Edit" and tell Lighty what to change.
-4. **Try another look.** The "Redesign" button shows the same site in another of the ten designs.
+4. **Try another look.** The "Redesign" button shows the same site in another design.
 5. **Ask for what the site should do**: take bookings, collect inquiries, or show products.
 6. **Sign up free** with Google, Facebook or an email, and the site goes live at its own address.
 7. **Edit anything** in the dashboard, by hand or by asking Lighty.
@@ -33,7 +33,7 @@ The better the description, the better the first draft. A good one names your ma
 Lighty builds a full site, not a blank template. From your description he can make:
 
 - **The texts** for every section: the opening, an introduction, highlights, questions and answers, and a contact section.
-- **The design**, from ten styles, with a main color, fonts, buttons and corners that fit together.
+- **The design**, made for your site: the look of every section, with colors, fonts, buttons and corners that fit together.
 - **Your services**, each with a price and a length in minutes, ready for online booking.
 - **Group classes** with a number of places, and a question for the booking form.
 - **Up to 5 sample products** on a products site, marked in the dashboard as samples to replace.
@@ -46,7 +46,7 @@ Yes, every part of it, by hand or with Lighty. AI web design gives you a strong 
 
 - **Click any text, picture or section** on the page and change it.
 - **Add sections, remove them or change their order**: a gallery, services and prices, products, opening hours, the address, a contact form and social links.
-- **Change the style**: one of ten designs, the main color, the fonts, the buttons and the corners.
+- **Change the design**: one button gives the whole site another design, and you can set the main color, the fonts, the buttons and the corners.
 - **Ask Lighty** in plain words, for example to rewrite the introduction or make the opening shorter.
 - **Save and publish in one click.**
 
