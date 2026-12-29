@@ -21,14 +21,18 @@ body {
 /* LT-1012 (Erel: the same on every page): the headlines are in the letters of
    the signup wizard's headline: Fredoka, in Arabic Baloo Bhaijaan 2, in
    Russian Nunito. Each page's font link brings them, in the one weight the
-   wizard has. Not !important, so the accessibility menu's readable font wins. */
+   wizard has. Not !important, so the accessibility menu's readable font wins.
+   LT-1020: `lt-letters`: a smaller heading that is drawn like them. */
+.lt-letters,
 h1,
 h2 {
   font-family: Fredoka, Assistant, 'Source Sans 3', system-ui, sans-serif;
 }
+.lt-letters:lang(ar),
 :is(h1, h2):lang(ar) {
   font-family: 'Baloo Bhaijaan 2', system-ui, sans-serif;
 }
+.lt-letters:lang(ru),
 :is(h1, h2):lang(ru) {
   font-family: Nunito, 'Source Sans 3', system-ui, sans-serif;
 }
