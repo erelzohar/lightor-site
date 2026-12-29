@@ -5,7 +5,7 @@ import type { PricingData } from './data';
 import PricingApp from './PricingApp';
 
 export { DEFAULT_LANG, LANGS, isRtl } from '../i18n/languages';
-export { accountUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
+export { SUPPORT_MAIL, accountUrl, agentUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
 export { DATA_ID } from './data';
 export { ENGLISH_REDIRECT, pricingData, pricingHead } from './page';
 export { agentPrice, cardPrice, priceText } from './prices';

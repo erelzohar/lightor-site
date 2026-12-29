@@ -1,17 +1,22 @@
 /*
- * LT-944: the pricing page. The phone's layout is written first and the wider
- * ones are added over it.
+ * LT-944: the pricing page, as drawn in LT-1020. The layout with the least
+ * room is written first, one thing under another; a phone's and the wider ones
+ * are added over it.
  *
  * The page asks its own width (@container), not the screen's: a container's
  * rem grows with the accessibility menu's larger text, a media query's does
- * not, so enlarged text moves to a roomier layout by itself. Sizes are rem, %
- * or a share of the screen. Nothing here moves at rest.
+ * not, so enlarged text moves to a roomier layout by itself. The menu's wide
+ * letter spacing does not change a rem, so a phone's layouts leave it out by
+ * name. The container is the one of the plans' drawers too (`lt-folds`,
+ * index.css): they end where the wider layout begins, at 48rem. Sizes are rem,
+ * em, % or a share of the screen or the page. Nothing here moves at rest.
  */
 .pr {
   --pr-violet: #7c3aed;
-  --pr-violet-deep: #6d28d9;
   --pr-ink: #0b0714;
   --pr-muted: #4b5563;
+  --pr-text: #2f2946;
+  --pr-text-soft: #4b4463;
   --pr-lavender: #f3efff;
   --pr-line: #e7e2f3;
   --pr-no: #6f6884;
@@ -20,19 +25,31 @@
   --pr-accent-small: #6d28d9;
   --pr-glow: #dcd0ff;
   --pr-glow-soft: #efe9ff;
+  --pr-strip: rgba(255, 255, 255, 0.82);
   --pr-switch: #f3efff;
   --pr-switch-on: #fff;
+  /* The round behind a drawer's arrow. */
+  --pr-round: rgba(124, 58, 237, 0.1);
   --pr-pro: #1c0f3a;
   --pr-pro-ring: transparent;
   --pr-band: linear-gradient(120deg, #d9f5e6, #eafbf2);
+  --pr-band-link: #0b6b3a;
   --pr-band-agent: linear-gradient(120deg, #e4d9ff, #f5f0ff);
+  --pr-band-agent-link: #5b21b6;
   --pr-chat: #fff;
   --pr-chat-agent: #f3efff;
+  --pr-table: #fff;
   --pr-on-violet: #f1eaff;
   --pr-on-pro: #cbbdf0;
   --pr-gold: #ffd84d;
   /* A phone's side padding. Enlarged text does not widen it: the words need the room. */
   --pr-side: min(1.25rem, 5.2vw);
+  /* The questions (components/question-lines.css). */
+  --lines-ink: var(--pr-ink);
+  --lines-text: var(--pr-text);
+  --lines-line: var(--pr-line);
+  --lines-sign: var(--pr-accent);
+  --lines-link: var(--pr-accent-small);
   container-type: inline-size;
   color: var(--pr-ink);
   overflow-wrap: break-word;
@@ -40,6 +57,8 @@
 .dark .pr {
   --pr-ink: #fff;
   --pr-muted: #d1d5db;
+  --pr-text: #e5e7eb;
+  --pr-text-soft: #d1d5db;
   --pr-lavender: #17122b;
   --pr-line: #2f2849;
   --pr-no: #a79fc0;
@@ -47,49 +66,75 @@
   --pr-accent-small: #c4b5fd;
   --pr-glow: #2a1a5c;
   --pr-glow-soft: #1a1238;
+  --pr-strip: rgba(23, 18, 43, 0.82);
   --pr-switch: #221a3d;
   --pr-switch-on: #3b2a70;
+  --pr-round: rgba(196, 181, 253, 0.16);
   --pr-pro-ring: rgba(255, 255, 255, 0.16);
   --pr-band: linear-gradient(120deg, #0d3a29, #0a2a1e);
+  --pr-band-link: #86efac;
   --pr-band-agent: linear-gradient(120deg, #2f1f66, #1c1340);
+  --pr-band-agent-link: #d6ccff;
   --pr-chat: #120c24;
   --pr-chat-agent: #2a2145;
+  --pr-table: #0c0818;
 }
 /* The accessibility menu's high contrast: no muted words. */
 .a11y-contrast .pr {
   --pr-muted: #000;
+  --pr-text: #000;
+  --pr-text-soft: #000;
   --pr-no: #000;
   --pr-line: #4b5563;
   --pr-accent: #4c1d95;
   --pr-accent-small: #4c1d95;
+  --pr-band-link: #064e2b;
+  --pr-band-agent-link: #4c1d95;
   --pr-on-violet: #fff;
   --pr-on-pro: #fff;
 }
 .a11y-contrast.dark .pr {
   --pr-muted: #fff;
+  --pr-text: #fff;
+  --pr-text-soft: #fff;
   --pr-no: #fff;
   --pr-line: #d1d5db;
   --pr-accent: #ddd6fe;
   --pr-accent-small: #ddd6fe;
+  --pr-band-link: #bbf7d0;
+  --pr-band-agent-link: #ddd6fe;
 }
 
 .pr-wrap { width: min(76rem, 100% - clamp(min(2rem, 10vw), 8vw, 4rem)); margin-inline: auto; }
-.pr-section { padding-block: clamp(3rem, 7vw, 5.5rem) 0; }
-.pr-title { font-weight: 700; font-size: min(clamp(1.75rem, 3.6vw, 2.75rem), 9vw); line-height: 1.15; text-wrap: balance; }
-.pr-section > .pr-title { margin-bottom: 2rem; text-align: center; }
-.pr-lead { font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.5; color: var(--pr-muted); text-wrap: pretty; }
+.pr-section { padding-top: clamp(2.6rem, 4.9vw, 4.4rem); }
+.pr-title { font-weight: 700; font-size: min(clamp(1.65rem, 3.2vw, 2.5rem), 9vw); line-height: 1.15; text-wrap: balance; }
+.pr-section > .pr-title { margin-bottom: clamp(1.1rem, 2vw, 1.8rem); text-align: center; }
 /* Arabic letters are joined, and stand taller. */
 [lang='ar'] .pr * { letter-spacing: normal; }
 [lang='ar'] .pr :is(.pr-headline, .pr-title) { line-height: 1.35; }
 
-/* The top: a soft glow that starts behind the fixed navbar, which is 4.75rem tall. */
+/* The arrow of a drawer, the plans' own handles (ui/fold.tsx) included: it points down, and up once the drawer is open. */
+.pr-turn, .pr-fold svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.375rem;
+  border-radius: 50%;
+  background: var(--pr-round);
+  color: var(--pr-accent-small);
+  stroke-width: 3;
+}
+.pr-turn { transition: transform 0.2s; }
+[open] > summary > .pr-turn { transform: rotate(180deg); }
+
+/* ─── The top ───────────────────────────────────────────────────────── */
+/* A soft glow that starts behind the fixed navbar, which is 4.75rem tall. */
 .pr-top {
-  padding-top: calc(4.75rem + clamp(1.5rem, 4vw, 3rem));
+  padding-top: calc(4.75rem + clamp(1rem, 2.7vw, 2.4rem));
   background:
     radial-gradient(60rem 30rem at 70% -4rem, var(--pr-glow) 0, transparent 70%),
     radial-gradient(40rem 26rem at 5% 8rem, var(--pr-glow-soft) 0, transparent 70%);
 }
-.pr-head { display: grid; justify-items: center; gap: 1rem; text-align: center; }
+.pr-head { position: relative; display: grid; justify-items: center; gap: 1rem; text-align: center; }
 .pr-headline {
   max-width: 100%;
   /* Never wider than a long word can be on a phone, whatever the text size. */
@@ -99,11 +144,17 @@
   text-wrap: balance;
 }
 .pr-headline span { display: block; color: var(--pr-accent); }
+.pr-lead { font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.5; color: var(--pr-muted); text-wrap: pretty; }
 
-/* Monthly or yearly: the first half as wide as its words, the second wraps when
-   there is no room. Without :has() (an old browser) there is no switch: the
-   month's price is the big one and the year's stands small under it. */
-.pr-switch { display: none; grid-template-columns: auto 1fr; min-width: 0; max-width: 100%; padding: 0.3rem; border-radius: 99rem; background: var(--pr-switch); font-weight: 700; }
+.pr-calms { display: grid; gap: 0.7rem; width: min(100%, 26rem); padding: 1rem 1.1rem; border-radius: 1.5rem; background: var(--pr-strip); box-shadow: 0 1rem 2rem -1.4rem rgba(60, 20, 140, 0.45); }
+.pr-calms li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.7rem; color: var(--pr-muted); font-size: 0.95rem; line-height: 1.28; text-align: start; }
+.pr-calms li + li { padding-top: 0.7rem; border-top: 0.08rem solid var(--pr-line); }
+.pr-calms svg { grid-row: 1 / 3; align-self: center; width: 1.7rem; height: 1.7rem; fill: none; stroke: var(--pr-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pr-calms :is(b, span) { text-wrap: balance; }
+.pr-calms b { color: var(--pr-ink); font-weight: 700; }
+
+/* Monthly or yearly: the first half as wide as its words, the second wraps when there is no room. */
+.pr-switch { display: inline-grid; grid-template-columns: auto 1fr; min-width: 0; max-width: 100%; padding: 0.3rem; border-radius: 99rem; background: var(--pr-switch); font-weight: 700; }
 .pr-switch label {
   display: grid;
   place-items: center;
@@ -118,59 +169,72 @@
 }
 .pr-switch :checked + label { background: var(--pr-switch-on); color: var(--pr-accent-small); box-shadow: 0 0.125rem 0.5rem rgba(60, 20, 140, 0.16); }
 .pr-switch :focus-visible + label { outline: 0.1875rem solid var(--pr-accent-small); outline-offset: 0.125rem; }
-@supports selector(:has(*)) {
-  .pr-switch { display: inline-grid; }
-  .pr:has(#pr-year:checked) .pr-by-month,
-  .pr:not(:has(#pr-year:checked)) .pr-by-year { display: none; }
-}
+/* Which dollars they are, over the gap between the switch and the plans: it comes with the visitor's own prices, and moves nothing. */
+.pr-dollars { position: absolute; top: 100%; inset-inline: 0; font-size: 0.9rem; font-weight: 600; line-height: 1.1rem; }
 
 /* ─── The plans ─────────────────────────────────────────────────────── */
-/* On a phone the plan put forward comes first; each card is whole by itself,
-   so the order a reader or the Tab key follows (free, Lightor+, Pro) holds. */
-.pr-cards { display: grid; gap: 6rem 1.25rem; max-width: 30rem; margin-top: clamp(5.5rem, 10vw, 8rem); }
-.pr-main { order: -1; }
+/* Up to 48rem a plan is a row, and the row is the handle of the rest of its card. */
+.pr-cards { --pr-amount: 2rem; --pr-size: 0.98rem; display: grid; gap: 0.7rem 1.25rem; max-width: 30rem; margin-top: 1.1rem; }
+/* Longer words and wider prices have smaller letters, so that a row stays as short in every language. */
+.pr-cards:is(:lang(en), :lang(fr), :lang(es)) { --pr-size: 0.92rem; }
+.pr-cards:lang(ar) { --pr-amount: 1.9rem; }
+.pr-cards:lang(ru) { --pr-amount: 1.75rem; --pr-size: 0.9rem; }
+.pr:has(#pr-year:checked) .pr-cards { --pr-amount: 1.65rem; }
+.pr:has(#pr-year:checked) .pr-cards:is(:lang(ar), :lang(ru)) { --pr-amount: 1.45rem; }
+
 .pr-card {
   --pr-focus: var(--pr-accent-small);
+  --pr-soft: var(--pr-muted);
+  --pr-lighty: 3.6rem;
+  --pr-pad: 0.8rem;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
   min-width: 0;
-  padding: clamp(5rem, 8vw, 6.5rem) clamp(var(--pr-side), calc(7.2vw / var(--pr-plans)), 2rem) 2rem;
-  border-radius: 2rem;
+  border-radius: 1.6rem;
   background: var(--pr-lavender);
 }
-.pr-lighty {
-  position: absolute;
-  top: clamp(-5.5rem, -7vw, -4rem);
-  inset-inline: 0;
-  margin-inline: auto;
-  width: clamp(8.5rem, 14vw, 11.5rem);
-  height: clamp(8.5rem, 14vw, 11.5rem);
-  object-fit: contain;
-  filter: drop-shadow(0 1rem 1rem rgba(40, 10, 100, 0.22));
+.pr-face {
+  --pr-row: 0.7rem var(--pr-pad);
+  position: relative;
+  display: grid;
+  grid-template: 'lighty name .' auto 'lighty sizes .' auto 'lighty price .' auto / var(--pr-lighty) minmax(0, 1fr) 1.75rem;
+  align-items: center;
+  column-gap: 0.5rem;
+  padding: var(--pr-row);
 }
-.pr-tag { align-self: center; padding: 0.25rem 0.875rem; border-radius: 99rem; background: #ffd84d; color: #3a2600; font-size: 0.98rem; font-weight: 800; text-align: center; }
-.pr-name { font-size: 1.5rem; font-weight: 700; line-height: 1.25; text-align: center; }
-.pr-price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 0.5rem; }
+.pr-lighty { grid-area: lighty; width: var(--pr-lighty); height: var(--pr-lighty); object-fit: contain; }
+/* These two pictures have room around him; in a row he fills his place. */
+.pr-free .pr-lighty { transform: scale(1.5) translateY(-6%); }
+.pr-main .pr-lighty { transform: scale(1.28) translateY(-4%); }
+.pr-name { grid-area: name; font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+.pr-sizes { grid-area: sizes; margin-top: 0.1rem; color: var(--pr-soft); font-size: var(--pr-size); line-height: 1.3; text-wrap: balance; }
+.pr-count { font-weight: 600; }
+.pr-price { grid-area: price; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; margin-top: 0.4rem; }
 .pr-price b {
-  font-size: min(clamp(3rem, calc(15vw / var(--pr-plans)), 4rem), 15vw);
+  font-size: var(--pr-amount);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
   /* "$29" stays "$29" beside Hebrew and Arabic words. */
   unicode-bidi: isolate;
 }
-.pr-price span { font-size: 1.0625rem; font-weight: 600; }
-.pr-by-month + .pr-by-year { margin-top: -0.5rem; }
-.pr-by-year b { font-size: 1.25rem; letter-spacing: 0; }
-@supports selector(:has(*)) {
-  .pr-by-month + .pr-by-year { margin-top: 0; }
-  .pr-by-year b { font-size: min(clamp(3rem, calc(15vw / var(--pr-plans)), 4rem), 15vw); letter-spacing: -0.03em; }
+.pr-price span { font-size: 0.95rem; font-weight: 600; }
+.pr:has(#pr-year:checked) .pr-by-month,
+.pr:not(:has(#pr-year:checked)) .pr-by-year { display: none; }
+/* An old browser: no switch and no drawers. The month's price is the big one and the year's stands small under it, and every card is open. */
+@supports not selector(:has(*)) {
+  .pr-switch, .pr-card .pr-fold { display: none; }
+  .pr-price.pr-by-year { grid-area: 5 / span 1 / auto / -2; margin-top: 0; }
+  .pr-price.pr-by-year b { font-size: 1.25rem; }
 }
-.pr-dollars { margin-top: -0.5rem; font-size: 0.9375rem; font-weight: 600; text-align: center; }
-.pr-note { min-height: 1.5em; font-weight: 600; text-align: center; text-wrap: balance; }
-.pr-points { display: grid; gap: 0.625rem; margin-block: 0.25rem 0.5rem; font-size: 1.0625rem; font-weight: 500; }
+/* The handle lies over the whole row and has its padding, so its arrow stands in the row's last column. */
+.pr-card .pr-fold { bottom: 0; height: auto; }
+.pr-card .pr-fold > summary { align-items: center; padding: var(--pr-row); border-radius: 1.6rem; }
+.pr-card .pr-fold > summary:focus-visible { outline: 0.1875rem solid var(--pr-focus); outline-offset: -0.3125rem; box-shadow: none; }
+
+.pr-inside, .pr-gets { display: grid; gap: 0.75rem; }
+.pr-inside { padding: 0 var(--pr-pad) 1.15rem; }
+.pr-more { font-weight: 700; text-wrap: balance; }
+.pr-points { display: grid; gap: 0.45rem; font-size: 1.0625rem; font-weight: 500; text-wrap: pretty; }
 .pr-points li { display: grid; grid-template-columns: 1.375rem minmax(0, 1fr); gap: 0.625rem; line-height: 1.5; }
 .pr-points li::before {
   content: '';
@@ -197,138 +261,239 @@
 }
 .pr-button:hover { background: #ede7ff; }
 .pr-button:focus-visible { outline: 0.1875rem solid var(--pr-focus); outline-offset: 0.1875rem; box-shadow: none; }
-.pr-card .pr-button { margin-top: auto; }
+.pr-next { color: var(--pr-soft); font-size: 0.98rem; line-height: 1.35; text-align: center; text-wrap: balance; }
 
 .pr-free .pr-button { color: #0b0714; box-shadow: inset 0 0 0 0.09375rem #d8d0ec; }
-.pr-main { --pr-focus: #fff; padding-bottom: 2.75rem; background: var(--pr-violet); color: #fff; box-shadow: 0 2rem 4rem -1.5rem rgba(88, 28, 200, 0.6); }
-.pr-main :is(.pr-price span, .pr-dollars, .pr-note) { color: var(--pr-on-violet); }
-.pr-pro { --pr-focus: #fff; background: var(--pr-pro); color: #fff; box-shadow: inset 0 0 0 0.0625rem var(--pr-pro-ring); }
-.pr-pro :is(.pr-price span, .pr-dollars, .pr-note) { color: var(--pr-on-pro); }
-/* LT-886: the highest plan, the night of the one before it with gold. */
-.pr-max { --pr-focus: #fff; background: var(--pr-pro); color: #fff; box-shadow: inset 0 0 0 0.125rem var(--pr-gold); }
+/* The dark ones: Lightor+, Lightor Pro, and (LT-886) Lightor Max, the night of the one before it with gold. */
+.pr-card:is(.pr-main, .pr-pro, .pr-max) { --pr-focus: #fff; --pr-soft: var(--pr-on-pro); --pr-round: rgba(255, 255, 255, 0.16); --pr-accent-small: #fff; color: #fff; }
+.pr-card:not(.pr-free) .pr-price span { color: var(--pr-soft); }
+.pr-card.pr-main { --pr-soft: var(--pr-on-violet); margin-top: 0.75rem; background: var(--pr-violet); box-shadow: 0 2rem 4rem -1.5rem rgba(88, 28, 200, 0.6); }
+.pr-main .pr-face { --pr-row: 1.15rem var(--pr-pad) 0.7rem; }
+.pr-pro { background: var(--pr-pro); box-shadow: inset 0 0 0 0.0625rem var(--pr-pro-ring); }
+.pr-max { background: var(--pr-pro); box-shadow: inset 0 0 0 0.125rem var(--pr-gold); }
 .pr-max :is(.pr-name, .pr-price b) { color: var(--pr-gold); }
-.pr-max :is(.pr-price span, .pr-dollars, .pr-note) { color: var(--pr-on-pro); }
 .pr-max .pr-points li::before { background-color: var(--pr-gold); }
 .pr-max .pr-button { background: var(--pr-gold); color: #3a2600; }
 .pr-max .pr-button:hover { background: #ffe27a; }
+/* On the card's upper edge. */
+.pr-tag { position: absolute; top: -0.95rem; inset-inline-start: 1.15rem; padding: 0.18rem 0.85rem; border-radius: 99rem; background: #ffd84d; color: #3a2600; font-size: 0.98rem; font-weight: 800; }
 
-.pr-signup { display: grid; justify-items: center; gap: 0.25rem; margin-top: 2.5rem; color: var(--pr-muted); text-align: center; text-wrap: pretty; }
-.pr-signup a { display: inline-block; padding-block: 0.625rem; color: var(--pr-accent-small); font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+.pr-account { margin-top: 0.9rem; text-align: center; }
+.pr-account a { display: inline-block; padding-block: 0.625rem; color: var(--pr-accent-small); font-weight: 700; text-wrap: balance; text-decoration: underline; text-underline-offset: 0.25em; }
 
 /* ─── What a plan can be bought with ────────────────────────────────── */
-.pr-bands { display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
-.pr-band { display: grid; align-items: center; gap: 2rem; padding: clamp(1.5rem, 4vw, 3rem) clamp(min(1.5rem, 6.2vw), 4vw, 3rem); border-radius: 2rem; background: var(--pr-band); overflow: hidden; text-align: center; }
-.pr-band > * { min-width: 0; }
-.pr-band .pr-lead { margin: 0.75rem 0 1rem; }
-.pr-band-price b { margin-inline-end: 0.5rem; font-size: 1.75rem; font-weight: 700; line-height: 1.3; }
-.pr-band-price span { display: inline-block; font-size: 1.0625rem; }
-.pr-band-note { margin-top: 0.25rem; font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
-.pr-band-where { margin-top: 0.25rem; font-size: 1.0625rem; font-weight: 600; }
-/* The phones stand behind the band's bottom edge, which cuts them, however tall the text beside them is. */
-.pr-phones { display: flex; justify-content: center; align-self: end; gap: 1rem; margin-bottom: -6rem; }
+.pr-bands { display: grid; gap: 1rem; }
+.pr-band { display: flex; flex-direction: column; min-width: 0; padding: 1.4rem min(1.3rem, 6vw); border-radius: 1.8rem; background: var(--pr-band); overflow: hidden; }
+.pr-band-whatsapp { --pr-band-link: var(--pr-band-agent-link); background: var(--pr-band-agent); }
+.pr-band-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
+.pr-band h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.pr-band-price { font-weight: 600; }
+.pr-band-price b { font-size: 1.6rem; font-weight: 800; unicode-bidi: isolate; }
+.pr-band-text { margin-top: 0.35rem; color: var(--pr-text); font-size: 1.1rem; line-height: 1.45; text-wrap: pretty; }
+.pr-band-note { margin-top: 0.4rem; color: var(--pr-text-soft); line-height: 1.4; text-wrap: pretty; }
+.pr-band-go { display: inline-flex; align-items: center; gap: 0.2rem; padding-block: 0.6rem; color: var(--pr-band-link); font-size: 1.08rem; font-weight: 700; }
+.pr-band-go:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.pr-band-go svg { flex: none; width: 1.1rem; height: 1.1rem; stroke-width: 3; }
+/* The phones stand behind the band's lower edge, which cuts them. */
+.pr-phones { display: flex; justify-content: center; gap: 0.9rem; height: 9.5rem; margin: 0.4rem 0 -1.4rem; padding-top: 0.35rem; }
 .pr-phones img {
-  width: 42%;
-  aspect-ratio: 39 / 62;
+  width: 40%;
+  height: 16rem;
   object-fit: cover;
   object-position: top;
-  border-radius: clamp(0.9rem, 1.9vw, 1.6rem);
+  border-radius: 1.15rem;
   background-color: #fff;
-  box-shadow: 0 0 0 clamp(0.15rem, 0.34vw, 0.28rem) #0b0b0f, 0 1.5rem 3rem -1rem rgba(20, 6, 50, 0.5);
+  box-shadow: 0 0 0 0.2rem #0b0b0f, 0 1.2rem 2.4rem -0.8rem rgba(20, 6, 50, 0.5);
 }
-/* LT-886: the WhatsApp agent. Its picture is a chat as a customer sees it: their own words on the end side, the agent's on the start side. */
-.pr-band-whatsapp { background: var(--pr-band-agent); }
-.pr-chat { display: grid; gap: 0.75rem; justify-self: center; width: min(24rem, 100%); padding: 1.25rem; border-radius: 1.75rem; background: var(--pr-chat); box-shadow: 0 1.5rem 3rem -1.25rem rgba(40, 10, 100, 0.4); line-height: 1.4; text-align: start; }
-.pr-chat-name { padding-bottom: 0.75rem; border-bottom: 0.0625rem solid var(--pr-line); font-weight: 800; }
-.pr-chat-mine, .pr-chat-agent { max-width: 88%; padding: 0.625rem 0.875rem; border-radius: 1.125rem; }
+/* LT-886: the WhatsApp agent's picture is a chat as a customer sees it: their own words on the end side, the agent's on the start side. */
+.pr-chat { display: grid; gap: 0.5rem; margin-top: 0.4rem; padding: 0.9rem; border-radius: 1.4rem; background: var(--pr-chat); box-shadow: 0 1.2rem 2.4rem -0.8rem rgba(40, 10, 100, 0.45); line-height: 1.35; }
+.pr-chat-mine, .pr-chat-agent { max-width: 86%; padding: 0.5rem 0.8rem; border-radius: 1.05rem; text-wrap: balance; }
 .pr-chat-mine { justify-self: end; border-end-end-radius: 0.25rem; background: var(--pr-violet); color: #fff; }
 .pr-chat-agent { justify-self: start; border-end-start-radius: 0.25rem; background: var(--pr-chat-agent); }
-.pr-chat-times { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.625rem; }
-.pr-chat-times span { flex: 1 0 auto; padding: 0.375rem 0.5rem; border-radius: 99rem; text-align: center; background: var(--pr-chat); color: var(--pr-accent-small); font-weight: 700; }
+.pr-chat-times { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
+/* Never wider than half: with AM and PM two fit in a line, and the third under them is as wide as they are. */
+.pr-chat-times span { flex: 1 0 auto; min-width: max-content; max-width: calc(50% - 0.2rem); padding: 0.3rem 0.6rem; border-radius: 99rem; background: var(--pr-chat); color: var(--pr-accent-small); font-weight: 700; text-align: center; }
 
 /* ─── Every limit ───────────────────────────────────────────────────── */
-/* Narrow: each row is its label on a line of its own and the plans' values in
-   equal columns under it, in letters small enough for the longest word. */
-.pr-table, .pr-table :is(thead, tbody) { display: block; width: 100%; }
-.pr-table tr { display: grid; grid-template-columns: repeat(var(--pr-plans), minmax(0, 1fr)); gap: 0.375rem 0.25rem; padding-block: 0.75rem; border-bottom: 0.0625rem solid var(--pr-line); }
-.pr-table :is(th, td) { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: 0.375rem 0.125rem; font-weight: 400; line-height: 1.35; text-align: center; }
-.pr-table td { font-size: clamp(0.8125rem, calc(11.7vw / var(--pr-plans)), 1rem); }
-.pr-table tr > :first-child { grid-column: 1 / -1; padding-inline: 0.25rem; font-weight: 600; text-align: start; }
-.pr-table thead tr { padding-block: 0; border-bottom: 0; }
-.pr-table thead th:first-child { padding: 0; }
+.pr-drawers { display: grid; gap: 0.7rem; }
+.pr-drawer { min-width: 0; border-radius: 1.4rem; background: var(--pr-lavender); }
+.pr-drawer > summary, .pr-rest > summary { display: grid; align-items: center; column-gap: 0.8rem; padding: 0.95rem 1.1rem; border-radius: 1.4rem; cursor: pointer; list-style: none; }
+.pr-drawer > summary::-webkit-details-marker, .pr-rest > summary::-webkit-details-marker { display: none; }
+.pr-drawer > summary { grid-template: 'name turn' auto 'hint turn' auto / minmax(0, 1fr) auto; }
+.pr-drawer h3 { grid-area: name; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.pr-hint { grid-area: hint; color: var(--pr-muted); line-height: 1.35; text-wrap: balance; }
+.pr-drawer .pr-turn { grid-area: turn; }
+.pr-drawer-in { padding: 0 0.7rem 0.7rem; }
+
+/* The least room: the columns would break the words, so each value has a line of its own, after its plan's name. */
+.pr-table, .pr-table tbody { display: block; width: 100%; }
+.pr-table { padding: 0 0.5rem 0.3rem; border-radius: 1.1rem; background: var(--pr-table); }
+.pr-table thead { display: none; }
+.pr-table tr { display: grid; gap: 0.1rem; padding-block: 0.75rem; }
+.pr-table tbody tr + tr { border-top: 0.0625rem solid var(--pr-line); }
+.pr-table :is(th, td) { display: grid; align-items: center; padding: 0.375rem 0; font-weight: 400; line-height: 1.35; }
+.pr-table tr > :first-child { padding-inline: 0.25rem; font-weight: 600; text-align: start; }
+.pr-table td { grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; padding: 0.3rem 0.5rem; text-align: end; }
+.pr-table td::before { content: attr(data-plan); }
 .pr-table .pr-tint { border-radius: 0.75rem; background: var(--pr-lavender); font-weight: 700; }
-/* LT-886: four columns on a phone. The room between them goes to the words. */
-.pr-table[data-plans='4'] tr { column-gap: 0.125rem; }
-.pr-table[data-plans='4'] tr > :not(:first-child) { padding-inline: 0; }
-.pr-table thead th { padding-block: 0.625rem; font-size: clamp(0.8125rem, calc(12.3vw / var(--pr-plans)), 1rem); font-weight: 800; }
-.pr-table thead .pr-tint { background: var(--pr-violet); color: #fff; font-weight: 800; }
-.pr-table .pr-group { padding-top: 2rem; }
-.pr-table .pr-group > :first-child { color: var(--pr-accent-small); font-size: 1.25rem; font-weight: 800; }
-.pr-table .pr-group td { padding-block: 0.125rem; background: none; color: var(--pr-muted); font-size: 0.875rem; font-weight: 600; }
-.pr-yes { justify-self: center; width: 1.375rem; height: 1.375rem; fill: none; stroke: var(--pr-accent); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.pr-table thead .pr-tint { background: var(--pr-violet); color: #fff; }
+/* A few words under a row that is not clear by its name. */
+.pr-why { display: block; color: var(--pr-muted); font-size: 0.95rem; font-weight: 400; line-height: 1.3; }
+.pr-yes { justify-self: end; width: 1.375rem; height: 1.375rem; fill: none; stroke: var(--pr-accent); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .pr-no { color: var(--pr-no); font-size: 1.25rem; font-weight: 700; line-height: 1.1; }
-/* Narrower than most phones (or: enlarged text on a phone): columns
-   would break the words or keep them small, so each value has a line of its
-   own, after its plan's name. */
-@container (max-width: 22.4rem) {
-  .pr-table thead, .pr-table .pr-group td { display: none; }
-  .pr-table tr { grid-template-columns: minmax(0, 1fr); }
-  .pr-table td { grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; padding-inline: 0.5rem; font-size: 1rem; text-align: end; }
-  .pr-table td::before { content: attr(data-plan); }
-  .pr-yes { justify-self: end; }
-}
+
+/* ─── Questions ─────────────────────────────────────────────────────── */
+/* The lines of question-lines.css, closer to each other than on the help page: there are more of them here. */
+.pr .lt-lines { margin-top: 0; }
+.pr .lt-lines.lt-lines summary { padding-block: 0.6rem; }
+.pr .lt-lines.lt-lines h3 { min-height: 2.08rem; text-wrap: pretty; }
+.pr-rest { margin-top: 0.9rem; }
+.pr-rest > summary { grid-template-columns: minmax(0, 1fr) auto; background: var(--pr-lavender); font-size: 1.13rem; font-weight: 700; }
+.pr .pr-rest > .lt-lines { margin-top: 0.5rem; }
+.pr-write { margin-top: 1.1rem; font-size: 1.1rem; line-height: 1.5; }
+.pr-write a { color: var(--pr-accent-small); font-weight: 700; }
+.pr-write a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.pr-write > span { display: block; text-wrap: pretty; }
 
 /* ─── The last call ─────────────────────────────────────────────────── */
-.pr-end { --pr-focus: #fff; display: grid; justify-items: center; gap: 1rem 3rem; margin-top: clamp(6rem, 12vw, 8.5rem); padding: clamp(1.75rem, 4vw, 3.25rem) clamp(min(1.5rem, 6.2vw), 5vw, 4rem); border-radius: 2rem; background: var(--pr-violet); color: #fff; text-align: center; }
+.pr-end { --pr-focus: #fff; display: grid; justify-items: center; gap: 1rem 3rem; margin-top: 5.4rem; padding: clamp(1.75rem, 4vw, 3.25rem) clamp(min(1.5rem, 6.2vw), 5vw, 4rem); border-radius: 2rem; background: var(--pr-violet); color: #fff; text-align: center; }
 .pr-end p { margin: 0.5rem 0 1.25rem; color: var(--pr-on-violet); font-size: 1.125rem; }
 .pr-end img { order: -1; width: clamp(7rem, 17vw, 13rem); height: auto; margin-top: -5rem; }
 .pr-operator { padding-block: 1.5rem 4rem; color: var(--pr-muted); font-size: 0.9375rem; text-align: center; }
 
+/* ─── Enlarged text on a phone: no room beside Lighty ───────────────── */
+@container (max-width: 18.49rem) {
+  /* He and the arrow have the first line, the words the whole width under them. */
+  .pr-face { grid-template: 'lighty .' auto 'name name' auto 'sizes sizes' auto 'price price' auto / minmax(0, 1fr) 1.75rem; }
+  .pr-lighty { margin-block: 0.3rem 0.6rem; }
+  .pr-card .pr-fold > summary { align-items: flex-start; }
+  .pr-fold svg { margin-top: 1.225rem; }
+}
+
+/* ─── A phone ───────────────────────────────────────────────────────── */
+@container (min-width: 22.41rem) and (max-width: 47.99rem) {
+  html:not(.a11y-spacing) .pr-calms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 0.95rem 0.2rem 0.85rem; }
+  html:not(.a11y-spacing) .pr-calms li { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 0.1rem; padding: 0 0.4rem; border: 0; text-align: center; }
+  html:not(.a11y-spacing) .pr-calms li + li { border-inline-start: 0.08rem solid var(--pr-line); }
+  html:not(.a11y-spacing) .pr-calms svg { grid-row: auto; margin-bottom: 0.2rem; }
+  html:not(.a11y-spacing) .pr-calms b { max-width: 6rem; }
+
+  /* A plan's price stands at the end of its row, beside the words. On a phone
+     narrower than the one drawn (24.4rem) Lighty and the gaps give way: the
+     words have the same room down to 22.5rem. */
+  html:not(.a11y-spacing) .pr-card { --pr-lighty: clamp(3.1rem, 53.33cqi - 8.9rem, 4.1rem); --pr-pad: clamp(0.8rem, 8cqi - 1rem, 0.95rem); }
+  html:not(.a11y-spacing) .pr-face { grid-template: 'lighty name price .' auto 'lighty sizes price .' auto / var(--pr-lighty) minmax(0, 1fr) auto 1.75rem; column-gap: clamp(0.5rem, 10.667cqi - 1.9rem, 0.7rem); }
+  html:not(.a11y-spacing) .pr-name { align-self: end; }
+  html:not(.a11y-spacing) .pr-sizes { align-self: start; }
+  html:not(.a11y-spacing) .pr-price { display: grid; justify-items: end; gap: 0.1rem; margin-top: 0; }
+
+  /* The table: a row's label, and the plans' values in equal columns under it.
+     Not in Russian, whose longest words are wider than a column. */
+  html:not(.a11y-spacing) .pr-table:not(:lang(ru)) thead { display: block; }
+  html:not(.a11y-spacing) .pr-table:not(:lang(ru)) tr { grid-template-columns: repeat(var(--pr-plans), minmax(0, 1fr)); gap: 0.375rem 0.125rem; }
+  html:not(.a11y-spacing) .pr-table:not(:lang(ru)) tr > :first-child { grid-column: 1 / -1; }
+  html:not(.a11y-spacing) .pr-table:not(:lang(ru)) td { grid-template-columns: minmax(0, 1fr); padding: 0.375rem 0; font-size: 0.9rem; text-align: center; }
+  html:not(.a11y-spacing) .pr-table:not(:lang(ru)) td::before { content: none; }
+  html:not(.a11y-spacing) .pr-table:not(:lang(ru)) .pr-yes { justify-self: center; }
+  .pr-table thead tr { padding-block: 0.5rem 0; }
+  .pr-table thead th { padding-block: 0.625rem; font-size: 0.95rem; font-weight: 800; text-align: center; }
+  .pr-table thead th:first-child { padding: 0; }
+}
+
 /* ─── Wider ─────────────────────────────────────────────────────────── */
 @container (min-width: 48rem) {
-  .pr-cards { grid-template-columns: 1fr 1fr; max-width: 76rem; }
-  .pr-main { order: 0; }
-  /* Three do not make pairs: the one put forward takes the first row. */
-  [data-plans='3'] .pr-main { order: -1; grid-column: 1 / -1; }
-  [data-plans='3'] .pr-main .pr-points { grid-template-columns: 1fr 1fr; column-gap: 2rem; align-self: center; }
-  [data-plans='3'] .pr-main .pr-button { align-self: center; min-width: 60%; }
+  .pr-calms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; width: auto; max-width: 100%; padding: 1rem 0.6rem; }
+  .pr-calms li { grid-template-columns: auto auto; justify-content: center; align-content: center; padding: 0 1.5rem; border: 0; font-size: 1.05rem; }
+  .pr-calms li + li { padding-top: 0; border-top: 0; border-inline-start: 0.08rem solid var(--pr-line); }
+  .pr-calms svg { width: 2rem; height: 2rem; }
 
-  .pr-band { grid-template-columns: 1.1fr 1fr; text-align: start; }
-  /* Narrow columns make the text tall: taller phones, so they still fill their side. */
-  .pr-phones img { aspect-ratio: 39 / 84; }
+  /* Whole cards: Lighty stands over the top of each, and the one put forward
+     rises above the rest. The cards of a row share their lines (subgrid), so
+     their buttons stand on one, however long the words are; an older browser
+     has them at the cards' bottoms. */
+  .pr-cards { grid-template-columns: 1fr 1fr; gap: 0.8rem 1.25rem; max-width: 76rem; margin-top: 2.7rem; }
+  .pr-card { display: grid; grid-row: span 4; grid-template-rows: auto 1fr auto auto; grid-template-rows: subgrid; margin-top: 5.2rem; padding: 5.6rem 1.35rem 1.5rem; border-radius: 2rem; }
+  .pr-card.pr-main { margin-top: 2.6rem; padding-top: 7.2rem; }
+  .pr-face { position: static; display: flex; flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 0 0 0.2rem; }
+  .pr-inside { display: contents; }
+  .pr-main .pr-gets { margin-top: -1rem; }
+  .pr-card .pr-lighty { grid-area: auto; position: absolute; top: -5rem; inset-inline: 0; width: 10.6rem; height: 10.6rem; margin-inline: auto; transform: none; filter: drop-shadow(0 1rem 1rem rgba(40, 10, 100, 0.22)); }
+  .pr-tag { z-index: 1; top: 4.9rem; inset-inline: 0; width: fit-content; margin-inline: auto; padding: 0.25rem 0.875rem; }
+  .pr-name { font-size: 1.55rem; text-align: center; }
+  .pr-price { order: 1; justify-content: center; gap: 0 0.35rem; margin-top: 0; }
+  .pr-price b { font-size: 3.4rem; }
+  .pr-price span { font-size: 1.06rem; }
+  /* How much of it: two tiles, the number over its words. */
+  .pr-sizes { order: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0; color: inherit; line-height: 1.25; }
+  .pr-sizes li { display: grid; justify-items: center; align-content: start; padding: 0.55rem 0.2rem 0.6rem; border-radius: 1rem; background: rgba(255, 255, 255, 0.13); text-align: center; }
+  .pr-count { font-size: 1.55rem; font-weight: 800; line-height: 1.15; }
+  .pr-free .pr-sizes li { background: var(--pr-table); }
+  .pr-main .pr-sizes li { background: rgba(255, 255, 255, 0.16); }
+  .pr-max .pr-count { color: var(--pr-gold); }
+  .pr-gets { align-content: start; gap: 0.8rem; }
+  .pr-points { gap: 0.5rem; font-size: 1.03rem; }
+  .pr-card .pr-button { padding-inline: 1rem; }
 
-  .pr-table { display: table; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 1.0625rem; }
+  .pr-bands { grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  .pr-band { padding: 2rem 2.2rem; border-radius: 2rem; }
+  .pr-band h3 { font-size: 1.9rem; }
+  .pr-band-price b { font-size: 2rem; }
+  .pr-band-text { font-size: 1.2rem; }
+  .pr-band-go { margin-bottom: 1rem; }
+  .pr-phones { height: 13rem; margin: auto 0 -2rem; padding-top: 1.2rem; }
+  .pr-phones img { width: 34%; height: 22rem; }
+  .pr-chat { width: min(100%, 25rem); margin: auto auto 0; padding: 1.1rem 1.2rem; }
+  /* A bubble this wide would stand half empty beside two short lines. */
+  .pr-chat :is(.pr-chat-mine, .pr-chat-agent) { text-wrap: pretty; }
+  /* In dollars: the agent's band has the whole width, and payments, for businesses in Israel only, are a low strip under it. */
+  .pr-bands-abroad { grid-template-columns: 1fr; }
+  .pr-bands-abroad .pr-band-whatsapp { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; column-gap: 3rem; }
+  .pr-bands-abroad .pr-chat { margin: 0; justify-self: end; }
+  .pr-bands-abroad .pr-band-payments .pr-band-words { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0.6rem 2.5rem; }
+  .pr-bands-abroad .pr-band-payments .pr-band-head { grid-column: 1 / -1; }
+  .pr-bands-abroad .pr-band-payments :is(.pr-band-text, .pr-band-note) { margin-top: 0; }
+
+  .pr-drawer { --pr-wide: 1; }
+  .pr-drawer > summary { grid-template: 'name hint turn' auto / auto minmax(0, 1fr) auto; align-items: baseline; padding: 1.1rem 1.6rem; }
+  .pr-drawer .pr-turn { align-self: center; }
+  .pr-drawer-in { padding: 0 1.2rem 1.2rem; }
+  .pr-table { display: table; table-layout: fixed; padding: 0; border-collapse: separate; border-spacing: 0; border-radius: 1.2rem; font-size: 1.0625rem; }
   .pr-table thead { display: table-header-group; }
   .pr-table tbody { display: table-row-group; }
   .pr-table tr { display: table-row; }
-  .pr-table :is(th, td) { display: table-cell; padding: 0.9rem 0.5rem; border-bottom: 0.0625rem solid var(--pr-line); font-size: inherit; line-height: 1.5; vertical-align: middle; }
+  .pr-table :is(th, td) { display: table-cell; padding: 0.62rem 0.5rem; line-height: 1.5; text-align: center; vertical-align: middle; }
+  .pr-table td::before { content: none; }
+  .pr-table tbody tr + tr > * { border-top: 0.0625rem solid var(--pr-line); }
   .pr-table tr > :first-child { padding-inline: 0.75rem; }
-  .pr-table thead th { padding: 0.9rem 0.5rem; border-bottom: 0; font-size: 1.1875rem; }
+  .pr-table thead th { padding: 0.9rem 0.5rem; font-size: 1.1875rem; font-weight: 800; }
   .pr-table thead th:first-child { width: 28%; }
-  .pr-table[data-plans='3'] thead th:first-child { width: 40%; }
   .pr-table .pr-tint { border-radius: 0; }
   .pr-table thead .pr-tint { border-radius: 1.25rem 1.25rem 0 0; }
-  .pr-table tbody:last-child tr:last-child .pr-tint { border-radius: 0 0 1.25rem 1.25rem; }
-  .pr-table .pr-group > * { padding-top: 2rem; }
-  .pr-table .pr-group .pr-tint { background: var(--pr-lavender); }
-  .pr-table .pr-group td > span { display: none; }
+  .pr-table tr:last-child td.pr-tint { border-radius: 0 0 1.25rem 1.25rem; }
   .pr-yes { display: inline-block; vertical-align: middle; }
 
-  .pr-end { grid-template-columns: 1fr auto; align-items: center; justify-items: start; margin-top: clamp(4rem, 8vw, 6.5rem); text-align: start; }
+  .pr-end { grid-template-columns: 1fr auto; align-items: center; justify-items: start; margin-top: 5.6rem; text-align: start; }
   .pr-end img { order: 0; margin-block: -2.5rem -1rem; }
 }
-/* All the plans side by side: their bottoms on one line, the one put forward
-   rising above the rest. */
-@container (min-width: 60rem) {
-  .pr-cards[data-plans='3'] { grid-template-columns: 1fr 1.12fr 1fr; }
-  [data-plans='3'] .pr-card { margin-top: 5.125rem; }
-  [data-plans='3'] .pr-main { order: 0; grid-column: auto; margin-top: 0; }
-  [data-plans='3'] .pr-main .pr-points { grid-template-columns: 1fr; align-self: stretch; }
-  [data-plans='3'] .pr-main .pr-button { align-self: stretch; min-width: 0; }
-
-  .pr-phones img { aspect-ratio: 39 / 62; }
-}
 @container (min-width: 72rem) {
-  .pr-cards:not([data-plans='3']) { grid-template-columns: repeat(var(--pr-plans), 1fr); }
-  .pr-cards:not([data-plans='3']) .pr-card { margin-top: 5.125rem; }
-  .pr-cards:not([data-plans='3']) .pr-main { margin-top: 0; }
+  .pr-cards { grid-template-columns: repeat(var(--pr-plans), 1fr); }
+  /* A year's price and its word stay on one line in the narrowest of these cards too. */
+  .pr-price b { font-size: min(3.4rem, 4.25cqi); }
+
+  /* All of it in one row: the title over its price, the text, the note. */
+  .pr-bands-abroad .pr-band-payments { padding-block: 1.6rem; }
+  .pr-bands-abroad .pr-band-payments .pr-band-words { grid-template-columns: auto 1.35fr 1fr; align-items: center; gap: 3rem; }
+  .pr-bands-abroad .pr-band-payments .pr-band-head { display: block; grid-column: auto; }
+  .pr-bands-abroad .pr-band-payments .pr-band-text { font-size: 1.1rem; }
+
+  .pr-faq { display: grid; grid-template-columns: 1fr 1.9fr; gap: 3rem; }
+  .pr-faq > .pr-title { margin: 0; text-align: start; }
+}
+
+/* ─── The system's own colours ──────────────────────────────────────── */
+/* They leave no backgrounds: the boxes get an edge, the arrows the letters' colour, and the chosen half of the switch the colour of a choice. */
+@media (forced-colors: active) {
+  .pr :is(.pr-calms, .pr-switch, .pr-card, .pr-button, .pr-band, .pr-chat, .pr-drawer, .pr-rest > summary, .pr-end) { outline: 0.0625rem solid; }
+  .pr :is(.pr-fold svg, .pr-turn) { color: CanvasText; }
+  .pr-switch :checked + label { background: Highlight; color: HighlightText; forced-color-adjust: none; }
 }

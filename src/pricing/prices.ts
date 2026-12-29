@@ -98,13 +98,12 @@ export const planWords = (plans: PlanPrices, lang: Lang): Record<string, string>
 
 /**
  * A plan's price as its card prints it, by the month and by the year. The
- * free plan is zero in the currency of the others. `canadian`: a "$" that is
- * not the American one, so the card says which dollars they are (LT-760).
+ * free plan is zero in the currency of the others.
  */
-export const cardPrice = (id: PlanId, plans: PlanPrices, lang: Lang): { month: string; year: string; canadian: boolean } => {
+export const cardPrice = (id: PlanId, plans: PlanPrices, lang: Lang): { month: string; year: string } => {
   const zero = { amount: 0, currency: plans.plus.month.currency };
   const { month, year } = id === 'free' ? { month: zero, year: zero } : plans[id];
-  return { month: priceText(month, lang), year: priceText(year, lang), canadian: id !== 'free' && month.currency === 'CAD' };
+  return { month: priceText(month, lang), year: priceText(year, lang) };
 };
 
 /** What each {name} in a text of src/pricing/text prints, in `lang`. */
