@@ -199,7 +199,9 @@ describes Lightor as a product for small businesses.
 ## Bookings (תורים)
 - Services ("סוגי שירותים"): name, optional picture, price, length in minutes
   (at least 5). A **group class** ("שיעור קבוצתי") has a number of places and
-  fixed weekly times (day + hour, as many as needed); booking stops when full,
+  fixed weekly times (day + hour, as many as needed), single dates
+  ("תאריכים חד-פעמיים") or both: with single dates only it is a one-off
+  workshop (LT-904, live since 2026-12-24); booking stops when full,
   one seat per phone per session, and a class time takes that time in the
   calendar for other services too.
   A cancelled class booking frees its place, and a session that falls inside
@@ -227,7 +229,11 @@ describes Lightor as a product for small businesses.
   questions, then a 6-digit code to their phone. "התור נקבע בהצלחה" offers
   add-to-Google/Apple-calendar.
 - Booking questions: short text, address (with Google suggestions), long note,
-  multiple choice, tick-box confirmation. Each can be required and limited to
+  multiple choice, tick-box confirmation, and on every paid plan a document
+  ("מסמך", LT-982, live since 2026-12-27: at most 2 such questions in a form,
+  up to 5 files each, 10 MB a file, documents or pictures; the files are
+  private, scanned for viruses and deleted with the history; never suggest it
+  for ID, medical or card papers). Each can be required and limited to
   chosen services. A question can be marked "להציג בהתראה על תור
   חדש": its answer then shows in the app alert for every new booking.
 - If the same phone already has a booking that day, after the code the
@@ -319,9 +325,9 @@ describes Lightor as a product for small businesses.
   (נוצר קשר), closed (סגור).
 - The contact form has name, phone, the owner's questions and an optional
   message. Questions (Settings, "יצירת קשר", "שאלות בטופס יצירת הקשר"): up to 8,
-  at most 40 characters each, an answer type (the booking questions' five:
+  at most 40 characters each, an answer type (the booking questions' own:
   short text, address, long note, multiple choice of 2-10 options, tick-box
-  confirmation), a required switch, a preview; shown exactly as written, never
+  confirmation, and a document on every paid plan), a required switch, a preview; shown exactly as written, never
   translated. The answers show on the lead.
 - The leads page: filters with counts, a badge on its menu icon for new ones,
   call and WhatsApp buttons, a status menu, and behind the three dots delete
@@ -422,8 +428,13 @@ describes Lightor as a product for small businesses.
   every Israeli business with the payments add-on: see "Selling products on
   the site" below. A business without the add-on, outside Israel or with
   the switch off keeps the inquiry and WhatsApp buttons, as before.
+- **Several products at once** ("ייבוא מוצרים" under "הוספה", LT-922, live
+  since 2026-12-24): from pictures, each one a draft product, or from a CSV
+  file, a row per product, up to 6 pictures each by link; exports from
+  Shopify, Wix and WooCommerce work as they are. The gallery's pictures become
+  products in one step, on the site at once and in the gallery's place.
 - **Not built** (the code on main, 2026-12-15): coupons and discounts,
-  importing from Instagram or a file, a Google Shopping feed, product
+  importing from Instagram, a Google Shopping feed, product
   reviews, and the shop's own gaps listed under "Selling products on the
   site". (Until 2026-12-15 this line also listed a cart, checkout, orders,
   delivery and stock counts, and marketing's product payments were a demand

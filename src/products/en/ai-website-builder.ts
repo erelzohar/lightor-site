@@ -19,7 +19,7 @@ const aiWebsiteBuilder: ProductWords = {
       steps: [
         { tint: 'lavender', title: 'Describe it', text: 'What you do, where, and what visitors should do. Or tap a starting point', shot: 'wizard-words' },
         { tint: 'mint', title: 'Lighty builds', text: 'He writes the texts for every section and designs the site', shot: ['wizard-building', 'wizard-wait'] },
-        { tint: 'peach', title: 'The site is ready', text: 'In about a minute. Something off? Write to him what to change', shot: 'site-ready' },
+        { tint: 'peach', title: 'The site is ready', text: 'In about a minute. Something off? Tell him what to change', shot: 'site-ready' },
         { tint: 'blue', title: 'Want another look?', text: 'The "Redesign" button shows the same site in another design', shot: 'wizard-redesign' },
         { tint: 'sand', title: 'Sign up free', text: 'With Google or Facebook, or with an email and a code. No phone needed', shot: 'wizard-signup' },
         { tint: 'lilac', title: 'Edit and publish', text: 'Click any text, picture or section, and change it by hand or with Lighty', shot: 'editor-sections' },
@@ -33,7 +33,7 @@ const aiWebsiteBuilder: ProductWords = {
           {
             tint: 'mint',
             title: 'A site that takes bookings',
-            text: 'Lighty creates your services too, each with a price and a length, and the places in your classes.',
+            text: 'Lighty creates your services too, each with a length. The prices and the class sizes are the ones you wrote.',
             shot: '/showcase/coral-lacquer.webp',
             go: { text: 'Online booking system', to: '/en/booking-system/' },
           },
@@ -128,7 +128,7 @@ const aiWebsiteBuilder: ProductWords = {
       { q: 'Are AI website builders any good?', a: 'They are a fast way to a complete first version, as long as you can edit the result and check the facts. The site also has to work for your customers: take bookings, collect inquiries or show products, not only look good.' },
       { q: 'What should I check before I publish?', a: 'The facts. An AI fills gaps with reasonable guesses, so read your hours, prices, address and services line by line. Real photos of your work usually tell customers more than AI pictures, and you can upload your own.' },
       { q: 'Can I use my own domain with an AI-built site?', a: 'Yes, on every paid plan and in the 60 free days. You buy the domain from any registrar and connect it with one record. On the free plan the site lives at its lightor.app address.' },
-      { q: 'What should I check before I choose an AI website builder?', a: 'That you can edit everything yourself, what the free plan includes and what happens at its limits, on which plan you can connect a domain, that the site does the job your customers need, that search engines can read it, and that you can hide it while you work.' },
+      { q: 'What should I check before I choose an AI website builder?', a: 'That you can edit everything yourself, what the free plan includes and what happens at its limits, on which plan you can connect a domain, that the site does the job your customers need, that search engines can read it, and that you can keep it out of search results while you work on it.' },
     ],
   },
   more: [

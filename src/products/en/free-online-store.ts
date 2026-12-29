@@ -63,7 +63,7 @@ const freeOnlineStore: ProductWords = {
           {
             tint: 'peach',
             title: 'A page for all the products',
-            text: 'With two products or more, customers browse them by category. Products stand on your home page too.',
+            text: 'With two products or more, customers browse them by category. Products show on your home page too.',
             shot: 'shop-grid',
           },
           {

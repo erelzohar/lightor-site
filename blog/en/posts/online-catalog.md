@@ -2,6 +2,7 @@
 title: "Online catalog: how to show your products online"
 description: "How to make an online catalog customers can use: which products to start with, photos, titles, prices and categories, plus templates to copy and a final check."
 date: 2026-12-27
+updated: 2026-12-30
 keyword: online catalog
 tags: Online catalog, Products, Websites
 related: how-to-build-a-website-for-your-business, free-website-builder-for-small-business
@@ -127,7 +128,7 @@ In Lightor you describe what you sell, and Lighty, the AI assistant, builds a si
 
 How many products the site shows depends on the plan: 5 on the free plan, 15 on Lightor+ ($29 a month), 100 on Lightor Pro ($49 a month) and 1,000 on Lightor Max ($89 a month). The [pricing page](/en/pricing/) has the rest.
 
-What to know before you start: products are added in the dashboard, not imported from a spreadsheet, and there are no customer reviews on product pages. The free plan takes 15 inquiries a month. Lightor sites can also take payments on the site, product orders included, for businesses in Israel for now. Elsewhere, customers ask about a product and you close the sale with them directly.
+What to know before you start: products are added in the dashboard, one at a time, from pictures or from a CSV file, and there are no customer reviews on product pages. The free plan takes 15 inquiries a month. Lightor sites can also take payments on the site, product orders included, for businesses in Israel for now. Elsewhere, customers ask about a product and you close the sale with them directly.
 
 Look at [sites built with Lightor](/en/sites) for ideas, or read about [product pages in a Lightor store](/en/free-online-store/). To see what costs nothing, here is [what a free website builder really includes](/en/blog/free-website-builder-for-small-business/).
 

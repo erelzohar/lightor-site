@@ -47,7 +47,7 @@ const landingPageBuilder: ProductWords = {
           {
             tint: 'blue',
             title: 'Fill a class or a workshop',
-            text: 'A number of places and fixed weekly times. Booking stops when a session is full.',
+            text: 'A number of places, at fixed weekly times or on a single date. Booking stops when a session is full.',
             shot: 'class-list',
           },
         ],
@@ -59,7 +59,7 @@ const landingPageBuilder: ProductWords = {
           shot: 'leads-phone',
           points: [
             '**A status for each:** new, contacted or closed.',
-            '**Five kinds of questions:** short text, an address with suggestions, a long note, a choice of 2 to 10 options, or a tick box.',
+            '**A type for each question:** short text, an address with suggestions, a long note, a choice of 2 to 10 options, or a tick box.',
             '**The answers beside the message,** with buttons to call and to write on WhatsApp.',
           ],
         },
@@ -78,7 +78,7 @@ const landingPageBuilder: ProductWords = {
       names: ['Landing page', 'Website'],
       rows: [
         ['The goal', 'One action', 'To present the whole business'],
-        ['The button', 'One, all along the page', 'A few, by the page'],
+        ['The button', 'One, all along the page', 'A few, depending on the page'],
         ['What is on it', 'Usually a single page', 'Services, a gallery, hours and more'],
         ['When', 'A workshop, a first session, a quote, an event or a launch', 'When you want people to know you'],
       ],
@@ -137,8 +137,8 @@ const landingPageBuilder: ProductWords = {
     title: 'Questions about landing pages',
     items: [
       { q: 'What is a landing page?', a: 'A page visitors land on from an ad, a post, a profile link or a message, where everything leads to one action.' },
-      { q: 'Is there a free landing page builder?', a: "Yes. Lightor's free plan lets you build a landing page with AI and keep it live for as long as you like, at an address such as yourname.lightor.app, with up to 15 inquiries and 15 bookings a month. Your own domain comes with every paid plan." },
-      { q: 'Can AI build a landing page for me?', a: 'Yes. You describe the offer, the people it is for and the action you want. Lighty writes the headline and the texts, picks a design and adds a form or online booking, and you change anything before you publish.' },
+      { q: 'Is there a free landing page builder?', a: "Yes. Lightor's free plan lets you build a landing page with AI and keep it live for as long as you like, at an address such as yourname.lightor.app, with up to 15 inquiries and 15 bookings a month. On every paid plan you can connect your own domain." },
+      { q: 'Can AI build a landing page for me?', a: 'Yes. You describe the offer, the people it is for and the action you want. Lighty writes the headline and the texts, picks a design and adds a form or online booking. Once you sign up, you can change anything.' },
       { q: 'What is the difference between a landing page and a website?', a: 'A landing page has one goal and one main button, and usually lives on a single page. A website presents the whole business: services, a gallery, hours and more.' },
       { q: 'How much does a landing page cost?', a: 'With Lightor you can build one and keep it live for free. In the US, the paid plans start at {us.plusMonth} a month or {us.plusYear} a year, with more inquiries, your own domain and no badge.' },
     ],
