@@ -273,6 +273,10 @@ different on the ten:
   colour that goes on under a short one). A screen no page shows fails the
   tests. When the product changes, photograph it again. No payment provider,
   wallet or card brand inside a picture either.
+- **The sites** beside "whom it is for" open when their picture is pressed:
+  an example of ours by its name (`src/components/showcaseSites.ts`), a
+  customer's as `live/<name>` and only while the home page shows it too
+  (`src/components/liveSites.ts`).
 - **The drawing** is `src/products/ProductBody.tsx` with `product.css`; it is
   made on the build machine alone (`render.tsx`), so a page's words are in its
   HTML and not in a script. The only script moves the dots under a strip and
