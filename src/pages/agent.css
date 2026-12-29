@@ -27,6 +27,19 @@
 }
 .a11y-contrast.dark .pg-agent { --ag-on-mint: #fff; }
 
+/*
+ * The page is drawn before its letters arrive (Google Fonts), and what stood in
+ * for them was wider: a line fell elsewhere, and the page jumped when they came.
+ * So Arial or Roboto stands in, as narrow as they are (Cyrillic comes from Source
+ * Sans 3, a little wider) and with lines as tall. Only for letters the two of them
+ * have: Arabic is the system's own, before and after.
+ */
+@font-face { font-family: 'Assistant wait'; src: local('Arial'), local('Roboto'); size-adjust: 92%; ascent-override: 111%; descent-override: 31%; line-gap-override: 0%; unicode-range: U+20-24F, U+590-5FF, U+2010-203A, U+20AA; }
+@font-face { font-family: 'Assistant wait'; src: local('Arial'), local('Roboto'); size-adjust: 94.5%; ascent-override: 108%; descent-override: 30%; line-gap-override: 0%; unicode-range: U+400-4FF; }
+@font-face { font-family: 'Assistant wait'; font-weight: 600 900; src: local('Arial Bold'), local('Roboto Bold'); size-adjust: 92%; ascent-override: 111%; descent-override: 31%; line-gap-override: 0%; unicode-range: U+20-24F, U+400-4FF, U+590-5FF, U+2010-203A, U+20AA; }
+.pg-agent { font-family: Assistant, 'Source Sans 3', 'Assistant wait', system-ui, sans-serif; }
+.pg-agent .pg-h1:not(:lang(ar), :lang(ru)) { font-family: Fredoka, 'Assistant wait', sans-serif; }
+
 /* ─── The top: the words, and an arch with Lighty behind a phone ────── */
 /* With larger letters the arch is as wide as the screen: the violet's round corners cut it. */
 .pg-agent .pg-top { overflow: clip; }
@@ -39,8 +52,10 @@
 [lang='ru'] .pg-agent .pg-h1 { --pg-h1: min(9.6vw, 4.1rem); }
 .ag-cost { position: relative; margin-top: 0.85rem; font-size: 1.12rem; line-height: 1.4; text-wrap: balance; }
 .ag-cost b { font-size: 1.35rem; font-weight: 800; }
-/* A line ends between the two sentences, if it has to. */
+/* The page's width says where a line ends, never the amount's: a shekel sign is wider than a dollar's,
+   and nothing may move when the visitor's own price comes. Two sentences, two lines, until there is room for one. */
 .ag-cost span { display: inline-block; }
+.ag-cost span + span { display: block; }
 /* Over the gap, so that nothing moves when it comes. */
 .ag-cost small { position: absolute; inset: calc(100% - 0.2rem) 0 auto; font-size: 0.9rem; line-height: 1.1; }
 /* A price keeps its sign on its own side, also between Hebrew or Arabic words. */
@@ -129,6 +144,12 @@
   .ag-price li { outline: 0.08rem solid; outline-offset: -0.08rem; }
 }
 
+/* ─── The narrowest phone, or large letters: a price has its line to itself ── */
+@container (max-width: 21rem) {
+  .ag-cost b { display: block; }
+  .ag-big { flex-direction: column; align-items: center; }
+}
+
 /* ─── Wider ─────────────────────────────────────────────────────────── */
 @container (min-width: 46rem) {
   /* In a row the messages end on one line, and the cards under them are all as tall as the tallest. */
@@ -174,4 +195,8 @@
   .ag-price { margin-top: 3.4rem; padding: 2.4rem 2.3rem 2.5rem; border-radius: 2.6rem; }
   .ag-big b { font-size: 4rem; }
   .ag-price .ag-go { width: min(100%, 24rem); }
+}
+@container (min-width: 75rem) {
+  .ag-cost { margin-inline-end: -1.5rem; }
+  .ag-cost span + span { display: inline-block; }
 }
