@@ -215,6 +215,15 @@ html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-spacing) .grid > * { min
 .lt-slash { opacity: 0; animation: lt-slash 520ms ease-out forwards; filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.9)); }
 @keyframes lt-slash { 0% { opacity: 0; transform: scale(0.6); } 20% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0; transform: scale(1.15); } }
 
+/* LT-1020: an amount that is about to change waits covered, a soft bar in its
+   place (src/lib/priceWait.ts). */
+.lt-prices-wait .lt-amount {
+  border-radius: 0.3em;
+  background: currentColor;
+  opacity: 0.16;
+  -webkit-text-fill-color: transparent;
+}
+
 /* ─── LT-1011: a phone's drawers (components/ui/fold.tsx) ────────────
    A section with `lt-folds` asks its own width: with room for one card in a
    row, a card's `lt-folded` part is closed until its handle is tapped; from

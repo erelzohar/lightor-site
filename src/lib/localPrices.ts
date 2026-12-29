@@ -26,6 +26,8 @@ export interface CountryPrices {
 }
 
 export const STORAGE_KEY = 'lightor:local-prices';
+/** LT-1020: on <html> while the page's amounts wait covered for the answer (src/lib/priceWait.ts). */
+export const PRICES_WAIT = 'lt-prices-wait';
 /** A slower answer than this is no answer: the page stays as it was drawn. */
 const WAIT_MS = 4000;
 const API_URL = import.meta.env?.DEV ? 'http://localhost:3000' : 'https://api.lightor.app';
@@ -83,7 +85,8 @@ export const formatMoney = ({ amount, currency }: Money, lang: string): string =
 };
 
 /** A crawler that runs scripts reads the page as it was drawn, like the page's own FAQ data. */
-export const isCrawler = (userAgent: string): boolean => /bot|crawl|spider/i.test(userAgent);
+export const CRAWLER = /bot|crawl|spider/i;
+export const isCrawler = (userAgent: string): boolean => CRAWLER.test(userAgent);
 
 export interface PriceSource {
   fetch: (url: string, init: { signal: AbortSignal }) => Promise<{ ok: boolean; json: () => Promise<unknown> }>;

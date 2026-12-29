@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { isCrawler, loadPrices, type CountryPrices } from '../lib/localPrices';
+import { PRICES_WAIT, isCrawler, loadPrices, type CountryPrices } from '../lib/localPrices';
 
 /** One question a page, whoever asks. */
 let asked: Promise<CountryPrices | null> | undefined;
@@ -21,18 +21,23 @@ const ask = (): Promise<CountryPrices | null> => {
  * for good when the API did not answer. Null means "print what the page says".
  */
 export const useCountryPrices = (): CountryPrices | null => {
-  const [prices, setPrices] = useState<CountryPrices | null>(null);
+  const [answer, setAnswer] = useState<{ prices: CountryPrices | null } | null>(null);
 
   useEffect(() => {
     let live = true;
     asked ??= ask();
-    void asked.then((found) => {
-      if (live && found) setPrices(found);
+    void asked.then((prices) => {
+      if (live) setAnswer({ prices });
     });
     return () => {
       live = false;
     };
   }, []);
 
-  return prices;
+  // LT-1020: the amounts on the page are final now, whatever the answer was: any that waited are shown.
+  useEffect(() => {
+    if (answer) document.documentElement.classList.remove(PRICES_WAIT);
+  }, [answer]);
+
+  return answer?.prices ?? null;
 };

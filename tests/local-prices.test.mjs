@@ -5,7 +5,8 @@ import i18n from '../src/i18n/index.ts';
 import { LANGS } from '../src/i18n/languages.ts';
 import { localizeHtml } from '../src/i18n/seo.ts';
 import { faqItems } from '../src/lib/faqItems.ts';
-import { STORAGE_KEY, formatMoney, isCrawler, loadPrices, readPrices } from '../src/lib/localPrices.ts';
+import { PRICES_WAIT, STORAGE_KEY, formatMoney, isCrawler, loadPrices, readPrices } from '../src/lib/localPrices.ts';
+import { priceWait } from '../src/lib/priceWait.ts';
 import { pricingData } from '../src/pricing/page.ts';
 import { cardPrice, priceText } from '../src/pricing/prices.ts';
 import { PAID_PLAN_IDS } from '../src/pricing/types.ts';
@@ -312,4 +313,36 @@ test('dollars are written the American way in every language, Canadian ones (LT-
 test('a currency this browser cannot write is written by its code, and the page still opens', () => {
   assert.equal(priceText({ amount: 2900, currency: 'dollars' }, 'en'), `29${NB}dollars`);
   assert.equal(priceText({ amount: 119050, currency: 'dollars' }, 'es'), `1.190,50${NB}dollars`);
+});
+
+/* ---------- the amounts that are about to change wait covered (LT-1020) ---------- */
+
+/** Whether the line in the page's <head> covers the amounts for a visitor with this clock; it always uncovers them by itself. */
+const waits = (lang, timeZone, userAgent = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1') => {
+  const classes = new Set();
+  const timers = [];
+  const [, script] = priceWait(lang).match(/^<script>(.*)<\/script>$/);
+  new Function('Intl', 'navigator', 'document', 'setTimeout', script)(
+    { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone }) }) },
+    { userAgent },
+    { documentElement: { classList: { add: (name) => classes.add(name), remove: (name) => classes.delete(name) } } },
+    (run, ms) => timers.push([run, ms]),
+  );
+  const covered = classes.has(PRICES_WAIT);
+  assert.deepEqual(timers.map(([, ms]) => ms), covered ? [3000] : []);
+  timers.forEach(([run]) => run());
+  assert.equal(classes.size, 0);
+  return covered;
+};
+
+test('amounts wait only where the visitor surely pays other ones than the page is drawn with', () => {
+  for (const lang of LANGS) {
+    const inDollars = IN_DOLLARS.includes(lang);
+    for (const zone of ['Asia/Jerusalem', 'Asia/Tel_Aviv', 'Israel']) assert.equal(waits(lang, zone), inDollars, `${lang}: ${zone}`);
+    for (const zone of ['America/Toronto', 'America/Vancouver', 'America/St_Johns', 'America/Dawson_Creek', 'Canada/Eastern']) assert.equal(waits(lang, zone), true, `${lang}: ${zone}`);
+    for (const zone of ['America/New_York', 'America/Los_Angeles', 'Europe/Paris', 'Asia/Jerusalem2', 'America/Torontos']) assert.equal(waits(lang, zone), !inDollars, `${lang}: ${zone}`);
+    // No clock to go by, or a crawler: the page as it is drawn.
+    assert.equal(waits(lang, undefined), false, `${lang}: no zone`);
+    for (const zone of ['America/Toronto', 'Asia/Jerusalem']) assert.equal(waits(lang, zone, 'Mozilla/5.0 (compatible; Googlebot/2.1)'), false, `${lang}: a crawler`);
+  }
 });
