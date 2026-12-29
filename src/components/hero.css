@@ -122,32 +122,49 @@
 /* ─── How it works: Lighty on a violet panel, and the three steps he stands on ─── */
 /* The violet is light behind him and deep behind the words, which are read on it. */
 .lt-how {
-  --him: min(38cqi, 10rem); /* Lighty's width, and the middle of the light behind him */
-  --lighty: calc(var(--him) / 2 + 0.6rem);
+  --step: max(17.5rem, 78%); /* a step's width: short cards (Erel), so that one stands to each side */
+  --hang: 1.3rem; /* how far a step reaches past the words' edge, over the panel's own */
+  --pad: 0.7rem;
+  --him: min(38cqi, 9.4rem); /* Lighty's width */
+  --stand: 0.1rem; /* how far from the panel's side he stands */
+  --lean: 0.07; /* how far he leans over the words' side when he waves, as a share of his width */
+  --lighty: calc(var(--him) / 2 + var(--stand) + var(--pad)); /* the middle of him, and of the light behind him */
   --light: min(9rem, var(--him) * 0.95); /* it ends before the words, on the narrowest phone too */
   position: relative;
-  margin: 3.2rem 0.6rem 0;
-  padding: 1.15rem 0.7rem 1.1rem;
+  width: min(100% - 1.2rem, 30rem);
+  margin: 3.2rem auto 0;
+  padding: 1.15rem var(--pad) 1.1rem;
   border-radius: 2rem;
   background: radial-gradient(circle var(--light) at calc(100% - var(--lighty)) 1rem, #b9a5fd, transparent), linear-gradient(165deg, #7c3aed, #5b21b6);
   color: #fff;
 }
-[dir='rtl'] .lt-how { background-image: radial-gradient(circle var(--light) at var(--lighty) 1rem, #b9a5fd, transparent), linear-gradient(165deg, #7c3aed, #5b21b6); }
+/* Read from the right, the first step does not reach the panel's far side: he stands further in, both feet on it (they begin at
+   44% of his width), and is a little smaller, so that the title keeps its line beside him. He waves leaning to the right,
+   which is here the words' side. (:where, so that the wider screens below still have their say.) */
+:where([dir='rtl']) .lt-how { --step: max(17rem, 78%); --him: min(47.4cqi - 2.9rem, 8.7rem); }
+/* A share here is of the row he stands in, and in the gradient of the whole panel: its paddings come off. */
+[dir='rtl'] .lt-how {
+  --lean: 0.17;
+  --stand: max(0.1rem, 100% + var(--hang) + 0.5rem - var(--step) - var(--him) * 0.44);
+  --lighty: calc(var(--him) / 2 + var(--stand) - var(--pad));
+  background-image: radial-gradient(circle var(--light) at var(--lighty) 1rem, #b9a5fd, transparent), linear-gradient(165deg, #7c3aed, #5b21b6);
+}
 .dark .lt-how { background-image: radial-gradient(circle var(--light) at calc(100% - var(--lighty)) 1rem, #7357cf, transparent), linear-gradient(165deg, #4c1d95, #2e1065); }
 [dir='rtl'].dark .lt-how { background-image: radial-gradient(circle var(--light) at var(--lighty) 1rem, #7357cf, transparent), linear-gradient(165deg, #4c1d95, #2e1065); }
 
 .lt-how-head { display: flex; align-items: flex-end; }
-.lt-how-words { flex: 1 0 auto; width: min-content; padding: 0 0.5rem 0.8rem; }
-.lt-how-words h2 { font-size: min(7cqi, clamp(1.75rem, 0.55rem + 1.9vw, 2.3rem)); font-weight: 700; line-height: 1.15; }
+.lt-how-words { flex: 1 0 auto; width: min-content; padding-block: 0 0.8rem; padding-inline: 0.5rem calc(var(--him) * var(--lean)); }
+.lt-how-words h2 { font-size: min(7cqi, clamp(1.65rem, 0.55rem + 1.9vw, 2.1rem)); font-weight: 700; line-height: 1.15; }
 .lt-how-words p { margin-top: 0.25rem; font-size: 1.05rem; line-height: 1.4; text-wrap: balance; }
 /* He stands on the first step, just behind its edge: with z-index 0 all that is drawn in his box, the guardian and the puff
    too, stays behind the steps. A word too long for its place beside him makes him smaller, and never runs under him. */
-.lt-how .lt-lighty { position: relative; z-index: 0; flex: 0 1 auto; width: var(--him); margin-block: -4.4rem -0.5rem; margin-inline: auto 0.1rem; }
+.lt-how .lt-lighty { position: relative; z-index: 0; flex: 0 1 auto; width: var(--him); margin-block: -4.4rem -0.5rem; margin-inline: auto var(--stand); }
 
-.lt-steps { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; container: lt-steps / inline-size; }
+.lt-steps { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
 .lt-step {
   display: flex;
   gap: 0.75rem;
+  width: min(var(--step), 100% + 0.4rem);
   padding: 0.85rem 1rem 0.95rem;
   padding-inline-start: 0.85rem;
   border-radius: 1.4rem;
@@ -155,9 +172,10 @@
   box-shadow: 0 0.9rem 2rem -0.8rem rgb(46 16 101 / 0.45);
   color: #14101f;
 }
-/* They hang over the panel's edges, one to each side in turn: on a phone, up to the line the buttons stand on. */
-.lt-step:nth-child(odd) { margin-inline: -1.3rem 0.9rem; }
-.lt-step:nth-child(even) { margin-inline: 0.9rem -1.3rem; }
+/* One to the right and one to the left, in every language, hanging over the panel's edge: on a phone, up to the line the
+   buttons stand on. In a language read from the left the first is so under Lighty, who stands at the panel's right. */
+.lt-step:nth-child(odd) { justify-self: right; margin-right: calc(var(--hang) * -1); }
+.lt-step:nth-child(even) { justify-self: left; margin-left: calc(var(--hang) * -1); }
 .lt-step > div { flex: 1; min-width: 0; }
 .lt-step h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
 .lt-step p { margin-top: 0.1rem; line-height: 1.4; text-wrap: balance; color: #514a66; }
@@ -173,15 +191,14 @@
   .lt-step { flex-direction: column; }
 }
 
-@container lt-steps (min-width: 30rem) {
-  .lt-step { align-items: center; gap: 1rem; padding: 1rem 1.2rem; }
-}
-/* From a tablet on, the panel stands in further from the sides, and the steps hang out further. */
+/* From a tablet on, the steps hang out further, and their words are larger, so that a step is full and not a long strip. */
 @container lt-open (min-width: 40rem) {
-  .lt-how { margin-inline: 1.6rem; padding: 1.6rem 1.4rem 1.6rem; border-radius: 3rem; }
+  .lt-how { --step: 22.5rem; --hang: 2.5rem; --pad: 1.4rem; --him: 10rem; padding-block: 1.6rem; border-radius: 3rem; }
   .lt-steps { gap: 0.9rem; }
-  .lt-step:nth-child(odd) { margin-inline: -2.5rem 1.1rem; }
-  .lt-step:nth-child(even) { margin-inline: 1.1rem -2.5rem; }
+  .lt-step { align-items: center; gap: 1rem; padding: 1.15rem 1.3rem; }
+  .lt-step h3 { font-size: 1.25rem; }
+  .lt-step p { font-size: 1.08rem; }
+  .lt-step-turn { width: 2.9rem; height: 2.9rem; font-size: 1.65rem; }
 }
 
 .dark .lt-step { background: #1a1230; box-shadow: 0 0.9rem 2rem -0.8rem rgb(0 0 0 / 0.7), 0 0 0 0.07rem #4a3683; color: #fff; }
@@ -210,10 +227,10 @@
   .lt-trust li { margin-top: 0.5rem; }
 
   /* He is slimmer on a narrow computer, so that the words have room beside him. */
-  .lt-how { --him: clamp(11.5rem, 17cqi, 13.5rem); --lighty: calc(var(--him) / 2 + 2rem); margin-top: 4.5rem; padding-top: 1.8rem; }
-  .lt-how-words { padding-inline: 0.6rem 0.4rem; padding-bottom: 1.4rem; }
+  .lt-how { --step: min(23.5rem, 82%); --him: clamp(10rem, 16.3cqi, 12.2rem); --stand: 0.6rem; width: min(100% - 2.2rem, 31.5rem); margin-top: 4.5rem; padding-top: 1.8rem; }
+  .lt-how-words { padding-inline-start: 0.6rem; padding-bottom: 1.4rem; }
   .lt-how-words p { font-size: 1.15rem; }
-  .lt-how .lt-lighty { width: var(--him); margin-block: -6rem -0.6rem; margin-inline-end: 0.6rem; }
+  .lt-how .lt-lighty { margin-block: -6rem -0.6rem; }
 }
 
 /* ─── High contrast (the accessibility menu, index.css) ────────────── */
