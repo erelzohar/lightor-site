@@ -4,7 +4,7 @@ import { DEFAULT_LANG, LANGS, type Lang } from '../i18n/languages';
 import { crumbsData, pageHead, questionsData, webPageData } from '../i18n/pageHead';
 import { ORIGIN } from '../i18n/seo';
 import { SUPPORT_MAIL, aboutUrl, helpUrl } from '../lib/crossLinks';
-import { fillText, mapText } from '../pricing/prices';
+import { fillText, keepPrefix, mapText } from '../pricing/prices';
 import type { AboutData, AboutSite, HelpData } from './data';
 import { GUIDES } from './guides';
 import type { PageId, PagesText } from './types';
@@ -55,9 +55,6 @@ const sitesOf = (lang: Lang): AboutSite[] =>
       if (!TILES[sub]) throw new Error(`LT-1012: no colour for ${sub} on the about page (src/pages/page.ts)`);
       return { sub, name, about, shot: liveShotSrc(sub), blur: liveBlurSrc(sub), tile: TILES[sub] };
     });
-
-/** "ה-AI", "e-mail", "6-digit": a browser may end a line after such a hyphen, and leave a letter or two there alone. This invisible mark keeps them with their word. */
-const keepPrefix = (text: string): string => text.replace(/([\u05d0-\u05ea]-|(?<![\p{L}\p{N}])[\p{L}\p{N}]-)(?=[\p{L}\p{N}])/gu, '$1\u2060');
 
 export const pageData = (page: PageId, lang: Lang): HelpData | AboutData => {
   // The same reading as the pricing page's words: "Lightor+" keeps its plus in Hebrew and Arabic.

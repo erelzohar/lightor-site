@@ -128,7 +128,7 @@ export const priceNames = (lang: Lang): Record<string, string> => {
 
 /**
  * Marks that isolate a left-to-right run, and the one that keeps two words on
- * one line (src/pages/page.ts). They are for the eye only, never for a title
+ * one line (`keepPrefix`). They are for the eye only, never for a title
  * or for search data.
  */
 const MARKS = /[\u2060\u2066\u2069]/g;
@@ -136,6 +136,12 @@ export const plain = (text: string): string => text.replace(MARKS, '');
 
 /** "Lightor+" in a Hebrew or Arabic text, kept together left to right: its "+" would jump to the word's other side. */
 export const keepPlus = (text: string, lang: Lang): string => (isRtl(lang) ? text.replace(/Lightor\+/g, '\u2066Lightor+\u2069') : text);
+
+/** "ה-AI", "e-mail", "6-digit": a browser may end a line after such a hyphen, and leave a letter or two there alone. This invisible mark keeps them with their word. */
+export const keepPrefix = (text: string): string => text.replace(/([\u05d0-\u05ea]-|(?<![\p{L}\p{N}])[\p{L}\p{N}]-)(?=[\p{L}\p{N}])/gu, '$1\u2060');
+
+/** LT-1020: "Lightor Max" is one name: no line ends inside it. */
+export const keepNames = (text: string): string => text.replace(/Lightor (?=Max|Pro)/g, 'Lightor\u00a0');
 
 /** A page's words, each text passed through `change`. */
 export const mapText = <T>(words: T, change: (text: string) => string): T => {
