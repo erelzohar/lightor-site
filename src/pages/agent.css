@@ -118,9 +118,10 @@
 /* ─── The questions: the help page's lines, a little closer together ── */
 .pg-agent .lt-lines { margin-top: 0; }
 .pg-agent .lt-lines.lt-lines summary { padding-block: 0.85rem; }
-.pg-agent .lt-lines.lt-lines details[open] > summary { padding-bottom: 0.2rem; }
+/* With its title, still as tall as a thumb needs (2.75rem). */
+.pg-agent .lt-lines.lt-lines details[open] > summary { padding-bottom: 0.32rem; }
 .pg-agent .lt-lines.lt-lines h3 { min-height: 0; line-height: 1.4; }
-.pg-agent .lt-lines.lt-lines summary + div { padding-bottom: 0.95rem; font-size: 1.1rem; font-weight: 400; }
+.pg-agent .lt-lines.lt-lines summary + div { padding-bottom: 0.83rem; font-size: 1.1rem; font-weight: 400; }
 .pg-agent .lt-lines.lt-lines summary + div p { line-height: 1.5; }
 
 /* The system's own high contrast gives every box one colour, so here they have a line around them. */

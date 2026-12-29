@@ -555,6 +555,17 @@ test('no size on these pages is in px, and nothing on them moves', () => {
   }
 });
 
+test("a question's line on the agent's page, which stands closer to the next one, is as tall as a thumb needs, open too", () => {
+  const agent = readFileSync('src/pages/agent.css', 'utf8');
+  const lines = readFileSync('src/components/question-lines.css', 'utf8');
+  const size = (css, rule) => Number(css.match(rule)[1]);
+  const title = size(lines, /lt-lines h3 \{[^}]*font-size: ([\d.]+)rem/) * size(agent, /lt-lines h3 \{[^}]*line-height: ([\d.]+)/);
+  const around = size(agent, /lt-lines summary \{ padding-block: ([\d.]+)rem/);
+  const underOpen = size(agent, /details\[open\] > summary \{ padding-bottom: ([\d.]+)rem/);
+  assert.ok(around + title + around >= 2.75, `closed: ${around + title + around}rem`);
+  assert.ok(around + title + underOpen >= 2.75, `open: ${around + title + underOpen}rem`);
+});
+
 test("what stands in for the letters until they arrive is written once, comes from the device, and is on the home and on the agent's page", { skip }, () => {
   const faces = readFileSync('src/components/until-fonts.css', 'utf8').match(/^@font-face .*$/gm);
   const written = new Set(faces.map((face) => face.match(/font-family: '(Until [^']+)'/)[1]));
