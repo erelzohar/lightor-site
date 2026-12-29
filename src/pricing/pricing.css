@@ -356,6 +356,9 @@
 .pr-write a { padding-block: 0.7rem; color: var(--pr-accent-small); font-weight: 700; }
 .pr-write a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .pr-write > span { display: block; text-wrap: pretty; }
+/* What marks these two links, a focus or the accessibility menu's dashed frame, stands inside their padding: off the lines beside them. */
+.pr.pr :is(.pr-band-go, .pr-write a) { margin-inline: -0.7rem; padding-inline: 0.7rem; outline-offset: -0.55rem; }
+.pr.pr :is(.pr-band-go, .pr-write a):focus { outline: 0.125rem solid var(--pr-accent-small); box-shadow: none; }
 
 /* ─── The last call ─────────────────────────────────────────────────── */
 .pr-end { --pr-focus: #fff; display: grid; justify-items: center; gap: 1rem 3rem; margin-top: 5.4rem; padding: clamp(1.75rem, 4vw, 3.25rem) clamp(min(1.5rem, 6.2vw), 5vw, 4rem); border-radius: 2rem; background: var(--pr-violet); color: #fff; text-align: center; }
