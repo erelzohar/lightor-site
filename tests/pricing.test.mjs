@@ -240,6 +240,8 @@ test('the drawn page of each language: one heading, every price, the buttons and
     for (const words of wordsOf([h1, lead, calm, billing, per, plans, account, extras, table, faq.title, questions, faq.more, faq.ask, faq.answer, end, operator])) {
       assert.ok(page.includes(plain(words)), `${lang}: "${words}" is not on the page`);
     }
+    // LT-1020: each sentence of the lead is a piece of its own, so a narrow screen ends the line between the two.
+    assert.deepEqual([...html.match(/<p class="pr-lead">([\s\S]*?)<\/p>/)[1].matchAll(/<span>([\s\S]*?)<\/span>/g)].map(([, sentence]) => shown(sentence)), plain(lead).split(/(?<=\.) /), lang);
     // Our address closes the questions, between the words that lead to it and the ones that say when we answer.
     assert.equal(shown(html.match(/<p class="pr-write">([\s\S]*?)<\/p>/)[1]), plain(`${faq.ask}${SUPPORT_MAIL} ${faq.answer}`), lang);
   }
