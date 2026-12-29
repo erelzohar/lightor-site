@@ -503,8 +503,12 @@ const ProductBody = ({ words, lang, start }: { words: ProductWords } & Page) => 
               ))}
             </div>
             <p className="pg-end">
-              {frame.ask}
-              <MailLink />
+              {frame.ask}{' '}
+              {/* The Hebrew prefix goes down to the next line with the address. */}
+              <span className="inline-block max-w-full">
+                {frame.askTo}
+                <MailLink />
+              </span>
             </p>
           </div>
         </section>

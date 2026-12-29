@@ -33,7 +33,7 @@ const bookingSystem: ProductWords = {
         '**שבוע, יום או רשימה.** קובעים תור בעצמכם, מזיזים בגרירה או מבטלים, והלקוח מקבל הודעה.',
         '**התראה על כל תור, שינוי וביטול,** באפליקציה ובמייל. בוחרים מה לקבל.',
         '**מתחבר ל-Google Calendar** בכל מסלול: כל תור, שינוי וביטול נכנסים לשם.',
-        '**אפליקציה בחינם** ב-[Google Play](google-play) ‹וב-[App Store](app-store).›',
+        '**אפליקציה בחינם** ‹ב-[Google Play](google-play)› ‹וב-[App Store](app-store).›',
       ],
       wide: 'calendar-wide',
       phone: 'calendar-phone',

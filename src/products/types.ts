@@ -167,6 +167,8 @@ export interface ProductFrame {
   compared: string;
   /** Before our address. */
   ask: string;
+  /** The prefix that goes with the address (Hebrew). */
+  askTo: string;
   more: string;
   reads: string;
 }
