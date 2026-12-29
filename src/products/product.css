@@ -225,7 +225,7 @@
 /* ─── Whom it is for, or how a site is found ────────────────────────── */
 .pd-who { display: grid; gap: 1.2rem; margin-top: 1rem; }
 .pd-who-sites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
-.pd-who-sites > div { height: 12.5rem; overflow: hidden; border-radius: 1.1rem 1.1rem 0 0; background: #fff; box-shadow: 0 0.4rem 1.4rem rgb(40 16 90 / 0.2); }
+.pd-who-sites a { display: block; height: 12.5rem; overflow: hidden; border-radius: 1.1rem 1.1rem 0 0; background: #fff; box-shadow: 0 0.4rem 1.4rem rgb(40 16 90 / 0.2); }
 .pd-who-sites img { display: block; width: 100%; }
 .pd-who .pd-ticks { margin-top: 0; }
 .pd-found { display: grid; gap: 1rem; margin-top: 2.5rem; padding: 1.6rem min(1.3rem, 6vw); border-radius: 2rem; background: var(--pd-blue); }
@@ -388,7 +388,7 @@
   .pd-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 3.4rem; }
   .pd-two .pg-section { padding-top: 3rem; }
   .pd-who-sites { gap: 1rem; }
-  .pd-who-sites > div { height: 15.5rem; border-radius: 1.4rem 1.4rem 0 0; }
+  .pd-who-sites a { height: 15.5rem; border-radius: 1.4rem 1.4rem 0 0; }
   .pd-who .pd-note { margin-top: 1rem; }
   .pd-found { gap: 1.5rem; margin-top: 4.2rem; padding: 2.4rem; border-radius: 2.6rem; }
 

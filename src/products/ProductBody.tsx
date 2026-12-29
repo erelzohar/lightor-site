@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
+import { WORDS as SITE_WORDS } from '../blog/words';
 import HowPanel from '../components/HowPanel';
+import { LIVE_SITES } from '../components/liveSites';
 import MailLink from '../components/MailLink';
 import QuestionCard from '../components/QuestionCard';
+import { SITES } from '../components/showcaseSites';
 import { DRAWN_IN, PRICES, cardPrice } from '../pricing/prices';
 import { PLAN_IDS, type PlanId } from '../pricing/types';
 import { FRAMES, type ProductLang } from './frames';
@@ -46,6 +49,18 @@ const Pictures = ({ shot, lang, first }: { shot: Shot; lang: ProductLang; first?
     ))}
   </>
 );
+
+/** A site built with Lightor, a customer's (`live/`, the home page's list) or an example: its picture opens it. */
+const SiteLink = ({ site, lang }: { site: string; lang: ProductLang }) => {
+  const sub = site.replace(/^live\//, '');
+  const known = (site === sub ? SITES : LIVE_SITES)[lang].find((s) => s.sub === sub);
+  if (!known) throw new Error(`"${site}" is not a site this language shows`);
+  return (
+    <a href={`https://${sub}.lightor.app`} aria-label={SITE_WORDS[lang].landing.phoneAlt(known.name)}>
+      <Pictures shot={`/showcase/${site}.webp`} lang={lang} />
+    </a>
+  );
+};
 
 /** A frame with a screen in it. The frame's lower edge cuts a tall screen; under a short one its own colour goes on. */
 const Screen = ({ shot, lang, className }: { shot: Shot; lang: ProductLang; className: string }) => (
@@ -391,13 +406,13 @@ const Start = ({ part, lang, start }: { part: StartPart } & Page) => {
         <section className="pg-section" aria-labelledby="pd-who">
           <Title id="pd-who">{who.title}</Title>
           <div className="pd-who">
-            <div className="pd-who-sites" aria-hidden="true">
+            <ul className="pd-who-sites" aria-label={SITE_WORDS[lang].landing.phones}>
               {who.sites.map((site) => (
-                <div key={site}>
-                  <Pictures shot={`/showcase/${site}.webp`} lang={lang} />
-                </div>
+                <li key={site}>
+                  <SiteLink site={site} lang={lang} />
+                </li>
               ))}
-            </div>
+            </ul>
             <div>
               <Points points={who.points} lang={lang} />
               {who.note && <NoteLine note={who.note} lang={lang} />}

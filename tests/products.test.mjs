@@ -138,6 +138,12 @@ test('a site on a page is one of ours: a customer`s only while the home page has
       assert.ok(existsSync(`public/showcase/${live ?? ''}${sub}.webp`), `${path}: ${sub}`);
       if (live) assert.ok(onHome.has(sub), `${path}: ${sub} is not on the home page any more (src/components/liveSites.ts)`);
     }
+    // Beside "whom it is for" a picture opens its site, and says whose it is.
+    const [, list] = html.match(/<ul class="pd-who-sites" aria-label="[^"]+">([\s\S]*?)<\/ul>/) ?? [];
+    if (!list) continue;
+    const links = [...list.matchAll(/<a href="https:\/\/([a-z0-9-]+)\.lightor\.app" aria-label="([^"]+)"><img src="\/showcase\/(?:live\/)?([a-z0-9-]+)\.webp\?/g)];
+    assert.equal(links.length, 3, `${path}: three sites`);
+    for (const [, sub, name, picture] of links) assert.ok(sub === picture && name.length > 5, `${path}: ${sub} opens under the picture of ${picture}`);
   }
 });
 
