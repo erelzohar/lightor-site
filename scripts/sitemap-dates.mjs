@@ -22,15 +22,18 @@ const ORIGIN = 'https://lightor.app';
 
 /** LT-944: the pricing page's own files. Not its prices: the home writes them too, so a new price dates both. */
 const PRICING_ONLY = ['PricingApp.tsx', 'data.ts', 'entry-client.tsx', 'entry-server.ts', 'page.ts', 'pricing.css', 'text'].map((file) => `:(exclude)src/pricing/${file}`);
-/** LT-1012: the help and about pages' own files, and what they share with the pricing page alone. */
+/** LT-1012: the inner pages' own files, and what they share with the pricing page alone. */
 const PAGES_ONLY = [':(exclude)src/pages', ':(exclude)src/i18n/pageHead.ts'];
 /** What each page is made of. The home pages are the site's code and texts, the blog's, the pricing page's and the inner pages' own code apart. */
 const HOME = ['index.html', 'src', ':(exclude)src/blog', ...PRICING_ONLY, ...PAGES_ONLY, 'vite.config.ts', 'scripts/prerender-home.mjs'];
 /** LT-944: the pricing page, in every language. */
 const PRICING = ['pricing.html', 'src/pricing', 'src/i18n/pageHead.ts', 'scripts/prerender-pricing.mjs'];
-/** LT-1012: the help and about pages, in every language. The documents and the 404 are drawn by files of their own beside theirs. */
-const NOT_THEIRS = ['DocumentPage.tsx', 'documents.ts', 'MissingPage.tsx', 'missing.ts'].map((file) => `:(exclude)src/pages/${file}`);
-const PAGES = ['page.html', 'src/pages', ...NOT_THEIRS, 'src/i18n/pageHead.ts', 'public/pages', 'scripts/prerender-pages.mjs'];
+/** LT-1020: the WhatsApp agent's page: its component, styles and pictures, the violet panel it shares with the home, its price, and its words (in one file with the other pages'). */
+const AGENT_ONLY = ['src/pages/AgentPage.tsx', 'src/pages/agent.css', 'public/pages/agent-*'];
+const AGENT = [...AGENT_ONLY, 'src/components/HowPanel.tsx', 'src/components/how-panel.css', 'src/pricing/prices.ts', 'src/pages/text'];
+/** LT-1012: the help and about pages, in every language. The documents, the 404 and the agent's page are drawn by files of their own beside theirs. */
+const NOT_THEIRS = ['src/pages/DocumentPage.tsx', 'src/pages/documents.ts', 'src/pages/MissingPage.tsx', 'src/pages/missing.ts', ...AGENT_ONLY].map((file) => `:(exclude)${file}`);
+const PAGES = ['page.html', 'src/pages', 'src/i18n/pageHead.ts', 'public/pages', 'scripts/prerender-pages.mjs', ...NOT_THEIRS];
 /** LT-1012: a document is its words, in one file for Hebrew and English: a change of its frame is no news of it. */
 const documents = (...names) => Object.fromEntries(names.flatMap((name) => [`/${name}.html`, `/en/${name}/`].map((path) => [path, [`public/${name}.html`]])));
 const SOURCES = {
@@ -58,6 +61,12 @@ const SOURCES = {
   '/fr/about/': PAGES,
   '/es/about/': PAGES,
   '/ru/about/': PAGES,
+  '/whatsapp-agent/': AGENT,
+  '/en/whatsapp-agent/': AGENT,
+  '/ar/whatsapp-agent/': AGENT,
+  '/fr/whatsapp-agent/': AGENT,
+  '/es/whatsapp-agent/': AGENT,
+  '/ru/whatsapp-agent/': AGENT,
   ...documents('privacy', 'terms', 'refund', 'accessibility'),
 };
 

@@ -625,6 +625,10 @@ the code (lightor-back `services/whatsappAgent/`, lightor-dashboard
 `whatsappAddon.*`), in the terms (section 5) and against the prices saved in
 Paddle.
 
+- **Its page** (LT-1020): `/whatsapp-agent/` in Hebrew, `/en/whatsapp-agent/`,
+  `/ar/whatsapp-agent/`, `/fr/whatsapp-agent/`, `/es/whatsapp-agent/`,
+  `/ru/whatsapp-agent/`. Its words are in `src/pages/text/<lang>.ts`: what
+  changes here changes there too.
 - **What it is**: an AI agent that answers the business's customers on WhatsApp
   at any hour, in the business's name, **on a number of its own** that Lightor
   supplies with the business's name and picture. Not on a number the owner

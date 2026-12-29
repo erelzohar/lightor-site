@@ -6,7 +6,8 @@
  *
  * The check at the end is the one that matters: every page meant to carry the
  * pixel does, and the pages that must not (the documents, in every language,
- * the help and about pages, the page for an address we do not have) do not.
+ * the help and about pages, the WhatsApp agent's, the page for an address we do
+ * not have) do not.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { loadEnv } from 'vite';
@@ -17,7 +18,8 @@ const TAG = '<script src="/meta-pixel.js" defer></script>';
 
 // Pages a visitor from an ad may land on or browse: the home page in every
 // language, the pricing page, the blog. Not the documents, nor the help and
-// about pages: the privacy policy says where the pixel runs, word for word.
+// about pages, nor the WhatsApp agent's: the privacy policy says where the
+// pixel runs, word for word.
 const WITH_PIXEL = ['dist/index.html', 'dist/en/index.html', 'dist/pricing.html', 'dist/en/pricing/index.html'];
 const DOCUMENTS = ['terms', 'privacy', 'refund', 'data-deletion', 'accessibility'];
 const WITHOUT_PIXEL = [
@@ -27,6 +29,8 @@ const WITHOUT_PIXEL = [
   'dist/en/support/index.html',
   'dist/about/index.html',
   'dist/en/about/index.html',
+  'dist/whatsapp-agent/index.html',
+  'dist/en/whatsapp-agent/index.html',
 ];
 
 const id = (loadEnv('production', process.cwd(), '').VITE_META_PIXEL_ID ?? '').trim();

@@ -4,7 +4,7 @@ import { FaFacebook, FaInstagram, FaLinkedin, FaTiktok } from 'react-icons/fa6';
 import MailLink from './MailLink';
 import StoreLinks from './StoreLinks';
 import type { Lang } from '../i18n/languages';
-import { aboutUrl, dashboardUrl, helpUrl, isDocument, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
+import { aboutUrl, agentUrl, dashboardUrl, helpUrl, isDocument, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
 import { blogPath, otherBlogPath, sitesUrl } from '../lib/siteLinks';
 import { profilesFor } from '../lib/socialProfiles.mjs';
 
@@ -29,6 +29,9 @@ const PROFILES = [
  */
 type FooterLink = { key: string; href: string; own?: boolean; quiet?: 'too' | 'only' };
 
+/** LT-1020: the agent's page is linked once: with what can be built, or after the prices in a language that has no such group. */
+const AGENT: FooterLink = { key: 'agent', href: 'https://lightor.app/whatsapp-agent/' };
+
 /** LT-1012: what the site is, what can be built with it (a language with no pages of its own shows no such group), help, and the documents (named as their files are). */
 const LINKS: Record<'product' | 'build' | 'help' | 'legal', readonly FooterLink[]> = {
   product: [
@@ -37,6 +40,7 @@ const LINKS: Record<'product' | 'build' | 'help' | 'legal', readonly FooterLink[
     { key: 'features', href: '#features' },
     { key: 'sites', href: 'https://lightor.app/sites' },
     { key: 'pricing', href: 'https://lightor.app/pricing.html' },
+    AGENT,
     { key: 'blog', href: 'https://lightor.app/blog/' },
   ],
   build: [
@@ -56,6 +60,7 @@ const LINKS: Record<'product' | 'build' | 'help' | 'legal', readonly FooterLink[
     { key: 'onlineBookingSystem', href: 'https://lightor.app/en/booking-system/', own: true },
     // LT-807: the English page on building and running a site from the phone.
     { key: 'websiteBuilderApp', href: 'https://lightor.app/en/website-builder-app/', own: true },
+    AGENT,
   ],
   help: [
     // LT-710: these (the questions apart) and the documents take the page's language (`hrefFor`).
@@ -91,13 +96,15 @@ const Footer = ({ home = '', quiet = false }: { home?: string; quiet?: boolean }
     if (key === 'blog') return `https://lightor.app${ownBlog ?? otherBlogPath(lang)}`;
     if (key === 'sites') return sitesUrl(lang);
     if (key === 'pricing') return pricingUrl(lang, 'https://lightor.app');
+    if (key === 'agent') return agentUrl(lang, 'https://lightor.app');
     if (key === 'support') return helpUrl(lang, 'https://lightor.app');
     if (key === 'about') return aboutUrl(lang, 'https://lightor.app');
     return isDocument(key) ? legalUrl(key, lang, 'https://lightor.app') : href;
   };
   const labelFor = ({ key }: FooterLink): string => (key === 'blog' && ownBlog && lang !== 'he' ? t('nav.blog') : t(`footer.links.${key}`));
+  const withAgent = LINKS.build.some((link) => link.own && shown(link)) ? 'build' : 'product';
   const groups = (Object.keys(LINKS) as (keyof typeof LINKS)[])
-    .map((group) => ({ group, links: LINKS[group].filter(shown) }))
+    .map((group) => ({ group, links: LINKS[group].filter((link) => shown(link) && (link !== AGENT || group === withAgent)) }))
     .filter(({ links }) => links.length > 0);
 
   return (

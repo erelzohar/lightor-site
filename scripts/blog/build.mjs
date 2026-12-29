@@ -66,17 +66,18 @@ const EYEBROW_MAX = 40;
 /**
  * Names at the site's root a landing page may never take: what the build
  * writes there later (blog), what another part of lightor.app answers on
- * (sites: the edge Worker; the language folders), the "About us" page
- * (src/pages) and the language codes the site reads from the path. Anything
- * else already in dist/ is checked too.
+ * (sites: the edge Worker; the language folders), the "About us" page and the
+ * WhatsApp agent's (src/pages) and the language codes the site reads from the
+ * path. Anything else already in dist/ is checked too.
  */
-const RESERVED_ROOT = new Set(['blog', 'sites', 'about', 'he', 'en', 'ar', 'fr', 'es', 'ru', 'assets', 'showcase', 'api', 'app-updates']);
+const RESERVED_ROOT = new Set(['blog', 'sites', 'about', 'whatsapp-agent', 'he', 'en', 'ar', 'fr', 'es', 'ru', 'assets', 'showcase', 'api', 'app-updates']);
 /**
  * LT-766: the same under a language's folder (/en/): its blog, its showcase
- * (lightor-edge), since LT-944 its pricing page (src/pricing) and since
- * LT-1012 its help and about pages and the documents (src/pages).
+ * (lightor-edge), since LT-944 its pricing page (src/pricing), since LT-1012
+ * its help and about pages and the documents, and since LT-1020 the WhatsApp
+ * agent's page (src/pages).
  */
-const RESERVED_IN_LANG = new Set(['blog', 'sites', 'pricing', 'support', 'about', 'terms', 'privacy', 'refund', 'data-deletion', 'accessibility']);
+const RESERVED_IN_LANG = new Set(['blog', 'sites', 'pricing', 'support', 'about', 'whatsapp-agent', 'terms', 'privacy', 'refund', 'data-deletion', 'accessibility']);
 const TITLE_MAX = 70;
 /**
  * LT-800: the <title> a search engine shows (docTitle: the headline, with the
@@ -534,7 +535,7 @@ const relatedFor = (post, posts) => {
 };
 
 /** LT-698: a link to a folder at the site's root (`/<name>/`) other than these must be a landing page. */
-const ROOT_FOLDERS = new Set(['blog', 'about', 'en', 'ar', 'fr', 'es', 'ru']);
+const ROOT_FOLDERS = new Set(['blog', 'about', 'whatsapp-agent', 'en', 'ar', 'fr', 'es', 'ru']);
 
 /**
  * A link to an article of any language's blog: `/blog/<slug>/` (Hebrew) or

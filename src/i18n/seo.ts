@@ -1,5 +1,5 @@
 import { LANGS, X_DEFAULT_LANG, NATIVE_NAME, isRtl, pathFor, type Lang } from './languages';
-import { aboutUrl, dashboardUrl, helpUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
+import { aboutUrl, agentUrl, dashboardUrl, helpUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
 import { blogPath, otherBlogPath, sitesUrl } from '../lib/siteLinks';
 import { profileUrls } from '../lib/socialProfiles.mjs';
 import { DRAWN_IN, PRICES, priceText } from '../pricing/prices';
@@ -120,6 +120,7 @@ interface Summary {
     blog: string;
     signIn: string;
     pricing: string;
+    agent: string;
     support: string;
     about: string;
     privacy: string;
@@ -155,6 +156,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       blog: 'בלוג',
       signIn: 'כניסה',
       pricing: 'מחירים',
+      agent: 'סוכן וואטסאפ',
       support: 'עזרה ויצירת קשר',
       about: 'מי אנחנו',
       privacy: 'מדיניות פרטיות',
@@ -188,6 +190,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       blog: 'Blog',
       signIn: 'Sign in',
       pricing: 'Pricing',
+      agent: 'WhatsApp agent',
       support: 'Help and contact',
       about: 'About us',
       privacy: 'Privacy Policy',
@@ -221,6 +224,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       blog: 'المدونة',
       signIn: 'تسجيل الدخول',
       pricing: 'الأسعار',
+      agent: 'وكيل واتساب',
       support: 'المساعدة والتواصل',
       about: 'من نحن',
       privacy: 'سياسة الخصوصية',
@@ -254,6 +258,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       blog: 'Blog',
       signIn: 'Connexion',
       pricing: 'Tarifs',
+      agent: 'Agent WhatsApp',
       support: 'Aide et contact',
       about: 'Qui sommes-nous',
       privacy: 'Politique de confidentialité',
@@ -287,6 +292,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       blog: 'Blog',
       signIn: 'Iniciar sesión',
       pricing: 'Precios',
+      agent: 'Agente de WhatsApp',
       support: 'Ayuda y contacto',
       about: 'Quiénes somos',
       privacy: 'Política de privacidad',
@@ -320,6 +326,7 @@ export const SUMMARY: Record<Lang, Summary> = {
       blog: 'Блог (на английском)',
       signIn: 'Войти',
       pricing: 'Цены',
+      agent: 'WhatsApp-агент',
       support: 'Помощь и контакты',
       about: 'О нас',
       privacy: 'Политика конфиденциальности',
@@ -402,6 +409,7 @@ export const summaryHtml = (lang: Lang, blogLangs: readonly string[] = ['he']): 
     [`${ORIGIN}${blogPath(lang, blogLangs) ?? otherBlogPath(lang, blogLangs)}`, sum.links.blog],
     [dashboardUrl(lang), sum.links.signIn],
     [pricingUrl(lang, ORIGIN), sum.links.pricing],
+    [agentUrl(lang, ORIGIN), sum.links.agent],
     [helpUrl(lang, ORIGIN), sum.links.support],
     [aboutUrl(lang, ORIGIN), sum.links.about],
     [legalUrl('privacy', lang, ORIGIN), sum.links.privacy],

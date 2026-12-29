@@ -69,6 +69,7 @@ Lightor needs no technical knowledge and no installation, and it is free to star
 - [Landing page builder](https://lightor.app/en/landing-page-builder/) (English)
 - [Free online store](https://lightor.app/en/free-online-store/) (English)
 - [Lightor pricing](https://lightor.app/en/pricing/) (also [in Hebrew](https://lightor.app/pricing.html), [in Arabic](https://lightor.app/ar/pricing/), [in French](https://lightor.app/fr/pricing/), [in Spanish](https://lightor.app/es/pricing/) and [in Russian](https://lightor.app/ru/pricing/))
+- [WhatsApp agent](https://lightor.app/en/whatsapp-agent/) (also [in Hebrew](https://lightor.app/whatsapp-agent/), [in Arabic](https://lightor.app/ar/whatsapp-agent/), [in French](https://lightor.app/fr/whatsapp-agent/), [in Spanish](https://lightor.app/es/whatsapp-agent/) and [in Russian](https://lightor.app/ru/whatsapp-agent/)): what the agent does for a customer on WhatsApp, what the owner sees, how to start, what it costs, and answers to common questions
 - [Blog in Hebrew](https://lightor.app/blog/)
 - [Blog in English](https://lightor.app/en/blog/)
 - [Blog in Arabic](https://lightor.app/ar/blog/)
