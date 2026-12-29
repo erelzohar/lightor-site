@@ -315,6 +315,13 @@
   .pd-card:is(.is-band, .is-wide) { grid-column: 1 / -1; }
   .pd-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+/* A tablet: a card left with no neighbour takes the whole row, its screen beside its words. */
+@container (min-width: 46rem) and (max-width: 59.99rem) {
+  .pd-card.is-alone { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+  .pd-card.is-alone .pd-card-words { padding-block: 1.6rem; }
+  .pd-card.is-alone .pd-card-words:only-child { grid-column: 1 / -1; }
+  .pd-card.is-alone .pd-crop { align-self: end; height: 15rem; margin-top: 1.6rem; }
+}
 @container (min-width: 60rem) {
   .pd-open { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
   .pd-words { max-width: none; padding-bottom: 2.4rem; text-align: start; }

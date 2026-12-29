@@ -147,6 +147,14 @@ test('a site on a page is one of ours: a customer`s only while the home page has
   }
 });
 
+test('on a tablet, two cards in a row, no card is left beside an empty half', () => {
+  for (const { path, html } of PAGES) {
+    // The cards that take half a row there, between those that take a whole one.
+    const looks = [...html.matchAll(/<section class="pd-card ([^"]+)"/g)].map(([, look]) => (/is-(?:band|wide|alone)/.test(look) ? '|' : 'x')).join('');
+    for (const run of looks.split('|')) assert.equal(run.length % 2, 0, `${path}: ${looks}`);
+  }
+});
+
 test('the pictures repeat what is written beside them, so a screen reader passes over them; the one in the opening does not wait', () => {
   for (const { path, lang, slug, html } of PAGES) {
     const pictures = [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);

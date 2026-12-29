@@ -225,10 +225,10 @@ const Owner = ({ part, lang }: { part: OwnerPart; lang: ProductLang }) => (
   </section>
 );
 
-const Card = ({ card, lang }: { card: CardText; lang: ProductLang }) => {
+const Card = ({ card, lang, alone }: { card: CardText; lang: ProductLang; alone?: boolean }) => {
   const { look, points, numbered, messages, drawer, go } = card;
   return (
-    <section className={`pd-card pg-${card.tint}${look ? ` is-${look}` : ''}`}>
+    <section className={`pd-card pg-${card.tint}${look ? ` is-${look}` : ''}${alone ? ' is-alone' : ''}`}>
       <div className="pd-card-words">
         <h3>{rich(card.title, lang)}</h3>
         <p>{rich(card.text, lang)}</p>
@@ -264,27 +264,44 @@ const Card = ({ card, lang }: { card: CardText; lang: ProductLang }) => {
   );
 };
 
-const Cards = ({ part, lang }: { part: CardsPart; lang: ProductLang }) => (
-  <section className="pg-section" aria-labelledby="pd-cards">
-    <Title id="pd-cards">{part.title}</Title>
-    <div className="pd-cards">
-      {part.cards.map((card, at) =>
-        Array.isArray(card) ? (
-          <div key={at} className="pd-strip">
-            <div data-strip="" role="group" aria-labelledby="pd-cards">
-              {card.map((one) => (
-                <Card key={one.title} card={one} lang={lang} />
-              ))}
+/** On a tablet the cards stand two in a row, and some take a whole one. These are left there with no neighbour. */
+const leftAlone = (cards: CardText[]): CardText[] => {
+  const alone: CardText[] = [];
+  let waits: CardText | undefined;
+  for (const card of cards) {
+    if (card.look !== 'band' && card.look !== 'wide') waits = waits ? undefined : card;
+    else if (waits) {
+      alone.push(waits);
+      waits = undefined;
+    }
+  }
+  return waits ? [...alone, waits] : alone;
+};
+
+const Cards = ({ part, lang }: { part: CardsPart; lang: ProductLang }) => {
+  const alone = leftAlone(part.cards.flat());
+  return (
+    <section className="pg-section" aria-labelledby="pd-cards">
+      <Title id="pd-cards">{part.title}</Title>
+      <div className="pd-cards">
+        {part.cards.map((card, at) =>
+          Array.isArray(card) ? (
+            <div key={at} className="pd-strip">
+              <div data-strip="" role="group" aria-labelledby="pd-cards">
+                {card.map((one) => (
+                  <Card key={one.title} card={one} lang={lang} alone={alone.includes(one)} />
+                ))}
+              </div>
+              <Dots count={card.length} />
             </div>
-            <Dots count={card.length} />
-          </div>
-        ) : (
-          <Card key={at} card={card} lang={lang} />
-        ),
-      )}
-    </div>
-  </section>
-);
+          ) : (
+            <Card key={at} card={card} lang={lang} alone={alone.includes(card)} />
+          ),
+        )}
+      </div>
+    </section>
+  );
+};
 
 /*
  * Real tables. The roles are written out, as on the pricing page: with no room
