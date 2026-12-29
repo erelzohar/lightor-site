@@ -294,20 +294,18 @@
 .pr-band-go { display: inline-flex; align-items: center; gap: 0.2rem; padding-block: 0.6rem; color: var(--pr-band-link); font-size: 1.08rem; font-weight: 700; }
 .pr-band-go:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .pr-band-go svg { flex: none; width: 1.1rem; height: 1.1rem; stroke-width: 3; }
-/* The phones stand behind the band's lower edge, which cuts them. */
-.pr-phones { display: flex; justify-content: center; gap: 0.9rem; height: 9.5rem; margin: 0.4rem 0 -1.4rem; padding-top: 0.35rem; }
+/* The phones stand behind the band's lower edge, which cuts them: with enlarged text too, so their place is a share of the screen there. */
+.pr-phones { display: flex; justify-content: center; align-items: flex-start; gap: 0.9rem; height: min(9.5rem, 45vw); margin: 0.4rem 0 -1.4rem; padding-top: 0.35rem; }
 .pr-phones img {
   width: 40%;
-  height: 16rem;
-  object-fit: cover;
-  object-position: top;
   border-radius: 1.15rem;
   background-color: #fff;
   box-shadow: 0 0 0 0.2rem #0b0b0f, 0 1.2rem 2.4rem -0.8rem rgba(20, 6, 50, 0.5);
 }
 /* LT-886: the WhatsApp agent's picture is a chat as a customer sees it: their own words on the end side, the agent's on the start side. */
-.pr-chat { display: grid; gap: 0.5rem; margin-top: 0.4rem; padding: 0.9rem; border-radius: 1.4rem; background: var(--pr-chat); box-shadow: 0 1.2rem 2.4rem -0.8rem rgba(40, 10, 100, 0.45); line-height: 1.35; }
-.pr-chat-mine, .pr-chat-agent { max-width: 86%; padding: 0.5rem 0.8rem; border-radius: 1.05rem; text-wrap: balance; }
+.pr-chat { display: grid; gap: 0.5rem; margin-top: 0.4rem; padding: min(0.9rem, 4.2vw); border-radius: 1.4rem; background: var(--pr-chat); box-shadow: 0 1.2rem 2.4rem -0.8rem rgba(40, 10, 100, 0.45); line-height: 1.35; }
+/* A narrow chat gives its bubbles all of its width, up to three times in a line. */
+.pr-chat-mine, .pr-chat-agent { max-width: max(86%, min(100%, 13.75rem)); padding: 0.5rem min(0.8rem, 3.6vw); border-radius: 1.05rem; text-wrap: balance; }
 .pr-chat-mine { justify-self: end; border-end-end-radius: 0.25rem; background: var(--pr-violet); color: #fff; }
 .pr-chat-agent { justify-self: start; border-end-start-radius: 0.25rem; background: var(--pr-chat-agent); }
 .pr-chat-times { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
@@ -327,7 +325,7 @@
 
 /* The least room: the columns would break the words, so each value has a line of its own, after its plan's name. */
 .pr-table, .pr-table tbody { display: block; width: 100%; }
-.pr-table { padding: 0 0.5rem 0.3rem; border-radius: 1.1rem; background: var(--pr-table); }
+.pr-table { padding: 0 0.5rem 0.3rem; border-radius: 1.1rem; background: var(--pr-table); text-wrap: pretty; }
 .pr-table thead { display: none; }
 .pr-table tr { display: grid; gap: 0.1rem; padding-block: 0.75rem; }
 .pr-table tbody tr + tr { border-top: 0.0625rem solid var(--pr-line); }
@@ -346,34 +344,38 @@
 /* The lines of question-lines.css, closer to each other than on the help page: there are more of them here. */
 .pr .lt-lines { margin-top: 0; }
 .pr .lt-lines.lt-lines summary { padding-block: 0.6rem; }
+.pr .lt-lines.lt-lines details[open] > summary { padding-bottom: 0.1rem; }
 .pr .lt-lines.lt-lines h3 { min-height: 2.08rem; text-wrap: pretty; }
 .pr-rest { margin-top: 0.9rem; }
 .pr-rest > summary { grid-template-columns: minmax(0, 1fr) auto; background: var(--pr-lavender); font-size: 1.13rem; font-weight: 700; }
 .pr .pr-rest > .lt-lines { margin-top: 0.5rem; }
 .pr-write { margin-top: 1.1rem; font-size: 1.1rem; line-height: 1.5; }
-.pr-write a { color: var(--pr-accent-small); font-weight: 700; }
+/* Taller for a thumb than its line, which the padding leaves as it is. */
+.pr-write a { padding-block: 0.7rem; color: var(--pr-accent-small); font-weight: 700; }
 .pr-write a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .pr-write > span { display: block; text-wrap: pretty; }
 
 /* ─── The last call ─────────────────────────────────────────────────── */
 .pr-end { --pr-focus: #fff; display: grid; justify-items: center; gap: 1rem 3rem; margin-top: 5.4rem; padding: clamp(1.75rem, 4vw, 3.25rem) clamp(min(1.5rem, 6.2vw), 5vw, 4rem); border-radius: 2rem; background: var(--pr-violet); color: #fff; text-align: center; }
-.pr-end p { margin: 0.5rem 0 1.25rem; color: var(--pr-on-violet); font-size: 1.125rem; }
+.pr-end p { margin: 0.5rem 0 1.25rem; color: var(--pr-on-violet); font-size: 1.125rem; text-wrap: balance; }
 .pr-end img { order: -1; width: clamp(7rem, 17vw, 13rem); height: auto; margin-top: -5rem; }
 .pr-operator { padding-block: 1.5rem 4rem; color: var(--pr-muted); font-size: 0.9375rem; text-align: center; }
 
-/* ─── Enlarged text on a phone: no room beside Lighty ───────────────── */
+/* ─── Enlarged text on a phone: no room beside another thing ────────── */
 @container (max-width: 18.49rem) {
   /* He and the arrow have the first line, the words the whole width under them. */
   .pr-face { grid-template: 'lighty .' auto 'name name' auto 'sizes sizes' auto 'price price' auto / minmax(0, 1fr) 1.75rem; }
   .pr-lighty { margin-block: 0.3rem 0.6rem; }
   .pr-card .pr-fold > summary { align-items: flex-start; }
   .pr-fold svg { margin-top: 1.225rem; }
+  /* A value of the table with no room beside its plan's name goes under it. */
+  .pr-table td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; text-align: start; }
 }
 
 /* ─── A phone ───────────────────────────────────────────────────────── */
 @container (min-width: 22.41rem) and (max-width: 47.99rem) {
   html:not(.a11y-spacing) .pr-calms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 0.95rem 0.2rem 0.85rem; }
-  html:not(.a11y-spacing) .pr-calms li { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 0.1rem; padding: 0 0.4rem; border: 0; text-align: center; }
+  html:not(.a11y-spacing) .pr-calms li { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 0.1rem; padding: 0 0.2rem; border: 0; text-align: center; }
   html:not(.a11y-spacing) .pr-calms li + li { border-inline-start: 0.08rem solid var(--pr-line); }
   html:not(.a11y-spacing) .pr-calms svg { grid-row: auto; margin-bottom: 0.2rem; }
   html:not(.a11y-spacing) .pr-calms b { max-width: 6rem; }
@@ -387,12 +389,12 @@
   html:not(.a11y-spacing) .pr-sizes { align-self: start; }
   html:not(.a11y-spacing) .pr-price { display: grid; justify-items: end; gap: 0.1rem; margin-top: 0; }
 
-  /* The table: a row's label, and the plans' values in equal columns under it.
-     Not in Russian, whose longest words are wider than a column. */
+  /* The table: a row's label, and the plans' values in columns under it, equal
+     unless a word needs more. Not in Russian, where most rows have such a word. */
   html:not(.a11y-spacing) .pr-table:not(:lang(ru)) thead { display: block; }
-  html:not(.a11y-spacing) .pr-table:not(:lang(ru)) tr { grid-template-columns: repeat(var(--pr-plans), minmax(0, 1fr)); gap: 0.375rem 0.125rem; }
+  html:not(.a11y-spacing) .pr-table:not(:lang(ru)) tr { grid-template-columns: repeat(var(--pr-plans), minmax(min-content, 1fr)); gap: 0.375rem 0.125rem; }
   html:not(.a11y-spacing) .pr-table:not(:lang(ru)) tr > :first-child { grid-column: 1 / -1; }
-  html:not(.a11y-spacing) .pr-table:not(:lang(ru)) td { grid-template-columns: minmax(0, 1fr); padding: 0.375rem 0; font-size: 0.9rem; text-align: center; }
+  html:not(.a11y-spacing) .pr-table:not(:lang(ru)) td { grid-template-columns: minmax(min-content, 1fr); padding: 0.375rem 0.15rem; font-size: 0.9rem; text-align: center; }
   html:not(.a11y-spacing) .pr-table:not(:lang(ru)) td::before { content: none; }
   html:not(.a11y-spacing) .pr-table:not(:lang(ru)) .pr-yes { justify-self: center; }
   .pr-table thead tr { padding-block: 0.5rem 0; }
@@ -420,7 +422,7 @@
   .pr-card .pr-lighty { grid-area: auto; position: absolute; top: -5rem; inset-inline: 0; width: 10.6rem; height: 10.6rem; margin-inline: auto; transform: none; filter: drop-shadow(0 1rem 1rem rgba(40, 10, 100, 0.22)); }
   .pr-tag { z-index: 1; top: 4.9rem; inset-inline: 0; width: fit-content; margin-inline: auto; padding: 0.25rem 0.875rem; }
   .pr-name { font-size: 1.55rem; text-align: center; }
-  .pr-price { order: 1; justify-content: center; gap: 0 0.35rem; margin-top: 0; }
+  .pr-price { order: 1; justify-content: center; gap: 0 0.2rem; margin-top: 0; }
   .pr-price b { font-size: 3.4rem; }
   .pr-price span { font-size: 1.06rem; }
   /* How much of it: two tiles, the number over its words. */
@@ -428,7 +430,6 @@
   .pr-sizes li { display: grid; justify-items: center; align-content: start; padding: 0.55rem 0.2rem 0.6rem; border-radius: 1rem; background: rgba(255, 255, 255, 0.13); text-align: center; }
   .pr-count { font-size: 1.55rem; font-weight: 800; line-height: 1.15; }
   .pr-free .pr-sizes li { background: var(--pr-table); }
-  .pr-main .pr-sizes li { background: rgba(255, 255, 255, 0.16); }
   .pr-max .pr-count { color: var(--pr-gold); }
   .pr-gets { align-content: start; gap: 0.8rem; }
   .pr-points { gap: 0.5rem; font-size: 1.03rem; }
@@ -441,7 +442,6 @@
   .pr-band-text { font-size: 1.2rem; }
   .pr-band-go { margin-bottom: 1rem; }
   .pr-phones { height: 13rem; margin: auto 0 -2rem; padding-top: 1.2rem; }
-  .pr-phones img { width: 34%; height: 22rem; }
   .pr-chat { width: min(100%, 25rem); margin: auto auto 0; padding: 1.1rem 1.2rem; }
   /* A bubble this wide would stand half empty beside two short lines. */
   .pr-chat :is(.pr-chat-mine, .pr-chat-agent) { text-wrap: pretty; }
@@ -454,18 +454,22 @@
   .pr-bands-abroad .pr-band-payments :is(.pr-band-text, .pr-band-note) { margin-top: 0; }
 
   .pr-drawer { --pr-wide: 1; }
-  .pr-drawer > summary { grid-template: 'name hint turn' auto / auto minmax(0, 1fr) auto; align-items: baseline; padding: 1.1rem 1.6rem; }
-  .pr-drawer .pr-turn { align-self: center; }
+  /* Not a grid: beside a baseline, Safari keeps its column as wide as the name was before the letters grew. */
+  .pr-drawer > summary { display: flex; align-items: baseline; padding: 1.1rem 1.6rem; }
+  .pr-drawer h3 { flex: none; }
+  .pr-hint { flex: 1; }
+  .pr-drawer .pr-turn { flex: none; align-self: center; }
   .pr-drawer-in { padding: 0 1.2rem 1.2rem; }
-  .pr-table { display: table; table-layout: fixed; padding: 0; border-collapse: separate; border-spacing: 0; border-radius: 1.2rem; font-size: 1.0625rem; }
+  /* In the narrowest of these the letters are a little smaller, for the long words. */
+  .pr-table { display: table; table-layout: fixed; padding: 0; border-collapse: separate; border-spacing: 0; border-radius: 1.2rem; font-size: min(1.0625rem, 2.1cqi); }
   .pr-table thead { display: table-header-group; }
   .pr-table tbody { display: table-row-group; }
   .pr-table tr { display: table-row; }
-  .pr-table :is(th, td) { display: table-cell; padding: 0.62rem 0.5rem; line-height: 1.5; text-align: center; vertical-align: middle; }
+  .pr-table :is(th, td) { display: table-cell; padding: 0.62rem 0.25rem; line-height: 1.5; text-align: center; vertical-align: middle; }
   .pr-table td::before { content: none; }
   .pr-table tbody tr + tr > * { border-top: 0.0625rem solid var(--pr-line); }
   .pr-table tr > :first-child { padding-inline: 0.75rem; }
-  .pr-table thead th { padding: 0.9rem 0.5rem; font-size: 1.1875rem; font-weight: 800; }
+  .pr-table thead th { padding: 0.9rem 0.25rem; font-size: min(1.1875rem, 2.2cqi); font-weight: 800; }
   .pr-table thead th:first-child { width: 28%; }
   .pr-table .pr-tint { border-radius: 0; }
   .pr-table thead .pr-tint { border-radius: 1.25rem 1.25rem 0 0; }
@@ -479,6 +483,7 @@
   .pr-cards { grid-template-columns: repeat(var(--pr-plans), 1fr); }
   /* A year's price and its word stay on one line in the narrowest of these cards too. */
   .pr-price b { font-size: min(3.4rem, 4.25cqi); }
+  .pr-phones img { width: 34%; }
 
   /* All of it in one row: the title over its price, the text, the note. */
   .pr-bands-abroad .pr-band-payments { padding-block: 1.6rem; }
