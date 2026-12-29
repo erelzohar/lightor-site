@@ -144,7 +144,9 @@
   text-wrap: balance;
 }
 .pr-headline span { display: block; color: var(--pr-accent); }
-.pr-lead { font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.5; color: var(--pr-muted); text-wrap: pretty; }
+.pr-lead { font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.5; color: var(--pr-muted); text-wrap: balance; }
+/* A sentence stays whole while it has the room: the line ends between the two. */
+.pr-lead span { display: inline-block; }
 
 .pr-calms { display: grid; gap: 0.7rem; width: min(100%, 26rem); padding: 1rem 1.1rem; border-radius: 1.5rem; background: var(--pr-strip); box-shadow: 0 1rem 2rem -1.4rem rgba(60, 20, 140, 0.45); }
 .pr-calms li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.7rem; color: var(--pr-muted); font-size: 0.95rem; line-height: 1.28; text-align: start; }

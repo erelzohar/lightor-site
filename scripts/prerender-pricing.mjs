@@ -61,6 +61,7 @@ const needs = ({ lang, text, plans }) => {
         ...(tag ? [[`the tag of ${id}`, `<p class="pr-tag">${esc(tag)}</p>`]] : []),
       ];
     }),
+    ['the lead', `<p class="pr-lead">${lead.split(/(?<=\.) /).map((sentence) => `<span>${esc(sentence)}</span>`).join(' ')}</p>`],
     ['the account link', `<a href="${accountUrl(lang)}">${esc(account)}</a>`],
     ['the support address', `<a href="mailto:${SUPPORT_MAIL}"`],
     ...addons.items.flatMap(({ id, price, link }) => [
@@ -69,7 +70,7 @@ const needs = ({ lang, text, plans }) => {
       ...(link ? [[`the link of ${id}`, `<a href="${id === 'whatsapp' ? agentUrl(lang) : '/website-with-payments/'}" class="pr-band-go">${esc(link)}<`]] : []),
     ]),
     // LT-1020: every other text, those in closed drawers too, in an element of its own.
-    ...wordsOf([h1, lead, calm, billing, addons.title, addons.items.map(({ title, text: words, note, chat }) => [title, words, note, chat]), table, faq.title, faq.items.map(({ q, a }) => [q, a]), faq.more, faq.ask, faq.answer, end, operator])
+    ...wordsOf([h1, calm, billing, addons.title, addons.items.map(({ title, text: words, note, chat }) => [title, words, note, chat]), table, faq.title, faq.items.map(({ q, a }) => [q, a]), faq.more, faq.ask, faq.answer, end, operator])
       .map((words) => [`"${words.slice(0, 40)}"`, `>${esc(words)}<`]),
   ];
 };

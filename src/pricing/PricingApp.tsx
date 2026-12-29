@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { Fragment, useEffect, useRef, type CSSProperties } from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { FAQ_LINKS } from '../components/Faq';
@@ -63,6 +63,9 @@ const BAND_SITES: Partial<Record<Lang, readonly [string, string]>> = {
 
 /** The cards' and the tables' columns follow the number of plans (pricing.css). */
 const COLUMNS = { '--pr-plans': PLAN_IDS.length } as CSSProperties;
+
+/** "60 days of Lightor+ on us. No credit card." as its sentences: a narrow screen ends the line between them (pricing.css). */
+const sentencesOf = (text: string) => (text.match(/[^.]+\.?/g) ?? []).map((sentence) => sentence.trim());
 
 /** LT-1020: what sets a mind at rest, before any price. */
 const Calms = ({ calm }: { calm: PricingText['calm'] }) => (
@@ -381,7 +384,14 @@ const PricingApp = ({ data }: { data: PricingData }) => {
             <h1 className="pr-headline">
               {text.h1[0]} <span>{text.h1[1]}</span>
             </h1>
-            <p className="pr-lead">{text.lead}</p>
+            <p className="pr-lead">
+              {sentencesOf(text.lead).map((sentence, at) => (
+                <Fragment key={sentence}>
+                  {at > 0 && ' '}
+                  <span>{sentence}</span>
+                </Fragment>
+              ))}
+            </p>
             <Calms calm={text.calm} />
             <Switch billing={text.billing} />
             {/* A "$" that is not the American one: which dollars they are, once for all the cards (LT-760). */}
