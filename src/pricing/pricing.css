@@ -52,8 +52,12 @@
   --lines-link: var(--pr-accent-small);
   container-type: inline-size;
   color: var(--pr-ink);
+  font-family: Assistant, 'Source Sans 3', 'Until Assistant', 'Until Assistant in Hebrew', 'Until Assistant on Android', system-ui, sans-serif;
   overflow-wrap: break-word;
 }
+/* Until the page's letters arrive, others as wide stand in for them (src/components/until-fonts.css), as on the WhatsApp agent's page. */
+.pr:lang(ru) { font-family: Assistant, 'Source Sans 3', 'Until Source Sans 3', 'Until Assistant', 'Until Assistant on Android', system-ui, sans-serif; }
+.pr :is(h1, h2, .lt-letters):not(:lang(ar), :lang(ru)) { font-family: Fredoka, 'Until Assistant', 'Until Assistant in Hebrew', 'Until Assistant on Android', sans-serif; }
 .dark .pr {
   --pr-ink: #fff;
   --pr-muted: #d1d5db;

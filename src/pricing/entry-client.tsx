@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import '../i18n';
 import '../index.css';
+import '../components/until-fonts.css';
 import '../components/question-lines.css';
 import './pricing.css';
 import PricingApp from './PricingApp';

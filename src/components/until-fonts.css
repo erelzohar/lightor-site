@@ -1,7 +1,8 @@
 /* LT-1002: what a page is drawn in until Assistant arrives: Arial, or Roboto on Android, narrowed to Assistant's width. The
    lines break in the same places, so nothing moves under a finger when the font comes in: the home's opening (hero.css) and,
-   LT-1020, the WhatsApp agent's page (src/pages/agent.css). (Each share was picked as the one whose lines agree at the common
-   screen widths, in every language. Names of their own, not one: a browser takes a weight from one set of ranges only.) */
+   LT-1020, the WhatsApp agent's page and the prices page (src/pages/agent.css, src/pricing/pricing.css). (Each share was picked
+   as the one whose lines agree at the common screen widths, in every language. Names of their own, not one: a browser takes a
+   weight from one set of ranges only.) */
 @font-face { font-family: 'Until Assistant'; font-weight: 400 500; src: local('Arial'); size-adjust: 92%; unicode-range: U+0-4FF, U+2000-206F; }
 @font-face { font-family: 'Until Assistant'; font-weight: 600; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 88%; unicode-range: U+0-4FF, U+2000-206F; }
 @font-face { font-family: 'Until Assistant'; font-weight: 700 800; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 92%; unicode-range: U+0-4FF, U+2000-206F; }

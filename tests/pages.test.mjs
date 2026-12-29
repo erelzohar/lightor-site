@@ -566,7 +566,7 @@ test("a question's line on the agent's page, which stands closer to the next one
   assert.ok(around + title + underOpen >= 2.75, `open: ${around + title + underOpen}rem`);
 });
 
-test("what stands in for the letters until they arrive is written once, comes from the device, and is on the home and on the agent's page", { skip }, () => {
+test("what stands in for the letters until they arrive is written once, comes from the device, and is on the home, on the agent's page and on the prices", { skip }, () => {
   const faces = readFileSync('src/components/until-fonts.css', 'utf8').match(/^@font-face .*$/gm);
   const written = new Set(faces.map((face) => face.match(/font-family: '(Until [^']+)'/)[1]));
   for (const face of faces) {
@@ -575,7 +575,7 @@ test("what stands in for the letters until they arrive is written once, comes fr
     // As wide as the letters it stands in for, and for no others: Arabic is the system's own before and after.
     assert.match(face, /size-adjust: [\d.]+%; unicode-range: (?:U\+0-4FF, U\+2000-206F|U\+590-5FF|U\+400-4FF);/, face);
   }
-  for (const [file, path] of [['src/components/hero.css', '/'], ['src/pages/agent.css', agentUrl('en')]]) {
+  for (const [file, path] of [['src/components/hero.css', '/'], ['src/pages/agent.css', agentUrl('en')], ['src/pricing/pricing.css', pricingUrl('en')]]) {
     const css = readFileSync(file, 'utf8');
     assert.doesNotMatch(css, /@font-face/, file);
     const named = css.match(/'Until [^']+'/g).map((name) => name.slice(1, -1));
