@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { keepMail } from './keep-mail.mjs';
+import { plainNames } from './plain-names.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -79,7 +80,7 @@ const pages = [];
 for (const lang of LANGS) {
   const data = pricingData(lang);
   const body = await render(data);
-  const drawn = tight(body);
+  const drawn = tight(plainNames(body));
   for (const [what, html] of needs(data)) if (!drawn.includes(tight(html))) fail(`the ${lang} page does not show ${what}`);
   if (body.split('<h1').length !== 2) fail(`the ${lang} page has no single h1`);
   const words = body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;

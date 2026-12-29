@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { plainNames } from '../scripts/plain-names.mjs';
 import i18n from '../src/i18n/index.ts';
 import { LANGS } from '../src/i18n/languages.ts';
 import { localizeHtml } from '../src/i18n/seo.ts';
@@ -223,7 +224,7 @@ test('the built home pages: the words, the questions data and the offers say the
     checkOffers(html, lang);
     const questions = nodesOf(html).find((node) => node['@type'] === 'FAQPage').mainEntity;
     assert.equal(questions[1].acceptedAnswer.text, DRAWN[lang], lang);
-    assert.ok(html.split('<div id="root">')[1].includes(`>${shown(lang)}<`), `${lang}: the drawn answer`);
+    assert.ok(plainNames(html.split('<div id="root">')[1]).includes(`>${shown(lang)}<`), `${lang}: the drawn answer`);
   }
 });
 

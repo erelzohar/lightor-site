@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { whole } from './whole';
 import './how-panel.css';
 
 export interface Step {
@@ -28,7 +29,7 @@ const HowPanel = ({ id, title, lead, steps, lighty }: { id: string; title: strin
           <span className="lt-step-turn" aria-hidden="true">{i + 1}</span>
           <div>
             <h3>{step.title}</h3>
-            <p>{step.text}</p>
+            <p>{whole(step.text)}</p>
           </div>
         </li>
       ))}

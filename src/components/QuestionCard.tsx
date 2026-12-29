@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react';
+import { whole } from './whole';
 
 export interface QuestionLink {
   href: string;
@@ -17,13 +18,15 @@ export interface QuestionLink {
 const QuestionCard = ({ q, a, links, open }: { q: string; a: readonly string[]; links?: readonly QuestionLink[]; open?: boolean }) => (
   <details open={open} className="group rounded-2xl border border-gray-200 bg-white transition-colors open:border-violet-200 dark:border-gray-800 dark:bg-gray-900 dark:open:border-violet-900">
     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 [&::-webkit-details-marker]:hidden">
-      <h3 className="text-lg font-semibold text-gray-950 dark:text-white">{q}</h3>
+      <h3 className="text-lg font-semibold text-gray-950 dark:text-white">
+        <span>{whole(q)}</span>
+      </h3>
       <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-violet-600 transition-transform duration-200 group-open:rotate-180 dark:text-violet-400" />
     </summary>
     <div className="px-5 pb-5 text-gray-700 dark:text-gray-300">
       {a.map((paragraph, at) => (
         <p key={at} className={at ? 'mt-3 leading-relaxed' : 'leading-relaxed'}>
-          {paragraph}
+          {whole(paragraph)}
         </p>
       ))}
       {links?.length ? (

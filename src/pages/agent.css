@@ -48,8 +48,8 @@
 .ag-cost b { font-size: 1.35rem; font-weight: 800; }
 /* The page's width says where a line ends, never the amount's: a shekel sign is wider than a dollar's,
    and nothing may move when the visitor's own price comes. Two sentences, two lines, until there is room for one. */
-.ag-cost span { display: inline-block; }
-.ag-cost span + span { display: block; }
+.ag-cost > span { display: inline-block; }
+.ag-cost > span + span { display: block; }
 /* Over the gap, so that nothing moves when it comes. */
 .ag-cost small { position: absolute; inset: calc(100% - 0.2rem) 0 auto; font-size: 0.9rem; line-height: 1.1; }
 /* A price keeps its sign on its own side, also between Hebrew or Arabic words. */
@@ -194,5 +194,5 @@
 }
 @container (min-width: 75rem) {
   .ag-cost { margin-inline-end: -1.5rem; }
-  .ag-cost span + span { display: inline-block; }
+  .ag-cost > span + span { display: inline-block; }
 }

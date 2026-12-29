@@ -3,16 +3,20 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
+import { plainNames } from '../scripts/plain-names.mjs';
 import Navbar from '../src/components/Navbar.tsx';
 import i18n from '../src/i18n/index.ts';
 import { LANGS } from '../src/i18n/languages.ts';
 import { SUPPORT_MAIL, accountUrl, agentUrl, pricingUrl, registerUrl } from '../src/lib/crossLinks.ts';
 import { STORAGE_KEY, loadPrices, readPrices } from '../src/lib/localPrices.ts';
 import { priceWait } from '../src/lib/priceWait.ts';
-import { render } from '../src/pricing/entry-server.ts';
+import { render as drawPage } from '../src/pricing/entry-server.ts';
 import { ENGLISH_REDIRECT, TEXTS, alternates, pricingData, pricingHead } from '../src/pricing/page.ts';
 import { PRICES, agentPrice, cardPrice, fillText, plain, priceText } from '../src/pricing/prices.ts';
 import { FIRST_QUESTIONS, PAID_PLAN_IDS, PLAN_IDS } from '../src/pricing/types.ts';
+
+/** The page as React draws it, with the plans' names back in their texts (tests/whole.test.mjs has their spans). */
+const render = async (data) => plainNames(await drawPage(data));
 
 /**
  * LT-944: the pricing page in six languages. The amounts here are written by

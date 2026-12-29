@@ -1,6 +1,7 @@
 import HowPanel from '../components/HowPanel';
 import MailLink from '../components/MailLink';
 import QuestionCard from '../components/QuestionCard';
+import { whole } from '../components/whole';
 import { useCountryPrices } from '../hooks/useLocalPrices';
 import { agentAddUrl, registerUrl } from '../lib/crossLinks';
 import { agentPrice, priceText } from '../pricing/prices';
@@ -18,7 +19,7 @@ const TINTS = ['pg-lavender', 'pg-mint', 'pg-peach', 'pg-blue', 'pg-sand', 'pg-l
 /** A few words in bold, and after them what they mean. */
 const Point = ({ title, text }: AgentPoint) => (
   <>
-    <b>{title}</b> <span>{text}</span>
+    <b>{title}</b> <span>{whole(text)}</span>
   </>
 );
 
@@ -73,7 +74,7 @@ const AgentPage = ({ lang, text, plans }: AgentData) => {
             </h1>
             <p className="pg-lead">{text.lead}</p>
             <p className="ag-cost">
-              {amount} <span>{cost.any}</span> <span>{cost.max}</span>
+              {amount} <span>{cost.any}</span> <span>{whole(cost.max)}</span>
               {/* It comes with the visitor's prices, so it stands over the gap under these lines and moves nothing. */}
               {month.currency === 'CAD' && <small>{text.cad}</small>}
             </p>
@@ -154,7 +155,7 @@ const AgentPage = ({ lang, text, plans }: AgentData) => {
               <p className="ag-big">
                 {amount} <span>{text.month}</span>
               </p>
-              <p className="ag-plans">{price.plans}</p>
+              <p className="ag-plans">{whole(price.plans)}</p>
             </div>
             <ul>
               {price.points.map((point) => (

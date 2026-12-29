@@ -19,6 +19,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { keepMail } from './keep-mail.mjs';
+import { plainNames } from './plain-names.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -56,7 +57,8 @@ const FRAME = [
 /** The page's body, once it is known to show all it must (`needs`) and to have at least so many characters of text (`least`). */
 const draw = async (page, { data, words, needs, least }) => {
   const body = await render(data, words);
-  for (const [what, html] of [...FRAME, ...needs]) if (!body.includes(html)) fail(`${page} does not show ${what}`);
+  const drawn = plainNames(body);
+  for (const [what, html] of [...FRAME, ...needs]) if (!drawn.includes(html)) fail(`${page} does not show ${what}`);
   if (body.split('<h1').length !== 2) fail(`${page} has no single h1`);
   const main = body.slice(body.indexOf('<main'), body.indexOf('</main>'));
   const count = main.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;

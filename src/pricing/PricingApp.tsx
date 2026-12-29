@@ -7,6 +7,7 @@ import QuestionCard, { type QuestionLink } from '../components/QuestionCard';
 import SiteShell from '../components/SiteShell';
 import { shotBlurSrc, shotSrc } from '../components/showcaseSites';
 import { HeadFold } from '../components/ui/fold';
+import { whole } from '../components/whole';
 import { useCountryPrices } from '../hooks/useLocalPrices';
 import { isRtl, pathFor, type Lang } from '../i18n/languages';
 import { accountUrl, agentUrl, legalUrl, registerUrl } from '../lib/crossLinks';
@@ -142,7 +143,7 @@ const PlanCard = ({ id, text, lang, plans }: { id: PlanId; text: PricingText; la
       </div>
       <div className="pr-inside lt-folded">
         <div className="pr-gets">
-          {more && <p className="pr-more">{more}</p>}
+          {more && <p className="pr-more">{whole(more)}</p>}
           <ul className="pr-points">
             {points.map((point) => (
               <li key={point}>{point}</li>
@@ -213,7 +214,7 @@ const AddonBand = ({ addon, text, lang, plans }: { addon: AddonText; text: Prici
           </p>
         </div>
         <p className="pr-band-text">{addon.text}</p>
-        <p className="pr-band-note">{note}</p>
+        <p className="pr-band-note">{whole(note)}</p>
         {link && (
           <a href={id === 'whatsapp' ? agentUrl(lang) : PAYMENTS_URL} className="pr-band-go">
             {link}
@@ -388,7 +389,7 @@ const PricingApp = ({ data }: { data: PricingData }) => {
               {sentencesOf(text.lead).map((sentence, at) => (
                 <Fragment key={sentence}>
                   {at > 0 && ' '}
-                  <span>{sentence}</span>
+                  <span>{whole(sentence)}</span>
                 </Fragment>
               ))}
             </p>

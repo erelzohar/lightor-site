@@ -189,7 +189,7 @@ test('the drawn page of each language: one heading and every word, on violet', a
     assert.match(main, new RegExp(`^<main[^>]*><div class="pg pg-${id}"><header class="pg-top">`), `${where}: the violet top comes first`);
     const page = shown(main);
     // The agent's page keeps "Lightor Max" on one line.
-    for (const words of wordsOn(text, !!data.guides)) assert.ok(page.includes(id === 'agent' ? keepNames(words) : words), `${where}: "${words}" is not on the page`);
+    for (const words of wordsOn(text, !!data.guides)) assert.ok(page.includes(id === 'agent' ? plain(keepNames(words)) : words), `${where}: "${words}" is not on the page`);
   }
 });
 

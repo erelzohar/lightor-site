@@ -30,7 +30,7 @@ export const TEXTS: Record<Lang, PricingText> = { en, he, ar, fr, es, ru };
  */
 const drawn = (text: PricingText): PricingText => {
   const { seo, plans } = text;
-  const kept = mapText(text, (words) => keepNames(keepPrefix(words)).replace(/rendez-(?=vous)/gi, '$&\u2060'));
+  const kept = mapText(text, (words) => keepNames(keepPrefix(words)));
   const named = PLAN_IDS.map((id): [string, PlanText] => [id, { ...kept.plans[id], name: plans[id].name }]);
   return { ...kept, seo, plans: Object.fromEntries(named) as PricingText['plans'] };
 };

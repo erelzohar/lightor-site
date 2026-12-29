@@ -139,8 +139,8 @@ export const keepPlus = (text: string, lang: Lang): string => (isRtl(lang) ? tex
 /** "ה-AI", "e-mail", "6-digit": a browser may end a line after such a hyphen, and leave a letter or two there alone. This invisible mark keeps them with their word. */
 export const keepPrefix = (text: string): string => text.replace(/([\u05d0-\u05ea]-|(?<![\p{L}\p{N}])[\p{L}\p{N}]-)(?=[\p{L}\p{N}])/gu, '$1\u2060');
 
-/** LT-1020: "Lightor Max" is one name: no line ends inside it. */
-export const keepNames = (text: string): string => text.replace(/Lightor (?=Max|Pro)/g, 'Lightor\u00a0');
+/** LT-1020: "Lightor Max" is one name and "rendez-vous" one word: no line ends inside them (in Safari: src/components/whole.tsx). */
+export const keepNames = (text: string): string => text.replace(/Lightor (?=Max|Pro)/g, 'Lightor\u00a0').replace(/rendez-(?=vous)/gi, '$&\u2060');
 
 /** A page's words, each text passed through `change`. */
 export const mapText = <T>(words: T, change: (text: string) => string): T => {
