@@ -27,18 +27,10 @@
 }
 .a11y-contrast.dark .pg-agent { --ag-on-mint: #fff; }
 
-/*
- * The page is drawn before its letters arrive (Google Fonts), and what stood in
- * for them was wider: a line fell elsewhere, and the page jumped when they came.
- * So Arial or Roboto stands in, as narrow as they are (Cyrillic comes from Source
- * Sans 3, a little wider) and with lines as tall. Only for letters the two of them
- * have: Arabic is the system's own, before and after.
- */
-@font-face { font-family: 'Assistant wait'; src: local('Arial'), local('Roboto'); size-adjust: 92%; ascent-override: 111%; descent-override: 31%; line-gap-override: 0%; unicode-range: U+20-24F, U+590-5FF, U+2010-203A, U+20AA; }
-@font-face { font-family: 'Assistant wait'; src: local('Arial'), local('Roboto'); size-adjust: 94.5%; ascent-override: 108%; descent-override: 30%; line-gap-override: 0%; unicode-range: U+400-4FF; }
-@font-face { font-family: 'Assistant wait'; font-weight: 600 900; src: local('Arial Bold'), local('Roboto Bold'); size-adjust: 92%; ascent-override: 111%; descent-override: 31%; line-gap-override: 0%; unicode-range: U+20-24F, U+400-4FF, U+590-5FF, U+2010-203A, U+20AA; }
-.pg-agent { font-family: Assistant, 'Source Sans 3', 'Assistant wait', system-ui, sans-serif; }
-.pg-agent .pg-h1:not(:lang(ar), :lang(ru)) { font-family: Fredoka, 'Assistant wait', sans-serif; }
+/* Until the page's letters arrive, others as wide stand in for them (src/components/until-fonts.css): a line ends where it will end, and nothing jumps. */
+.pg-agent { font-family: Assistant, 'Source Sans 3', 'Until Assistant', 'Until Assistant in Hebrew', 'Until Assistant on Android', system-ui, sans-serif; }
+.pg-agent .pg-h1:not(:lang(ar), :lang(ru)) { font-family: Fredoka, 'Until Assistant', 'Until Assistant in Hebrew', 'Until Assistant on Android', sans-serif; }
+.pg-agent .pg-lead:lang(ru) { font-family: Assistant, 'Source Sans 3', 'Until Source Sans 3', 'Until Assistant', 'Until Assistant on Android', system-ui, sans-serif; }
 
 /* ─── The top: the words, and an arch with Lighty behind a phone ────── */
 /* With larger letters the arch is as wide as the screen: the violet's round corners cut it. */
@@ -50,6 +42,8 @@
 /* On a tablet too it breaks into the lines it has on a phone. */
 .pg-agent .pg-h1 { --pg-h1: min(9.6vw, 4.5rem); }
 [lang='ru'] .pg-agent .pg-h1 { --pg-h1: min(9.6vw, 4.1rem); }
+/* Not balanced in French: two ways to break it are as good as each other, and other letters choose the other one. */
+[lang='fr'] .pg-agent .pg-h1 { --pg-h1: min(9.6vw, 4.3rem); text-wrap: wrap; }
 .ag-cost { position: relative; margin-top: 0.85rem; font-size: 1.12rem; line-height: 1.4; text-wrap: balance; }
 .ag-cost b { font-size: 1.35rem; font-weight: 800; }
 /* The page's width says where a line ends, never the amount's: a shekel sign is wider than a dollar's,
@@ -83,7 +77,7 @@
 .ag-talk { display: grid; gap: 0.45rem; padding: 0.7rem 0.75rem 0.35rem; }
 .ag-customer,
 .ag-agent { max-width: 88%; padding: 0.42rem 0.72rem; border-radius: 1rem; text-wrap: balance; }
-.ag-customer { justify-self: end; border-end-end-radius: 0.25rem; background: var(--ag-violet); color: #fff; }
+.ag-customer { justify-self: end; max-width: 92%; border-end-end-radius: 0.25rem; background: var(--ag-violet); color: #fff; }
 .ag-agent { justify-self: start; border-end-start-radius: 0.25rem; background: #f1ebff; }
 .ag-times { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
 .ag-times span { flex: 1 0 auto; padding: 0.25rem 0.55rem; border-radius: 99rem; background: #fff; color: var(--ag-time); font-weight: 700; text-align: center; }
@@ -165,6 +159,7 @@
   /* The same few lines at every width; the room beside the arch is theirs too. */
   .pg-agent .pg-h1 { margin-inline-end: -1.5rem; font-size: min(4.3rem, 5.4cqi); line-height: 1.14; }
   [lang='ru'] .pg-agent .pg-h1 { font-size: min(3.8rem, 4.9cqi); }
+  [lang='fr'] .pg-agent .pg-h1 { font-size: min(4.05rem, 5.3cqi); }
   .ag-words .pg-lead { max-width: 33rem; margin-inline: 0; font-size: 1.4rem; }
   .ag-cost { margin-top: 1.2rem; font-size: 1.25rem; }
   .ag-cost b { font-size: 1.7rem; }

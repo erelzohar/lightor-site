@@ -6,6 +6,7 @@ import { sitesUrl } from '../lib/siteLinks';
 import { SplashButton } from './ui/splash-button';
 import HowItWorks from './HowItWorks';
 import RisingTitle from './RisingTitle';
+import './until-fonts.css';
 import './hero.css';
 
 /**

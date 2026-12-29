@@ -3,6 +3,7 @@ import { hydrateRoot } from 'react-dom/client';
 import i18n from '../i18n';
 import '../index.css';
 import '../components/question-lines.css';
+import '../components/until-fonts.css';
 import './pages.css';
 import './agent.css';
 import PageApp from './PageApp';

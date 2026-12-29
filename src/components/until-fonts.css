@@ -1,0 +1,13 @@
+/* LT-1002: what a page is drawn in until Assistant arrives: Arial, or Roboto on Android, narrowed to Assistant's width. The
+   lines break in the same places, so nothing moves under a finger when the font comes in: the home's opening (hero.css) and,
+   LT-1020, the WhatsApp agent's page (src/pages/agent.css). (Each share was picked as the one whose lines agree at the common
+   screen widths, in every language. Names of their own, not one: a browser takes a weight from one set of ranges only.) */
+@font-face { font-family: 'Until Assistant'; font-weight: 400 500; src: local('Arial'); size-adjust: 92%; unicode-range: U+0-4FF, U+2000-206F; }
+@font-face { font-family: 'Until Assistant'; font-weight: 600; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 88%; unicode-range: U+0-4FF, U+2000-206F; }
+@font-face { font-family: 'Until Assistant'; font-weight: 700 800; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 92%; unicode-range: U+0-4FF, U+2000-206F; }
+@font-face { font-family: 'Until Assistant in Hebrew'; font-weight: 400 500; src: local('Arial'); size-adjust: 93%; unicode-range: U+590-5FF; }
+@font-face { font-family: 'Until Assistant in Hebrew'; font-weight: 600 800; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 97.5%; unicode-range: U+590-5FF; }
+@font-face { font-family: 'Until Assistant on Android'; font-weight: 400 500; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 93%; unicode-range: U+0-4FF, U+2000-206F; }
+@font-face { font-family: 'Until Assistant on Android'; font-weight: 600 800; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 94%; unicode-range: U+0-4FF, U+2000-206F; }
+/* LT-1020: Cyrillic is Source Sans 3's, a little wider than the rest: for a paragraph of it that stands over other things. */
+@font-face { font-family: 'Until Source Sans 3'; src: local('Arial'), local('Roboto'), local('Roboto-Regular'); size-adjust: 94.5%; unicode-range: U+400-4FF; }
