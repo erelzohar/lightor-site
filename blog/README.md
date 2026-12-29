@@ -241,11 +241,48 @@ twin: optional, /en/landing-page-builder/
   site's six languages, its words in `src/pricing/text/<lang>.ts` and its
   amounts in `src/pricing/prices.ts`. Each language's navbar, footer and home
   FAQ open its own (`pricingUrl` in `src/lib/crossLinks.ts`).
-- The two store pages are a demand test (Erel 2026-12-08, LT-766): read
-  FACTS.md, "Payments on business sites", before touching them or writing
-  about stores.
+- The English store page is a demand test (Erel 2026-12-08, LT-766; the
+  Hebrew one was too, until LT-1022): read FACTS.md, "Payments on business
+  sites", before touching either or writing about stores.
 - One page per search phrase: a post must not chase a landing page's
   keyword; it links to the page instead.
+
+### Product pages (LT-1022)
+
+Ten of these pages show a part of the system with its own screens: in Hebrew
+`/booking-system/`, `/leads-system/`, `/online-store/`, `/landing-page/`,
+`/free-website-builder/` and `/website-with-payments/`, in English
+`/en/booking-system/`, `/en/free-online-store/`, `/en/landing-page-builder/`
+and `/en/ai-website-builder/`. `/en/small-business-website/` and
+`/en/website-builder-app/` are still written in Markdown, as above. What is
+different on the ten:
+
+- **The words** are in `src/products/<lang>/<slug>.ts` (its shape:
+  `src/products/types.ts`), listed in `src/products/words.ts`. In a text
+  `**bold**`, `[words](place)` (the places: `src/products/places.ts`) and
+  `‹words that stay on one line›` are drawn. A price is a name, `{il.plusMonth}`
+  or `{us.plusMonth}` (`src/pricing/prices.ts`), never a number.
+- **The file in `blog/`** keeps only the front matter a search engine needs:
+  `title` (the page's name; the H1 is in the words file), `seo_title`,
+  `description`, `keyword`, `date`, `updated`, `for`, `twin`. `eyebrow`,
+  `shots`, `related`, `cta_title` and `cta_text` are not used, and there is no
+  text under it. Change the words, change `updated`.
+- **The screens** are real ones with made-up data, `public/products/<lang>/
+  <name>.webp`, 840-900 wide (a computer's up to 1400), 100 KB at most, each
+  with its size in `SCREENS` (`src/products/shots.ts`; the third value is the
+  colour that goes on under a short one). A screen no page shows fails the
+  tests. When the product changes, photograph it again. No payment provider,
+  wallet or card brand inside a picture either.
+- **The drawing** is `src/products/ProductBody.tsx` with `product.css`; it is
+  made on the build machine alone (`render.tsx`), so a page's words are in its
+  HTML and not in a script. The only script moves the dots under a strip and
+  fetches its pictures (`strips.ts`).
+- **The gates** (`scripts/blog/build.mjs`, `productContent`): 10-60 words
+  right under the headline, 3-7 questions that end in "?" with answers of 80
+  words at most, 450-1,500 words, posts to read that are published.
+  `tests/products.test.mjs` holds the rest: the facts of the US on the English
+  pages, the prices, the names that never stand on the site, the screens.
+- **What they may say** is `blog/FACTS.md`, as for a post.
 
 ## Other languages (LT-715)
 

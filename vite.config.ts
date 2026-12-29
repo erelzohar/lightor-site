@@ -47,8 +47,9 @@ export default defineConfig({
       // blog page; `vite build --ssr src/blog/entry-server.tsx` replaces this
       // input with its own entry. LT-944: pricing.html the same, filled by
       // scripts/prerender-pricing.mjs. LT-1012: and page.html, the shell of
-      // the inner pages, by scripts/prerender-pages.mjs.
-      input: { main: 'index.html', blog: 'blog.html', pricing: 'pricing.html', page: 'page.html' },
+      // the inner pages, by scripts/prerender-pages.mjs. LT-1022: and
+      // product.html, the product pages', by scripts/blog/build.mjs again.
+      input: { main: 'index.html', blog: 'blog.html', product: 'product.html', pricing: 'pricing.html', page: 'page.html' },
     },
   },
   optimizeDeps: {

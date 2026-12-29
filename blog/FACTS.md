@@ -242,22 +242,20 @@ describes Lightor as a product for small businesses.
   resent by SMS to an Israeli number. Texts in
   Hebrew, English and Arabic (LT-719), written by Lightor (the owner does not
   edit them).
-- **The customer texts' language is the owner's** (LT-715; LT-719, live
-  2026-11-24, lightor-back `notificationService.ts`: `user.defaultLanguage`,
-  Hebrew when none; a language without the text falls back to English). The
-  confirmation, the reminders, a move and a cancel exist in Hebrew, English
-  and Arabic: **an owner who runs Lightor in Arabic has customers who get
-  Arabic SMS** (the date and the hour written as in Hebrew, "02.12" and
-  "15:00", the day by its Arabic name). **An owner in French or Spanish still
-  has customers who get English.** The WhatsApp template is asked for in the
-  owner's language: `lightor_cust_*_ar` for an Arabic owner. Until Meta
-  approves those, an Israeli customer gets the Arabic SMS instead (LT-215),
-  and a customer abroad gets the same message once on WhatsApp in English
-  (LT-719). An Arabic article may say the confirmation and the reminders reach
-  the customers in Arabic when the owner uses Lightor in Arabic; **never that
-  they come on WhatsApp in Arabic** until this line says Meta approved the
-  templates. The dashboard, the site's buttons and the booking flow are in
-  Arabic too.
+- **The customer's messages are in the customer's language** (LT-843,
+  lightor-back `notificationService.ts` `customerLanguageOf`, read again
+  2026-12-29; until then this line said the owner's): the language they saw
+  the site in when they booked, else the site's default language, else the
+  owner's account language. The confirmation, the reminders, a move and a
+  cancel are written in all six languages. On WhatsApp a message goes only
+  in a language whose templates Meta has approved
+  (`CUSTOMER_TEMPLATE_LANGUAGES`: Hebrew, English, Arabic and Russian). In
+  French or Spanish a customer a text can reach gets the SMS in their
+  language, and one abroad gets the WhatsApp in English. The owner's own
+  alerts stay in the owner's language. An Arabic article may say that a
+  customer who used the site in Arabic gets the messages in Arabic, by SMS or
+  on WhatsApp. The dashboard, the site's buttons and the booking flow are in
+  all six languages too.
   The confirmation carries the manage link and says until when it can be used,
   e.g. "לינק לניהול התור עד שעה לפני התור".
 - Reminders to customers:
@@ -344,6 +342,16 @@ describes Lightor as a product for small businesses.
   links to its page.
 - The site's main button can say what the owner wants ("להרשמה", "לקבלת
   הצעת מחיר").
+- **The home screen of a site that collects inquiries** (lightor-dashboard
+  `components/dashboard/LeadsStats.tsx` and `LeadsTopics.tsx`, read
+  2026-12-29 for LT-1022; on every plan): the leads this month beside the
+  same day last month, how many wait for an answer ("מחכים לתשובה"), the
+  average time to answer over 30 days ("זמן תגובה ממוצע"), how many of the
+  last 30 days' leads were handled ("טופלו"), the month's visits and the
+  conversion rate, and a chart of the last 30 days. "על מה פונים" counts the
+  answers to the form's **first multiple-choice question** over the last 30
+  days, the four most common ones and the rest as "אחר"; it shows only when
+  there are such answers.
 - Free plan: 15 inquiries a month, Lightor+ 200 (the free days too), Lightor
   Pro and Lightor Max unlimited. At the limit the form gives way to call and WhatsApp buttons
   until the next month. Closed while a payment has failed.
@@ -521,8 +529,13 @@ and product caps (5 / 15 / 100 / 1,000). Erel 2026-12-14 (LT-802, decision 9):
 the pages stay as they are. **Superseded in Israel on 2026-12-15**: for an
 Israeli business with the payments add-on that store is built. Still not
 true for a business in the US or Canada (the English page is read there),
-and neither page says that selling needs the add-on (₪39 a month plus
-₪149 once): for those readers the pages stay the demand test.
+and it does not say that selling needs the add-on (₪39 a month plus
+₪149 once): for those readers the page stays the demand test. **Since
+LT-1022 the Hebrew page is no demand test** (Erel's yes to its drawing,
+2026-12-29): it shows the store as it works in Israel, only as "Selling
+products on the site" below says, and says that selling is an add-on, for
+businesses in Israel for now. The rules above (no provider, no "no orders",
+no "coming soon", no made-up detail) go on for the English page.
 - **The automatic blog tasks (all three languages)**, since LT-789, updated
   2026-12-15 (LT-802): a post may say that Lightor sites take payments on
   the site: deposits, booking payments and product orders (the add-on, ₪39
@@ -923,8 +936,8 @@ post that relies on these two items, before LT-716 is live.**
   until Lightor's US text sender is live. **Never promise a US customer
   text-message confirmations or reminders** until this section says
   otherwise.
-- **The texts' language and formats**: the owner's language, Hebrew, English
-  or Arabic (see Bookings); a US business's customer messages write the date and time
+- **The texts' language and formats**: the customer's language (see
+  Bookings); a US business's customer messages write the date and time
   the American way, "Dec 2" and "3:00 PM" (back `notificationService.ts`
   `momentFor`).
 - **Text-message box** (LT-968, 2026-12-26, front `TextConsent.tsx`, back

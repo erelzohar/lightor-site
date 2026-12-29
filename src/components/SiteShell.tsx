@@ -4,7 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import { useStill } from '../hooks/useA11yPrefs';
-import { isRtl } from '../i18n/languages';
+import { isRtl, type Lang } from '../i18n/languages';
 import type { DocumentName } from '../lib/crossLinks';
 
 interface SiteShellProps {
@@ -35,6 +35,8 @@ interface SiteShellProps {
    * to the prices, the wizard, the dashboard or a store.
    */
   quiet?: boolean;
+  /** LT-1022: a page that only some languages have: its address in each of them. The language switch opens it there, and a home in the others. */
+  pages?: Partial<Record<Lang, string>>;
 }
 
 /**
@@ -43,7 +45,7 @@ interface SiteShellProps {
  * the pricing page (src/pricing) and the inner pages (src/pages) all render
  * inside it.
  */
-const SiteShell = ({ children, home = '', current, entry, openingStart, top, quiet }: SiteShellProps) => {
+const SiteShell = ({ children, home = '', current, entry, openingStart, top, quiet, pages }: SiteShellProps) => {
   const { t, i18n } = useTranslation();
   const still = useStill();
   const [darkMode, setDarkMode] = React.useState(false);
@@ -72,7 +74,7 @@ const SiteShell = ({ children, home = '', current, entry, openingStart, top, qui
           <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white dark:focus:bg-black focus:text-black dark:focus:text-white">
             {t('a11y.skip')}
           </a>
-          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} home={home} current={current} entry={entry} openingStart={openingStart} top={top} quiet={quiet} />
+          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} home={home} current={current} entry={entry} openingStart={openingStart} top={top} quiet={quiet} pages={pages} />
           <main id="main-content" tabIndex={-1}>
             {children}
           </main>

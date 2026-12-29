@@ -24,8 +24,8 @@ const ORIGIN = 'https://lightor.app';
 const PRICING_ONLY = ['PricingApp.tsx', 'data.ts', 'entry-client.tsx', 'entry-server.ts', 'page.ts', 'pricing.css', 'text'].map((file) => `:(exclude)src/pricing/${file}`);
 /** LT-1012: the inner pages' own files, and what they share with the pricing page alone. */
 const PAGES_ONLY = [':(exclude)src/pages', ':(exclude)src/i18n/pageHead.ts'];
-/** What each page is made of. The home pages are the site's code and texts, the blog's, the pricing page's and the inner pages' own code apart. */
-const HOME = ['index.html', 'src', ':(exclude)src/blog', ...PRICING_ONLY, ...PAGES_ONLY, 'vite.config.ts', 'scripts/prerender-home.mjs'];
+/** What each page is made of. The home pages are the site's code and texts, the blog's, the product pages' (LT-1022), the pricing page's and the inner pages' own code apart. */
+const HOME = ['index.html', 'src', ':(exclude)src/blog', ':(exclude)src/products', ...PRICING_ONLY, ...PAGES_ONLY, 'vite.config.ts', 'scripts/prerender-home.mjs'];
 /** LT-944: the pricing page, in every language. */
 const PRICING = ['pricing.html', 'src/pricing', 'src/i18n/pageHead.ts', 'scripts/prerender-pricing.mjs'];
 /** LT-1020: the WhatsApp agent's page: its component, styles and pictures, the violet panel it shares with the home, its price, and its words (in one file with the other pages'). */

@@ -1,0 +1,397 @@
+/*
+ * LT-1022: the product pages, on top of what every inner page has
+ * (src/pages/pages.css) and of the home's violet panel with its steps
+ * (src/components/how-panel.css). Written the same way: the phone's layout
+ * first, the page's own width decides (@container), whose rem grows with the
+ * accessibility menu's larger text; sizes are rem, % or a share of the screen,
+ * and nothing moves but a strip under a finger.
+ */
+.pd {
+  /* A white box on a card's colour: a step's number, a message, a drawer. */
+  --pd-box: #fff;
+  --pd-on-box: #17122b;
+  --pd-soft: #5b5670;
+  /* What stands on it, or on the page: numbers, prices, arrows. */
+  --pd-sign: #6d28d9;
+  --pd-mint: linear-gradient(130deg, #d3f0e0, #e9faf1);
+  --pd-blue: linear-gradient(130deg, #dce8ff, #eef4ff);
+  --pd-ours: #d3f0e0;
+  --pd-tag: #7a3410;
+  --pd-yes: #6d28d9;
+  --pd-no: #8b82a8;
+  --pd-dot: #d3c5f5;
+  --pd-here: #7c3aed;
+  /* Half of a thing's own width, toward the side the language starts from: it stands in the middle of its place. */
+  --pd-half: -50%;
+}
+[dir='rtl'] .pd { --pd-half: 50%; }
+.dark .pd {
+  --pd-box: #2a2145;
+  --pd-on-box: #fff;
+  --pd-soft: #d1d5db;
+  --pd-sign: #c4b5fd;
+  --pd-mint: linear-gradient(130deg, #0d3a29, #0a2a1e);
+  --pd-blue: linear-gradient(130deg, #14284f, #101c38);
+  --pd-ours: #0f3d2a;
+  --pd-tag: #fdba74;
+  --pd-yes: #7c3aed;
+  --pd-no: #8f86b0;
+  --pd-dot: #3a3160;
+  --pd-here: #c4b5fd;
+}
+.a11y-contrast .pd {
+  --pd-soft: #000;
+  --pd-sign: #4c1d95;
+  --pd-tag: #000;
+  --pd-yes: #4c1d95;
+  --pd-no: #4b5563;
+  --pd-dot: #6b7280;
+  --pd-here: #4c1d95;
+}
+.a11y-contrast.dark .pd {
+  --pd-soft: #fff;
+  --pd-sign: #ddd6fe;
+  --pd-tag: #fff;
+  --pd-yes: #7c3aed;
+  --pd-no: #d1d5db;
+  --pd-dot: #6b7280;
+  --pd-here: #ddd6fe;
+}
+
+/* Until the page's letters arrive, others as wide stand in for them (src/components/until-fonts.css): a line ends where it will end, and nothing jumps.
+   The opening has its own: the headline is in Fredoka, and the Hebrew words under it hold a name in Latin letters. (Each share is the one whose lines
+   agree with the real letters' at 45 screen widths, 320 to 1920, on all ten pages.) */
+@font-face { font-family: 'Until Fredoka'; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 96%; unicode-range: U+0-4FF, U+2000-206F; }
+@font-face { font-family: 'Until Fredoka in Hebrew'; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 101%; unicode-range: U+590-5FF; }
+@font-face { font-family: 'Until Fredoka on Android'; font-weight: 700; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 98%; unicode-range: U+0-4FF, U+2000-206F; }
+@font-face { font-family: 'Until Assistant in a Hebrew opening'; font-weight: 400; src: local('Arial'); size-adjust: 94%; unicode-range: U+590-5FF; }
+.pd { font-family: Assistant, 'Source Sans 3', 'Until Assistant', 'Until Assistant in Hebrew', 'Until Assistant on Android', system-ui, sans-serif; }
+.pd .pg-h1 { font-family: Fredoka, 'Until Fredoka', 'Until Fredoka in Hebrew', 'Until Fredoka on Android', sans-serif; }
+.pd .pg-lead { font-family: Assistant, 'Until Assistant', 'Until Assistant in a Hebrew opening', 'Until Assistant on Android', system-ui, sans-serif; }
+
+/* ─── The top: the words, and an arch with a phone that shows the thing itself ─── */
+.pd .pg-top { overflow: clip; }
+.pd-words { max-width: 40rem; margin-inline: auto; }
+.pd .pg-h1 { --pg-h1: 11vw; line-height: 1.1; }
+.pd .pg-h1 small { display: block; margin-top: 0.7rem; color: #efe6ff; font-size: clamp(1.22rem, 5.4vw, 1.75rem); line-height: 1.25; text-wrap: balance; }
+.a11y-contrast .pd .pg-h1 small { color: #fff; }
+.pd .pg-lead { margin-top: 0.6rem; }
+
+.pd-row { display: grid; justify-items: center; margin-top: 1.15rem; }
+.pd-go { display: grid; place-items: center; width: min(100%, 21rem); min-height: 3.7rem; padding: 0.5rem 1.6rem 0.55rem; border-radius: 99rem; background: #fff; box-shadow: 0 0.34rem 0 #cdb8f7; color: #5b21b6; font-size: 1.24rem; font-weight: 800; line-height: 1.2; text-align: center; }
+.pd-go small { color: #6d5a99; font-size: 0.95rem; font-weight: 600; }
+.a11y-contrast .pd-go small { color: #000; }
+.pd-go:hover { background: #f5f3ff; }
+.pd-have { margin-top: 0.55rem; padding-block: 0.65rem; font-size: 1.05rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.25em; }
+.pd-have:hover { text-decoration-thickness: 0.12em; }
+
+.pd-stage { position: relative; width: min(21.6rem, 100%); height: 27.5rem; margin: 0.75rem auto 0; overflow: clip; }
+.pd-stage::before { content: ''; position: absolute; inset: 0; border-radius: 99rem 99rem 0 0; background: var(--pg-arch); }
+.pd-phone { padding: 0.42rem; border-radius: 2.3rem; background: #0b0b0f; box-shadow: 0 1.4rem 3rem -0.6rem rgb(30 8 80 / 0.5); }
+.pd-phone > div { overflow: hidden; border-radius: 1.9rem; background: #fff; }
+.pd-phone img { display: block; width: 100%; }
+.pd-stage .pd-phone { position: absolute; top: 2.3rem; inset-inline-start: 50%; width: min(15.6rem, 72.3%); transform: translateX(var(--pd-half)); }
+.pd-stage .pd-phone > div { height: 30rem; }
+.pd-stage .is-second { display: none; }
+
+/* An alert that lands on the phone, in the words the system sends. A picture for the eye: light in dark mode too, as the screens are. */
+.pd-alert { position: absolute; inset-inline: 0.5rem; bottom: 1.5rem; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: center; gap: 0.7rem; padding: 0.7rem 0.85rem 0.75rem; border-radius: 1.35rem; background: rgb(255 255 255 / 0.97); box-shadow: 0 1rem 2.4rem -0.6rem rgb(30 8 80 / 0.55), 0 0 0 0.06rem rgb(124 58 237 / 0.12); color: #17122b; font-size: 1rem; line-height: 1.3; text-align: start; }
+.pd-alert img { width: 2.5rem; border-radius: 0.65rem; }
+.pd-alert p:first-child { display: flex; justify-content: space-between; gap: 0.6rem; }
+.pd-alert b { font-size: 1.06rem; }
+.pd-alert small { color: #5b5670; font-size: 0.9rem; }
+/* Or what was written to Lighty, over the site that came out of it. */
+.pd-said { position: absolute; inset-inline: 0.4rem; bottom: 1.1rem; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: start; gap: 0.7rem; padding: 0.75rem 0.9rem 0.85rem; border-radius: 1.35rem; background: linear-gradient(120deg, #7f45f0, #6d28d9); box-shadow: 0 1rem 2.4rem -0.6rem rgb(30 8 80 / 0.7); font-size: 1rem; line-height: 1.35; text-align: start; text-wrap: pretty; }
+.pd-said img { width: 2.5rem; border-radius: 0.65rem; }
+.pd-said b { display: block; font-size: 1.04rem; }
+
+/* ─── The way through: a card for every step, with its real screen ──── */
+.pd-lead { max-width: 44rem; margin-top: 0.45rem; color: var(--pg-text); font-size: 1.12rem; line-height: 1.45; text-wrap: pretty; }
+/* A strip that a finger moves sideways, from edge to edge of a phone. */
+.pd-steps,
+.pd-strip > :first-child {
+  display: flex;
+  gap: 0.85rem;
+  margin-inline: calc(-1 * var(--pg-side));
+  padding-inline: var(--pg-side);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pg-side);
+  scrollbar-width: none;
+}
+.pd-steps::-webkit-scrollbar,
+.pd-strip > :first-child::-webkit-scrollbar { display: none; }
+.pd [data-strip]:focus-visible { outline: 0.1875rem solid var(--pg-link); outline-offset: -0.1875rem; box-shadow: none; }
+.pd-steps { margin-top: 1.05rem; }
+.pd-step { display: grid; grid-template-rows: auto 1fr; flex: 0 0 79%; min-width: 0; overflow: hidden; border-radius: 1.6rem; scroll-snap-align: start; }
+.pd-step-head { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.75rem; padding: 1.05rem 1.05rem 0.9rem; }
+.pd-turn,
+.pd-numbered span { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 0.8rem; background: var(--pd-box); color: var(--pd-sign); font: 700 1.4rem/1 Fredoka, Assistant, sans-serif; }
+.pd-step h3 { font-size: 1.24rem; font-weight: 700; line-height: 1.2; }
+.pd-step-head p { margin-top: 0.15rem; color: var(--pg-text); font-size: 1.04rem; line-height: 1.36; text-wrap: pretty; }
+.pd-shot { align-self: end; height: 18.4rem; margin-inline: 1.05rem; overflow: hidden; border-radius: 1.2rem 1.2rem 0 0; box-shadow: 0 0.5rem 1.7rem rgb(40 16 90 / 0.16); }
+.pd-shot img { display: block; width: 100%; }
+/* How many there are to the side, and where the reader is (strips.ts). */
+.pd-dots { display: flex; justify-content: center; gap: 0.45rem; margin-top: 0.8rem; }
+.pd-dots i { width: 0.5rem; height: 0.5rem; border-radius: 1rem; background: var(--pd-dot); transition: width 0.2s, background-color 0.2s; }
+.pd-dots .is-here { width: 1.5rem; background: var(--pd-here); }
+
+/* ─── What the owner has of it ──────────────────────────────────────── */
+.pd-owner { display: grid; gap: 1.2rem; margin-top: 2.5rem; padding: 1.6rem min(1.3rem, 6vw) 0; overflow: hidden; border-radius: 2rem; background: var(--pd-mint); }
+.pd-ticks { display: grid; gap: 0.6rem; margin-top: 0.9rem; }
+.pd-ticks li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.65rem; color: var(--pg-text); font-size: 1.1rem; line-height: 1.4; text-wrap: pretty; }
+.pd-ticks li::before { content: ''; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #fff url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%236d28d9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12.5l3.4 3.4L17.5 8.6"/></svg>') center / 100% no-repeat; }
+.pd-owner .pd-ticks li::before { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%230f7a43" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12.5l3.4 3.4L17.5 8.6"/></svg>'); }
+.pd-ticks b,
+.pd-note b,
+.pd-numbered b { color: var(--pg-ink); }
+.pd-ticks a { color: var(--pg-link); font-weight: 700; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.2em; }
+.pd-ticks a:hover { text-decoration-thickness: 0.12em; }
+.pd-owner-shots { position: relative; height: 20rem; }
+.pd-owner-shots .pd-phone { width: min(100%, 17rem); margin-inline: auto; }
+.pd-wide { display: none; }
+
+/* ─── What else there is: a short heading, a line or two, and the screen itself ─── */
+.pd-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; margin-top: 1.1rem; }
+.pd-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 1.7rem; }
+.pd-card-words { padding: 1.2rem 1.2rem 1.05rem; }
+.pd-card h3 { font-size: 1.36rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.pd-card-words > p { margin-top: 0.25rem; color: var(--pg-text); font-size: 1.08rem; line-height: 1.42; text-wrap: pretty; }
+.pd-card .pd-ticks { margin-top: 0.7rem; }
+/* A site's address stands on one line; only one that is longer than the line is cut, inside itself. */
+.pd-address { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+/* What a thumb can hit is taller than the words. */
+.pd-link { display: inline-flex; align-items: center; gap: 0.2rem; margin-block: -0.6rem; padding-block: 0.6rem; color: var(--pg-link); font-size: 1.08rem; font-weight: 700; line-height: 1.3; }
+.pd-link svg { flex: none; width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+[dir='rtl'] .pd-link svg { transform: scaleX(-1); }
+.pd-link:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
+.pd-card-words > .pd-link { margin-top: -0.15rem; }
+.pd-crop { height: 13rem; margin: auto 1.2rem 0; overflow: hidden; border-radius: 1.2rem 1.2rem 0 0; background: #fff; box-shadow: 0 0.5rem 1.7rem rgb(40 16 90 / 0.16); }
+.pd-crop img { display: block; width: 100%; }
+.pd-crop.is-beside { display: none; }
+.pd-strip > :first-child > .pd-card { flex: 0 0 83%; scroll-snap-align: start; }
+.pd-strip .pd-dots { margin-block: 0.8rem 0.2rem; }
+.pd-card.is-side .pd-crop { height: 11.4rem; }
+.pd-card.is-side .is-low img { margin-top: -5.2rem; }
+.pd-card.is-side .is-end { display: grid; align-content: end; }
+
+.pd-numbered { display: grid; gap: 0.7rem; margin-top: 0.9rem; }
+.pd-numbered li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); align-items: start; gap: 0.75rem; color: var(--pg-text); font-size: 1.08rem; line-height: 1.42; }
+.pd-numbered span { width: 2.2rem; height: 2.2rem; border-radius: 0.75rem; font-size: 1.25rem; }
+
+/* Messages, in the very words that are sent. */
+.pd-texts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding: 0 1.2rem 1.2rem; }
+.pd-texts p:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.2rem 0.6rem; margin-bottom: 0.3rem; }
+.pd-texts p:first-child > span { padding: 0.1rem 0.65rem; border-radius: 99rem; background: var(--pd-box); color: var(--pd-tag); font-size: 0.95rem; font-weight: 600; }
+.pd-texts p + p { padding: 0.65rem 0.95rem 0.7rem; border-radius: 1.2rem; border-start-start-radius: 0.3rem; background: var(--pd-box); color: var(--pd-on-box); font-size: 1.03rem; line-height: 1.42; text-wrap: pretty; }
+.pd-texts .pd-address { color: var(--pd-sign); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ─── What each plan holds, and two things side by side ─────────────── */
+.pd-table { margin-top: 1.1rem; overflow: hidden; border-radius: 1.5rem; background: var(--pg-lavender); }
+.pd-table table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: clamp(0.92rem, 3.9vw, 1.1rem); text-align: center; }
+.pd-table th:first-child { width: 27%; padding-inline-start: 0.85rem; color: var(--pg-text); font-weight: 600; line-height: 1.25; text-align: start; text-wrap: balance; }
+.pd-table thead th { padding: 0.95rem 0.1rem 0.6rem; font-weight: 700; line-height: 1.2; }
+.pd-table:not(.is-words) thead th + th { white-space: nowrap; }
+.pd-table thead b { display: block; margin-top: 0.1rem; color: var(--pd-sign); font-size: 1.12em; font-weight: 800; }
+.pd-table tbody th,
+.pd-table td { padding-block: 0.65rem; border-top: 0.08rem solid var(--pg-rule); }
+.pd-table td { padding-inline: 0.1rem; line-height: 1.15; }
+.pd-table .is-big td { font-size: 1.32em; font-weight: 800; }
+/* So narrow that two of the same words, one beside the other, do not read as one line; never narrower than a word. */
+.pd-table small { display: inline-block; min-width: min-content; max-width: 3.5em; font-size: 1em; }
+.pd-table .is-big small { font-size: 0.76em; font-weight: 700; }
+.pd-table i { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; vertical-align: middle; forced-color-adjust: none; }
+.pd-table .is-yes { background: var(--pd-yes); }
+.pd-table svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.pd-table .is-no::before { content: ''; width: 0.8rem; height: 0.14rem; border-radius: 1rem; background: var(--pd-no); }
+.is-words :is(td, thead th) { padding-inline: 0.5rem; font-size: 1.02em; line-height: 1.35; text-wrap: balance; }
+.is-words thead th { padding-block: 0.85rem 0.7rem; font-size: 1.12em; }
+.is-ours :is(td, thead th):last-child { background: var(--pd-ours); color: var(--pg-ink); font-weight: 700; }
+
+.pd-note { margin-top: 0.9rem; color: var(--pg-text); font-size: 1.1rem; line-height: 1.45; text-wrap: pretty; }
+.pd-drawer { margin-top: 0.8rem; border-radius: 1.3rem; background: var(--pd-box); box-shadow: inset 0 0 0 0.1rem var(--pg-line); }
+.pd-drawer summary { display: grid; grid-template-columns: minmax(0, 1fr) 0.75rem; align-items: center; gap: 1rem; padding: 0.95rem 1.15rem; border-radius: 1.3rem; font-size: 1.13rem; font-weight: 700; line-height: 1.4; list-style: none; cursor: pointer; }
+.pd-drawer summary::-webkit-details-marker { display: none; }
+.pd-drawer summary::after { content: ''; width: 0.75rem; height: 0.75rem; background: linear-gradient(var(--pg-sign) 0 0) center / 100% 0.11rem no-repeat, linear-gradient(var(--pg-sign) 0 0) center / 0.11rem 100% no-repeat; }
+.pd-drawer[open] summary::after { background-size: 100% 0.11rem, 0 0; }
+.pd-drawer > div { padding: 0 1.15rem 1.1rem; }
+.pd-drawer .pd-ticks { margin-top: 0; }
+.pd-drawer .pd-ticks li::before,
+.pd-who .pd-ticks li::before { background-color: var(--pg-lavender); }
+.dark .pd-drawer .pd-ticks li::before,
+.dark .pd-who .pd-ticks li::before { background-color: #fff; }
+
+/* ─── Whom it is for, or how a site is found ────────────────────────── */
+.pd-who { display: grid; gap: 1.2rem; margin-top: 1rem; }
+.pd-who-sites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.pd-who-sites > div { height: 12.5rem; overflow: hidden; border-radius: 1.1rem 1.1rem 0 0; background: #fff; box-shadow: 0 0.4rem 1.4rem rgb(40 16 90 / 0.2); }
+.pd-who-sites img { display: block; width: 100%; }
+.pd-who .pd-ticks { margin-top: 0; }
+.pd-found { display: grid; gap: 1rem; margin-top: 2.5rem; padding: 1.6rem min(1.3rem, 6vw); border-radius: 2rem; background: var(--pd-blue); }
+.pd-found > div > p { margin-top: 0.4rem; color: var(--pg-text); font-size: 1.12rem; line-height: 1.45; text-wrap: pretty; }
+.pd-found .pd-ticks { margin-top: 0; }
+
+/* ─── The home's violet panel, with the start button at its end ─────── */
+.pd-start { container: lt-open / inline-size; padding-top: 1.4rem; }
+.pd-start .lt-how { margin-top: 4.1rem; padding-bottom: 1.6rem; }
+.pd-start .lt-lighty { aspect-ratio: 1; }
+.pd-start .lt-lighty img { position: absolute; inset: auto 0 0; width: 100%; }
+.pd-start .pd-go { margin: 1.25rem auto 0; box-shadow: 0 0.34rem 0 #3b0f86; }
+
+/* ─── The questions: the help page's lines, a little closer together ── */
+.pd .lt-lines { margin-top: 0; }
+.pd .lt-lines.lt-lines summary { padding-block: 0.85rem; }
+/* With its title, still as tall as a thumb needs (2.75rem). */
+.pd .lt-lines.lt-lines details[open] > summary { padding-bottom: 0.32rem; }
+.pd .lt-lines.lt-lines h3 { min-height: 0; line-height: 1.4; }
+.pd .lt-lines.lt-lines summary + div { padding-bottom: 0.83rem; font-size: 1.1rem; font-weight: 400; }
+.pd .lt-lines.lt-lines summary + div p { line-height: 1.5; }
+
+/* ─── Our other pages, and what to read ─────────────────────────────── */
+.pd-rest { display: grid; gap: 1.9rem; padding-top: 2.3rem; }
+.pd-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin-top: 0.9rem; }
+.pd-tiles a { display: block; height: 100%; padding: 0.95rem 1rem 1rem; border-radius: 1.35rem; }
+.pd-tiles b { display: block; font-size: 1.16rem; line-height: 1.25; }
+.pd-tiles a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+.pd-tiles span { display: block; margin-top: 0.15rem; color: var(--pg-text); font-size: 1.02rem; line-height: 1.35; text-wrap: pretty; }
+.pd-reads { margin-top: 0.5rem; }
+.pd-reads li { border-bottom: 0.08rem solid var(--pg-line); }
+.pd-reads .pd-link { display: flex; justify-content: space-between; gap: 1rem; margin-block: 0; padding-block: 0.8rem; line-height: 1.35; text-wrap: pretty; }
+
+/* The system's own high contrast gives every box one colour, so here they have a line around them. */
+@media (forced-colors: active) {
+  .pd-go,
+  .pd-phone,
+  .pd-alert,
+  .pd-said,
+  .pd-step,
+  .pd-owner,
+  .pd-card,
+  .pd-table,
+  .pd-drawer,
+  .pd-found,
+  .pd-tiles a,
+  .pd-start .lt-how,
+  .pd-start .lt-step { outline: 0.08rem solid; outline-offset: -0.08rem; }
+  .pd-dots i { background: CanvasText; }
+  .pd-drawer summary::after { content: '+'; height: auto; background: none; line-height: 1; }
+  .pd-drawer[open] summary::after { content: '-'; }
+}
+
+/* ─── The narrowest phone, or large letters: no room for columns ────── */
+/* Each value stands in a line of its own, beside the name of its column. */
+@container (max-width: 21rem) {
+  .pd-table table,
+  .pd-table tbody,
+  .pd-table tbody tr,
+  .pd-table tbody th { display: block; }
+  .pd-table table { font-size: 1.05rem; text-align: start; }
+  .pd-table thead { display: none; }
+  .pd-table tbody th:first-child { width: auto; padding: 0.95rem 0.95rem 0.2rem; color: var(--pg-ink); font-weight: 700; }
+  .pd-table tbody tr:first-child th { border-top: 0; }
+  .pd-table td { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.8rem; padding: 0.3rem 0.95rem; border-top: 0; }
+  .pd-table td:last-child { padding-bottom: 0.95rem; }
+  .pd-table td::before { content: attr(data-of); color: var(--pg-soft); }
+  .pd-table .is-big td { font-size: 1em; }
+  .pd-table small,
+  .pd-table .is-big small { max-width: none; font-size: 1em; }
+  .is-words td::before { flex: 0 0 100%; font-size: 0.95em; }
+  .is-ours td:last-child { padding-top: 0.6rem; }
+}
+/* And a step's number stands over its words. */
+@container (max-width: 19.5rem) {
+  .pd-step-head,
+  .pd-tiles { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ─── Wider ─────────────────────────────────────────────────────────── */
+@container (min-width: 46rem) {
+  .pd-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin-inline: 0; padding-inline: 0; overflow: visible; }
+  .pd-strip,
+  .pd-strip > :first-child { display: contents; }
+  .pd-dots { display: none; }
+  .pd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+  .pd-card:is(.is-band, .is-wide) { grid-column: 1 / -1; }
+  .pd-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (min-width: 60rem) {
+  .pd-open { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
+  .pd-words { max-width: none; padding-bottom: 2.4rem; text-align: start; }
+  .pd .pg-h1 { font-size: min(4.5rem, 5.8cqi); line-height: 1.08; }
+  .pd .pg-h1 small { margin-top: 1rem; font-size: 2rem; }
+  .pd-words .pg-lead { max-width: 33rem; margin: 1rem 0 0; font-size: 1.4rem; }
+  .pd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.7rem; margin-top: 1.6rem; }
+  .pd-row .pd-go { width: auto; min-height: 4rem; padding-inline: 2.6rem; }
+  .pd-row .pd-have { margin: 0; }
+  .pd-stage { align-self: end; width: min(33rem, 100%); height: 35rem; margin: 0 auto; }
+  .pd-stage::before { inset-inline: 7.2%; }
+  .pd-stage .pd-phone { top: 2.6rem; inset-inline-start: 59%; width: min(17.6rem, 53.4%); padding: 0.5rem; border-radius: 2.6rem; }
+  .pd-stage .pd-phone > div { height: 36rem; border-radius: 2.15rem; }
+  .pd-stage .is-second { display: block; top: 7.6rem; inset-inline-start: 26%; width: min(14.6rem, 44.3%); }
+  .pd-stage .is-first { z-index: 1; }
+  .pd-stage :is(.pd-alert, .pd-said) { z-index: 2; inset-inline: 50% auto; bottom: 2.4rem; width: min(22rem, 94%); transform: translateX(var(--pd-half)); }
+  .pd-stage .pd-said { bottom: 2rem; width: min(24rem, 96%); }
+
+  .pd .pg-section { padding-top: 4.2rem; }
+  .pd-lead { font-size: 1.25rem; }
+  .pd-steps { gap: 1.3rem; margin-top: 1.7rem; }
+  .pd-step { border-radius: 2rem; }
+  .pd-step-head { grid-template-columns: 2.8rem minmax(0, 1fr); gap: 0.9rem; padding: 1.35rem 1.35rem 1.1rem; }
+  .pd-turn { width: 2.8rem; height: 2.8rem; font-size: 1.6rem; }
+  .pd-step h3 { font-size: 1.4rem; }
+  .pd-step-head p { font-size: 1.1rem; }
+  .pd-shot { height: 16.5rem; margin-inline: 1.9rem; }
+
+  .pd-owner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.62fr); align-items: center; gap: 2rem; margin-top: 4.4rem; padding: 0; padding-inline-start: 2.6rem; border-radius: 2.6rem; }
+  .pd-owner > div:first-child { padding-block: 2.8rem; }
+  .pd-owner .pd-ticks { gap: 0.85rem; margin-top: 1.2rem; }
+  .pd-owner .pd-ticks li { font-size: 1.15rem; }
+  .pd-owner-shots { align-self: end; height: 32rem; }
+  /* The dashboard on a computer goes out over the panel's far edge, and the phone stands before it, on the words' side. */
+  .pd-wide { position: absolute; display: block; top: 2.6rem; inset-inline-end: -1.2rem; width: 41rem; overflow: hidden; border-start-start-radius: 1.5rem; background: #fff; box-shadow: 0 1.4rem 3rem -0.8rem rgb(6 50 30 / 0.5); }
+  .pd-wide img { display: block; width: 100%; }
+  .pd-owner-shots .pd-phone { position: absolute; top: 8.4rem; inset-inline-start: -0.4rem; width: 13.6rem; }
+
+  .pd-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.3rem; margin-top: 1.7rem; }
+  .pd-card { grid-column: span 2; border-radius: 2rem; }
+  .pd-card-words { padding: 1.6rem 1.6rem 1.3rem; }
+  .pd-card h3 { font-size: 1.6rem; }
+  .pd-card-words > p { font-size: 1.13rem; }
+  .pd-crop { height: 17rem; margin-inline: 1.6rem; }
+
+  .pd-card.is-band .pd-card-words { padding: 2rem 2.2rem 1.4rem; }
+  .pd-card.is-band .pd-card-words > p { max-width: 56rem; }
+  .pd-texts { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; padding: 0 2.2rem 2.2rem; }
+
+  .pd-card.is-wide { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1.4rem; padding-inline-end: 1.8rem; }
+  .pd-card.is-wide .pd-crop { display: block; align-self: end; height: 21rem; margin: 1.8rem 0 0; }
+  .pd-card:is(.is-wide, .is-side) .pd-card-words { padding: 1.8rem 0; padding-inline-start: 1.8rem; }
+  .pd-card.is-side { grid-column: span 4; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; }
+  .pd-card.is-side .pd-crop { align-self: end; height: 24rem; margin: 1.8rem 1.6rem 0; }
+  .pd-card.is-side .is-low img { margin-top: 0; }
+  .pd-card.is-side .is-end { align-content: start; }
+  .pd-card.is-half { grid-column: span 3; }
+  .pd-card.is-half .pd-card-words { padding: 1.9rem 2rem; }
+  .pd-numbered { gap: 0.85rem; }
+
+  .pd-plans { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; align-items: start; gap: 0 2.4rem; margin-top: 1.4rem; }
+  .pd-table { grid-row: span 3; margin-top: 0; }
+  .pd-table table { font-size: 1.15rem; }
+  .pd-table small { max-width: none; }
+  .pd-table th:first-child { padding-inline-start: 1.5rem; }
+  .pd-table tbody th,
+  .pd-table td { padding-block: 0.8rem; }
+  .pd-note { margin-top: 0; font-size: 1.17rem; }
+  .pd-note + .pd-note { margin-top: 0.8rem; }
+
+  .pd-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 3.4rem; }
+  .pd-two .pg-section { padding-top: 3rem; }
+  .pd-who-sites { gap: 1rem; }
+  .pd-who-sites > div { height: 15.5rem; border-radius: 1.4rem 1.4rem 0 0; }
+  .pd-who .pd-note { margin-top: 1rem; }
+  .pd-found { gap: 1.5rem; margin-top: 4.2rem; padding: 2.4rem; border-radius: 2.6rem; }
+
+  .pd-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.4rem; padding-top: 4rem; }
+  .pd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+}

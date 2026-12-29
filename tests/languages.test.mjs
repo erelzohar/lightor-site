@@ -174,12 +174,12 @@ test('the site`s font stack reads Russian, and is valid CSS', () => {
   // An unquoted name is a run of identifiers; one that starts with a digit
   // ("3") makes the whole declaration invalid, and the page falls to serif.
   for (const family of stack) assert.ok(/^(["']).+\1$/.test(family) || family.split(' ').every((word) => /^-?[A-Za-z_][\w-]*$/.test(word)), family);
-  for (const file of ['index.html', 'blog.html', 'pricing.html', 'page.html']) assert.match(readFileSync(file, 'utf8'), /family=Assistant:[^"]*&family=Source\+Sans\+3:/, file);
+  for (const file of ['index.html', 'blog.html', 'product.html', 'pricing.html', 'page.html']) assert.match(readFileSync(file, 'utf8'), /family=Assistant:[^"]*&family=Source\+Sans\+3:/, file);
 });
 
 test('LT-1012: every page draws its headlines in the letters of the signup wizard\'s, and loads them', () => {
   const extra = /family=(?:Fredoka|Baloo\+Bhaijaan\+2|Nunito):wght@\d+/g;
-  for (const file of ['index.html', 'page.html', 'blog.html', 'pricing.html']) {
+  for (const file of ['index.html', 'page.html', 'blog.html', 'product.html', 'pricing.html']) {
     assert.deepEqual(readFileSync(file, 'utf8').match(extra), ['family=Fredoka:wght@700', 'family=Baloo+Bhaijaan+2:wght@800', 'family=Nunito:wght@900'], file);
   }
   const style = readFileSync('src/index.css', 'utf8');

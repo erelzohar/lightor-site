@@ -121,6 +121,8 @@ export const priceNames = (lang: Lang): Record<string, string> => {
     names[`${country}.cents`] = String(extra);
     names[`${country}.floor`] = write(floor);
     for (const [name, amount] of Object.entries(addon)) names[`${country}.${name}`] = write(amount);
+    // LT-1022: a paid plan together with taking payments, one sum a month (the page about payments).
+    if ('payMonth' in addon) for (const [id, { month }] of Object.entries(plans)) names[`${country}.${id}WithPay`] = write(month.amount + addon.payMonth);
   }
   return names;
 };

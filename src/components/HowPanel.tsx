@@ -7,14 +7,24 @@ export interface Step {
   text: string;
 }
 
+interface HowPanelProps {
+  id: string;
+  title: string;
+  lead: string;
+  steps: Step[];
+  lighty: ReactNode;
+  /** LT-1022: under the steps, still on the violet: the product pages' start button. */
+  children?: ReactNode;
+}
+
 /**
  * LT-1020: the violet panel with three steps, one for the home's opening
- * (HowItWorks) and for the page of the WhatsApp agent. Each brings the Lighty
- * who stands on the first step, in a box `lt-lighty`: the live one, or a
- * picture. Its look is how-panel.css, by the width of the container `lt-open`
- * it stands in.
+ * (HowItWorks), for the page of the WhatsApp agent and, LT-1022, for the
+ * product pages. Each brings the Lighty who stands on the first step, in a box
+ * `lt-lighty`: the live one, or a picture. Its look is how-panel.css, by the
+ * width of the container `lt-open` it stands in.
  */
-const HowPanel = ({ id, title, lead, steps, lighty }: { id: string; title: string; lead: string; steps: Step[]; lighty: ReactNode }) => (
+const HowPanel = ({ id, title, lead, steps, lighty, children }: HowPanelProps) => (
   <section id={id} className="lt-how" aria-labelledby={`${id}-title`}>
     <div className="lt-how-head">
       <div className="lt-how-words">
@@ -34,6 +44,7 @@ const HowPanel = ({ id, title, lead, steps, lighty }: { id: string; title: strin
         </li>
       ))}
     </ol>
+    {children}
   </section>
 );
 

@@ -20,7 +20,10 @@ const BARS = {
 };
 const BAR_OF: Record<Lang, keyof typeof BARS> = { en: 'short', he: 'short', ar: 'short', fr: 'longest', es: 'long', ru: 'long' };
 
-/** The pages that are the same page in every language, the documents too: from them the language switch opens that page, from any other a language's home. */
+/**
+ * The pages that are the same page in every language, the documents too: from them the language switch opens that page, from any other a language's home.
+ * LT-1022: a page that some languages have says where it stands in them (`pages`).
+ */
 const PATH_OF = { pricing: pricingUrl, help: helpUrl, about: aboutUrl, agent: agentUrl };
 const pathOfPage = (current: NavbarProps['current']): ((lang: Lang) => string) => {
   if (isDocument(current)) return (lang) => legalUrl(current, lang);
@@ -67,6 +70,8 @@ interface NavbarProps {
   top?: 'violet';
   /** LT-1012: a document's bar: no links, no sign-in, no start button (SiteShell). */
   quiet?: boolean;
+  /** LT-1022: the page's address in the languages that have it (SiteShell). */
+  pages?: Partial<Record<Lang, string>>;
 }
 
 /** Dark mode, on and off: in the wide bar, in the phone's menu and in a document's bar. */
@@ -79,14 +84,14 @@ const DarkButton = ({ darkMode, toggleDarkMode, className }: Pick<NavbarProps, '
   );
 };
 
-const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingStart = false, top, quiet = false }: NavbarProps) => {
+const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingStart = false, top, quiet = false, pages }: NavbarProps) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as Lang;
   // LT-710: the wizard and the dashboard open in the page's language.
   const REGISTER_URL = `${registerUrl(lang)}${entry ? `&for=${entry}` : ''}`;
   const DASHBOARD_URL = dashboardUrl(lang);
   const blog = blogPath(lang);
-  const pathOf = pathOfPage(current);
+  const pathOf = pages ? (l: Lang) => pages[l] ?? pathFor(l) : pathOfPage(current);
   const bar = BARS[BAR_OF[lang]];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);

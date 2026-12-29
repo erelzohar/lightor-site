@@ -16,6 +16,10 @@
  *
  *   dist/en/<slug>/index.html     https://lightor.app/en/<slug>/
  *
+ * (since LT-1022 most of them are product pages: the Markdown file keeps what
+ * a search engine is told, and the page itself is src/products, with a shell
+ * of its own, product.html)
+ *
  * and, since LT-715, the English and Arabic blogs (blog/en/posts,
  * blog/ar/posts; see scripts/blog/languages.mjs):
  *
@@ -52,9 +56,10 @@ const VIDEOS_DIR = join(ROOT, 'blog', 'videos');
 const KINDS = ['article', 'guide'];
 const DIST = join(ROOT, 'dist');
 const SSR = join(ROOT, 'dist-ssr');
-const SHELL = join(DIST, 'blog.html');
 // Outside dist-ssr, which `vite build --ssr` empties on every run.
-const SHELL_COPY = join(ROOT, 'node_modules', '.cache', 'lightor-blog', 'blog-shell.html');
+const SHELL_COPIES = join(ROOT, 'node_modules', '.cache', 'lightor-blog');
+// The shells are Hebrew: a page in another language says its own language and direction.
+const SHELL_HTML = '<html lang="he" dir="rtl">';
 const MARKS = ['<!--lt-blog-head-->', '<!--lt-blog-app-->', '<!--lt-blog-data-->'];
 
 // An article's words: per language (scripts/blog/languages.mjs, `words`).
@@ -63,6 +68,11 @@ const MIN_GUIDE_WORDS = 450;
 const PAGE_SHOTS = [2, 3];
 const PAGE_RELATED = [1, 3];
 const EYEBROW_MAX = 40;
+/** LT-1022: what a Markdown landing page says of itself, and a product page has in its words file. */
+const MARKDOWN_ONLY = ['eyebrow', 'shots', 'related'];
+const PRODUCT_LEAD_WORDS = [10, 60];
+const PRODUCT_WORDS = [450, 1500];
+const PRODUCT_FAQ = [3, 7];
 /**
  * Names at the site's root a landing page may never take: what the build
  * writes there later (blog), what another part of lightor.app answers on
@@ -320,6 +330,25 @@ const render = (body, file, slug, L = HE, entry) => {
   return { html, headings, faq };
 };
 
+/**
+ * LT-1022: a product page's content comes drawn from src/products. Its .md has
+ * only the front matter, and the same gates as a landing page's: the short
+ * answer at its top, and real questions with short answers.
+ */
+const productContent = ({ html, faq }, file, meta, body) => {
+  const own = file.replace(/^blog\/(?:(en)\/)?pages\/(.*)\.md$/, (_m, lang, slug) => `src/products/${lang || 'he'}/${slug}.ts`);
+  for (const key of [...MARKDOWN_ONLY, 'cta_title', 'cta_text']) if (meta[key]) fail(file, `a product page has no "${key}": what it shows is in ${own}`);
+  if (body.replace(/<!--[\s\S]*?-->/g, '').trim()) fail(file, `a product page has no text here: its words are in ${own}`);
+  const lead = wordCount(plainText((html.match(/<p class="pg-lead">([\s\S]*?)<\/p>/) || [])[1] || ''));
+  if (lead < PRODUCT_LEAD_WORDS[0] || lead > PRODUCT_LEAD_WORDS[1]) fail(own, `the text under the headline is ${lead} words; the direct answer is ${PRODUCT_LEAD_WORDS.join('-')}`);
+  if (faq.length < PRODUCT_FAQ[0] || faq.length > PRODUCT_FAQ[1]) fail(own, `${faq.length} questions; a product page has ${PRODUCT_FAQ.join('-')}`);
+  for (const { question, answer } of faq) {
+    if (!question.endsWith('?')) fail(own, `the question "${question}" must end with "?"`);
+    if (wordCount(answer) > FAQ_ANSWER_MAX_WORDS) fail(own, `the answer to "${question}" is ${wordCount(answer)} words, at most ${FAQ_ANSWER_MAX_WORDS}`);
+  }
+  return { html, headings: [], faq };
+};
+
 /** A language's published posts (LT-715: blog/posts for Hebrew, blog/<lang>/posts for the others). */
 const loadPosts = (L = HE) => {
   const dir = postsDir(ROOT, L);
@@ -405,14 +434,14 @@ const loadPosts = (L = HE) => {
  * reader to (`related`, of their language) and, optionally, the wizard's entry
  * their buttons open (`for`: shop or booking, LT-736) and their twin in the
  * other language (`twin`: its path, named back by it). No photo: the phones
- * are the page's pictures.
+ * are the page's pictures. LT-1022: `productPage` gives a product page's
+ * content (src/products/render.tsx), nothing for a page written in Markdown.
  */
-const loadPages = (L, showcase) => {
+const loadPages = (L, showcase, productPage) => {
   const dir = pagesDir(ROOT, L);
   if (!existsSync(dir)) return [];
   const today = todayIL();
   const known = new Set(showcase.map((s) => s.sub));
-  const [MIN_WORDS, MAX_WORDS] = L.pageWords;
   const pages = [];
   for (const name of readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
     const file = `${L.pagesRel}/${name}`;
@@ -421,7 +450,10 @@ const loadPages = (L, showcase) => {
     const slug = name.replace(/\.md$/, '');
     if (meta.draft === 'true') continue;
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(file, 'the file name (the URL) must be lowercase English words joined by "-"');
-    for (const key of ['title', 'description', 'date', 'keyword', 'eyebrow', 'shots', 'related']) if (!meta[key]) fail(file, `"${key}" is missing`);
+    const entry = meta.for || '';
+    if (entry && !ENTRIES.includes(entry)) fail(file, `for "${entry}" is not one of ${ENTRIES.join(', ')} (the wizard's entries, LT-736)`);
+    const product = productPage(L.code, slug, entry || undefined);
+    for (const key of ['title', 'description', 'date', 'keyword', ...(product ? [] : MARKDOWN_ONLY)]) if (!meta[key]) fail(file, `"${key}" is missing`);
     if (meta.title && meta.title.length > TITLE_MAX) fail(file, `title is ${meta.title.length} characters, at most ${TITLE_MAX}`);
     const d = meta.description || '';
     if (d && (d.length < DESCRIPTION_RANGE[0] || d.length > DESCRIPTION_RANGE[1]))
@@ -431,8 +463,6 @@ const loadPages = (L, showcase) => {
     if (meta.date && validDate(meta.date) && meta.date > today) fail(file, `date ${meta.date} is in the future (today is ${today})`);
     if (meta.updated && (!validDate(meta.updated) || meta.updated < (meta.date || ''))) fail(file, `updated "${meta.updated}" must be a YYYY-MM-DD on or after the date`);
     if (DASHES.test(raw)) fail(file, 'contains an em-dash; write a plain "-" (LT-350)');
-    const entry = meta.for || '';
-    if (entry && !ENTRIES.includes(entry)) fail(file, `for "${entry}" is not one of ${ENTRIES.join(', ')} (the wizard's entries, LT-736)`);
     const twin = meta.twin || '';
     if (twin && !/^\/(?:[a-z]{2}\/)?[a-z0-9-]+\/$/.test(twin)) fail(file, `twin "${twin}" must be the other page's path, such as /en/landing-page-builder/`);
     const shots = list(meta.shots);
@@ -442,15 +472,17 @@ const loadPages = (L, showcase) => {
       if (!known.has(sub)) fail(file, `shot "${sub}" is not a showcase site of this language (src/components/showcaseSites.ts, SITES.${L.code})`);
       else if (!existsSync(join(ROOT, 'public', 'showcase', `${sub}.webp`))) fail(file, `no public/showcase/${sub}.webp for shot "${sub}"`);
     }
-    const relatedSlugs = list(meta.related);
+    const relatedSlugs = product ? product.posts : list(meta.related);
     if (meta.related && (relatedSlugs.length < PAGE_RELATED[0] || relatedSlugs.length > PAGE_RELATED[1]))
       fail(file, `${relatedSlugs.length} related posts; a landing page names ${PAGE_RELATED[0]}-${PAGE_RELATED[1]}`);
-    const { html, headings, faq } = render(body, file, slug, L, entry);
-    const words = textOf(html).split(' ').filter(Boolean).length;
-    if (words < MIN_WORDS || words > MAX_WORDS) fail(file, `${words} words; a landing page is ${MIN_WORDS}-${MAX_WORDS}`);
+    const { html, headings, faq } = product ? productContent(product, file, meta, body) : render(body, file, slug, L, entry);
+    const words = wordCount(textOf(html));
+    const [min, max] = product ? PRODUCT_WORDS : L.pageWords;
+    if (words < min || words > max) fail(file, `${words} words; a ${product ? 'product' : 'landing'} page is ${min}-${max}`);
     pages.push({
       file,
       slug,
+      product: !!product,
       lang: L.code,
       path: `${L.home}${slug}/`,
       title: meta.title || slug,
@@ -499,7 +531,7 @@ const landingRel = (p) => `${p.path.slice(1)}index.html`;
 /** A folder that an earlier run of this script wrote for a landing page (`npm run blog` runs again). */
 const ownLanding = (dir) => {
   try {
-    return statSync(dir).isDirectory() && readdirSync(dir).join() === 'index.html' && readFileSync(join(dir, 'index.html'), 'utf8').includes('"kind":"landing"');
+    return statSync(dir).isDirectory() && readdirSync(dir).join() === 'index.html' && /"kind":"(?:landing|product)"/.test(readFileSync(join(dir, 'index.html'), 'utf8'));
   } catch {
     return false;
   }
@@ -764,7 +796,9 @@ const card = (p) => ({
 });
 
 /** LT-698: what a landing page's React code gets: its own fields and its related posts as cards (LT-766: in its language). */
-const landingData = (lp, posts, L = HE) => {
+const landingData = (lp, posts, L = HE, twin = null) => {
+  // LT-1022: a product page is all in its HTML; its buttons outside it open the wizard on the same entry, and the language switch its twin.
+  if (lp.product) return { kind: 'product', ...langOf(L), ...(lp.entry ? { entry: lp.entry } : {}), ...(twin ? { pages: { [lp.lang]: lp.path, [twin.lang]: twin.path } } : {}) };
   const bySlug = new Map(posts.map((p) => [p.slug, p]));
   return {
     kind: 'landing',
@@ -804,35 +838,48 @@ const articleData = (post, related, L = HE) => ({
   related: related.map(card),
 });
 
+/** A shell vite built. It leaves dist (it is no page of its own); a second run uses the copy. */
+const takeShell = (name) => {
+  const built = join(DIST, `${name}.html`);
+  const copy = join(SHELL_COPIES, `${name}-shell.html`);
+  if (existsSync(built)) {
+    mkdirSync(SHELL_COPIES, { recursive: true });
+    copyFileSync(built, copy);
+    rmSync(built);
+  }
+  if (!existsSync(copy)) {
+    console.error(`✗ blog: the shell ${name}.html is missing - run \`npm run build\`.`);
+    process.exit(1);
+  }
+  const shell = readFileSync(copy, 'utf8');
+  for (const mark of [SHELL_HTML, ...MARKS]) if (!shell.includes(mark)) fail(`${name}.html`, `the built shell lost its ${mark}`);
+  return shell;
+};
+
 const main = async () => {
   if (!existsSync(join(DIST, 'index.html'))) {
     console.error('✗ blog: dist/index.html is missing - run `npm run build` (vite, then the blog).');
     process.exit(1);
   }
-  // The shell leaves dist (it is no page of its own); a second run uses the copy.
-  if (existsSync(SHELL)) {
-    mkdirSync(dirname(SHELL_COPY), { recursive: true });
-    copyFileSync(SHELL, SHELL_COPY);
-    rmSync(SHELL);
-  }
+  const blogShell = takeShell('blog');
+  const productShell = takeShell('product');
   const entry = join(SSR, 'entry-server.js');
-  if (!existsSync(SHELL_COPY) || !existsSync(entry)) {
-    console.error('✗ blog: the blog shell or dist-ssr/entry-server.js is missing - run `npm run build`.');
+  if (!existsSync(entry)) {
+    console.error('✗ blog: dist-ssr/entry-server.js is missing - run `npm run build`.');
     process.exit(1);
   }
-  const shell = readFileSync(SHELL_COPY, 'utf8');
-  for (const mark of MARKS) if (!shell.includes(mark)) fail('blog.html', `the built shell lost its ${mark} marker`);
-  const { render, showcaseSites } = await import(pathToFileURL(entry).href);
+  const { render, showcaseSites, productPage } = await import(pathToFileURL(entry).href);
   // LT-766: a language's showcase sites (the page's phones); an older entry knew Hebrew only.
   const showcaseOf = (L) => (typeof showcaseSites === 'function' ? showcaseSites(L.code) : []);
 
   // LT-715: each language's posts, Hebrew first; `posts` is all of them.
   const blogs = BLOG_LANGS.map((L) => [L, loadPosts(L)]);
   const posts = blogs.flatMap(([, list]) => list);
-  const landing = BLOG_LANGS.flatMap((L) => loadPages(L, showcaseOf(L)));
+  const landing = BLOG_LANGS.flatMap((L) => loadPages(L, showcaseOf(L), productPage));
   const twins = checkTwins(landing);
   checkLinks(posts, landing);
-  checkSafeHtml([...posts, ...landing]);
+  // LT-1022: a product page's HTML is the site's own code, not text someone wrote.
+  checkSafeHtml([...posts, ...landing.filter((p) => !p.product)]);
   checkRoot(landing);
   const photoJobs = await preparePhotos(posts);
   const videoJobs = await prepareVideos(posts);
@@ -840,11 +887,8 @@ const main = async () => {
   for (const p of [...posts, ...landing])
     p.html = p.html.replace(/<a href="\/(?:(en|ar)\/)?blog\/([a-z0-9-]+)\/[^"]*"[^>]*>([\s\S]*?)<\/a>/g, (m, lang, slug, text) => (drafts[lang || 'he'].has(slug) ? text : m));
 
-  // The shell is Hebrew (blog.html): a page in another language says its own language and direction.
-  const SHELL_HTML = '<html lang="he" dir="rtl">';
-  if (!shell.includes(SHELL_HTML)) fail('blog.html', `the built shell lost its ${SHELL_HTML}`);
   // LT-715: render() sets the page's language first, so it is awaited.
-  const page = async (head, data, html, L = HE) => {
+  const page = async (head, data, html, L = HE, shell = blogShell) => {
     const body = await render(data, html);
     return keepMail(
       shell
@@ -867,7 +911,7 @@ const main = async () => {
     for (const lp of landing) {
       const L = BLOG_LANG[lp.lang];
       const own = blogs.find(([O]) => O === L)[1];
-      pages.push([landingRel(lp), await page(landingHead(lp, L, twins.get(lp.path) || null), landingData(lp, own, L), lp.html, L)]);
+      pages.push([landingRel(lp), await page(landingHead(lp, L, twins.get(lp.path) || null), landingData(lp, own, L, twins.get(lp.path)), lp.html, L, lp.product ? productShell : blogShell)]);
     }
   }
 
@@ -906,7 +950,7 @@ const main = async () => {
   console.log(
     `✓ blog: ${blogs.map(([L, list]) => `${L.code} ${list.length} article(s)${list.length ? ` + ${L.base}` : ''}`).join(', ')}; ${landing.length} landing page(s), sitemap updated`,
   );
-  for (const p of landing) console.log(`   ${p.path}  ${p.words} words  ${p.date}  (landing page)`);
+  for (const p of landing) console.log(`   ${p.path}  ${p.words} words  ${p.date}  (${p.product ? 'product' : 'landing'} page)`);
   for (const p of posts) console.log(`   ${p.path}  ${p.words} words  ${p.date}`);
 };
 

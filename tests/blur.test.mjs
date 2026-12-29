@@ -44,7 +44,7 @@ test('the inline style draws the preview by its address', () => {
 
 test('the sharpen script is small and the same in every page shell', () => {
   assert.ok(Buffer.byteLength(BLUR_SCRIPT) <= 500, `${Buffer.byteLength(BLUR_SCRIPT)} bytes`);
-  for (const shell of ['index.html', 'blog.html', 'pricing.html', 'page.html']) {
+  for (const shell of ['index.html', 'blog.html', 'product.html', 'pricing.html', 'page.html']) {
     const html = readFileSync(shell, 'utf8');
     const head = html.slice(0, html.indexOf('</head>'));
     assert.ok(head.includes(`<script>${BLUR_SCRIPT}</script>`), `${shell}: the head lost the LT-898 script or it differs from scripts/blur.mjs`);
