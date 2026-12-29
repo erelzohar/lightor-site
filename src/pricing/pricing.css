@@ -146,7 +146,7 @@
 .pr-headline span { display: block; color: var(--pr-accent); }
 .pr-lead { font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.5; color: var(--pr-muted); text-wrap: balance; }
 /* A sentence stays whole while it has the room: the line ends between the two. */
-.pr-lead span { display: inline-block; }
+.pr-lead > span { display: inline-block; }
 
 .pr-calms { display: grid; gap: 0.7rem; width: min(100%, 26rem); padding: 1rem 1.1rem; border-radius: 1.5rem; background: var(--pr-strip); box-shadow: 0 1rem 2rem -1.4rem rgba(60, 20, 140, 0.45); }
 .pr-calms li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.7rem; color: var(--pr-muted); font-size: 0.95rem; line-height: 1.28; text-align: start; }
@@ -383,11 +383,23 @@
 
 /* ─── A phone ───────────────────────────────────────────────────────── */
 @container (min-width: 22.41rem) and (max-width: 47.99rem) {
+  /* Until the web font arrives the words are in the phone's own letters, an
+     eighth wider. Nothing under the title may move when it does, so the lines
+     up here that hold in the one hold in the other too: they have room to
+     spare, or none break, or all do. */
+  .pr-headline:lang(ru) { font-size: min(clamp(2.375rem, 5.6vw, 4.25rem), 9cqi); }
+  .pr-lead { margin-inline: -0.5rem; }
+  .pr-lead:is(:lang(fr), :lang(es), :lang(ru)) > span { display: block; }
+  .pr-switch { grid-template-columns: auto minmax(0, 1fr); }
+  .pr-switch:not(:lang(he), :lang(ar)) label { padding-inline: 0.9rem; }
+  html:not(.a11y-spacing, .a11y-font) .pr-switch:is(:lang(en), :lang(fr)) label { white-space: nowrap; }
+  html:not(.a11y-spacing) .pr-calms span:lang(he) { white-space: nowrap; }
+
   html:not(.a11y-spacing) .pr-calms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 0.95rem 0.2rem 0.85rem; }
-  html:not(.a11y-spacing) .pr-calms li { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 0.1rem; padding: 0 0.2rem; border: 0; text-align: center; }
+  html:not(.a11y-spacing) .pr-calms li { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 0.1rem; padding: 0 0.2rem; border: 0; font-size: clamp(0.9rem, 3.9cqi, 0.95rem); text-align: center; }
   html:not(.a11y-spacing) .pr-calms li + li { border-inline-start: 0.08rem solid var(--pr-line); }
   html:not(.a11y-spacing) .pr-calms svg { grid-row: auto; margin-bottom: 0.2rem; }
-  html:not(.a11y-spacing) .pr-calms b { max-width: 6rem; }
+  html:not(.a11y-spacing) .pr-calms b { max-width: 6.3em; }
 
   /* A plan's price stands at the end of its row, beside the words. On a phone
      narrower than the one drawn (24.4rem) Lighty and the gaps give way: the
@@ -409,6 +421,10 @@
   .pr-table thead tr { padding-block: 0.5rem 0; }
   .pr-table thead th { padding-block: 0.625rem; font-size: 0.95rem; font-weight: 800; text-align: center; }
   .pr-table thead th:first-child { padding: 0; }
+}
+
+@container (min-width: 23.4rem) and (max-width: 47.99rem) {
+  html:not(.a11y-spacing, .a11y-font) .pr-switch label { white-space: nowrap; }
 }
 
 /* ─── Wider ─────────────────────────────────────────────────────────── */
