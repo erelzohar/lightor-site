@@ -4,10 +4,11 @@ import { PAID_PLAN_IDS, type PaidPlanId } from '../pricing/types';
  * LT-695: the plan prices of the visitor's own country. A page is drawn with
  * the amounts of src/pricing/prices.ts, in shekels or in US dollars by its
  * language, and that is what a crawler reads. The API (GET /api/paddle/prices)
- * then answers for the country the request came from, and two pages print
- * what it sent: the home, in its answer about prices, and the pricing page, on
- * its cards. Israel's shekels are such an answer too (LT-944): an English page
- * is drawn in dollars. The two pages share the kept answer (STORAGE_KEY).
+ * then answers for the country the request came from, and three pages print
+ * what it sent: the home, in its answer about prices, the pricing page, on its
+ * cards, and the WhatsApp agent's (LT-1020). Israel's shekels are such an
+ * answer too (LT-944): an English page is drawn in dollars. They share the
+ * kept answer (STORAGE_KEY).
  */
 export interface Money {
   /** Minor units: cents, agorot. */

@@ -6,7 +6,8 @@ import PageApp from './PageApp';
 
 export { DEFAULT_LANG, LANGS, isRtl } from '../i18n/languages';
 export { englishRedirect } from '../i18n/pageHead';
-export { DOCUMENTS, legalUrl } from '../lib/crossLinks';
+export { DOCUMENTS, agentAddUrl, legalUrl, registerUrl } from '../lib/crossLinks';
+export { agentPrice, priceText } from '../pricing/prices';
 export { DATA_ID } from './data';
 export { documentHead, documentPage, readDocument } from './documents';
 export { MISSING_HEAD, SWAP, missingData, missingTitle } from './missing';

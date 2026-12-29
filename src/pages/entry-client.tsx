@@ -4,6 +4,7 @@ import i18n from '../i18n';
 import '../index.css';
 import '../components/question-lines.css';
 import './pages.css';
+import './agent.css';
 import PageApp from './PageApp';
 import { DATA_ID, WORDS_ATTR, type DocumentWords, type PageData } from './data';
 import { applyA11yPrefs } from '../services/a11yPrefs';

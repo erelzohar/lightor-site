@@ -4,9 +4,10 @@
  * inside `npm run build` right after it, on the shell Vite built from
  * page.html and the server-side build of src/pages/entry-server.ts in
  * dist-ssr-pages/. Writes, one page per language:
- *   - "Help and contact" and "About us": dist/support.html (Hebrew, the
- *     address the support page always had), dist/<lang>/support/index.html,
- *     dist/[<lang>/]about/index.html;
+ *   - "Help and contact", "About us" and the WhatsApp agent's (LT-1020):
+ *     dist/support.html (Hebrew, the address the support page always had),
+ *     dist/<lang>/support/index.html, dist/[<lang>/]about/index.html,
+ *     dist/[<lang>/]whatsapp-agent/index.html;
  *   - the documents (terms, privacy), with the words of public/<name>.html:
  *     dist/<name>.html, over the copy Vite made of that file, and
  *     dist/<lang>/<name>/index.html;
@@ -82,13 +83,25 @@ const add = (page, { path, lang, head, english, body, after, count }) => {
   pages.push([path.slice(1).replace(/\/$/, '/index.html'), keepMail(html), count]);
 };
 
-/* ---------- "Help and contact" and "About us" ---------- */
+/* ---------- "Help and contact", "About us" and the WhatsApp agent ---------- */
 
-/** Every text in a part of a page's words. `links` holds an answer's links by name, not words. */
-const wordsOf = (part) => (typeof part === 'string' ? [part] : Object.entries(part).flatMap(([key, value]) => (key === 'links' ? [] : wordsOf(value))));
+/** Not words of the page: an answer's links by name, the language of a customer's message, and what only a Canadian is told, in the browser. */
+const NOT_WORDS = new Set(['links', 'lang', 'cad']);
+/** Every text in a part of a page's words. */
+const wordsOf = (part) => (typeof part === 'string' ? [part] : Object.entries(part).flatMap(([key, value]) => (NOT_WORDS.has(key) ? [] : wordsOf(value))));
 
-/** Every word the page has (`seo` is for search engines), and its guides and sites. */
-const needsOf = ({ text: { seo: _seo, ...text }, guides, sites }) => {
+/** What the agent's page has beside its words: the price of the country it is drawn for, the times the agent offers and the one picked, and where its two links lead. */
+const agentNeeds = ({ lang, text, plans }) => [
+  ['the price', `<b class="lt-amount">${esc(site.priceText(site.agentPrice(plans), lang))}</b>`],
+  ...text.chat.times.map((time) => [`the time ${time}`, `<span>${esc(time)}</span>`]),
+  ['the time picked', `<p class="ag-customer">${esc(text.chat.times[1])}</p>`],
+  ['the way to a site', `href="${esc(site.registerUrl(lang))}" class="ag-go">${esc(text.start)}</a>`],
+  ['the way to add the agent', `<a href="${esc(site.agentAddUrl(lang))}" class="ag-have">${esc(text.have)}</a>`],
+];
+
+/** Every word the page has (`seo` is for search engines), its guides and sites, and what the agent's page has beside. */
+const needsOf = (data) => {
+  const { text: { seo: _seo, ...text }, guides, sites } = data;
   // An answer names its photo guide in every language; the link is on the page that has the guides.
   const linked = (text.faq?.items ?? []).flatMap(({ links = [] }) => links).filter((key) => guides || !key.startsWith('guide'));
   const words = [...wordsOf(text), ...linked.map((key) => text.links[key]), ...(guides ? [guides.title, guides.more] : [])];
@@ -96,6 +109,7 @@ const needsOf = ({ text: { seo: _seo, ...text }, guides, sites }) => {
     ...words.map((said) => [`"${said.slice(0, 40)}"`, `>${esc(said)}<`]),
     ...(guides ? [...guides.cards, ...guides.links].map(({ name, slug }) => [`the guide "${name}"`, `<a href="/blog/${slug}/"`]) : []),
     ...(sites ?? []).map(({ sub }) => [`the site ${sub}`, `<a href="https://${sub}.lightor.app"`]),
+    ...(data.page === 'agent' ? agentNeeds(data) : []),
   ];
 };
 

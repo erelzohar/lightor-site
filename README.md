@@ -50,6 +50,9 @@ folder, `src/pages/`, and are drawn by `scripts/prerender-pages.mjs`:
   (`/about/`, `/en/about/`), each in every language, with their words in
   `text/<lang>.ts`. What a new kind of page needs is listed at the top of
   `page.ts`.
+- The WhatsApp agent (`/whatsapp-agent/`, `/en/whatsapp-agent/`), in every
+  language as well, with a style sheet of its own (`agent.css`). Its price is
+  the visitor's country's, from `src/pricing/prices.ts`.
 - The documents: terms, privacy, refund, data deletion and accessibility. Their
   words are in `public/<name>.html` alone, in Hebrew and in English: change
   them there, both languages and the date. The build puts them into the frame

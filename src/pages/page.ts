@@ -3,9 +3,10 @@ import { LIVE_SITES, liveBlurSrc, liveShotSrc } from '../components/liveSites';
 import { DEFAULT_LANG, LANGS, type Lang } from '../i18n/languages';
 import { crumbsData, pageHead, questionsData, webPageData } from '../i18n/pageHead';
 import { ORIGIN } from '../i18n/seo';
-import { SUPPORT_MAIL, aboutUrl, helpUrl } from '../lib/crossLinks';
-import { fillText, keepPrefix, mapText } from '../pricing/prices';
-import type { AboutData, AboutSite, HelpData } from './data';
+import { SUPPORT_MAIL, aboutUrl, agentUrl, helpUrl } from '../lib/crossLinks';
+import { priceWait } from '../lib/priceWait';
+import { DRAWN_IN, PRICES, fillText, keepNames, keepPrefix, mapText } from '../pricing/prices';
+import type { AboutData, AboutSite, AgentData, HelpData } from './data';
 import { GUIDES } from './guides';
 import type { PageId, PagesText } from './types';
 import ar from './text/ar';
@@ -24,13 +25,13 @@ import ru from './text/ru';
  *
  * A new kind of page is an id and its words in types.ts and text/, its
  * address here, what it carries (data.ts, `pageData`), its structured data
- * (`headOf`), its component in PageApp.tsx, and its addresses in
+ * (`searchData`), its component in PageApp.tsx, and its addresses in
  * public/sitemap.xml.
  */
 export const TEXTS: Record<Lang, PagesText> = { en, he, ar, fr, es, ru };
 
 /** Each page's address, by language. */
-export const URL_OF: Record<PageId, (lang: Lang, origin?: string) => string> = { help: helpUrl, about: aboutUrl };
+export const URL_OF: Record<PageId, (lang: Lang, origin?: string) => string> = { help: helpUrl, about: aboutUrl, agent: agentUrl };
 export const PAGE_IDS = Object.keys(URL_OF) as PageId[];
 
 /** The colour behind each site's picture: it stands well with the site's own. */
@@ -56,12 +57,21 @@ const sitesOf = (lang: Lang): AboutSite[] =>
       return { sub, name, about, shot: liveShotSrc(sub), blur: liveBlurSrc(sub), tile: TILES[sub] };
     });
 
-export const pageData = (page: PageId, lang: Lang): HelpData | AboutData => {
-  // The same reading as the pricing page's words: "Lightor+" keeps its plus in Hebrew and Arabic.
-  const text = mapText(fillText(TEXTS[lang], lang), keepPrefix);
-  return page === 'help'
-    ? { page, lang, text: text.help, ...(lang === DEFAULT_LANG ? { guides: GUIDES } : {}) }
-    : { page, lang, text: text.about, sites: sitesOf(lang) };
+/** A language's words, read as the pricing page's are: "Lightor+" keeps its plus in Hebrew and Arabic. */
+const wordsIn = (lang: Lang): PagesText => mapText(fillText(TEXTS[lang], lang), keepPrefix);
+
+export const pageData = (page: PageId, lang: Lang): HelpData | AboutData | AgentData => {
+  const text = wordsIn(lang);
+  switch (page) {
+    case 'help':
+      return { page, lang, text: text.help, ...(lang === DEFAULT_LANG ? { guides: GUIDES } : {}) };
+    case 'about':
+      return { page, lang, text: text.about, sites: sitesOf(lang) };
+    case 'agent': {
+      const { seo, ...words } = text.agent;
+      return { page, lang, text: { seo, ...mapText(words, keepNames) }, plans: PRICES[DRAWN_IN[lang]].plans };
+    }
+  }
 };
 
 /**
@@ -85,24 +95,30 @@ const organization = (lang: Lang): object => ({
   },
 });
 
-/** The page's <head> lines, with its structured data word for word as the page shows it. */
-export const headOf = (data: HelpData | AboutData): string => {
-  const { page, lang } = data;
+/** What the page is, for a search engine, word for word as the page shows it. */
+const searchData = (data: HelpData | AboutData | AgentData, url: string): object[] => {
+  const { lang } = data;
   const { seo } = data.text;
-  const urlOf = URL_OF[page];
-  const url = urlOf(lang, ORIGIN);
   const t = i18n.getFixedT(lang);
-  return pageHead({
-    lang,
-    urlOf,
-    seo,
-    data:
-      data.page === 'help'
-        ? [
-            { ...webPageData('ContactPage', lang, url, seo), about: organization(lang) },
-            questionsData(lang, url, data.text.faq.items),
-            crumbsData(lang, url, t('footer.links.support')),
-          ]
-        : [{ ...webPageData('AboutPage', lang, url, seo), mainEntity: organization(lang) }, crumbsData(lang, url, t('footer.links.about'))],
-  });
+  switch (data.page) {
+    case 'help':
+      return [
+        { ...webPageData('ContactPage', lang, url, seo), about: organization(lang) },
+        questionsData(lang, url, data.text.faq.items),
+        crumbsData(lang, url, t('footer.links.support')),
+      ];
+    case 'about':
+      return [{ ...webPageData('AboutPage', lang, url, seo), mainEntity: organization(lang) }, crumbsData(lang, url, t('footer.links.about'))];
+    case 'agent':
+      // Its words again, before `keepNames`: that space is for the eye only.
+      return [webPageData('WebPage', lang, url, seo), questionsData(lang, url, wordsIn(lang).agent.faq.items), crumbsData(lang, url, t('footer.links.agent'))];
+  }
+};
+
+/** The page's <head> lines. The agent's page has a price in it, which waits where the visitor's own is surely another one. */
+export const headOf = (data: HelpData | AboutData | AgentData): string => {
+  const { page, lang } = data;
+  const urlOf = URL_OF[page];
+  const head = pageHead({ lang, urlOf, seo: data.text.seo, data: searchData(data, urlOf(lang, ORIGIN)) });
+  return page === 'agent' ? `${head}\n    ${priceWait(lang)}` : head;
 };

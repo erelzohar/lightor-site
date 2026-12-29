@@ -15,8 +15,8 @@ interface SiteShellProps {
    * to them.
    */
   home?: string;
-  /** The page the navbar marks as current. LT-1012: the help and the about page and the documents have no item in it to mark. */
-  current?: 'blog' | 'pricing' | 'help' | 'about' | DocumentName;
+  /** The page the navbar marks as current. LT-1012: the inner pages (src/pages) and the documents have no item in it to mark. */
+  current?: 'blog' | 'pricing' | 'help' | 'about' | 'agent' | DocumentName;
   /** LT-766: a landing page's entry into the wizard, for the navbar's start buttons. */
   entry?: 'shop' | 'booking';
   /**

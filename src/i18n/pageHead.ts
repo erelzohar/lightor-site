@@ -9,7 +9,7 @@ import { ORIGIN, SEO, esc } from './seo';
  * file.
  */
 
-/** A page's address in a language (src/lib/crossLinks.ts): `pricingUrl`, `helpUrl`, `aboutUrl`, a document's `legalUrl`. */
+/** A page's address in a language (src/lib/crossLinks.ts): `pricingUrl`, `helpUrl`, `aboutUrl`, `agentUrl`, a document's `legalUrl`. */
 type UrlOf = (lang: Lang, origin?: string) => string;
 
 interface SeoWords {

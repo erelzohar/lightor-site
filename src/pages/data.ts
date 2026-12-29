@@ -1,7 +1,8 @@
 import type { Lang } from '../i18n/languages';
 import type { DocumentName } from '../lib/crossLinks';
+import type { PlanPrices } from '../pricing/prices';
 import type { GuidesText } from './guides';
-import type { AboutText, HelpText, MissingText } from './types';
+import type { AboutText, AgentText, HelpText, MissingText } from './types';
 
 /**
  * A customer's site on the about page: <sub>.lightor.app, its name, what it
@@ -32,6 +33,14 @@ export interface AboutData {
   sites: AboutSite[];
 }
 
+/** LT-1020: the agent's price follows the plans', as on the pricing page: `plans` are the ones the page is drawn with. */
+export interface AgentData {
+  page: 'agent';
+  lang: Lang;
+  text: AgentText;
+  plans: PlanPrices;
+}
+
 /** A document's frame. Its text is not here but in the page alone (`DocumentWords`). */
 export interface DocumentData {
   page: 'document';
@@ -58,7 +67,7 @@ export interface MissingData {
  * take the drawn page over: which page it is, and the words of that page in
  * its own language, no others.
  */
-export type PageData = HelpData | AboutData | DocumentData | MissingData;
+export type PageData = HelpData | AboutData | AgentData | DocumentData | MissingData;
 
 /** The id of the JSON beside the page. */
 export const DATA_ID = 'lt-page-data';

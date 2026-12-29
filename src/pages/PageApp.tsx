@@ -1,6 +1,7 @@
 import SiteShell from '../components/SiteShell';
 import { pathFor } from '../i18n/languages';
 import AboutPage from './AboutPage';
+import AgentPage from './AgentPage';
 import DocumentPage from './DocumentPage';
 import HelpPage from './HelpPage';
 import MissingPage from './MissingPage';
@@ -18,6 +19,8 @@ const Content = ({ data, words }: PageAppProps) => {
       return <HelpPage {...data} />;
     case 'about':
       return <AboutPage {...data} />;
+    case 'agent':
+      return <AgentPage {...data} />;
     case 'document':
       return <DocumentPage {...data} words={words!} />;
     case 'missing':
@@ -32,10 +35,11 @@ const currentOf = (data: PageData) => (data.page === 'document' ? data.name : da
  * LT-1012: the site's inner pages, inside the same frame as the home and the
  * blog; the documents in its quiet form (SiteShell). The JSON beside the page
  * says which one it is. Their looks are in pages.css, their words in text/,
- * the documents' in public/<name>.html.
+ * the documents' in public/<name>.html. The agent's page has a start button in
+ * its opening, and a style sheet of its own on top (agent.css).
  */
 const PageApp = ({ data, words }: PageAppProps) => (
-  <SiteShell home={pathFor(data.lang)} current={currentOf(data)} top="violet" quiet={data.page === 'document'}>
+  <SiteShell home={pathFor(data.lang)} current={currentOf(data)} openingStart={data.page === 'agent'} top="violet" quiet={data.page === 'document'}>
     <div className={`pg pg-${data.page}`}>
       <Content data={data} words={words} />
     </div>

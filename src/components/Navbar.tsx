@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { LanguageLinks, LanguageMenu } from './LanguageMenu';
 import AccessibilityMenu from './AccessibilityMenu';
-import { aboutUrl, dashboardUrl, helpUrl, isDocument, legalUrl, pricingUrl, registerUrl, type DocumentName } from '../lib/crossLinks';
+import { aboutUrl, agentUrl, dashboardUrl, helpUrl, isDocument, legalUrl, pricingUrl, registerUrl, type DocumentName } from '../lib/crossLinks';
 import { blogPath, sitesUrl } from '../lib/siteLinks';
 import { pathFor, type Lang } from '../i18n/languages';
 
@@ -21,7 +21,7 @@ const BARS = {
 const BAR_OF: Record<Lang, keyof typeof BARS> = { en: 'short', he: 'short', ar: 'short', fr: 'longest', es: 'long', ru: 'long' };
 
 /** The pages that are the same page in every language, the documents too: from them the language switch opens that page, from any other a language's home. */
-const PATH_OF = { pricing: pricingUrl, help: helpUrl, about: aboutUrl };
+const PATH_OF = { pricing: pricingUrl, help: helpUrl, about: aboutUrl, agent: agentUrl };
 const pathOfPage = (current: NavbarProps['current']): ((lang: Lang) => string) => {
   if (isDocument(current)) return (lang) => legalUrl(current, lang);
   return current && current !== 'blog' ? (lang) => PATH_OF[current](lang) : pathFor;
@@ -58,7 +58,7 @@ interface NavbarProps {
   toggleDarkMode: () => void;
   /** LT-430: "" on the home page, "/" elsewhere, before the section anchors. */
   home?: string;
-  current?: 'blog' | 'pricing' | 'help' | 'about' | DocumentName;
+  current?: 'blog' | 'pricing' | 'help' | 'about' | 'agent' | DocumentName;
   /** LT-766: a landing page's entry into the wizard (`?for=shop|booking`), for its start buttons too. */
   entry?: 'shop' | 'booking';
   /** LT-976: the page has a start button of its own in its opening (SiteShell). */

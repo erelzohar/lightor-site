@@ -1,6 +1,7 @@
 /*
- * LT-1012: the inner pages: "Help and contact", "About us", the documents and
- * the page for an address we do not have. In the manner of the pricing page's
+ * LT-1012: the inner pages: "Help and contact", "About us", the documents, the
+ * page for an address we do not have and, since LT-1020, the WhatsApp agent's
+ * (its own parts are in agent.css). In the manner of the pricing page's
  * (src/pricing/pricing.css): the phone's layout is written first and the wider
  * ones are added over it; the page asks its own width (@container), whose rem
  * grows with the accessibility menu's larger text, so enlarged text moves to a
