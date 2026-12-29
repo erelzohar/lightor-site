@@ -12,3 +12,13 @@
 @font-face { font-family: 'Until Assistant on Android'; font-weight: 600 800; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 94%; unicode-range: U+0-4FF, U+2000-206F; }
 /* LT-1020: Cyrillic is Source Sans 3's, a little wider than the rest: for a paragraph of it that stands over other things. */
 @font-face { font-family: 'Until Source Sans 3'; src: local('Arial'), local('Roboto'), local('Roboto-Regular'); size-adjust: 94.5%; unicode-range: U+400-4FF; }
+/* LT-1022: the opening of the product pages (src/products/product.css): its headline is in Fredoka. In Hebrew the letters come in two
+   files, and the space with the Latin ones: each part has its own share here, so a line ends in the same place whichever comes first.
+   (Compared at 36 screen widths on all the pages, in Chrome and in Safari's engine; the one for Android is worked out from the
+   letters' widths.) */
+@font-face { font-family: 'Until Fredoka'; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 96%; unicode-range: U+0-4FF, U+2000-206F; }
+@font-face { font-family: 'Until Fredoka in Hebrew'; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 102%; unicode-range: U+590-5FF; }
+@font-face { font-family: 'Until Fredoka between Hebrew words'; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 84.6%; unicode-range: U+20; }
+@font-face { font-family: 'Until Fredoka on Android'; font-weight: 700; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 98%; unicode-range: U+0-4FF, U+2000-206F; }
+@font-face { font-family: 'Until Assistant in a Hebrew opening'; font-weight: 400; src: local('Arial'); size-adjust: 96.6%; unicode-range: U+590-5FF; }
+@font-face { font-family: 'Until Assistant between Hebrew words'; font-weight: 400; src: local('Arial'); size-adjust: 72%; unicode-range: U+20; }

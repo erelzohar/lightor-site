@@ -575,7 +575,7 @@ test("what stands in for the letters until they arrive is written once, comes fr
     assert.match(face, /src: local\(/, face);
     assert.doesNotMatch(face, /url\(/, face);
     // As wide as the letters it stands in for, and for no others: Arabic is the system's own before and after.
-    assert.match(face, /size-adjust: [\d.]+%; unicode-range: (?:U\+0-4FF, U\+2000-206F|U\+590-5FF|U\+400-4FF);/, face);
+    assert.match(face, /size-adjust: [\d.]+%; unicode-range: (?:U\+0-4FF, U\+2000-206F|U\+590-5FF|U\+400-4FF|U\+20);/, face);
   }
   for (const [file, path] of [['src/components/hero.css', '/'], ['src/pages/agent.css', agentUrl('en')], ['src/pricing/pricing.css', pricingUrl('en')], ['src/products/product.css', '/booking-system/']]) {
     const css = readFileSync(file, 'utf8');

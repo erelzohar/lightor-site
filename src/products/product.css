@@ -59,15 +59,11 @@
 }
 
 /* Until the page's letters arrive, others as wide stand in for them (src/components/until-fonts.css): a line ends where it will end, and nothing jumps.
-   The opening has its own: the headline is in Fredoka, and the Hebrew words under it hold a name in Latin letters. (Each share is the one whose lines
-   agree with the real letters' at 45 screen widths, 320 to 1920, on all ten pages.) */
-@font-face { font-family: 'Until Fredoka'; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 96%; unicode-range: U+0-4FF, U+2000-206F; }
-@font-face { font-family: 'Until Fredoka in Hebrew'; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 101%; unicode-range: U+590-5FF; }
-@font-face { font-family: 'Until Fredoka on Android'; font-weight: 700; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 98%; unicode-range: U+0-4FF, U+2000-206F; }
-@font-face { font-family: 'Until Assistant in a Hebrew opening'; font-weight: 400; src: local('Arial'); size-adjust: 94%; unicode-range: U+590-5FF; }
+   The opening has its own, and in Hebrew the space too: there the letters come in two files, and a line must not wait for both. */
 .pd { font-family: Assistant, 'Source Sans 3', 'Until Assistant', 'Until Assistant in Hebrew', 'Until Assistant on Android', system-ui, sans-serif; }
-.pd .pg-h1 { font-family: Fredoka, 'Until Fredoka', 'Until Fredoka in Hebrew', 'Until Fredoka on Android', sans-serif; }
-.pd .pg-lead { font-family: Assistant, 'Until Assistant', 'Until Assistant in a Hebrew opening', 'Until Assistant on Android', system-ui, sans-serif; }
+.pd .pg-h1 { font-family: Fredoka, 'Until Fredoka', 'Until Fredoka on Android', sans-serif; }
+.pd .pg-h1:lang(he) { font-family: Fredoka, 'Until Fredoka between Hebrew words', 'Until Fredoka', 'Until Fredoka in Hebrew', 'Until Fredoka on Android', sans-serif; }
+.pd .pg-lead:lang(he) { font-family: Assistant, 'Until Assistant between Hebrew words', 'Until Assistant', 'Until Assistant in a Hebrew opening', 'Until Assistant on Android', system-ui, sans-serif; }
 
 /* ─── The top: the words, and an arch with a phone that shows the thing itself ─── */
 .pd .pg-top { overflow: clip; }
