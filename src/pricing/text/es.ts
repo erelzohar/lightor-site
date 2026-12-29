@@ -6,88 +6,97 @@ const text: PricingText = {
     description:
       'Cuánto cuesta Lightor: un plan gratis para siempre, Lightor+ por {us.plusMonth}, Pro por {us.proMonth} y Max por {us.maxMonth} al mes, con 60 días gratis. Qué incluye cada plan y sus límites.',
   },
-  h1: ['Empieza gratis,', 'cambia de plan cuando lo necesites'],
+  h1: ['Empieza gratis', 'Cambia de plan cuando lo necesites'],
   lead: '60 días de Lightor+ de regalo. Sin tarjeta de crédito.',
+  calm: [
+    { title: 'Cancelas cuando quieras', text: 'desde el panel' },
+    { title: 'Tu sitio sigue en línea', text: 'también en el plan gratis' },
+    { title: 'Garantía de 14 días', text: 'reembolso completo del primer cobro' },
+  ],
   billing: { label: 'Pago mensual o anual', month: 'Mensual', year: 'Anual, 12 meses al precio de 10' },
   per: { month: 'al mes', year: 'al año' },
   cad: 'en dólares canadienses',
   plans: {
     free: {
       name: 'Gratis',
-      note: 'para siempre',
+      per: 'para siempre',
+      sizes: [{ count: '15', what: 'reservas al mes' }, { count: '5', what: 'productos' }],
       points: [
         'Un sitio completo, listo en un minuto',
-        'Hasta 15 reservas y 15 consultas al mes',
-        '5 productos, cada uno con su página',
+        'Hasta 15 consultas al mes',
+        'Una página para cada producto',
         'Una confirmación para cada reserva',
         'Tu propia dirección en lightor.app',
       ],
       button: 'Crear mi sitio',
+      next: 'Sin tarjeta de crédito y sin límite de tiempo',
     },
     plus: {
       name: 'Lightor+',
       tag: '60 días gratis',
-      note: 'Para un sitio que trabaja todos los días',
+      sizes: [{ count: '200', what: 'reservas al mes' }, { count: '15', what: 'productos' }],
+      more: 'Todo lo del plan gratis, y además:',
       points: [
-        'Hasta 200 reservas y 200 consultas',
+        'Hasta 200 consultas al mes',
         'Tu propio dominio',
         'Un recordatorio la mañana de la cita',
         'Lighty responde a tus visitantes',
-        '15 productos, servicios ilimitados',
+        'Servicios ilimitados',
         'Sin la insignia de Lightor',
       ],
       button: 'Empezar 60 días gratis',
+      next: 'Los 60 días empiezan al confirmar un número de teléfono, no el día del registro',
     },
     pro: {
       name: 'Lightor Pro',
       short: 'Pro',
-      note: 'Para una agenda llena y una tienda grande',
-      points: ['500 reservas, consultas ilimitadas', '100 productos', 'Un blog, con borradores de Lighty', 'Un segundo recordatorio una hora antes', '40 imágenes con IA al mes'],
+      sizes: [{ count: '500', what: 'reservas al mes' }, { count: '100', what: 'productos' }],
+      more: 'Todo lo de Lightor+, y además:',
+      points: ['Consultas ilimitadas', 'Un blog, con borradores de Lighty', 'Un segundo recordatorio una hora antes', '40 imágenes con IA al mes'],
       button: 'Elegir Pro',
+      next: 'Regístrate gratis y pasa a Pro en la configuración de la cuenta',
     },
     max: {
       name: 'Lightor Max',
       short: 'Max',
-      note: 'Para muchas reservas y cientos de productos',
+      sizes: [{ count: '800', what: 'reservas al mes' }, { count: '1.000', what: 'productos' }],
+      more: 'Todo lo de Pro, y además:',
       points: [
-        '800 reservas, consultas ilimitadas',
-        '1.000 productos',
         'Un agente de WhatsApp que responde a tus clientes y les agenda citas',
         '30 borradores de blog y 100 imágenes con IA al mes',
         'El doble de chats de Lighty con tus visitantes',
         'Traemos tus clientes y reservas desde otro sistema, con el plan anual',
       ],
       button: 'Elegir Max',
+      next: 'Regístrate gratis y pasa a Max en la configuración de la cuenta',
     },
   },
-  signup: 'Todos los planes empiezan con el mismo registro gratis. A Pro o a Max se pasa después, en la configuración de la cuenta.',
   account: '¿Ya tienes un sitio? Abrir la configuración de la cuenta',
-  addons: [
-    {
-      id: 'payments',
-      title: 'Pagos en el sitio',
-      text: 'Un anticipo o el precio completo al reservar, y el pago de productos. El dinero te llega directamente.',
-      price: '{il.payMonth} al mes',
-      scope: 'Con cualquier plan, también el gratuito',
-      note: 'más {il.paySetup} de puesta en marcha, una sola vez. Con Max anual no hay cuota de puesta en marcha',
-      where: 'Por ahora, para negocios en Israel, en séqueles',
-    },
-    {
-      id: 'whatsapp',
-      title: 'Agente de WhatsApp',
-      text: 'Un agente de IA que responde a tus clientes en WhatsApp a cualquier hora, desde un número propio. Les agenda citas y te pasa las consultas.',
-      scope: 'Con cualquier plan, también el gratuito',
-      note: 'Incluido en Lightor Max',
-      where: 'Por ahora, para negocios en Estados Unidos, Canadá e Israel',
-      chat: {
-        name: 'El agente digital de Coral Lacquer',
-        ask: 'Hola, ¿tienen sitio mañana para una manicura de gel?',
-        offer: 'Manicura de gel, mañana. Elige una hora:',
-        times: ['10:00 AM', '12:30 PM', '5:00 PM'],
-        booked: '¡Reservado! Manicura de gel, mañana a las 12:30 PM. Gracias por reservar, te esperamos.',
+  addons: {
+    title: 'Extras para cualquier plan, también el gratuito',
+    items: [
+      {
+        id: 'whatsapp',
+        title: 'Agente de WhatsApp',
+        text: 'Responde a tus clientes en WhatsApp a cualquier hora, desde un número propio. Les agenda citas y te pasa las consultas.',
+        note: 'Incluido en el precio de Lightor Max. Por ahora, para negocios en Estados Unidos, Canadá e Israel.',
+        link: 'Todo lo que sabe hacer el agente',
+        chat: {
+          ask: 'Hola, ¿tienen sitio mañana para una manicura de gel?',
+          offer: 'Manicura de gel, mañana. Elige una hora:',
+          times: ['10:00 AM', '12:30 PM', '5:00 PM'],
+          booked: '¡Reservado! Mañana a las 12:30 PM, te esperamos.',
+        },
       },
-    },
-  ],
+      {
+        id: 'payments',
+        title: 'Pagos en el sitio',
+        text: 'Un anticipo o el precio completo al reservar, y el pago de productos. El dinero te llega directamente, y Lightor no cobra comisión por los pedidos.',
+        price: '{il.payMonth} al mes',
+        note: 'Más {il.paySetup} de puesta en marcha, una sola vez. Con Max anual no hay cuota de puesta en marcha. Por ahora, para negocios en Israel, en séqueles.',
+      },
+    ],
+  },
   table: {
     title: 'Qué incluye cada plan',
     feature: 'Función',
@@ -96,6 +105,7 @@ const text: PricingText = {
     groups: [
       {
         name: 'Reservas y consultas',
+        hint: 'Límites, recordatorios y avisos',
         rows: [
           { label: 'Reservas al mes', cells: { free: '15', plus: '200', pro: '500', max: '800' } },
           { label: 'Consultas desde el sitio al mes', cells: { free: '15', plus: '200', pro: 'Ilimitadas', max: 'Ilimitadas' } },
@@ -105,12 +115,13 @@ const text: PricingText = {
           { label: 'Recordatorio una hora antes', cells: { free: false, plus: false, pro: true, max: true } },
           { label: 'Tus avisos en la app y por correo', cells: { free: true, plus: true, pro: true, max: true } },
           { label: 'Tus avisos por WhatsApp', cells: { free: 'Resumen de la mañana', plus: true, pro: true, max: true } },
-          { label: 'Historial visible', cells: { free: '2 meses', plus: '1 año', pro: '2 años', max: '2 años' } },
-          { label: 'Análisis y exportación de clientes', cells: { free: false, plus: true, pro: true, max: true } },
+          { label: 'Historial visible', why: 'Cuánto tiempo atrás ves las reservas y las consultas', cells: { free: '2 meses', plus: '1 año', pro: '2 años', max: '2 años' } },
+          { label: 'Análisis y exportación de clientes', why: 'Quién viene más y quién gasta más, y un archivo para descargar', cells: { free: false, plus: true, pro: true, max: true } },
         ],
       },
       {
         name: 'El sitio',
+        hint: 'Productos, dominio y blog',
         rows: [
           { label: 'Un sitio creado con IA', cells: { free: true, plus: true, pro: true, max: true } },
           { label: 'Productos, cada uno con su página', cells: { free: '5', plus: '15', pro: '100', max: '1.000' } },
@@ -121,11 +132,12 @@ const text: PricingText = {
       },
       {
         name: 'Lighty y soporte',
+        hint: 'Imágenes con IA, agente de WhatsApp y ayuda',
         rows: [
-          { label: 'Sitios rehechos con IA al mes', cells: { free: '3', plus: '20', pro: '20', max: '20' } },
+          { label: 'Sitios rehechos con IA al mes', why: 'Crear todo el sitio de nuevo desde cero', cells: { free: '3', plus: '20', pro: '20', max: '20' } },
           { label: 'Imágenes con IA al mes', cells: { free: '5', plus: '10', pro: '40', max: '100' } },
-          { label: 'Editar y hablar con Lighty', cells: { free: 'Básico', plus: 'El doble', pro: '5 veces más', max: '10 veces más' } },
-          { label: 'Modelo de IA', cells: { free: 'Básico', plus: 'Más avanzado', pro: 'Más avanzado', max: 'Más avanzado' } },
+          { label: 'Editar y hablar con Lighty', why: 'Cuánto puedes pedirle al mes', cells: { free: 'Básico', plus: 'El doble', pro: '5 veces más', max: '10 veces más' } },
+          { label: 'Modelo de IA', why: 'Lo que hace funcionar a Lighty', cells: { free: 'Básico', plus: 'Más avanzado', pro: 'Más avanzado', max: 'Más avanzado' } },
           { label: 'Lighty responde a tus visitantes', cells: { free: false, plus: true, pro: true, max: 'El doble de chats' } },
           { label: 'Un agente de WhatsApp con número propio', cells: { free: 'Extra de pago', plus: 'Extra de pago', pro: 'Extra de pago', max: true } },
           { label: 'Borradores de blog al mes', cells: { free: false, plus: false, pro: '10', max: '30' } },
@@ -146,13 +158,6 @@ const text: PricingText = {
         ],
       },
       {
-        q: '¿Cuánto cuestan los planes de pago?',
-        a: [
-          'Lightor+ cuesta {us.plusMonth} al mes o {us.plusYear} al año, Lightor Pro {us.proMonth} al mes o {us.proYear} al año, y Lightor Max {us.maxMonth} al mes o {us.maxYear} al año, en dólares estadounidenses. En todos, un año cuesta lo mismo que 10 meses.',
-          'Dos países tienen precios propios. En Canadá: {ca.plusMonth}, {ca.proMonth} y {ca.maxMonth} dólares canadienses al mes ({ca.plusYear}, {ca.proYear} y {ca.maxYear} al año). En Israel: {il.plusMonth}, {il.proMonth} y {il.maxMonth} al mes ({il.plusYear}, {il.proYear} y {il.maxYear} al año). El precio final, con los impuestos que correspondan, aparece en la página de pago antes de confirmar.',
-        ],
-      },
-      {
         q: '¿Cómo funcionan los 60 días gratis de Lightor+?',
         a: [
           'El registro no pide teléfono ni tarjeta de crédito, y la cuenta se abre en el plan gratuito. Los 60 días empiezan el día en que confirmas un número de teléfono con un código de 6 cifras. Incluyen todo lo de Lightor+, hasta 200 reservas en cada período de 30 días.',
@@ -166,13 +171,6 @@ const text: PricingText = {
           'Tu sitio sigue en línea en todos los planes. Solo cambia la forma de contactarte, hasta el mes siguiente.',
           'En el plan gratuito, después de 15 reservas o 15 consultas el sitio muestra en su lugar botones de llamada y WhatsApp. En Lightor+ las reservas se cierran al llegar a 200 y, después de 200 consultas, el formulario deja paso a los botones de llamada y WhatsApp. En Lightor Pro se cierran al llegar a 500 y en Lightor Max al llegar a 800, salvo que actives las reservas extra de pago.',
           'Cuenta cada reserva, aunque luego se cancele o la hayas hecho tú, y también cada asistente a una clase. El total aparece en la configuración de la cuenta, junto a la suscripción. Los productos que pasan del número del plan se guardan ocultos, y vuelven con un plan que los incluya. El historial más antiguo también se oculta, y vuelve con un plan superior. Pasados 2 años se borra, y tus clientes se quedan.',
-        ],
-      },
-      {
-        q: '¿Cuánto cuestan las reservas extra en Lightor Pro y Lightor Max?',
-        a: [
-          '{us.cents} centavos de dólar cada una, {ca.cents} centavos canadienses en Canadá y {il.extra} en Israel, y solo si activas "Cobro automático de reservas extra" en la configuración de la cuenta. Viene desactivado, y entonces no se cobra nada extra y el sitio deja de recibir reservas al llegar al número que incluye el plan (500 en Pro, 800 en Max), hasta el mes siguiente.',
-          'Se cobran al final de cada mes de la suscripción. Un importe menor de {us.floor} ({ca.floor} dólares canadienses en Canadá, {il.floor} en Israel) pasa al mes siguiente. Lightor+ no tiene reservas extra de pago: si necesitas más de 200, pasas a Pro o a Max.',
         ],
       },
       {
@@ -195,6 +193,20 @@ const text: PricingText = {
           'El primer cobro de una cuenta se reembolsa completo si lo pides en un plazo de 14 días, una vez por cuenta.',
         ],
         links: ['refund'],
+      },
+      {
+        q: '¿Cuánto cuestan los planes de pago?',
+        a: [
+          'Lightor+ cuesta {us.plusMonth} al mes o {us.plusYear} al año, Lightor Pro {us.proMonth} al mes o {us.proYear} al año, y Lightor Max {us.maxMonth} al mes o {us.maxYear} al año, en dólares estadounidenses. En todos, un año cuesta lo mismo que 10 meses.',
+          'Dos países tienen precios propios. En Canadá: {ca.plusMonth}, {ca.proMonth} y {ca.maxMonth} dólares canadienses al mes ({ca.plusYear}, {ca.proYear} y {ca.maxYear} al año). En Israel: {il.plusMonth}, {il.proMonth} y {il.maxMonth} al mes ({il.plusYear}, {il.proYear} y {il.maxYear} al año). El precio final, con los impuestos que correspondan, aparece en la página de pago antes de confirmar.',
+        ],
+      },
+      {
+        q: '¿Cuánto cuestan las reservas extra en Lightor Pro y Lightor Max?',
+        a: [
+          '{us.cents} centavos de dólar cada una, {ca.cents} centavos canadienses en Canadá y {il.extra} en Israel, y solo si activas "Cobro automático de reservas extra" en la configuración de la cuenta. Viene desactivado, y entonces no se cobra nada extra y el sitio deja de recibir reservas al llegar al número que incluye el plan (500 en Pro, 800 en Max), hasta el mes siguiente.',
+          'Se cobran al final de cada mes de la suscripción. Un importe menor de {us.floor} ({ca.floor} dólares canadienses en Canadá, {il.floor} en Israel) pasa al mes siguiente. Lightor+ no tiene reservas extra de pago: si necesitas más de 200, pasas a Pro o a Max.',
+        ],
       },
       {
         q: '¿Mi sitio puede cobrar?',
@@ -241,6 +253,9 @@ const text: PricingText = {
         links: ['play', 'appStore'],
       },
     ],
+    more: '8 preguntas más',
+    ask: '¿No encontraste la respuesta? Escríbenos: ',
+    answer: 'Normalmente respondemos en un día laborable.',
   },
   end: { title: 'Tu sitio puede estar en línea hoy', text: 'Sin tarjeta de crédito y sin compromiso.', button: 'Crear mi sitio - gratis' },
   operator: 'EZ Webs opera Lightor.',
