@@ -17,6 +17,8 @@ const storesFor = (lang: Lang) => [
  * service is gone, and nothing on the page loads from outside it): the
  * store's mark, a small line and the store's name, as the stores' own
  * badges read. `tone` is the surface they sit on.
+ * LT-1020: the name never wraps: Safari can keep the width it had before the
+ * page's letters arrived, a little too narrow for "App Store".
  */
 const StoreLinks = ({ tone = 'dark', className = '' }: { tone?: 'dark' | 'light'; className?: string }) => {
   const { t, i18n } = useTranslation();
@@ -36,7 +38,7 @@ const StoreLinks = ({ tone = 'dark', className = '' }: { tone?: 'dark' | 'light'
             <Icon aria-hidden="true" className="h-7 w-7 shrink-0" />
             <span className="flex flex-col text-start leading-tight">
               <span className="text-xs opacity-80">{t(`stores.${key}`)}</span>
-              <span className="text-lg font-semibold" dir="ltr">{name}</span>
+              <span className="whitespace-nowrap text-lg font-semibold" dir="ltr">{name}</span>
             </span>
           </a>
         </li>
