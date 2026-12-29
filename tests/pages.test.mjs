@@ -12,20 +12,22 @@ import { LIVE_SITES } from '../src/components/liveSites.ts';
 import i18n from '../src/i18n/index.ts';
 import { LANGS } from '../src/i18n/languages.ts';
 import { englishRedirect, versionsOf } from '../src/i18n/pageHead.ts';
-import { localizeHtml } from '../src/i18n/seo.ts';
-import { DOCUMENTS, GOOGLE_PLAY_URL, aboutUrl, appStoreUrl, dashboardUrl, helpUrl, legalUrl, registerUrl } from '../src/lib/crossLinks.ts';
+import { SUMMARY, localizeHtml } from '../src/i18n/seo.ts';
+import { DOCUMENTS, GOOGLE_PLAY_URL, aboutUrl, agentAddUrl, agentUrl, appStoreUrl, dashboardUrl, helpUrl, legalUrl, pricingUrl, registerUrl } from '../src/lib/crossLinks.ts';
+import { priceWait } from '../src/lib/priceWait.ts';
 import { sitesUrl } from '../src/lib/siteLinks.ts';
 import { render } from '../src/pages/entry-server.ts';
 import { GUIDES } from '../src/pages/guides.ts';
 import { missingData } from '../src/pages/missing.ts';
 import { PAGE_IDS, TEXTS, URL_OF, headOf, pageData } from '../src/pages/page.ts';
-import { plain } from '../src/pricing/prices.ts';
+import { PRICES, keepNames, plain } from '../src/pricing/prices.ts';
 
 /**
- * LT-1012: "Help and contact" and "About us" in six languages, the footer
- * that links them from every page, and our address, which Cloudflare must
- * leave as it is. The dashboard's labels and what Lightor is are written here
- * by hand: words that change by mistake fail. The documents are in
+ * LT-1012: "Help and contact", "About us" and, since LT-1020, the WhatsApp
+ * agent's page in six languages, the footer that links them from every page,
+ * and our address, which Cloudflare must leave as it is. The dashboard's
+ * labels, what Lightor is and the agent's price are written here by hand:
+ * what changes by mistake fails. The documents are in
  * documents.test.mjs, the page for an address we do not have in
  * missing.test.mjs. The dist/ checks run after `npm run build`.
  */
@@ -54,6 +56,7 @@ const GROUPS = {
   es: ['Producto', 'Ayuda', 'Información'],
   ru: ['Продукт', 'Помощь', 'Информация'],
 };
+const BUILD = { he: 'מה בונים', en: 'What you can build' };
 
 /**
  * What the dashboard and the app write on the buttons and pages the answers
@@ -70,14 +73,21 @@ const LABELS = {
   ru: ['Сообщить о проблеме', 'Забыли пароль?', 'Дизайн сайта', 'Сохранить и опубликовать', 'Настройки', 'Сайт', 'Подключить домен', 'Уведомления', 'Аккаунт', 'Настройки аккаунта', 'Подписка', 'Отменить подписку', 'Удалить аккаунт'],
 };
 
-/** The twelve pages. */
+/** The dashboard's mark on a conversation that needs the owner (its whatsappInbox.chip.waiting), named on the agent's page. */
+const WAITING = { he: '"מחכה לכם"', en: '"Waiting for you"', ar: '"بانتظاركم"', fr: '«\u00a0Vous attend\u00a0»', es: '"Te espera"', ru: '«Ждёт вас»' };
+/** The agent's month as each language writes it, in shekels and in dollars, and the prices each page is drawn with. */
+const AGENT_SHEKELS = { he: '₪64.90', en: '₪64.90', ar: '64.90\u00a0₪', fr: '64,90\u00a0₪', es: '64,90\u00a0₪', ru: '64,90\u00a0₪' };
+const AGENT_DRAWN = { he: '₪64.90', ar: '64.90\u00a0₪', ru: '64,90\u00a0₪', en: '$20.90', fr: '$20.90', es: '$20.90' };
+
+/** The eighteen pages. */
 const PAGES = PAGE_IDS.flatMap((id) => LANGS.map((lang) => ({ id, lang, where: `${lang} ${id}`, path: URL_OF[id](lang), data: pageData(id, lang), text: TEXTS[lang][id] })));
 
 /** Every text of a value: a text by itself, or all those inside a list or an object. */
 const wordsOf = (value) => (typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(wordsOf) : []);
-/** A page's words as the reader meets them. An answer's `links` are names of links; the words of a link to a guide are on the page that has the guides. */
-const wordsOn = ({ seo: _seo, faq, links, ...text }, hasGuides) => [
+/** A page's words as the reader meets them. An answer's `links` are names of links; the words of a link to a guide are on the page that has the guides; which dollars the agent's price is in is for a Canadian alone, and the `lang` of a customer's message is no word. */
+const wordsOn = ({ seo: _seo, faq, links, cad: _cad, acts, ...text }, hasGuides) => [
   ...wordsOf(text),
+  ...(acts ? wordsOf([acts.title, acts.items.map(({ ask, title, text: said }) => [ask, title, said])]) : []),
   ...(faq ? wordsOf([faq.title, faq.ask, faq.home, faq.items.map(({ q, a }) => [q, a])]) : []),
   ...Object.entries(links ?? {}).flatMap(([name, words]) => (hasGuides || !name.startsWith('guide') ? [words] : [])),
 ];
@@ -109,11 +119,16 @@ const namesNoOne = (html, where) => {
 test('the six languages have the same answers, facts, promises and links', () => {
   const shape = (value) => (typeof value === 'string' ? 'text' : Array.isArray(value) ? value.map(shape) : Object.fromEntries(Object.keys(value).sort().map((key) => [key, shape(value[key])])));
   for (const lang of LANGS) {
-    const { help, about } = TEXTS[lang];
+    const { help, about, agent } = TEXTS[lang];
     assert.deepEqual(shape(TEXTS[lang]), shape(TEXTS.en), lang);
     assert.deepEqual(help.faq.items.map(({ links }) => links), TEXTS.en.help.faq.items.map(({ links }) => links), `${lang}: the answers' links`);
     assert.equal(new Set(help.faq.items.map(({ q }) => q)).size, help.faq.items.length, `${lang}: no question twice`);
     assert.equal(about.promises.items.length, 4, lang);
+    const { chat, acts, owner, how, price, faq } = agent;
+    assert.deepEqual([chat.times, acts.items, owner.items, how.steps, price.points, faq.items].map((items) => items.length), [3, 6, 3, 3, 4, 7], `${lang}: the agent's page`);
+    // Only the last customer writes in another language than the page's.
+    assert.deepEqual(acts.items.map((act) => act.lang), [undefined, undefined, undefined, undefined, undefined, lang === 'en' ? 'es' : 'en'], lang);
+    assert.equal(new Set(faq.items.map(({ q }) => q)).size, faq.items.length, `${lang}: no question about the agent twice`);
   }
 });
 
@@ -129,9 +144,12 @@ test('no text is empty, or has a long dash, three dots in one or a name left to 
   }
 });
 
+/** The title and the description as they are printed: a price in them is written in. */
+const seoOf = ({ text: { seo } }) => ({ title: plain(seo.title), description: plain(seo.description) });
+
 test('the title fits a search result, and so does the description', () => {
-  for (const { where, text } of PAGES) {
-    const { title, description } = text.seo;
+  for (const { where, data } of PAGES) {
+    const { title, description } = seoOf(data);
     assert.ok(title.length <= 60, `${where}: a title of ${title.length}`);
     assert.match(title, / \| Lightor$/, where);
     assert.ok(description.length >= 70 && description.length <= 170, `${where}: a description of ${description.length}`);
@@ -143,6 +161,7 @@ test("a button or a page the answers name is called what the dashboard calls it"
     const { report, faq } = TEXTS[lang].help;
     const named = [...wordsOf([report.text, faq.items.map(({ a }) => a)]).join('\n').matchAll(/"([^"]+)"|«\s*([^»]+?)\s*»/g)].map(([, straight, angled]) => (straight ?? angled).replace(/\u00a0/g, ' '));
     assert.deepEqual([...new Set(named)].sort(), [...LABELS[lang]].sort(), lang);
+    assert.ok(TEXTS[lang].agent.owner.items[2].text.includes(WAITING[lang]), `${lang}: ${TEXTS[lang].agent.owner.items[2].text}`);
   }
 });
 
@@ -161,13 +180,16 @@ test('Lightor is the same thing on the about page, in its search result and in t
 /* ---------- the drawn pages ---------- */
 
 test('the drawn page of each language: one heading and every word, on violet', async () => {
-  for (const { where, data, text } of PAGES) {
+  for (const { id, where, data, text } of PAGES) {
     const main = mainOf(await render(data));
     assert.equal(main.match(/<h1\b/g).length, 1, where);
     assert.equal(shown(main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]), text.h1, where);
-    assert.match(main, /^<main[^>]*><div class="pg pg-(?:help|about)"><header class="pg-top">/, `${where}: the violet top comes first`);
+    const levels = [...main.matchAll(/<h([1-6])\b/g)].map(([, level]) => Number(level));
+    assert.ok(levels.every((level, at) => level <= (levels[at - 1] ?? 0) + 1), `${where}: a heading level is skipped in ${levels}`);
+    assert.match(main, new RegExp(`^<main[^>]*><div class="pg pg-${id}"><header class="pg-top">`), `${where}: the violet top comes first`);
     const page = shown(main);
-    for (const words of wordsOn(text, !!data.guides)) assert.ok(page.includes(words), `${where}: "${words}" is not on the page`);
+    // The agent's page keeps "Lightor Max" on one line.
+    for (const words of wordsOn(text, !!data.guides)) assert.ok(page.includes(id === 'agent' ? keepNames(words) : words), `${where}: "${words}" is not on the page`);
   }
 });
 
@@ -200,6 +222,51 @@ test('the links of the about page: our address, the two stores, and four sites o
   }
 });
 
+test("the links of the agent's page: a site to begin with twice, the dashboard's page where the agent is added once, our address, and no store", async () => {
+  for (const lang of LANGS) {
+    const main = mainOf(await render(pageData('agent', lang)));
+    assert.deepEqual(hrefsOf(main), [registerUrl(lang), agentAddUrl(lang), registerUrl(lang), MAIL], lang);
+    assert.deepEqual([registerUrl(lang), agentAddUrl(lang)], [`https://register.lightor.app/?lang=${lang}`, `https://dashboard.lightor.app/whatsapp?lang=${lang}`]);
+    // The button in the opening: the bar's own on a phone waits for it to leave the screen.
+    assert.match(main, new RegExp(`<a id="opening-start" href="${registerUrl(lang).replace(/[.?]/g, '\\$&')}"`), lang);
+    assert.deepEqual([...main.matchAll(/<details\b([^>]*)>/g)].map(([, attributes]) => / open=""/.test(attributes)), [true, false, false, false, false, false, false], lang);
+  }
+});
+
+test("the agent's price is the one of the visitor's country, twice, and says which dollars it is in once, to a Canadian", async () => {
+  // As the page itself chooses: the country's prices, or the ones it was drawn with.
+  assert.match(readFileSync('src/pages/AgentPage.tsx', 'utf8'), /agentPrice\(useCountryPrices\(\)\?\.plans \?\? plans\)/);
+  const amount = /<b class="lt-amount">([^<]*)<\/b>/g;
+  for (const lang of LANGS) {
+    const data = pageData('agent', lang);
+    const { cad } = data.text;
+    const drawn = mainOf(await render(data));
+    assert.deepEqual([...drawn.matchAll(amount)].map(([, price]) => price), [AGENT_DRAWN[lang], AGENT_DRAWN[lang]], lang);
+    assert.ok(seoOf(data).description.includes(AGENT_DRAWN[lang]), `${lang}: ${seoOf(data).description}`);
+    for (const [country, price] of [['il', AGENT_SHEKELS[lang]], ['us', '$20.90'], ['ca', '$28.60']]) {
+      const where = `${lang}, ${country}`;
+      const main = mainOf(await render({ ...data, plans: PRICES[country].plans }));
+      assert.deepEqual([...main.matchAll(amount)].map(([, shownPrice]) => shownPrice), [price, price], where);
+      const dollars = `<small>${cad}</small>`;
+      assert.equal(main.split(cad).length - 1, country === 'ca' ? 1 : 0, where);
+      assert.equal(main.includes(dollars), country === 'ca', where);
+      // Nothing else on the page changes with the country.
+      const rest = (page) => page.replace(dollars, '').replace(amount, '');
+      assert.equal(rest(main), rest(drawn), where);
+    }
+  }
+});
+
+test("the agent's page never says that he answers from the owner's own number, writes first, or costs something else in the stores", async () => {
+  const no = { he: 'לא. ', en: 'No. ', ar: 'لا. ', fr: 'Non. ', es: 'No. ', ru: 'Нет. ' };
+  for (const lang of LANGS) {
+    const { faq } = TEXTS[lang].agent;
+    // Can I connect the number I already have; does it write to customers first.
+    for (const at of [0, 4]) assert.ok(faq.items[at].a[0].startsWith(no[lang]), `${lang}: ${faq.items[at].q} ${faq.items[at].a[0]}`);
+    assert.doesNotMatch(shown(mainOf(await render(pageData('agent', lang))), ' '), /App Store|Google Play|74[.,]90|24[.,]99|32[.,]99/, lang);
+  }
+});
+
 test('each guide on the help page is a post of the blog', () => {
   for (const { slug } of [...GUIDES.cards, ...GUIDES.links]) {
     const file = `blog/posts/${slug}.md`;
@@ -210,13 +277,13 @@ test('each guide on the help page is a post of the blog', () => {
 
 test("the pages' own pictures are there, in the size the page says, and say nothing to a screen reader", async () => {
   const drawn = new Set();
-  const first = { help: '/pages/lighty-cheer.webp', about: '/pages/lightor-logo.webp', missing: '/pages/lighty-cast.webp' };
+  const first = { help: '/pages/lighty-cheer.webp', about: '/pages/lightor-logo.webp', agent: '/pages/agent-lighty.webp', missing: '/pages/lighty-cast.webp' };
   for (const { id, where, data } of [...PAGES, { id: 'missing', where: 'the 404', data: missingData('en') }]) {
     const pictures = [...mainOf(await render(data)).matchAll(/<img\b[^>]*>/g)];
     for (const [at, [img]] of pictures.entries()) {
       const { src, width, height, alt } = Object.fromEntries([...img.matchAll(/ ([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value]));
       assert.equal(alt, '', `${where}: ${src}`);
-      // First the one in the top's arch: Lighty, or our logo on the about page. Everything after it waits until it is near.
+      // First the one in the top's arch: Lighty, or our logo on the about page. Everything after it waits until it is near, the same Lighty again too.
       if (at === 0) assert.equal(src, first[id], where);
       assert.equal(/ loading="lazy"/.test(img), at > 0, `${where}: ${src}`);
       if (drawn.has(src)) continue;
@@ -244,7 +311,7 @@ test('the pages and the footer name no company and no phone, and an address only
   }
 });
 
-test('the footer: its groups, every link it has a name for, both pages, and under them what Lightor is with our address', async () => {
+test('the footer: its groups, every link it has a name for, these pages, and under them what Lightor is with our address', async () => {
   for (const lang of LANGS) {
     await i18n.changeLanguage(lang);
     const html = renderToString(createElement(Footer, { home: '/' }));
@@ -256,6 +323,12 @@ test('the footer: its groups, every link it has a name for, both pages, and unde
     assert.ok(deletion && !names.includes(deletion), lang);
     assert.deepEqual(names.sort(), Object.values(links).sort(), `${lang}: no link is lost`);
     assert.deepEqual(hrefsOf(groups.at(-1).links), DOCUMENTS.filter((name) => name !== 'data-deletion').map((name) => legalUrl(name, lang, ORIGIN)), lang);
+    // The agent's page is once in it: last of what can be built, or after the prices where a language has no such group. The documents' footer sells nothing.
+    const [product, build] = groups.map(({ links: inGroup }) => hrefsOf(inGroup));
+    assert.ok(!GROUPS[lang].includes(BUILD[lang]) || build.at(-1) === agentUrl(lang, ORIGIN), `${lang}: ${build}`);
+    assert.ok(GROUPS[lang].includes(BUILD[lang]) || product[product.indexOf(pricingUrl(lang, ORIGIN)) + 1] === agentUrl(lang, ORIGIN), `${lang}: ${product}`);
+    assert.equal(hrefsOf(html).filter((href) => href === agentUrl(lang, ORIGIN)).length, 1, lang);
+    assert.ok(!hrefsOf(renderToString(createElement(Footer, { home: '/', quiet: true }))).includes(agentUrl(lang, ORIGIN)), lang);
     const help = groups.at(-2);
     assert.deepEqual(hrefsOf(help.links), [helpUrl(lang, ORIGIN), aboutUrl(lang, ORIGIN), '/#faq', registerUrl(lang), dashboardUrl(lang)], lang);
     const [ask, copyright] = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([, words]) => shown(words));
@@ -292,7 +365,7 @@ test('the bar is white on these pages alone and has no item for them, and its la
     for (const current of [undefined, 'pricing', 'blog']) {
       const html = bar(current);
       assert.ok(!isWhite(barOf(html)), `${lang}, ${current}`);
-      // The two pages are linked from the footer only (Erel, 2026-12-28).
+      // These pages are linked from the footer only (Erel, 2026-12-28, and of the agent's 2026-12-29).
       for (const { path } of PAGES) assert.ok(!html.includes(`href="${path}"`), `${lang}, ${current}: ${path}`);
     }
   }
@@ -303,6 +376,7 @@ test('the bar is white on these pages alone and has no item for them, and its la
 test('the addresses: Hebrew has the short ones, the others are under their folder', () => {
   assert.deepEqual(LANGS.map((lang) => helpUrl(lang)), ['/en/support/', '/support.html', '/ar/support/', '/fr/support/', '/es/support/', '/ru/support/']);
   assert.deepEqual(LANGS.map((lang) => aboutUrl(lang)), ['/en/about/', '/about/', '/ar/about/', '/fr/about/', '/es/about/', '/ru/about/']);
+  assert.deepEqual(LANGS.map((lang) => agentUrl(lang)), ['/en/whatsapp-agent/', '/whatsapp-agent/', '/ar/whatsapp-agent/', '/fr/whatsapp-agent/', '/es/whatsapp-agent/', '/ru/whatsapp-agent/']);
 });
 
 /** [hreflang, href] of every version a head or a sitemap entry names. */
@@ -312,15 +386,18 @@ const entriesOf = (file) => [...readFileSync(file, 'utf8').matchAll(/<url>([\s\S
 
 test("a page's six versions name each other, with English as x-default, in the head and in the sitemap", () => {
   const sitemap = entriesOf('public/sitemap.xml');
-  for (const { id, where, path, data, text } of PAGES) {
+  for (const { id, lang, where, path, data } of PAGES) {
     const url = ORIGIN + path;
+    const { title, description } = seoOf(data);
     const versions = versionsOf(URL_OF[id]);
     assert.deepEqual(versions, [...LANGS.map((lang) => [lang, ORIGIN + URL_OF[id](lang)]), ['x-default', ORIGIN + URL_OF[id]('en')]], where);
     const head = headOf(data);
     assert.deepEqual(alternatesOf(head), versions, `${where}: the same list on every page`);
     assert.ok(head.includes(`<link rel="canonical" href="${url}" />`), where);
-    assert.deepEqual([...head.matchAll(/<title>([^<]*)<\/title>/g)].map(([, title]) => decode(title)), [text.seo.title], where);
-    for (const name of ['name="description"', 'property="og:description"', 'name="twitter:description"']) assert.equal(decode(head.match(new RegExp(`<meta ${name} content="([^"]*)"`))[1]), text.seo.description, `${where}: ${name}`);
+    assert.deepEqual([...head.matchAll(/<title>([^<]*)<\/title>/g)].map(([, printed]) => decode(printed)), [title], where);
+    for (const name of ['name="description"', 'property="og:description"', 'name="twitter:description"']) assert.equal(decode(head.match(new RegExp(`<meta ${name} content="([^"]*)"`))[1]), description, `${where}: ${name}`);
+    // LT-1020: only the agent's page has a price that may have to wait for the visitor's own.
+    assert.equal(head.includes(priceWait(lang)), id === 'agent', `${where}: the prices wait`);
     const entries = sitemap.filter(([loc]) => loc === url);
     assert.equal(entries.length, 1, `${where}: once in the sitemap`);
     assert.deepEqual(alternatesOf(entries[0][1]).sort(), [...versions].sort(), `${where}: the same list in the sitemap`);
@@ -328,39 +405,43 @@ test("a page's six versions name each other, with English as x-default, in the h
 });
 
 test('the structured data: the page, Lightor without a person, a company, a phone or a street, and the questions word for word', async () => {
+  const types = { help: ['ContactPage', 'FAQPage', 'BreadcrumbList'], about: ['AboutPage', 'BreadcrumbList'], agent: ['WebPage', 'FAQPage', 'BreadcrumbList'] };
+  const names = { help: 'support', about: 'about', agent: 'agent' };
+  const lightor = { '@type': 'Organization', '@id': 'https://lightor.app/#organization', name: 'Lightor', url: 'https://lightor.app/' };
   for (const { id, lang, where, path, data, text } of PAGES) {
     const url = ORIGIN + path;
     const head = headOf(data);
     const found = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) => JSON.parse(json));
-    assert.deepEqual(found.map((item) => item['@type']), id === 'help' ? ['ContactPage', 'FAQPage', 'BreadcrumbList'] : ['AboutPage', 'BreadcrumbList'], where);
+    assert.deepEqual(found.map((item) => item['@type']), types[id], where);
     const [page] = found;
-    assert.deepEqual([page.url, page.inLanguage, page.name, page.description], [url, lang, text.seo.title, text.seo.description], where);
-    // The whole of it: anything more, a name or an address, fails here.
+    const { title, description } = seoOf(data);
+    assert.deepEqual([page.url, page.inLanguage, page.name, page.description], [url, lang, title, description], where);
+    // The whole of it: anything more, a name or an address, fails here. The agent's page is about the agent: Lightor is its publisher alone.
+    assert.deepEqual(page.publisher, lightor, where);
     assert.deepEqual(
       id === 'help' ? page.about : page.mainEntity,
-      {
-        '@type': 'Organization',
-        '@id': 'https://lightor.app/#organization',
-        name: 'Lightor',
-        url: 'https://lightor.app/',
-        logo: { '@type': 'ImageObject', url: 'https://lightor.app/lightor192.png', width: 192, height: 192 },
-        email: ADDRESS,
-        contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: ADDRESS, url: helpUrl(lang, ORIGIN), availableLanguage: [...LANGS] },
-      },
+      id === 'agent'
+        ? undefined
+        : {
+            ...lightor,
+            logo: { '@type': 'ImageObject', url: 'https://lightor.app/lightor192.png', width: 192, height: 192 },
+            email: ADDRESS,
+            contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: ADDRESS, url: helpUrl(lang, ORIGIN), availableLanguage: [...LANGS] },
+          },
       where
     );
     const kinds = JSON.stringify(found).match(/"@type":"\w+"/g).map((kind) => kind.slice(9, -1));
     assert.ok(!kinds.includes('Person'), where);
     assert.deepEqual(found.at(-1).itemListElement.map(({ item }) => item), [`${ORIGIN}${lang === 'he' ? '/' : `/${lang}/`}`, url], where);
-    assert.equal(found.at(-1).itemListElement[1].name, i18n.getFixedT(lang)(`footer.links.${id === 'help' ? 'support' : 'about'}`), where);
-    assert.doesNotMatch(head, /[\u2060\u2066\u2069]/, `${where}: no invisible marks`);
+    assert.equal(found.at(-1).itemListElement[1].name, i18n.getFixedT(lang)(`footer.links.${names[id]}`), where);
+    assert.doesNotMatch(head, /[\u2060\u2066\u2069]|Lightor\u00a0/, `${where}: no invisible marks`);
     assert.doesNotMatch(head, /EZ\s*Webs/i, where);
 
-    if (id !== 'help') continue;
+    if (!text.faq) continue;
     const drawn = [...(await render(data)).matchAll(/<details[\s\S]*?<\/details>/g)].map(([card]) => ({
       name: shown(card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)[1]),
-      // The answer's paragraphs, not the line of links after them.
-      text: [...card.matchAll(/<p class="(?:mt-3 )?leading-relaxed">([\s\S]*?)<\/p>/g)].map(([, paragraph]) => shown(paragraph)).join(' '),
+      // The answer's paragraphs, not the line of links after them. "Lightor Max" is kept on one line on the page alone.
+      text: [...card.matchAll(/<p class="(?:mt-3 )?leading-relaxed">([\s\S]*?)<\/p>/g)].map(([, paragraph]) => shown(paragraph).replace(/Lightor\u00a0/g, 'Lightor ')).join(' '),
     }));
     assert.deepEqual(found[1].mainEntity.map(({ name, acceptedAnswer }) => ({ name, text: acceptedAnswer.text })), drawn, where);
     assert.equal(drawn.length, text.faq.items.length, where);
@@ -377,8 +458,11 @@ test("the home page tells of the same Lightor, and sends to its language's help 
     assert.equal(organization['@id'], 'https://lightor.app/#organization', lang);
     assert.equal(organization.contactPoint.url, helpUrl(lang, ORIGIN), lang);
     assert.deepEqual(['address', 'telephone', 'founder'].filter((key) => key in organization), [], lang);
-    // The words a reader without scripts gets link both pages.
-    for (const url of [helpUrl(lang, ORIGIN), aboutUrl(lang, ORIGIN)]) assert.ok(html.match(/<noscript>[\s\S]*<\/noscript>/)[0].includes(`href="${url}"`), `${lang}: ${url}`);
+    // The words a reader without scripts gets link these pages, the agent's right after the prices and by the footer's name.
+    const summary = html.match(/<noscript>[\s\S]*<\/noscript>/)[0];
+    for (const url of [helpUrl(lang, ORIGIN), aboutUrl(lang, ORIGIN), agentUrl(lang, ORIGIN)]) assert.equal(summary.split(`href="${url}"`).length, 2, `${lang}: ${url}`);
+    assert.equal(hrefsOf(summary)[hrefsOf(summary).indexOf(pricingUrl(lang, ORIGIN)) + 1], agentUrl(lang, ORIGIN), lang);
+    assert.equal(SUMMARY[lang].links.agent, i18n.getFixedT(lang)('footer.links.agent'), lang);
   }
 });
 
@@ -413,7 +497,7 @@ test('the built pages: each in its language, with its own words beside it, and t
     const html = readFileSync(fileOf(path), 'utf8');
     assert.match(html, new RegExp(`<html lang="${lang}" dir="${['he', 'ar'].includes(lang) ? 'rtl' : 'ltr'}">`), where);
     assert.equal(/<head>\s*<script>if\(location\.hash===/.test(html), id === 'help' && lang === 'he', `${where}: the redirect, first in the head`);
-    // One page, one language: nothing of the other page or of another language.
+    // One page, one language: nothing of the other pages or of another language.
     assert.deepEqual(JSON.parse(html.match(/<script id="lt-page-data" type="application\/json">([\s\S]*?)<\/script>/)[1]), JSON.parse(JSON.stringify(data)), where);
     assert.ok(html.includes(headOf(data)), `${where}: its head`);
     assert.equal(mainOf(html), mainOf(keepMail(await render(data))), `${where}: as the browser draws it`);
@@ -427,7 +511,7 @@ test('the built pages: each in its language, with its own words beside it, and t
   for (const { where, path } of PAGES) assert.equal(sitemap.filter((loc) => loc === ORIGIN + path).length, 1, `${where}: once in the built sitemap`);
 });
 
-test('every page of our own that the two pages and the footer link is in the built site', { skip }, () => {
+test('every page of our own that these pages and the footer link is in the built site', { skip }, () => {
   for (const { where, path } of PAGES) {
     const html = readFileSync(fileOf(path), 'utf8');
     const linked = hrefsOf(html).map((href) => new URL(href, ORIGIN)).filter(({ origin }) => origin === ORIGIN);
@@ -464,7 +548,7 @@ test('in the built site the bar is white on the pages that open on violet alone,
 /* ---------- the style ---------- */
 
 test('no size on these pages is in px, and nothing on them moves', () => {
-  for (const file of ['src/pages/pages.css', 'src/components/question-lines.css']) {
+  for (const file of ['src/pages/pages.css', 'src/pages/agent.css', 'src/components/how-panel.css', 'src/components/question-lines.css']) {
     const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     assert.doesNotMatch(css, /\d\s*px\b/, file);
     assert.doesNotMatch(css, /animation|transition|@keyframes/, file);

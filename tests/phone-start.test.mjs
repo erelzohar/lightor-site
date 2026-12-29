@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { LANGS, pathFor } from '../src/i18n/languages.ts';
-import { aboutUrl, helpUrl, pricingUrl, registerUrl } from '../src/lib/crossLinks.ts';
+import { aboutUrl, agentUrl, helpUrl, pricingUrl, registerUrl } from '../src/lib/crossLinks.ts';
 import { BLOG_LANGS, pagesDir, postsDir, registerUrlFor } from '../scripts/blog/languages.mjs';
 import he from '../src/i18n/locales/he.ts';
 import en from '../src/i18n/locales/en.ts';
@@ -15,10 +15,10 @@ import ru from '../src/i18n/locales/ru.ts';
 /**
  * LT-976: the start button in the phone's top bar. Its words fit a phone, and
  * it opens what the page's own start button opens. A page whose opening has a
- * start button (the home, the landing pages) is built with the bar's one
- * waiting for it to leave the screen; on any other page the bar's one is
- * there from the start, without a script. The dist/ checks run after
- * `npm run build`.
+ * start button (the home, the landing pages, the WhatsApp agent's page) is
+ * built with the bar's one waiting for it to leave the screen; on any other
+ * page the bar's one is there from the start, without a script. The dist/
+ * checks run after `npm run build`.
  */
 const LOCALES = { he, en, ar, fr, es, ru };
 
@@ -50,8 +50,8 @@ const startsOf = (path) => {
 const waits = (href) => ({ bar: [{ href, waiting: 'true' }], opening: [{ href, waiting: undefined }], ids: 1 });
 const isThere = (href) => ({ bar: [{ href, waiting: undefined }], opening: [], ids: 0 });
 
-test('each home has one start button in its bar, waiting, to the same address as the one in its opening', { skip }, () => {
-  for (const lang of LANGS) assert.deepEqual(startsOf(pathFor(lang)), waits(registerUrl(lang)), lang);
+test('each home, and each page of the agent, has one start button in its bar, waiting, to the same address as the one in its opening', { skip }, () => {
+  for (const lang of LANGS) for (const path of [pathFor(lang), agentUrl(lang)]) assert.deepEqual(startsOf(path), waits(registerUrl(lang)), path);
 });
 
 /** The pages the build makes from a folder of Markdown files: all but the drafts. */
