@@ -121,7 +121,7 @@ const bookingSystem: ProductWords = {
       rows: [
         { name: 'Bookings a month', plans: ['15', '200', '500', '800'], big: true },
         { name: 'Services', plans: ['3', 'No limit', 'No limit', 'No limit'] },
-        { name: 'Confirmation to the customer', plans: [true, true, true, true] },
+        { name: 'Message when booked', plans: [true, true, true, true] },
         { name: 'Morning reminder', plans: [false, true, true, true] },
         { name: 'Reminder ‹an hour› before', plans: [false, false, true, true] },
         { name: 'Customer insights and CSV export', plans: [false, true, true, true] },
