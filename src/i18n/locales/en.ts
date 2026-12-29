@@ -351,6 +351,7 @@ export default {
       start: 'Start free',
       signIn: 'Sign in',
       pricing: 'Pricing',
+      agent: 'WhatsApp agent',
       support: 'Help and contact',
       about: 'About us',
       privacy: 'Privacy Policy',

@@ -122,6 +122,102 @@ const en: PagesText = {
     },
     sites: { title: 'Sites built here', all: 'See all the sites' },
   },
+  agent: {
+    seo: {
+      title: 'WhatsApp agent for business: answers and books | Lightor',
+      description: 'An AI agent that answers your customers on WhatsApp at any hour, books their appointments and passes inquiries on to you. On its own number, {us.agentMonth} a month in the US.',
+    },
+    h1: 'A WhatsApp agent that answers your customers',
+    lead: "At any hour, in your business's name and on a number of its own. It answers questions, books appointments and passes inquiries on to you.",
+    cost: { any: 'a month, on any plan.', max: 'Included in Lightor Max.' },
+    month: 'a month',
+    cad: 'in Canadian dollars',
+    start: 'Start with a free site',
+    have: 'Already have a site? Add the agent',
+    chat: {
+      name: 'Coral Lacquer',
+      about: 'The digital agent',
+      ask: 'Hi, do you have room for a gel manicure tomorrow?',
+      offer: 'Gel manicure, tomorrow. Choose a time:',
+      times: ['10:00 AM', '12:30 PM', '5:00 PM'],
+      booked: 'Booked! Gel manicure, tomorrow at 12:30 PM. Thank you for booking. We look forward to seeing you.',
+    },
+    acts: {
+      title: 'Customers write and the agent handles it',
+      items: [
+        { ask: 'How much is a gel manicure, and how late are you open?', title: 'Answers questions', text: 'From the details of your business: services, prices, opening hours and address.' },
+        { ask: 'Do you have room tomorrow at noon?', title: 'Books appointments', text: 'It offers free times as buttons. The customer confirms with a tap, and the booking is in your calendar.' },
+        { ask: "I can't make it tomorrow", title: 'Cancels and reschedules', text: 'It cancels once the customer confirms, or sends a link to pick another time.' },
+        { ask: 'Can I talk to someone?', title: 'Passes it on to you', text: 'When a person is needed, the inquiry or the conversation goes to you, with an alert in the app and by email.' },
+        { ask: 'Do you have a chocolate cake?', title: 'Knows your products', text: 'It answers about what you sell. In Israel, on a site that takes payments, it also takes the order and sends a secure payment link.' },
+        { ask: '¡Hola! ¿Abren el viernes?', lang: 'es', title: "Answers in the customer's language", text: 'English, Spanish, French, Hebrew, Arabic and Russian.' },
+      ],
+    },
+    owner: {
+      title: 'You see every conversation',
+      items: [
+        { title: 'Everything is in your dashboard.', text: 'What the customer wrote and what the agent answered.' },
+        { title: 'Step in whenever you like.', text: 'Answered it yourself? The agent stays out of that conversation for 12 hours.' },
+        { title: 'You know who is waiting.', text: 'A conversation that needs you is marked "Waiting for you".' },
+      ],
+    },
+    how: {
+      title: 'How to start',
+      lead: 'Three steps, once',
+      steps: [
+        { title: 'Add the agent', text: 'In your dashboard, for a monthly payment. In Lightor Max it is already included.' },
+        { title: 'Confirm the number', text: "Once, in Meta's window. You need a Facebook account." },
+        { title: 'The agent starts answering', text: 'The WhatsApp buttons on your site lead to it.' },
+      ],
+    },
+    price: {
+      title: 'What it costs',
+      plans: 'On any plan, the free one too. In Lightor Max the agent is included in the price.',
+      points: [
+        { title: 'Up to 1,000 messages a month', text: "from the agent's number" },
+        { title: 'Cancel any time,', text: 'and it answers until the end of the paid month' },
+        { title: 'Paid from the first day,', text: 'in the 60 free days of Lightor+ too' },
+        { title: 'For now', text: 'for businesses in the United States, Canada and Israel' },
+      ],
+    },
+    faq: {
+      title: 'Questions about the agent',
+      items: [
+        {
+          q: 'Can I use the number I already have?',
+          a: ['No. The agent answers on a new number that Lightor gives it, with the name and picture of your business. Your own number stays with you, exactly as it is.'],
+        },
+        {
+          q: 'What happens when a customer sends a voice message or a picture?',
+          a: ['The agent reads text only, and says so to the customer. You see the conversation in your dashboard, and you can answer it yourself.'],
+        },
+        {
+          q: 'Can it make mistakes?',
+          a: ['Yes, like any AI agent. That is why it answers from the details of your business, books only after the customer confirms with a tap, and leaves every conversation open to you in the dashboard.'],
+        },
+        {
+          q: 'What happens after 1,000 messages?',
+          a: [
+            "You get an email when most of them are used, and another when all of them are. The agent then stays quiet until the next month. Your customers' messages keep arriving in the dashboard, and you can answer them yourself.",
+            'The messages sent from the number count, your own replies too. The messages your customers send do not.',
+          ],
+        },
+        {
+          q: 'Does it write to customers first?',
+          a: ['No. It only answers people who wrote to it, and never sends ads or mass messages.'],
+        },
+        {
+          q: 'What happens to the number if I cancel?',
+          a: ['The agent answers until the end of the paid month. The number is kept for 60 days, and if you come back in that time you get the agent on the same number. After that the number is released. It cannot be moved to another provider.'],
+        },
+        {
+          q: 'How long are conversations kept?',
+          a: ['30 days, and then they are deleted.'],
+        },
+      ],
+      ask: 'Did not find an answer? Write to us: ',
+    },
+  },
   missing: {
     h1: 'Page not found',
     lead: 'The link may have changed, or it may have a typo.',

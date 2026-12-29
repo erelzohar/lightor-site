@@ -343,6 +343,7 @@ export default {
       start: 'Начать бесплатно',
       signIn: 'Войти',
       pricing: 'Цены',
+      agent: 'WhatsApp-агент',
       support: 'Помощь и контакты',
       about: 'О нас',
       privacy: 'Политика конфиденциальности',

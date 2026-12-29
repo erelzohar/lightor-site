@@ -122,6 +122,102 @@ const es: PagesText = {
     },
     sites: { title: 'Sitios creados aquí', all: 'Ver todos los sitios' },
   },
+  agent: {
+    seo: {
+      title: 'Agente de WhatsApp que responde y agenda citas | Lightor',
+      description: 'Un agente de IA que responde a tus clientes en WhatsApp a cualquier hora, les agenda citas y te pasa las consultas. Con un número propio, {us.agentMonth} al mes.',
+    },
+    h1: 'Un agente de WhatsApp que responde a tus clientes',
+    lead: 'A cualquier hora, en nombre de tu negocio y desde un número propio. Contesta preguntas, agenda citas y te pasa las consultas.',
+    cost: { any: 'al mes, con cualquier plan.', max: 'Incluido en Lightor Max.' },
+    month: 'al mes',
+    cad: 'en dólares canadienses',
+    start: 'Empezar con un sitio gratis',
+    have: '¿Ya tienes un sitio? Añadir el agente',
+    chat: {
+      name: 'Coral Lacquer',
+      about: 'El agente digital',
+      ask: 'Hola, ¿tienen sitio mañana para una manicura de gel?',
+      offer: 'Manicura de gel, mañana. Elige una hora:',
+      times: ['10:00 AM', '12:30 PM', '5:00 PM'],
+      booked: '¡Reservado! Manicura de gel, mañana a las 12:30 PM. Gracias por reservar, te esperamos.',
+    },
+    acts: {
+      title: 'Los clientes escriben y el agente se encarga',
+      items: [
+        { ask: '¿Cuánto cuesta una manicura de gel y hasta qué hora abren?', title: 'Contesta preguntas', text: 'Según los datos de tu negocio: servicios, precios, horario y dirección.' },
+        { ask: '¿Tienen sitio mañana al mediodía?', title: 'Agenda citas', text: 'Ofrece las horas libres en botones. El cliente confirma con un toque, y la cita queda en tu calendario.' },
+        { ask: 'Mañana no puedo ir', title: 'Cancela y cambia', text: 'Cancela cuando el cliente lo confirma, o envía un enlace para elegir otro momento.' },
+        { ask: '¿Puedo hablar con alguien?', title: 'Te pasa la conversación', text: 'Cuando hace falta una persona, la consulta o la conversación pasa a ti, con un aviso en la app y por correo.' },
+        { ask: '¿Tienen tarta de chocolate?', title: 'Conoce tus productos', text: 'Informa sobre lo que vendes. En Israel, en un sitio que cobra, también toma el pedido y envía un enlace de pago seguro.' },
+        { ask: 'Hi! Are you open on Friday?', lang: 'en', title: 'Responde en el idioma del cliente', text: 'Español, inglés, francés, hebreo, árabe y ruso.' },
+      ],
+    },
+    owner: {
+      title: 'Ves cada conversación',
+      items: [
+        { title: 'Todo está en tu panel.', text: 'Lo que escribió el cliente y lo que respondió el agente.' },
+        { title: 'Entras cuando quieras.', text: '¿Respondiste tú? El agente no interviene en esa conversación durante 12 horas.' },
+        { title: 'Sabes quién espera.', text: 'Una conversación que te necesita lleva la marca "Te espera".' },
+      ],
+    },
+    how: {
+      title: 'Cómo empezar',
+      lead: 'Tres pasos, una sola vez',
+      steps: [
+        { title: 'Añade el agente', text: 'En el panel, con un pago mensual. En Lightor Max ya está incluido.' },
+        { title: 'Confirma el número', text: 'Una sola vez, en la ventana de Meta. Necesitas una cuenta de Facebook.' },
+        { title: 'El agente empieza a responder', text: 'Los botones de WhatsApp de tu sitio llevan a él.' },
+      ],
+    },
+    price: {
+      title: 'Cuánto cuesta',
+      plans: 'Con cualquier plan, también el gratuito. En Lightor Max el agente está incluido en el precio.',
+      points: [
+        { title: 'Hasta 1.000 mensajes al mes', text: 'desde el número del agente' },
+        { title: 'Cancelas cuando quieras,', text: 'y responde hasta el final del mes pagado' },
+        { title: 'Se paga desde el primer día,', text: 'también en los 60 días gratis de Lightor+' },
+        { title: 'Por ahora', text: 'para negocios en Estados Unidos, Canadá e Israel' },
+      ],
+    },
+    faq: {
+      title: 'Preguntas sobre el agente',
+      items: [
+        {
+          q: '¿Puedo usar el número que ya tengo?',
+          a: ['No. El agente responde desde un número nuevo que Lightor le da, con el nombre y la foto de tu negocio. Tu número sigue siendo tuyo, tal como está.'],
+        },
+        {
+          q: '¿Qué pasa cuando un cliente envía un mensaje de voz o una foto?',
+          a: ['El agente solo lee texto, y así se lo escribe al cliente. Ves la conversación en el panel, y puedes responder tú.'],
+        },
+        {
+          q: '¿Puede equivocarse?',
+          a: ['Sí, como cualquier agente de IA. Por eso responde según los datos de tu negocio, agenda una cita solo después de que el cliente la confirma con un toque, y tienes todas las conversaciones abiertas en el panel.'],
+        },
+        {
+          q: '¿Qué pasa después de 1.000 mensajes?',
+          a: [
+            'Recibes un correo cuando se ha usado la mayor parte de los mensajes, y otro cuando se han usado todos. Después el agente deja de responder hasta el mes siguiente. Los mensajes de los clientes siguen llegando al panel, y puedes contestarlos tú.',
+            'Cuentan los mensajes que salen del número, también tus respuestas. Los de los clientes no cuentan.',
+          ],
+        },
+        {
+          q: '¿Escribe a los clientes por su cuenta?',
+          a: ['No. Solo responde a quien le escribió, y no envía publicidad ni mensajes masivos.'],
+        },
+        {
+          q: '¿Qué pasa con el número si cancelo?',
+          a: ['El agente responde hasta el final del mes pagado. El número se guarda 60 días, y si vuelves en ese tiempo recuperas el agente en el mismo número. Después el número se libera. No se puede pasar a otro proveedor.'],
+        },
+        {
+          q: '¿Cuánto tiempo se guardan las conversaciones?',
+          a: ['30 días, y luego se borran.'],
+        },
+      ],
+      ask: '¿No encontraste la respuesta? Escríbenos: ',
+    },
+  },
   missing: {
     h1: 'Página no encontrada',
     lead: 'Puede que el enlace haya cambiado o que tenga un error.',

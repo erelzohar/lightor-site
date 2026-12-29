@@ -126,6 +126,102 @@ const fr: PagesText = {
     },
     sites: { title: 'Des sites créés ici', all: 'Voir tous les sites' },
   },
+  agent: {
+    seo: {
+      title: 'Agent WhatsApp\u00a0: répond et fixe les rendez-vous | Lightor',
+      description: 'Un agent IA qui répond à vos clients sur WhatsApp à toute heure, fixe leurs rendez-vous et vous transmet les demandes. Sur son propre numéro, {us.agentMonth} par mois.',
+    },
+    h1: 'Un agent WhatsApp qui répond à vos clients',
+    lead: 'À toute heure, au nom de votre entreprise et depuis son propre numéro. Il répond aux questions, fixe des rendez-vous et vous transmet les demandes.',
+    cost: { any: 'par mois, avec tous les forfaits.', max: 'Compris dans Lightor Max.' },
+    month: 'par mois',
+    cad: 'en dollars canadiens',
+    start: 'Commencer avec un site gratuit',
+    have: 'Déjà un site\u00a0? Ajouter l’agent',
+    chat: {
+      name: 'Studio Perle',
+      about: 'L’agent numérique',
+      ask: 'Bonjour, avez-vous de la place demain pour une pose de gel\u00a0?',
+      offer: 'Pose de gel, demain. Choisissez une heure\u00a0:',
+      times: ['10:00', '12:30', '17:00'],
+      booked: 'C’est réservé\u00a0! Pose de gel, demain à 12:30. Merci pour votre réservation. Au plaisir de vous voir.',
+    },
+    acts: {
+      title: 'Les clients écrivent et l’agent s’en occupe',
+      items: [
+        { ask: 'Combien coûte une pose de gel, et jusqu’à quelle heure êtes-vous ouverts\u00a0?', title: 'Répond aux questions', text: 'D’après les informations de votre entreprise\u00a0: prestations, prix, horaires et adresse.' },
+        { ask: 'Avez-vous de la place demain midi\u00a0?', title: 'Fixe des rendez-vous', text: 'Il propose les créneaux libres en boutons. Le client confirme en un clic, et le rendez-vous est dans votre agenda.' },
+        { ask: 'Je ne pourrai pas venir demain', title: 'Annule et déplace', text: 'Il annule une fois que le client a confirmé, ou envoie un lien pour choisir un autre moment.' },
+        { ask: 'Est-ce que je peux parler à quelqu’un\u00a0?', title: 'Vous passe la main', text: 'Quand il faut une personne, la demande ou la conversation vous est transmise, avec une alerte dans l’application et par e-mail.' },
+        { ask: 'Avez-vous un gâteau au chocolat\u00a0?', title: 'Connaît vos produits', text: 'Il renseigne sur ce que vous vendez. En Israël, sur un site qui encaisse des paiements, il prend aussi la commande et envoie un lien de paiement sécurisé.' },
+        { ask: 'Hi! Are you open on Friday?', lang: 'en', title: 'Répond dans la langue du client', text: 'Français, anglais, espagnol, hébreu, arabe et russe.' },
+      ],
+    },
+    owner: {
+      title: 'Vous voyez chaque conversation',
+      items: [
+        { title: 'Tout est dans votre tableau de bord.', text: 'Ce que le client a écrit et ce que l’agent a répondu.' },
+        { title: 'Vous intervenez quand vous voulez.', text: 'Vous avez répondu vous-même\u00a0? L’agent n’intervient plus dans cette conversation pendant 12 heures.' },
+        { title: 'Vous savez qui attend.', text: 'Une conversation qui a besoin de vous est marquée «\u00a0Vous attend\u00a0».' },
+      ],
+    },
+    how: {
+      title: 'Comment commencer',
+      lead: 'Trois étapes, une seule fois',
+      steps: [
+        { title: 'Ajoutez l’agent', text: 'Dans le tableau de bord, avec un paiement mensuel. Avec Lightor Max, il est déjà compris.' },
+        { title: 'Confirmez le numéro', text: 'Une seule fois, dans la fenêtre de Meta. Il faut un compte Facebook.' },
+        { title: 'L’agent commence à répondre', text: 'Les boutons WhatsApp de votre site mènent à lui.' },
+      ],
+    },
+    price: {
+      title: 'Combien ça coûte',
+      plans: 'Avec tous les forfaits, même le gratuit. Avec Lightor Max, l’agent est compris dans le prix.',
+      points: [
+        { title: 'Jusqu’à 1\u00a0000 messages par mois', text: 'depuis le numéro de l’agent' },
+        { title: 'Résiliable à tout moment,', text: 'et il répond jusqu’à la fin du mois payé' },
+        { title: 'Payant dès le premier jour,', text: 'même pendant les 60 jours offerts de Lightor+' },
+        { title: 'Pour l’instant', text: 'pour les entreprises aux États-Unis, au Canada et en Israël' },
+      ],
+    },
+    faq: {
+      title: 'Questions sur l’agent',
+      items: [
+        {
+          q: 'Puis-je utiliser le numéro que j’ai déjà\u00a0?',
+          a: ['Non. L’agent répond depuis un nouveau numéro que Lightor lui donne, avec le nom et la photo de votre entreprise. Votre numéro reste à vous, exactement comme il est.'],
+        },
+        {
+          q: 'Que se passe-t-il quand un client envoie un message vocal ou une photo\u00a0?',
+          a: ['L’agent ne lit que le texte, et il l’écrit au client. Vous voyez la conversation dans le tableau de bord, et vous pouvez répondre vous-même.'],
+        },
+        {
+          q: 'Peut-il se tromper\u00a0?',
+          a: ['Oui, comme tout agent IA. C’est pourquoi il répond d’après les informations de votre entreprise, ne fixe un rendez-vous qu’après la confirmation du client, et toutes les conversations restent ouvertes pour vous dans le tableau de bord.'],
+        },
+        {
+          q: 'Que se passe-t-il après 1\u00a0000 messages\u00a0?',
+          a: [
+            'Vous recevez un e-mail quand la plupart des messages sont utilisés, et un autre quand ils le sont tous. L’agent se tait ensuite jusqu’au mois suivant. Les messages des clients continuent d’arriver dans le tableau de bord, et vous pouvez y répondre vous-même.',
+            'Les messages envoyés depuis le numéro comptent, vos réponses aussi. Ceux des clients ne comptent pas.',
+          ],
+        },
+        {
+          q: 'Écrit-il aux clients de lui-même\u00a0?',
+          a: ['Non. Il ne répond qu’à ceux qui lui ont écrit, et n’envoie ni publicité ni messages en masse.'],
+        },
+        {
+          q: 'Que devient le numéro si je résilie\u00a0?',
+          a: ['L’agent répond jusqu’à la fin du mois payé. Le numéro est gardé 60 jours, et si vous revenez pendant ce temps, vous retrouvez l’agent sur le même numéro. Ensuite, le numéro est libéré. Il ne peut pas être transféré chez un autre fournisseur.'],
+        },
+        {
+          q: 'Combien de temps les conversations sont-elles gardées\u00a0?',
+          a: ['30 jours, puis elles sont supprimées.'],
+        },
+      ],
+      ask: 'Vous n’avez pas trouvé la réponse\u00a0? Écrivez-nous\u00a0: ',
+    },
+  },
   missing: {
     h1: 'Page introuvable',
     lead: 'Le lien a peut-être changé, ou il contient une faute de frappe.',

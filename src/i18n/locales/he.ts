@@ -352,6 +352,7 @@ export default {
       start: 'התחלה בחינם',
       signIn: 'כניסה',
       pricing: 'מחירים',
+      agent: 'סוכן וואטסאפ',
       support: 'עזרה ויצירת קשר',
       about: 'מי אנחנו',
       privacy: 'מדיניות פרטיות',

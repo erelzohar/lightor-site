@@ -338,6 +338,7 @@ export default {
       start: 'Commencer gratuitement',
       signIn: 'Se connecter',
       pricing: 'Tarifs',
+      agent: 'Agent WhatsApp',
       support: 'Aide et contact',
       about: 'Qui sommes-nous',
       privacy: 'Politique de confidentialité',

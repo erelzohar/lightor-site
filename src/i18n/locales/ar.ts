@@ -338,6 +338,7 @@ export default {
       start: 'ابدأ مجانًا',
       signIn: 'تسجيل الدخول',
       pricing: 'الأسعار',
+      agent: 'وكيل واتساب',
       support: 'المساعدة والتواصل',
       about: 'من نحن',
       privacy: 'سياسة الخصوصية',
