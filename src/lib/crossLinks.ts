@@ -37,6 +37,11 @@ export const pricingUrl = (lang: Lang, origin = ''): string => (lang === 'he' ? 
 export const helpUrl = (lang: Lang, origin = ''): string => (lang === 'he' ? `${origin}/support.html` : `${origin}/${lang}/support/`);
 export const aboutUrl = (lang: Lang, origin = ''): string => (lang === 'he' ? `${origin}/about/` : `${origin}/${lang}/about/`);
 
+/** LT-1020: the page about the WhatsApp agent in `lang`, one page per language (src/pages). */
+export const agentUrl = (lang: Lang, origin = ''): string => (lang === 'he' ? `${origin}/whatsapp-agent/` : `${origin}/${lang}/whatsapp-agent/`);
+/** LT-1020: the agent's page in the dashboard: who has no agent yet adds it there (lightor-dashboard, WhatsappInbox.tsx). */
+export const agentAddUrl = (lang: Lang): string => `https://dashboard.lightor.app/whatsapp?lang=${lang}`;
+
 /** LT-1012: the one way to reach us, in every language. In a page it is written with src/components/MailLink.tsx. */
 export const SUPPORT_MAIL = 'support@lightor.app';
 
