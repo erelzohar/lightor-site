@@ -6,12 +6,13 @@ import { renderToString } from 'react-dom/server';
 import Navbar from '../src/components/Navbar.tsx';
 import i18n from '../src/i18n/index.ts';
 import { LANGS } from '../src/i18n/languages.ts';
-import { accountUrl, pricingUrl, registerUrl } from '../src/lib/crossLinks.ts';
+import { SUPPORT_MAIL, accountUrl, agentUrl, pricingUrl, registerUrl } from '../src/lib/crossLinks.ts';
 import { STORAGE_KEY, loadPrices, readPrices } from '../src/lib/localPrices.ts';
+import { priceWait } from '../src/lib/priceWait.ts';
 import { render } from '../src/pricing/entry-server.ts';
 import { ENGLISH_REDIRECT, TEXTS, alternates, pricingData, pricingHead } from '../src/pricing/page.ts';
 import { PRICES, agentPrice, cardPrice, fillText, plain, priceText } from '../src/pricing/prices.ts';
-import { PAID_PLAN_IDS, PLAN_IDS } from '../src/pricing/types.ts';
+import { FIRST_QUESTIONS, PAID_PLAN_IDS, PLAN_IDS } from '../src/pricing/types.ts';
 
 /**
  * LT-944: the pricing page in six languages. The amounts here are written by
@@ -70,12 +71,13 @@ const wordsOf = (value) => (typeof value === 'string' ? [value] : value && typeo
 const decode = (html) => html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const shown = (html) => plain(decode(html.replace(/<[^>]+>/g, '')));
 
-/** The drawn plan cards: the name, the prices, the line about Canadian dollars, the button and all the words of each. */
+/** The drawn plan cards: the name, the sizes, the prices, the button and all the words of each. */
 const cardsOf = (html) =>
   [...html.matchAll(/<section class="pr-card [^>]*>([\s\S]*?)<\/section>/g)].map(([, card]) => ({
+    html: card,
     name: shown(card.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)[1]),
-    prices: [...card.matchAll(/<b>([^<]*)<\/b>/g)].map(([, price]) => price),
-    dollars: card.match(/<p class="pr-dollars">([^<]*)</)?.[1],
+    sizes: [...card.matchAll(/<span class="pr-count">([^<]*)</g)].map(([, count]) => count),
+    prices: [...card.matchAll(/<b\b[^>]*>([^<]*)<\/b>/g)].map(([, price]) => price),
     href: card.match(/<a href="([^"]+)" class="pr-button">/)?.[1],
     words: shown(card.replace(/></g, '> <')),
   }));
@@ -83,6 +85,18 @@ const pricesOf = (html) => cardsOf(html).flatMap(({ prices }) => prices);
 const withoutCards = (html) => html.replace(/<section class="pr-card [\s\S]*?<\/section>/g, '');
 /** The band of an extra: 'payments' or 'whatsapp'. */
 const bandOf = (html, id) => html.match(new RegExp(`<section class="pr-band pr-band-${id}"[\\s\\S]*?</section>`))[0];
+/** The line that says which dollars the prices are in, as often as it is on the page. */
+const DOLLARS_LINE = /<p class="pr-dollars">([^<]*)<\/p>/g;
+const dollarsOf = (html) => [...html.matchAll(DOLLARS_LINE)].map(([, words]) => decode(words));
+/** The questions with their answers, as they are drawn. The plans, the table's groups and "8 more questions" are <details> too, and are not among them. */
+const questionsOf = (html) =>
+  [...html.matchAll(/<details class="group [^>]*>([\s\S]*?)<\/details>/g)].map(([, card]) => ({
+    name: shown(card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)[1]),
+    // The answer's paragraphs, not the line of links after them.
+    text: [...card.matchAll(/<p class="(?:mt-3 )?leading-relaxed">([\s\S]*?)<\/p>/g)].map(([, paragraph]) => shown(paragraph)).join(' '),
+  }));
+/** Words without the space that keeps "Lightor Max" on one line (`keepNames`): the page's own, never the head's. */
+const loose = (words) => words.replace(/Lightor\u00a0(?=Max|Pro)/g, 'Lightor ');
 
 /* ---------- the words ---------- */
 
@@ -94,9 +108,12 @@ test('the six languages have the same plans, extras, table and number of questio
     if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map((key) => [key, shape(value[key])]));
     return value;
   };
+  // The page about payments is in Hebrew only, and so are the words of the link to it.
+  const comparable = ({ addons: { title, items: [agent, { link: _link, ...payments }] }, ...text }) => shape({ ...text, addons: { title, items: [agent, payments] } });
   for (const lang of LANGS) {
-    const { plans, table, faq } = TEXTS[lang];
-    assert.deepEqual(shape(TEXTS[lang]), shape(TEXTS.en), lang);
+    const { plans, addons, table, faq } = TEXTS[lang];
+    assert.deepEqual(comparable(TEXTS[lang]), comparable(TEXTS.en), lang);
+    assert.deepEqual(addons.items.map(({ id, link }) => [id, Boolean(link)]), [['whatsapp', true], ['payments', lang === 'he']], `${lang}: the extras' links`);
     assert.deepEqual(Object.keys(plans), [...PLAN_IDS], `${lang}: a card for every plan`);
     for (const { rows } of table.groups) for (const { label, cells } of rows) assert.deepEqual(Object.keys(cells), [...PLAN_IDS], `${lang}, "${label}": a cell for every plan`);
     assert.deepEqual(faq.items.map(({ links }) => links), TEXTS.en.faq.items.map(({ links }) => links), `${lang}: the answers' links`);
@@ -113,6 +130,18 @@ test('every price name in a text is filled, and no text has a long dash or three
     }
   }
   assert.throws(() => fillText('{us.nothing} a month', 'en'), /no price is called \{us\.nothing\}/);
+});
+
+test('LT-1020: the short words agree with the long ones: how much a plan has, and how many questions wait', () => {
+  for (const lang of LANGS) {
+    const { h1, plans, table, faq } = TEXTS[lang];
+    // Beside a plan's name, and again in the table: bookings a month and products.
+    const [bookings, products] = [table.groups[0].rows[0], table.groups[1].rows[1]];
+    for (const id of PLAN_IDS) assert.deepEqual(plans[id].sizes.map(({ count }) => count), [bookings.cells[id], products.cells[id]], `${lang}, ${id}`);
+    assert.deepEqual(faq.more.match(/\d+/g), [String(faq.items.length - FIRST_QUESTIONS)], `${lang}: "${faq.more}"`);
+    // Its two parts stand on two lines: no comma where the first one ends.
+    assert.match(h1[0], /[\p{L}\p{N}]$/u, `${lang}: "${h1[0]}"`);
+  }
 });
 
 test('the title fits a search result, and so does the description', () => {
@@ -165,13 +194,12 @@ test('the answers name the prices of all three countries, the extra bookings, th
     for (const price of [...israel, ...us, ...canada, ils(35), '17', ils(1000), '$3', ils(3900), ils(14900), AGENT[lang], '$20.90']) {
       assert.ok(answers.includes(price), `${lang}: no ${price} in the answers`);
     }
-    const [payments, agent] = text.addons;
-    assert.deepEqual([payments.id, agent.id], ['payments', 'whatsapp'], lang);
+    const [agent, payments] = text.addons.items;
     assert.ok(payments.price.includes(ils(3900)), `${lang}: ₪39 a month in the band`);
     assert.ok(payments.note.includes(ils(14900)), `${lang}: ₪149 once in the band`);
     // Sold in three countries: the band takes its price from the visitor's own.
     assert.equal(agent.price, undefined, lang);
-    assert.match(agent.note, /Lightor Max/, `${lang}: the plan that includes it`);
+    assert.match(loose(agent.note), /Lightor Max/, `${lang}: the plan that includes it`);
   }
 });
 
@@ -190,10 +218,9 @@ test('the drawn page of each language: one heading, every price, the buttons and
     const cards = cardsOf(html);
     assert.equal(cards.length, 4, lang);
     assert.deepEqual(cards.map(({ name }) => name), [FREE[lang], 'Lightor+', 'Lightor Pro', 'Lightor Max'], lang);
-    for (const { href, dollars } of cards) {
-      assert.equal(href, registerUrl(lang), lang);
-      assert.equal(dollars, undefined, `${lang}: no line about Canadian dollars`);
-    }
+    for (const { href } of cards) assert.equal(href, registerUrl(lang), lang);
+    assert.deepEqual(cards.map(({ sizes }) => sizes), PLAN_IDS.map((id) => text.plans[id].sizes.map(({ count }) => count)), `${lang}: how much of it, on each card`);
+    assert.deepEqual(dollarsOf(html), [], `${lang}: no line about Canadian dollars`);
     assert.equal(html.split(`<a href="${registerUrl(lang)}" class="pr-button">`).length - 1, PLAN_IDS.length + 1, `${lang}: a button for each plan and one at the end`);
     assert.ok(html.includes(`<a href="${accountUrl(lang)}">`), `${lang}: the account link`);
 
@@ -202,20 +229,69 @@ test('the drawn page of each language: one heading, every price, the buttons and
     for (const id of ['pr-month', 'pr-year']) assert.ok(html.includes(`<label for="${id}">`), `${lang}: ${id}`);
 
     // The setup fee, and the plan that includes the agent, are said as clearly as the monthly price: a paragraph of their own.
-    for (const { id, note, where } of text.addons) for (const words of [note, where]) assert.ok(decode(bandOf(html, id)).includes(`>${words}</p>`), `${lang}: ${words}`);
+    for (const { id, note } of text.addons.items) assert.ok(decode(bandOf(html, id)).includes(`>${note}</p>`), `${lang}: ${note}`);
     assert.ok(shown(bandOf(html, 'whatsapp')).includes(`${priceText(agentPrice(data.plans), lang)} ${text.per.month}`), `${lang}: the agent's month`);
 
     // Every text is on the page; the title is in its head, and "Canadian dollars" is for a visitor from there.
     const page = shown(html);
-    const { h1, lead, billing, per, plans, signup, account, addons, table, faq, end, operator } = text;
+    const { h1, lead, calm, billing, per, plans, account, addons, table, faq, end, operator } = text;
     const questions = faq.items.map(({ q, a }) => [q, a]);
-    for (const words of wordsOf([h1, lead, billing, per, plans, signup, account, addons.map(({ id, ...words }) => words), table, faq.title, questions, end, operator])) {
+    const extras = [addons.title, addons.items.map(({ id, ...words }) => words)];
+    for (const words of wordsOf([h1, lead, calm, billing, per, plans, account, extras, table, faq.title, questions, faq.more, faq.ask, faq.answer, end, operator])) {
       assert.ok(page.includes(plain(words)), `${lang}: "${words}" is not on the page`);
     }
+    // Our address closes the questions, between the words that lead to it and the ones that say when we answer.
+    assert.equal(shown(html.match(/<p class="pr-write">([\s\S]*?)<\/p>/)[1]), plain(`${faq.ask}${SUPPORT_MAIL} ${faq.answer}`), lang);
   }
 });
 
-test('LT-886: the card of Lightor Max has no word about free days', async () => {
+test('LT-1020: closed drawers keep the page short: only Lightor+ is open, and eight questions wait behind one line', async () => {
+  for (const lang of LANGS) {
+    const { text } = pricingData(lang);
+    const html = await render(pricingData(lang));
+    const main = html.slice(html.indexOf('id="main-content"'));
+    const drawers = [...main.matchAll(/<details\b[^>]*>/g)].map(([tag]) => tag);
+    assert.equal(drawers.length, PLAN_IDS.length + text.table.groups.length + 1 + text.faq.items.length, `${lang}: a drawer for each plan, group and question, and one for the questions that wait`);
+    assert.equal(drawers.filter((tag) => tag.includes(' open=""')).length, 1, `${lang}: one is open`);
+    assert.deepEqual(cardsOf(html).map((card) => / open=""/.test(card.html.match(/<details\b[^>]*>/)[0])), PLAN_IDS.map((id) => id === 'plus'), `${lang}: Lightor+'s`);
+
+    const [first, rest] = main.split('<details class="pr-rest">');
+    const asked = (part) => questionsOf(part).map(({ name }) => name);
+    const questions = text.faq.items.map(({ q }) => plain(q));
+    assert.deepEqual(asked(first), questions.slice(0, FIRST_QUESTIONS), lang);
+    assert.deepEqual(asked(rest), questions.slice(FIRST_QUESTIONS), lang);
+    // They are inside the drawer, and the line with our address is not.
+    assert.ok(rest.lastIndexOf('<details class="group ') < rest.indexOf('<p class="pr-write">'), lang);
+    assert.ok(rest.startsWith(`<summary>${text.faq.more}<`), `${lang}: ${text.faq.more}`);
+  }
+});
+
+test('LT-1020: an amount that follows the country waits for its price, and no other does', async () => {
+  for (const lang of LANGS) {
+    const html = await render(pricingData(lang));
+    const waits = '<b class="lt-amount">';
+    const all = html.split(waits).length - 1;
+    for (const { html: card } of cardsOf(html)) assert.equal(card.split(waits).length, card.split(/<b\b/).length, `${lang}: every price of a card`);
+    assert.equal(all, pricesOf(html).length + 1, `${lang}: the cards' and the agent's`);
+    assert.ok(bandOf(html, 'whatsapp').includes(waits), `${lang}: the agent's`);
+    // Payments are sold in Israel only: their price is the same for everyone.
+    assert.ok(bandOf(html, 'payments').includes('<p class="pr-band-price"><b>'), `${lang}: the payments'`);
+    assert.equal(pricingHead(pricingData(lang)).split(priceWait(lang)).length, 2, `${lang}: the head has the line that covers them`);
+  }
+});
+
+test('LT-1020: no line ends inside "Lightor Max", and the marks that see to it stay out of names, title and search data', () => {
+  for (const lang of LANGS) {
+    const { seo, plans, ...text } = pricingData(lang).text;
+    const inCards = PLAN_IDS.map((id) => ({ ...plans[id], name: '' }));
+    for (const words of wordsOf([text, inCards])) assert.doesNotMatch(words, /Lightor (?:Max|Pro)|rendez-vous/, `${lang}: ${words}`);
+    for (const id of PLAN_IDS) assert.equal(plans[id].name, fillText(TEXTS[lang].plans[id].name, lang), `${lang}, ${id}`);
+    assert.deepEqual(seo, fillText(TEXTS[lang].seo, lang), lang);
+    assert.doesNotMatch(pricingHead(pricingData(lang)), /Lightor\u00a0(?:Max|Pro)|[\u2060\u2066\u2069]/, `${lang}: the head`);
+  }
+});
+
+test('LT-886: the card of Lightor Max has no word about free days before its last line', async () => {
   // "60", or a day or something free in the page's language.
   const freeDays = {
     en: /60|\bfree\b|\bdays?\b/i,
@@ -226,43 +302,69 @@ test('LT-886: the card of Lightor Max has no word about free days', async () => 
     ru: /60|бесплатн|\sдн|\sдень|пробн/i,
   };
   for (const lang of LANGS) {
-    const cards = new Map(cardsOf(await render(pricingData(lang))).map(({ name, words }) => [name, words]));
+    // The line under the button says that one signs up free and moves to Lightor Max from there (LT-1020).
+    const html = (await render(pricingData(lang))).replace(/<p class="pr-next">[\s\S]*?<\/p>/g, '');
+    const cards = new Map(cardsOf(html).map(({ name, words }) => [name, words]));
     assert.match(cards.get('Lightor+'), freeDays[lang], `${lang}: these words are found where they are`);
     assert.doesNotMatch(cards.get('Lightor Max'), freeDays[lang], lang);
     assert.equal(pricingData(lang).text.plans.max.tag, undefined, `${lang}: no yellow tag`);
   }
 });
 
-test('the table is one table for a screen reader too: heads, groups, and words behind ✓ and -', async () => {
+test("each group is a table of its own, a real one for a screen reader too: a name, heads, and words behind ✓ and -", async () => {
   for (const lang of LANGS) {
     const { text } = pricingData(lang);
-    const table = (await render(pricingData(lang))).match(/<table[\s\S]*<\/table>/)[0];
-    const count = (part) => table.split(part).length - 1;
-    const rows = text.table.groups.flatMap((group) => group.rows);
-    const cells = rows.flatMap((row) => Object.values(row.cells));
-    assert.equal(count('<caption'), 1, lang);
-    assert.equal(count('role="row"'), 1 + text.table.groups.length + rows.length, lang);
-    assert.equal(count('scope="col"'), PLAN_IDS.length + 1, lang);
-    assert.equal(count('scope="rowgroup"'), text.table.groups.length, lang);
-    assert.equal(count('scope="row"'), rows.length, lang);
-    assert.equal(count('role="cell"'), rows.length * PLAN_IDS.length, lang);
-    // The narrowest layout writes each value's plan from here.
-    for (const id of PLAN_IDS) assert.equal(count(`data-plan="${text.plans[id].short ?? text.plans[id].name}"`), rows.length, `${lang}, ${id}`);
-    assert.equal(count(`<span class="sr-only">${text.table.yes}</span>`), cells.filter((cell) => cell === true).length, lang);
-    assert.equal(count(`<span class="sr-only">${text.table.no}</span>`), cells.filter((cell) => cell === false).length, lang);
+    const drawers = [...(await render(pricingData(lang))).matchAll(/<details class="pr-drawer">([\s\S]*?)<\/details>/g)].map(([, drawer]) => drawer);
+    assert.equal(drawers.length, 3, lang);
+    assert.equal(drawers.length, text.table.groups.length, lang);
+    text.table.groups.forEach(({ name, hint, rows }, at) => {
+      const where = `${lang}, "${name}"`;
+      const [summary, body] = drawers[at].split('</summary>');
+      assert.equal(decode(summary.match(/<h3>([^<]*)<\/h3>/)[1]), name, where);
+      assert.equal(decode(summary.match(/<span class="pr-hint">([^<]*)<\/span>/)[1]), hint, where);
+      const tables = body.match(/<table[\s\S]*?<\/table>/g);
+      assert.equal(tables.length, 1, where);
+      const [table] = tables;
+      const count = (part) => table.split(part).length - 1;
+      const cells = rows.flatMap((row) => Object.values(row.cells));
+      assert.equal(count('<caption'), 1, where);
+      assert.equal(decode(table.match(/<caption class="sr-only">([^<]*)<\/caption>/)[1]), name, where);
+      assert.equal(count('role="table"'), 1, where);
+      assert.equal(count('role="rowgroup"'), 2, where);
+      assert.equal(count('role="row"'), 1 + rows.length, where);
+      assert.equal(count('role="columnheader" scope="col"'), PLAN_IDS.length + 1, where);
+      assert.equal(count('role="rowheader" scope="row"'), rows.length, where);
+      assert.equal(count('role="cell"'), rows.length * PLAN_IDS.length, where);
+      // A row that is not clear by its name says more in its own head.
+      const heads = [...table.matchAll(/<th role="rowheader" scope="row">([\s\S]*?)<\/th>/g)].map(([, head]) => head);
+      assert.deepEqual(heads.map(shown), rows.map(({ label, why }) => plain(why ? `${label} ${why}` : label)), where);
+      assert.deepEqual(heads.map((head) => head.includes('<span class="pr-why">')), rows.map(({ why }) => Boolean(why)), where);
+      // The narrowest layout writes each value's plan from here.
+      for (const id of PLAN_IDS) assert.equal(count(`data-plan="${text.plans[id].short ?? text.plans[id].name}"`), rows.length, `${where}, ${id}`);
+      assert.equal(count(`<span class="sr-only">${text.table.yes}</span>`), cells.filter((cell) => cell === true).length, where);
+      assert.equal(count(`<span class="sr-only">${text.table.no}</span>`), cells.filter((cell) => cell === false).length, where);
+    });
   }
 });
 
-test('the payments band is right under the plans where the page is in shekels, after the table elsewhere; the WhatsApp agent is under the plans on every page', async () => {
+test('LT-1020: the WhatsApp agent, then the payments, then the table, on every page; the payments have a picture where they are sold', async () => {
   for (const lang of LANGS) {
     const html = await render(pricingData(lang));
-    const order = ['pr-band-payments', 'pr-band-whatsapp', 'pr-table'].map((name) => [name, html.search(new RegExp(`class="[^"]*\\b${name}\\b`))]);
+    const order = ['pr-card', 'pr-band-whatsapp', 'pr-band-payments', 'pr-table'].map((name) => [name, html.search(new RegExp(`class="[^"]*\\b${name}\\b`))]);
     for (const [name, at] of order) assert.ok(at > 0, `${lang}: ${name}`);
-    assert.deepEqual(
-      order.sort(([, a], [, b]) => a - b).map(([name]) => name),
-      ['he', 'ar', 'ru'].includes(lang) ? ['pr-band-payments', 'pr-band-whatsapp', 'pr-table'] : ['pr-band-whatsapp', 'pr-table', 'pr-band-payments'],
-      lang
-    );
+    assert.deepEqual([...order].sort(([, a], [, b]) => a - b), order, lang);
+
+    // Businesses in Israel only: a slim strip on a page drawn in dollars.
+    const inIsrael = ['he', 'ar', 'ru'].includes(lang);
+    const [agent, payments] = ['whatsapp', 'payments'].map((id) => bandOf(html, id));
+    assert.equal(html.includes('pr-bands-abroad'), !inIsrael, lang);
+    assert.equal(payments.split('<img').length - 1, inIsrael ? 2 : 0, `${lang}: two sites on phones`);
+    assert.equal(payments.includes('pr-phones'), inIsrael, `${lang}: no empty place for them abroad`);
+    assert.doesNotMatch(agent, /<img/, `${lang}: the agent's picture is its chat`);
+
+    const links = (band) => [...band.matchAll(/<a href="([^"]+)"/g)].map(([, href]) => href);
+    assert.deepEqual(links(agent), [agentUrl(lang)], lang);
+    assert.deepEqual(links(payments), lang === 'he' ? ['/website-with-payments/'] : [], lang);
   }
 });
 
@@ -278,7 +380,7 @@ test('LT-886: the WhatsApp agent is included in Lightor Max only, and its chat i
     for (const id of ['free', 'plus', 'pro']) assert.ok(!text.plans[id].points.some((point) => /WhatsApp|וואטסאפ|واتساب/.test(point)), `${lang}: not on ${id}`);
     const band = bandOf(await render(pricingData(lang)), 'whatsapp');
     assert.match(band, /<div class="pr-chat" aria-hidden="true">/, lang);
-    const { chat } = text.addons[1];
+    const { chat } = text.addons.items[0];
     assert.equal(chat.times.length, 3, lang);
     assert.ok(chat.booked.includes(chat.times[1]), `${lang}: booked at the time that was picked`);
   }
@@ -346,14 +448,10 @@ test('the structured data says, word for word, what the page shows', async () =>
     assert.deepEqual([page.url, page.inLanguage, faq.inLanguage], [url, lang, lang]);
     assert.equal(crumbs.itemListElement.at(-1).item, url);
 
-    const drawn = [...(await render(data)).matchAll(/<details[\s\S]*?<\/details>/g)].map(([card]) => ({
-      name: shown(card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)[1]),
-      // The answer's paragraphs, not the line of links after them.
-      text: [...card.matchAll(/<p class="(?:mt-3 )?leading-relaxed">([\s\S]*?)<\/p>/g)].map(([, paragraph]) => shown(paragraph)).join(' '),
-    }));
+    const drawn = questionsOf(await render(data)).map(({ name, text }) => ({ name: loose(name), text: loose(text) }));
     assert.deepEqual(faq.mainEntity.map(({ name, acceptedAnswer }) => ({ name, text: acceptedAnswer.text })), drawn, lang);
     assert.equal(drawn.length, data.text.faq.items.length, lang);
-    assert.doesNotMatch(JSON.stringify([page, faq, crumbs]), /[\u2066\u2069]/, `${lang}: no invisible marks in search data`);
+    assert.doesNotMatch(JSON.stringify([page, faq, crumbs]), /[\u2060\u2066\u2069]|Lightor\u00a0(?:Max|Pro)/, `${lang}: no invisible marks in search data`);
   }
 });
 
@@ -382,6 +480,7 @@ test('the built pages: each in its language, with its data, and the old link fol
     assert.deepEqual(alternatesOf(html), alternates(), lang);
     assert.deepEqual(JSON.parse(html.match(/<script id="lt-pricing-data" type="application\/json">([\s\S]*?)<\/script>/)[1]), JSON.parse(JSON.stringify(pricingData(lang))), lang);
     assert.doesNotMatch(html, /<!--lt-pricing/, lang);
+    assert.ok(html.slice(0, html.indexOf('</head>')).includes(priceWait(lang)), `${lang}: the amounts are covered before anything is drawn`);
   }
   const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
   for (const lang of LANGS) assert.equal(sitemap.split(`<loc>${pricingUrl(lang, 'https://lightor.app')}</loc>`).length, 2, `${lang}: once in the built sitemap`);
@@ -469,18 +568,25 @@ test("the cards print the prices of the visitor's country, in the page's own wri
       const canadian = country === CANADA;
       const printed = PLAN_IDS.map((id) => ({ id, ...cardPrice(id, plans, lang) }));
       assert.deepEqual(printed.flatMap(({ id, month, year }) => (id === 'free' ? [month] : [month, year])), expected, where);
-      assert.deepEqual(printed.map((price) => price.canadian), PLAN_IDS.map((id) => canadian && id !== 'free'), where);
 
       const html = await render({ lang, text, plans });
       assert.deepEqual(pricesOf(html), expected, where);
-      // Which dollars they are: once under each paid price, and only in Canada.
-      assert.deepEqual(cardsOf(html).map(({ dollars }) => dollars), PLAN_IDS.map((id) => (canadian && id !== 'free' ? text.cad : undefined)), where);
+      // Which dollars they are: once on the page, over the cards and not in one of them, and only in Canada.
+      assert.deepEqual(dollarsOf(html), canadian ? [text.cad] : [], where);
+      assert.ok(cardsOf(html).every((card) => !card.words.includes(text.cad)), where);
+      if (canadian) assert.ok(html.indexOf('class="pr-dollars"') < html.indexOf('class="pr-card '), where);
       // The answers and the payments band name every country's prices already: they never change. The agent's band has the visitor's own.
-      const still = (page) => withoutCards(page).replace(bandOf(page, 'whatsapp'), '');
+      const still = (page) => withoutCards(page).replace(bandOf(page, 'whatsapp'), '').replace(DOLLARS_LINE, '');
       assert.equal(still(html), still(drawn), where);
       const agent = shown(bandOf(html, 'whatsapp'));
       assert.ok(agent.includes(`${country === ISRAEL ? AGENT[lang] : canadian ? '$28.60' : '$20.90'} ${text.per.month}`), where);
-      assert.equal(agent.includes(text.cad), canadian, where);
+      assert.ok(!agent.includes(text.cad), where);
     }
   }
+});
+
+/* ---------- its looks ---------- */
+
+test('LT-1020: every size in the page\'s style sheet follows the screen or the reader\'s own letters: no px', () => {
+  assert.doesNotMatch(readFileSync('src/pricing/pricing.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), /\d\s*px\b/);
 });
