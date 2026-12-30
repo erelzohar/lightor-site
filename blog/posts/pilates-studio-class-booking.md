@@ -5,6 +5,8 @@ date: 2026-11-10
 updated: 2026-12-27
 keyword: מערכת לניהול סטודיו לפילאטיס
 tags: סטודיו, שיעורים, תורים
+subject: bookings
+place: 3
 related: guide-booking-setup, cancellation-policy-text, appointment-reminder-message
 image_alt: סטודיו לפילאטיס מכשירים ריק ומואר, עם שלוש מיטות עץ, מראות מקושתות ועציצים
 image_credit: Ahmet Kurt / Unsplash

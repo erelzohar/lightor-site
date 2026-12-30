@@ -4,6 +4,8 @@ description: אילו שדות חייבים להיות בטופס הרשמה ל�
 date: 2026-12-08
 keyword: טופס הרשמה לאירוע
 tags: אירועים, לידים, טופס יצירת קשר
+subject: events
+place: 4
 related: event-landing-page, workshop-registration-form, guide-leads
 image_alt: משתתפת רוכנת מעל שולחן קבלה באירוע וממלאת דף הרשמה בעט, לצד מארגנת שיושבת ליד השולחן
 image_credit: Chidera Faustina Okeke / Unsplash

@@ -5,6 +5,8 @@ date: 2026-12-16
 updated: 2026-12-27
 keyword: landing page design
 tags: Websites, Small business
+subject: landing
+place: 2
 related: landing-page-examples, how-to-build-a-website-for-your-business, how-to-choose-an-ai-website-builder
 image_alt: A woman in a green top and dark shirt looks at her phone at an outdoor cafe table with a wrap and dips
 image_credit: Look Studio / Unsplash

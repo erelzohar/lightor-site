@@ -8,6 +8,7 @@ kind: guide
 verified: 2026-11-09
 keyword: טופס יצירת קשר עם שאלות
 tags: לידים, טופס יצירת קשר
+subject: guides
 related: guide-customers, guide-owner-alerts, guide-site-settings
 image_alt: צילום מסך מלייטור: עריכת השאלות בטופס יצירת הקשר, עם שאלה אחת, סוג תשובה ומתג חובה
 image_credit: מסך מתוך Lightor

@@ -4,10 +4,10 @@ description: מדריך מצולם לבניית אתר בלייטור: מספר�
 date: 2026-10-29
 updated: 2026-12-25
 kind: guide
-featured: true
 verified: 2026-12-25
 keyword: איך בונים אתר בלייטור
 tags: בניית אתר, תורים
+subject: guides
 related: guide-booking-setup, guide-site-editor, guide-owner-alerts
 image_alt: צילום מסך מלייטור: אתר לדוגמה של סטודיו לפילאטיס, כפי ש-Lighty בנה אותו מתוך שיחה
 image_credit: מסך מתוך Lightor

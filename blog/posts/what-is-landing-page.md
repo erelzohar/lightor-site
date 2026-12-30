@@ -5,6 +5,8 @@ date: 2026-10-29
 updated: 2026-11-08
 keyword: דף נחיתה מה זה
 tags: דף נחיתה, אתר לעסק, שיווק
+subject: landing
+place: 5
 related: guide-build-a-site-with-lighty, website-or-instagram, link-in-bio-instagram
 image_alt: מחשב נייד על שולחן ובו עמוד אינטרנט אחד עם תמונה גדולה, לצד עציץ ובקבוק מים
 image_credit: Igor Miske / Unsplash

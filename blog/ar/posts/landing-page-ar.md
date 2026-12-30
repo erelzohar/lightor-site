@@ -5,6 +5,8 @@ date: 2026-11-30
 updated: 2026-12-27
 keyword: صفحة هبوط
 tags: صفحة هبوط, مواقع, تسويق
+subject: marketing
+place: 2
 related: ai-website-builder-ar, google-business-profile-ar
 image_alt: امرأة بوشاح أبيض مقلّم تنظر إلى هاتفها في مقهى دافئ الإضاءة، وخلفها نبتة وأضواء معلقة
 image_credit: Nima Mot / Unsplash

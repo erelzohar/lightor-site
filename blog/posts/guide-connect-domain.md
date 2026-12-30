@@ -6,6 +6,7 @@ kind: guide
 verified: 2026-11-15
 keyword: חיבור דומיין לאתר
 tags: דומיין, הגדרות
+subject: guides
 related: guide-site-settings, guide-build-a-site-with-lighty, how-to-build-a-website
 image_alt: צילום מסך מלייטור: לשונית האתר בהגדרות, עם הדומיין www.studio-ora.co.il והתווית מחובר
 image_credit: מסך מתוך Lightor

@@ -8,6 +8,7 @@ verified: 2026-11-09
 updated: 2026-12-25
 keyword: עוזר AI
 tags: Lighty, לוח הבקרה
+subject: guides
 related: guide-calendar, guide-leads, guide-site-editor
 image_alt: צילום מסך מלייטור: שיחה עם Lighty, עם סיכום התורים של השבוע ותשובה על לידים שמחכים
 image_credit: מסך מתוך Lightor

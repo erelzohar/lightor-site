@@ -5,6 +5,8 @@ date: 2026-11-18
 updated: 2026-12-27
 keyword: אתר למטפלים
 tags: מטפלים, אתר לעסק, תורים
+subject: site
+place: 7
 related: cancellation-policy-text, guide-booking-setup, google-business-profile
 image_alt: מטפלת עם פנקס יושבת על ספה בהירה ומקשיבה למטופלת, בחדר טיפולים עם צמח ירוק
 image_credit: Vitaly Gariev / Unsplash

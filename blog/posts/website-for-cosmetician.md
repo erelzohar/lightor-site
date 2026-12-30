@@ -5,6 +5,8 @@ date: 2026-10-21
 updated: 2026-11-08
 keyword: בניית אתר לקוסמטיקאית
 tags: קוסמטיקה, אתר לעסק
+subject: beauty
+place: 1
 related: facial-clinic-website-checklist, website-or-instagram, booking-system-for-cosmetician
 image_alt: קוסמטיקאית בחלוק שחור מטפלת בפנים של לקוחה בסטודיו מעוצב
 image_credit: Sum Sum / Unsplash

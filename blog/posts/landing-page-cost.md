@@ -5,6 +5,8 @@ date: 2026-12-24
 updated: 2026-12-27
 keyword: כמה עולה דף נחיתה
 tags: דף נחיתה, מחירים, לידים
+subject: landing
+place: 3
 related: website-cost-small-business, how-to-build-a-landing-page, landing-page-design-tips
 image_alt: שתי נשים ליד שולחן אפור עוברות יחד על מסמכים מודפסים, ואחת מהן רושמת הערות במחברת
 image_credit: Gabrielle Henderson / Unsplash

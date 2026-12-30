@@ -5,6 +5,8 @@ date: 2026-12-03
 updated: 2026-12-27
 keyword: تصميم موقع إلكتروني مجاني
 tags: مواقع, خطة مجانية
+subject: site
+place: 2
 related: ai-website-builder-ar, landing-page-ar
 image_alt: امرأة بقميص أحمر ونظارات تبتسم وتكتب على حاسوب محمول على طاولة زجاجية في غرفة جلوس مضيئة
 image_credit: Aleksei Zhivilov / Unsplash

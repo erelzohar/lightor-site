@@ -6,6 +6,8 @@ date: 2026-11-24
 updated: 2026-12-27
 keyword: booking system for small business
 tags: Bookings, Small business
+subject: bookings
+place: 1
 related: appointment-reminder-text-templates, free-website-builder-for-small-business
 image_alt: A personal trainer in a gym writes on a clipboard while a client sits beside him and reads along
 image_credit: Vitaly Gariev / Unsplash

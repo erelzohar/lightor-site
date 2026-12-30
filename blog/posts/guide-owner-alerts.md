@@ -7,6 +7,7 @@ kind: guide
 verified: 2026-11-09
 keyword: התראות לבעל העסק
 tags: התראות, תורים
+subject: guides
 related: guide-booking-setup, guide-build-a-site-with-lighty, guide-site-editor
 image_alt: צילום מסך מלייטור: כרטיס ההתראות, עם בחירה בין אפליקציה, מייל ווואטסאפ לכל סוג עדכון
 image_credit: מסך מתוך Lightor

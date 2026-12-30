@@ -5,6 +5,8 @@ date: 2026-10-29
 updated: 2026-11-08
 keyword: איך להשיג לקוחות ללק ג'ל
 tags: לק ג'ל, שיווק, לקוחות
+subject: beauty
+place: 3
 related: link-in-bio-instagram, cosmetician-price-list, appointment-reminder-message
 image_alt: מניקוריסטית מורחת לק על ציפורן ארוכה בצבע ורוד, בתקריב של הידיים
 image_credit: Ondrej Supitar / Unsplash

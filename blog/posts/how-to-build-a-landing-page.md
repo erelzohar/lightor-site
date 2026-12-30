@@ -4,6 +4,8 @@ description: איך בונים דף נחיתה לבד, בכל כלי: מטרה �
 date: 2026-12-19
 keyword: איך בונים דף נחיתה
 tags: דף נחיתה, בניית אתר, אתר לעסק
+subject: landing
+place: 1
 related: what-is-landing-page, landing-page-samples, landing-page-design-tips
 image_alt: יד כותבת בעט רשימת משימות עם תיבות סימון במחברת פתוחה, ומאחור מקלדת של מחשב
 image_credit: Jakub Żerdzicki / Unsplash

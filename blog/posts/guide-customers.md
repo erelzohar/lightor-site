@@ -7,6 +7,7 @@ verified: 2026-11-09
 updated: 2026-11-09
 keyword: ניהול לקוחות לעסק קטן
 tags: לקוחות, תורים
+subject: guides
 related: guide-calendar, guide-leads, guide-booking-setup
 image_alt: צילום מסך מלייטור: עמוד הלקוחות עם מספר הלקוחות, החדשים, החוזרים והחסומים, ורשימות הכי הרבה ביקורים והכנסה גבוהה
 image_credit: מסך מתוך Lightor

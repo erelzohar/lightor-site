@@ -5,6 +5,8 @@ description: איך בונים הצהרת בריאות לפני טיפול קו�
 date: 2026-11-22
 keyword: הצהרת בריאות לפני טיפול
 tags: קוסמטיקה, תורים, לקוחות
+subject: beauty
+place: 5
 related: guide-site-settings, facial-clinic-website-checklist, booking-system-for-cosmetician
 image_alt: אשת צוות במספרה מעיינת בטאבלט ליד דלפק הקבלה, ומאחוריה לקוחה בטיפול
 image_credit: Adam Winger / Unsplash

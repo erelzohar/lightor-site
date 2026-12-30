@@ -4,6 +4,8 @@ description: איך בוחרים מערכת או אפליקציה לקביעת �
 date: 2026-10-21
 keyword: מערכת זימון תורים לקוסמטיקאית
 tags: קוסמטיקה, תורים
+subject: beauty
+place: 2
 related: appointment-reminder-message, website-for-cosmetician, facial-clinic-website-checklist
 image_alt: לקוחה ליד דלפק הקבלה של סלון יופי, ומולה עובדת מחייכת עם טאבלט
 image_credit: Blake Wisz / Unsplash

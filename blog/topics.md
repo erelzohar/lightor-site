@@ -11,10 +11,9 @@ itself, every step done in the product and photographed; see blog/README.md).
   article and a guide is waiting under "Guides ready", it publishes that guide;
   otherwise it writes the first `[ ]` article of the queue. When it publishes
   something it adds a line at the bottom of "Published".
-- The top of /blog/ shows the posts with `featured: true` (at most two; Erel
-  asked on 2026-10-29 for more than the newest article up there). Without
-  pins it shows the newest guide and the newest article. The recurring task
-  never adds or removes a pin.
+- /blog/ is arranged by subjects (LT-1027): a new post names its own in
+  `subject:` (blog/README.md, "Subjects") and rises to the top of it by
+  itself. The recurring task never writes `place:`.
 - An article is written by blog/README.md, only with features in
   blog/FACTS.md. The working title may change; the search phrase and the angle
   may not without Erel's OK. Erel approved publishing from this list on

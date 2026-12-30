@@ -4,6 +4,8 @@ description: איך מאמן כושר אישי מביא מתאמנים מהאי�
 date: 2026-11-26
 keyword: מאמן כושר אישי
 tags: כושר, לידים, מחירון
+subject: marketing
+place: 5
 related: guide-leads, google-business-profile, cosmetician-price-list
 image_alt: מאמן כושר יושב ליד מתאמנת בחדר כושר ורושם איתה תוכנית אימונים על לוח כתיבה
 image_credit: Vitaly Gariev / Unsplash

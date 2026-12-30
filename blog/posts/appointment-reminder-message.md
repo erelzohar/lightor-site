@@ -6,6 +6,8 @@ date: 2026-10-21
 updated: 2026-12-27
 keyword: הודעת תזכורת ללקוחות
 tags: קוסמטיקה, תורים, תזכורות
+subject: bookings
+place: 1
 related: booking-system-for-cosmetician, website-for-cosmetician, facial-clinic-website-checklist
 image_alt: אישה מחייכת ומסתכלת בטלפון שלה, יושבת ליד שולחן בבית קפה
 image_credit: Brooke Cagle / Unsplash

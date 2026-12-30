@@ -5,6 +5,8 @@ date: 2026-11-01
 updated: 2026-11-15
 keyword: פרופיל עסק בגוגל
 tags: גוגל, שיווק, עסק קטן
+subject: marketing
+place: 1
 related: gel-nails-get-clients, website-or-instagram, link-in-bio-instagram
 image_alt: שני עובדים מחייכים עומדים מאחורי דלפק בבית קפה קטן, ליד קופה ומסוף תשלום
 image_credit: Vitaly Gariev / Unsplash

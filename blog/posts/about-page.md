@@ -4,6 +4,8 @@ description: איך כותבים דף אודות לעסק קטן: מבנה של 
 date: 2026-11-29
 keyword: דף אודות
 tags: כתיבה לאתר, אתר תדמית, עסק קטן
+subject: site
+place: 4
 related: brochure-vs-landing-page, how-to-build-a-website, guide-site-editor
 image_alt: קדר מבוגר בסינר עבודה עומד מחייך בסדנה שלו, מאחוריו מדפים עם כלי חרס
 image_credit: Vitaly Gariev / Unsplash

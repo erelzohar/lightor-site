@@ -4,6 +4,8 @@ description: איך מפרסמים סדנה בשבועיים - מה מכינים
 date: 2026-12-03
 keyword: פרסום סדנה
 tags: סדנאות, שיווק, עסק קטן
+subject: events
+place: 1
 related: workshop-registration-form, event-landing-page, link-in-bio-instagram
 image_alt: משתתפות בסדנת ציור יושבות סביב שולחן לבן ומציירות על בדים קטנים, בין צבעים, מכחולים וכוסות מים
 image_credit: ANYA RICHTER / Unsplash

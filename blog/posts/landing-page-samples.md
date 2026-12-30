@@ -5,6 +5,8 @@ date: 2026-12-12
 updated: 2026-12-27
 keyword: דף נחיתה לדוגמא
 tags: דף נחיתה, אתר לעסק, דוגמאות
+subject: landing
+place: 2
 related: what-is-landing-page, coach-landing-page, guide-leads
 image_alt: תופרת עם סרט מדידה על הצוואר מקלידה במחשב נייד על שולחן הגזירה בסטודיו שלה, מאחוריה גזרות על הקיר ובגדים על מתלה
 image_credit: Vitaly Gariev / Unsplash

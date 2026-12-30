@@ -5,6 +5,8 @@ date: 2026-10-21
 updated: 2026-11-08
 keyword: אתר לקליניקה לטיפולי פנים
 tags: קוסמטיקה, אתר לעסק
+subject: beauty
+place: 6
 related: website-for-cosmetician, website-or-instagram, appointment-reminder-message
 image_alt: לקוחה שוכבת עם מסכת קרם לבנה על הפנים, והמטפלת מחזיקה קערה ירוקה
 image_credit: engin akyurt / Unsplash

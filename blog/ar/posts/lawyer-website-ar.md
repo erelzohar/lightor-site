@@ -5,6 +5,8 @@ description: ما الذي يجب أن يكون في موقع إلكتروني �
 date: 2026-12-28
 keyword: تصميم موقع لمكتب محاماة
 tags: محاماة, مواقع, استفسارات
+subject: fields
+place: 2
 related: landing-page-ar, google-business-profile-ar, free-website-ar
 image_alt: محامية بسترة رمادية تجلس إلى مكتبها وأمامها دفتر مفتوح، وزميل يقف بجانبها ويعرض عليها مستندًا
 image_credit: Vitaly Gariev / Unsplash

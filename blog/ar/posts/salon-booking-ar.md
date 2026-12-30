@@ -5,6 +5,8 @@ date: 2026-11-24
 updated: 2026-12-27
 keyword: نظام حجز مواعيد
 tags: حجز المواعيد, صالونات
+subject: beauty
+place: 1
 related: ai-website-builder-ar, google-business-profile-ar
 image_alt: مصففة شعر تغسل شعر زبونة على مغسلة بيضاء في صالون، بيدها رشاش الماء
 image_credit: Lindsay Cash / Unsplash

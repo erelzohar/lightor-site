@@ -4,6 +4,8 @@ description: איך בונים מחירון קוסמטיקאית ומחירון 
 date: 2026-10-22
 keyword: מחירון קוסמטיקאית
 tags: קוסמטיקה, מחירון, אתר לעסק
+subject: beauty
+place: 4
 related: website-for-cosmetician, facial-clinic-website-checklist, booking-system-for-cosmetician
 image_alt: צנצנת קרם ובקבוקון סרום על משטח שיש, עם ענפי אקליפטוס
 image_credit: Henry Davidson / Unsplash

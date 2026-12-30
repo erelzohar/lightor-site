@@ -5,6 +5,8 @@ date: 2026-11-19
 updated: 2026-12-27
 keyword: כמה עולה לבנות אתר לעסק
 tags: בניית אתר, אתר לעסק, מחירים
+subject: site
+place: 3
 related: how-to-build-a-website, brochure-vs-landing-page, guide-connect-domain
 image_alt: ידיים על שולחן עבודה: אחת מחזיקה עיפרון מעל מחברת פתוחה, השנייה מקלידה במחשבון, וברקע מחשב נייד
 image_credit: Jakub Żerdzicki / Unsplash

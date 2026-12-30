@@ -5,6 +5,8 @@ date: 2026-12-22
 updated: 2026-12-27
 keyword: قائمة أسعار صالون حلاقة رجالي
 tags: صالونات, أسعار
+subject: beauty
+place: 2
 related: salon-booking-ar, google-business-profile-ar
 image_alt: صف من كراسي الحلاقة السوداء أمام مرايا كبيرة بإطارات خشبية في صالون حلاقة مضاء بضوء النهار
 image_credit: Waves Barbershop / Unsplash

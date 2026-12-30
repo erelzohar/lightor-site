@@ -5,6 +5,8 @@ date: 2026-12-27
 updated: 2026-12-30
 keyword: online catalog
 tags: Online catalog, Products, Websites
+subject: site
+place: 3
 related: how-to-build-a-website-for-your-business, free-website-builder-for-small-business
 image_alt: Shelves of handmade ceramic mugs in many colors above stacks of plates, in front of a pale pink wall
 image_credit: Brunxs / Unsplash

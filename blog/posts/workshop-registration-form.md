@@ -5,6 +5,8 @@ date: 2026-11-03
 updated: 2026-11-08
 keyword: טופס הרשמה לסדנה
 tags: סדנאות, לידים, טופס יצירת קשר
+subject: events
+place: 2
 related: what-is-landing-page, guide-leads, appointment-reminder-message
 image_alt: שתי משתתפות מחייכות ומדברות ליד שולחן בסדנת יצירה, בין צבעים, מכחולים וחומרי עבודה
 image_credit: Centre for Ageing Better / Unsplash

@@ -4,6 +4,8 @@ description: מה שמים באתר תדמית לעסק, באיזה סדר וא�
 date: 2026-12-29
 keyword: אתר תדמית לעסק
 tags: אתר תדמית, כתיבה לאתר, אתר לעסק
+subject: site
+place: 2
 related: brochure-vs-landing-page, about-page, website-cost-small-business
 image_alt: נגר עם משקפיים וחולצה משובצת רכון מעל לוח עץ בנגרייה, ולידו כלי עבודה על השולחן
 image_credit: Minh Đức / Unsplash

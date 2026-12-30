@@ -5,6 +5,8 @@ date: 2026-12-01
 updated: 2026-12-27
 keyword: קידום אורגני
 tags: גוגל, קידום, עסק קטן
+subject: marketing
+place: 2
 related: google-business-profile, google-reviews, how-to-build-a-website
 image_alt: בעלת עסק מחייכת יושבת ליד שולחן עץ ומקלידה במחשב נייד, מאחוריה מדפים עם ספרים וכדים
 image_credit: Cabri Caldwell / Unsplash

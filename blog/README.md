@@ -12,7 +12,8 @@ script, and then taken over by the browser.
 2. `vite build --ssr src/blog/entry-server.tsx` - the same blog components,
    for rendering on the build machine (into `dist-ssr/`);
 3. `scripts/blog/build.mjs` - reads the articles, checks them, and writes
-   - `https://lightor.app/blog/` - the index, newest first
+   - `https://lightor.app/blog/` - the blog's page, arranged by subjects
+     (see "Subjects")
    - `https://lightor.app/blog/<file-name>/` - one page per article (keep the
      trailing slash; nginx 301s the bare URL to it, as it does for `/en/`)
 
@@ -40,6 +41,7 @@ description: 70-165 characters, what the reader gets; Google shows it under the 
 date: 2026-10-20
 keyword: the search phrase this article answers
 tags: קוסמטיקה, תורים
+subject: beauty
 related: other-slug, another-slug
 image_alt: what the photo shows, in Hebrew, 15-160 characters
 image_credit: Photographer Name / Unsplash
@@ -75,9 +77,8 @@ the full title. The build fails on a <title> over 60 characters.
 
 Optional fields: `seo_title` (see above), `kind: guide` (see "Guides"), `updated: YYYY-MM-DD` (after a real revision), `cta_title`
 and `cta_text` (the closing box), `draft: true` (left out of the build),
-`featured: true` (pinned to the top of /blog/; the first two pins by date
-show there, and with no pins the top shows the newest guide and the newest
-article - pins are Erel's call, the recurring task leaves them alone).
+`place: 2` (a fixed place inside its subject, see "Subjects"; the recurring
+tasks never write one).
 `[[cta]]` on its own line puts a short call to action there;
 `[[cta: your own sentence]]` changes its sentence. Link other articles as
 `/blog/<slug>/` (with the slash), the showcase as `/sites`, pricing as
@@ -87,7 +88,8 @@ article - pins are Erel's call, the recurring task leaves them alone).
    photo" below). The build cuts it into the page's sizes and the share
    preview.
 4. `npm run build`. It fails, and writes nothing, when an article has a
-   missing field, a title or description out of range, fewer than 800 or more
+   missing field, no `subject:` or one its language does not have, a title or
+   description out of range, fewer than 800 or more
    than 1,600 words, an em-dash, a link to an article that does not exist, a
    date in the future, the same title/description as another article, or no
    photo (or one smaller than 1200x630, or not landscape). It also fails when
@@ -98,6 +100,42 @@ article - pins are Erel's call, the recurring task leaves them alone).
    section into the page's FAQPage structured data, word for word.
 5. Look at it: `npm run preview`, then `/blog/<slug>/`.
 6. Mark the topic as used in `blog/topics.md`, commit, push to main.
+
+## Subjects (LT-1027)
+
+The blog's page is arranged by subjects: a tile for each at the top, and under
+them a card for each in its own colour. The list, in each language's own words
+and order, is `src/blog/subjects.mjs`; `subject:` is one of its keys. Today:
+
+- Hebrew: `site` (building a site: how, what it costs, what goes in it),
+  `landing` (landing pages of any kind), `bookings` (appointments, reminders,
+  customers who come back), `marketing` (Google, Instagram, finding
+  customers), `beauty` (cosmetics and nails), `events` (workshops, events,
+  courses), and `guides` for a guide (`kind: guide`) and nothing else.
+- English: `site` (building one), `choosing` (which builder or provider),
+  `landing`, `bookings` (bookings and reminders); `guides` when there are any.
+- Arabic: `site`, `fields` (a site for one profession or trade), `beauty`
+  (salons), `marketing` (Google, landing pages, ads); `guides` when there are any.
+
+**Which one:** the subject a reader would look for it under. A landing page for
+an event stands with the events in Hebrew, next to its registration form.
+
+**The order inside a subject** needs nothing: a new post comes right after the
+one that leads the subject and stays there for a month, and the two newest
+articles of a language carry "חדש". `place: 1` leads the subject, with the big
+picture; `place: 2` and on are fixed places after the new ones. One post to a
+place. A phone shows the lead and three rows, a computer the lead and up to six;
+the rest are in a drawer in the card, so no post ever leaves the page.
+
+**In the article** its subject is over the title, in the subject's colour, and
+at the end stand three posts (the ones in `related:` first, then others of the
+same subject) and a link to all of the subject. `tags` are not shown; they help
+to pick those posts.
+
+**A new subject** is a line in `src/blog/subjects.mjs` (its colour is one of the
+six in `src/pages/pages.css`, its sign one of `src/blog/SubjectIcon.tsx`), once
+there are at least two posts for it. Never change the key of a live one: it is
+an address (`/blog/#landing`).
 
 ## The photo
 

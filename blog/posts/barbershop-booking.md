@@ -5,6 +5,8 @@ date: 2026-11-26
 updated: 2026-12-27
 keyword: מערכת תורים לספרים
 tags: מספרה, תורים, תזכורות
+subject: bookings
+place: 2
 related: appointment-reminder-message, cancellation-policy-text, guide-calendar
 image_alt: ספר בחולצה לבנה מיישר עם מסרק ומכונת תספורת את הצד של תספורת קצרה ללקוח עם זקן
 image_credit: Michael DeMoya / Unsplash

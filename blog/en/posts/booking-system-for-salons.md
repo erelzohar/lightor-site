@@ -6,6 +6,8 @@ date: 2026-12-03
 updated: 2026-12-27
 keyword: booking system for salons
 tags: Bookings, Salons
+subject: bookings
+place: 2
 related: booking-system-for-small-business, appointment-reminder-text-templates
 image_alt: Stylists work on clients in a salon with a long dark counter and round lit mirrors, while a client gets a wash in the back
 image_credit: Vinicius "amnx" Amano / Unsplash

@@ -4,6 +4,8 @@ description: מה שמים בדף נחיתה לאירוע: תאריך ושעות
 date: 2026-11-17
 keyword: דף נחיתה לאירוע
 tags: אירועים, דף נחיתה, לידים
+subject: events
+place: 3
 related: what-is-landing-page, workshop-registration-form, guide-leads
 image_alt: קהל יושב באולם במהלך אירוע, אנשים מחייכים וצוחקים מול הבמה
 image_credit: wes lewis / Unsplash

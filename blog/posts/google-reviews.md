@@ -4,6 +4,8 @@ description: ביקורות גוגל לעסק קטן: מתי ואיך לבקש, 
 date: 2026-11-15
 keyword: ביקורות גוגל
 tags: גוגל, שיווק, עסק קטן
+subject: marketing
+place: 3
 related: google-business-profile, gel-nails-get-clients, guide-customers
 image_alt: מלצרית בסינר מגישה מסוף תשלום ללקוח בחליפה שיושב ליד שולחן עגול בבית קפה ומחזיק טלפון
 image_credit: Vitaly Gariev / Unsplash

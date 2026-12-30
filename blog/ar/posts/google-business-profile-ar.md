@@ -4,6 +4,8 @@ description: خطوة بخطوة - إنشاء ملف تجاري مجاني عل�
 date: 2026-11-24
 keyword: كيف أضيف موقع على جوجل ماب
 tags: Google, عمل محلي
+subject: marketing
+place: 1
 related: ai-website-builder-ar, salon-booking-ar
 image_alt: صاحبا مقهى بمريلتين يقفان متشابكي الذراعين ويبتسمان داخل المقهى
 image_credit: Vitaly Gariev / Unsplash

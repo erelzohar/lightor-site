@@ -7,6 +7,7 @@ verified: 2026-10-29
 updated: 2026-12-26
 keyword: יומן תורים לעסק
 tags: יומן, תורים
+subject: guides
 related: guide-booking-setup, guide-customers, guide-owner-alerts
 image_alt: צילום מסך מלייטור: יומן התורים בתצוגת שבוע, עם לוח חודשי וסינון לפי שירות בצד
 image_credit: מסך מתוך Lightor

@@ -7,6 +7,7 @@ kind: guide
 verified: 2026-11-09
 keyword: הגדרות אתר לעסק
 tags: הגדרות, האתר
+subject: guides
 related: guide-leads, guide-booking-setup, guide-site-editor
 image_alt: צילום מסך מלייטור: עמוד ההגדרות עם הלשוניות כללי, יצירת קשר, האתר ותורים, ושם האתר
 image_credit: מסך מתוך Lightor

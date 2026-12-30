@@ -5,6 +5,8 @@ date: 2026-11-08
 updated: 2026-11-15
 keyword: מה ההבדל בין אתר תדמית לדף נחיתה
 tags: אתר תדמית, דף נחיתה, אתר לעסק
+subject: site
+place: 5
 related: what-is-landing-page, how-to-build-a-website, guide-build-a-site-with-lighty
 image_alt: מעצבת אופנה בסטודיו שלה מדברת בטלפון מול מחשב נייד, מאחוריה סקיצות על הקיר ובגדים על מתלה
 image_credit: Vitaly Gariev / Unsplash

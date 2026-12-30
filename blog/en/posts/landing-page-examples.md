@@ -5,6 +5,8 @@ date: 2026-12-13
 updated: 2026-12-27
 keyword: landing page examples
 tags: Websites, Small business
+subject: landing
+place: 1
 related: how-to-build-a-website-for-your-business, how-to-choose-an-ai-website-builder, booking-system-for-small-business
 image_alt: A woman's hands draw page layouts with a black marker on a white sheet of paper on a dark table
 image_credit: Kelly Sikkema / Unsplash

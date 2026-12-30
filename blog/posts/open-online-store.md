@@ -5,6 +5,8 @@ date: 2026-11-23
 updated: 2026-12-27
 keyword: איך פותחים חנות אונליין
 tags: חנות אונליין, מוצרים, אתר לעסק
+subject: site
+place: 6
 related: website-cost-small-business, link-in-bio-instagram, google-business-profile
 image_alt: אישה בז'קט ג'ינס מחזיקה טלפון מעל חבילה קשורה בחוט, ליד מחשב נייד וערימת קרטונים
 image_credit: Rifki Kurniawan / Unsplash

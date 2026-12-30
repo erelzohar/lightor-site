@@ -7,6 +7,7 @@ kind: guide
 verified: 2026-10-29
 keyword: הגדרת קביעת תורים
 tags: תורים, שעות פעילות
+subject: guides
 related: guide-build-a-site-with-lighty, guide-owner-alerts, appointment-reminder-message
 image_alt: צילום מסך מלייטור: מסך שעות העבודה עם שעת התחלה וסיום לכל יום
 image_credit: מסך מתוך Lightor

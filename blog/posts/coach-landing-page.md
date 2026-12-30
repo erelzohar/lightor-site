@@ -5,6 +5,8 @@ date: 2026-12-06
 updated: 2026-12-27
 keyword: דף נחיתה למאמן אישי
 tags: מאמנים, דף נחיתה, לידים
+subject: landing
+place: 7
 related: what-is-landing-page, about-page, guide-leads
 image_alt: שתי נשים יושבות זו מול זו ליד שולחן לבן מול חלון גדול ומשוחחות
 image_credit: Christina @ wocintechchat.com / Unsplash

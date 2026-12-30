@@ -4,6 +4,8 @@ description: מה שמים בדף נחיתה לקורס: למי הוא מתאי�
 date: 2026-11-24
 keyword: דף נחיתה לקורס
 tags: קורסים, דף נחיתה, לידים
+subject: events
+place: 5
 related: workshop-registration-form, what-is-landing-page, guide-leads
 image_alt: משתתפים יושבים סביב שולחן עץ ליד חלון, אחד מהם רושם הערות במחברת
 image_credit: Dylan Gillis / Unsplash

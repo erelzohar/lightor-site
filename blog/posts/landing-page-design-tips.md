@@ -4,6 +4,8 @@ description: עיצוב דף נחיתה בלי מעצב: מה שמים במסך 
 date: 2026-12-15
 keyword: עיצוב דף נחיתה
 tags: דף נחיתה, עיצוב, אתר לעסק
+subject: landing
+place: 4
 related: landing-page-samples, what-is-landing-page, guide-site-editor
 image_alt: יד מחזיקה טלפון מעל דפי נייר שעליהם שרטוטים ביד של מסכי טלפון, ומאחור מחשב נייד על השולחן
 image_credit: Amélie Mourichon / Unsplash

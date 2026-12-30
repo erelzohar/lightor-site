@@ -5,6 +5,8 @@ date: 2026-12-22
 updated: 2026-12-27
 keyword: דף נחיתה נדלן
 tags: נדל"ן, דף נחיתה, לידים
+subject: landing
+place: 6
 related: what-is-landing-page, landing-page-design-tips, guide-leads
 image_alt: סלון שטוף שמש עם ספה בהירה, כורסה צהובה ודלת זכוכית למרפסת עם עציצים
 image_credit: Danilo Rios / Unsplash

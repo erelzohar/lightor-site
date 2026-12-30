@@ -7,6 +7,7 @@ kind: guide
 verified: 2026-11-08
 keyword: בלוג לאתר העסק
 tags: Lighty, בלוג
+subject: guides
 related: guide-site-editor, guide-lighty-chat, guide-build-a-site-with-lighty
 image_alt: צילום מסך מלייטור: Lighty מציע נושאים לפוסט של סטודיו לפילאטיס, כמו איך להתכונן לשיעור ניסיון
 image_credit: מסך מתוך Lightor

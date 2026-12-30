@@ -4,6 +4,8 @@ description: אינסטגרם או אתר לעסק קטן בתחום היופי?
 date: 2026-10-21
 keyword: אתר או אינסטגרם לעסק
 tags: קוסמטיקה, אתר לעסק, שיווק
+subject: beauty
+place: 7
 related: website-for-cosmetician, facial-clinic-website-checklist, booking-system-for-cosmetician
 image_alt: ידיים גוללות פיד של תמונות בטלפון, ליד מקלדת על שולחן עץ
 image_credit: Gabrielle Henderson / Unsplash

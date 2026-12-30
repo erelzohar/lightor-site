@@ -5,6 +5,8 @@ date: 2026-10-23
 updated: 2026-12-13
 keyword: מה זה לינק בביו באינסטגרם
 tags: אינסטגרם, שיווק, אתר לעסק
+subject: marketing
+place: 4
 related: website-or-instagram, website-for-cosmetician, cosmetician-price-list
 image_alt: אישה מחייכת בסוודר ורוד מחזיקה טלפון נייד, על רקע צהוב
 image_credit: Rifki Kurniawan / Unsplash

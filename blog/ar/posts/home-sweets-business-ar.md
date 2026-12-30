@@ -5,6 +5,8 @@ date: 2026-12-14
 updated: 2026-12-27
 keyword: مشروع حلويات من البيت
 tags: منتجات, مشاريع منزلية
+subject: fields
+place: 3
 related: free-website-ar, landing-page-ar, google-business-profile-ar
 image_alt: يدان تفردان عجينة بشوبك خشبي على طاولة مطبخ مرشوشة بالطحين، وصاحبتهما ترتدي مريولًا مخططًا بالألوان
 image_credit: Kari Shea / Unsplash

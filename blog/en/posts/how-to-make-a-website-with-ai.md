@@ -4,6 +4,8 @@ description: How to make a website with AI, step by step - what to write in the 
 date: 2026-12-30
 keyword: how to make a website with ai
 tags: Websites, AI
+subject: site
+place: 2
 related: how-to-choose-an-ai-website-builder, how-to-build-a-website-for-your-business, landing-page-design
 image_alt: A person in a mustard knit sweater types on a laptop at a wooden desk by a bright window
 image_credit: Christin Hume / Unsplash

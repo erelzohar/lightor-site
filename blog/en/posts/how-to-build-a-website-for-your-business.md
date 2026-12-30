@@ -5,6 +5,8 @@ date: 2026-11-30
 updated: 2026-12-27
 keyword: how to build a website for my business
 tags: Websites, Small business
+subject: site
+place: 1
 related: free-website-builder-for-small-business, booking-system-for-small-business
 image_alt: A woman with long hair works on a laptop and talks on the phone in a clothing boutique, beside folded jeans and brown boots
 image_credit: Vitaly Gariev / Unsplash

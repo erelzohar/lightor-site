@@ -5,6 +5,8 @@ date: 2026-11-24
 updated: 2026-12-27
 keyword: إنشاء موقع إلكتروني بالذكاء الاصطناعي
 tags: مواقع, ذكاء اصطناعي
+subject: site
+place: 1
 related: google-business-profile-ar, salon-booking-ar
 image_alt: امرأة بقميص مربعات تكتب على حاسوب محمول في مطبخ مضيء، وأمامها فواكه ومعجنات وأكواب
 image_credit: Vitaly Gariev / Unsplash

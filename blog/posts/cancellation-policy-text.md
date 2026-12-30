@@ -5,6 +5,8 @@ date: 2026-11-05
 updated: 2026-11-08
 keyword: מדיניות ביטול תורים
 tags: תורים, ביטולים, ניהול העסק
+subject: bookings
+place: 5
 related: appointment-reminder-message, guide-booking-setup, booking-system-for-cosmetician
 image_alt: שלושה כיסאות ריקים במספרה מול מראה ארוכה ומדף עם מוצרי שיער
 image_credit: Guilherme Petri / Unsplash

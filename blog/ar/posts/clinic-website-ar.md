@@ -5,6 +5,8 @@ date: 2026-12-07
 updated: 2026-12-27
 keyword: تصميم موقع عيادة
 tags: عيادات, حجز المواعيد
+subject: fields
+place: 1
 related: salon-booking-ar, google-business-profile-ar, free-website-ar
 image_alt: غرفة علاج في عيادة أسنان مضيئة، فيها كرسي علاج باللونين الأبيض والفيروزي وخزائن بيضاء ونافذة واسعة
 image_credit: Benyamin Bohlouli / Unsplash

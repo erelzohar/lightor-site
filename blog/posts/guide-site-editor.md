@@ -7,6 +7,7 @@ kind: guide
 verified: 2026-10-29
 keyword: עריכת אתר בלייטור
 tags: עריכת האתר, בניית אתר
+subject: guides
 related: guide-build-a-site-with-lighty, guide-booking-setup, guide-owner-alerts
 image_alt: צילום מסך מלייטור: עורך האתר, עם האתר עצמו ולידו חלונית העריכה של אזור הפתיחה
 image_credit: מסך מתוך Lightor

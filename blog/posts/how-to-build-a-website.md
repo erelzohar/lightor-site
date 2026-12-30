@@ -3,9 +3,10 @@ title: איך לבנות אתר אינטרנט: 7 שלבים לכל מי שצר�
 description: איך לבנות אתר גם בלי ניסיון: 7 שלבים לעסק, לעצמאים, לסדנה או לאירוע, מההחלטה מה האתר צריך לעשות ועד הבדיקה בטלפון והפרסום.
 date: 2026-11-01
 updated: 2026-12-27
-featured: true
 keyword: איך לבנות אתר
 tags: בניית אתר, אתר לעסק, מתחילים
+subject: site
+place: 1
 related: what-is-landing-page, website-or-instagram, guide-build-a-site-with-lighty
 image_alt: מחברת פתוחה על שולחן עם סקיצה של אתר מצוירת ביד, ולידה טוש כתום
 image_credit: Compagnons / Unsplash

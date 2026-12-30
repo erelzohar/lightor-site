@@ -5,6 +5,8 @@ date: 2026-11-30
 updated: 2026-12-27
 keyword: לקוחות חוזרים
 tags: לקוחות, תורים, עסק קטן
+subject: bookings
+place: 4
 related: guide-customers, appointment-reminder-message, google-reviews
 image_alt: שתי נשים יושבות ליד שולחן לבן בסטודיו מואר ומחייכות זו לזו, ידה של אחת מונחת על ידה של השנייה
 image_credit: Maria Fernanda Pissioli / Unsplash
