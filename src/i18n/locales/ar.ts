@@ -349,7 +349,7 @@ export default {
       accessibility: 'بيان إمكانية الوصول'
     },
     // LT-1012: right before our address (Footer).
-    ask: 'لايتور منصة إسرائيلية لبناء المواقع. لديك سؤال؟',
+    ask: 'لأي سؤال -',
     copyright: '© 2026 Lightor. جميع الحقوق محفوظة.'
   }
 };

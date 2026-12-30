@@ -71,7 +71,8 @@ describes Lightor as a product for small businesses.
   the answer in all six languages in the same mission. When the languages of
   the product change, the table on the about page changes too.
 - The footer of every page has four groups (the product, what can be built,
-  help, the legal pages), and under them that sentence with the address.
+  help, the legal pages), and under them only the address: "For any questions -
+  support@lightor.app" ("לכל שאלה - support@lightor.app"; LT-1032).
 - The documents stand in the site's own frame since 2026-12-28: the terms, the
   privacy policy, the refund policy, how data is deleted, and the accessibility
   statement. In Hebrew `/terms.html`, `/privacy.html`, `/refund.html`,

@@ -354,7 +354,7 @@ export default {
       accessibility: 'Заявление о доступности'
     },
     // LT-1012: right before our address (Footer).
-    ask: 'Lightor - израильская платформа для создания сайтов. Есть вопрос?',
+    ask: 'По всем вопросам -',
     copyright: '© 2026 Lightor. Все права защищены.'
   }
 };

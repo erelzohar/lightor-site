@@ -362,7 +362,7 @@ export default {
       accessibility: 'Accessibility statement'
     },
     // LT-1012: right before our address (Footer).
-    ask: 'Lightor is an Israeli website builder. Questions?',
+    ask: 'For any questions -',
     copyright: '© 2026 Lightor. All rights reserved.'
   }
 };

@@ -38,7 +38,7 @@ const ORIGIN = 'https://lightor.app';
 const ADDRESS = 'support@lightor.app';
 const MAIL = `mailto:${ADDRESS}`;
 
-/** What each language calls Lightor, on the about page and in the footer (Erel, 2026-12-28: a website builder, not an app). */
+/** What each language calls Lightor on the about page (Erel, 2026-12-28: a website builder, not an app). */
 const LIGHTOR_IS = {
   he: 'Lightor היא מערכת ישראלית לבניית אתרים',
   en: 'Lightor is an Israeli website builder',
@@ -47,8 +47,8 @@ const LIGHTOR_IS = {
   es: 'Lightor es una plataforma israelí para crear sitios web',
   ru: 'Lightor - израильская платформа для создания сайтов',
 };
-/** The question after it in the footer, before the address. */
-const ASK = { he: 'שאלה?', en: 'Questions?', ar: 'لديك سؤال؟', fr: 'Une question\u00a0?', es: '¿Alguna pregunta?', ru: 'Есть вопрос?' };
+/** LT-1032: what stands before our address in the footer, and nothing else there (Erel, 2026-12-31). */
+const ASK = { he: 'לכל שאלה -', en: 'For any questions -', ar: 'لأي سؤال -', fr: 'Pour toute question -', es: 'Para cualquier pregunta -', ru: 'По всем вопросам -' };
 /** The footer's groups. What can be built is linked only in a language that has pages for it. */
 const GROUPS = {
   he: ['המוצר', 'מה בונים', 'עזרה', 'מידע'],
@@ -167,13 +167,13 @@ test("a button or a page the answers name is called what the dashboard calls it"
   }
 });
 
-test('Lightor is the same thing on the about page, in its search result and in the footer', () => {
+test('Lightor is the same thing on the about page and in its search result, and the footer only gives the address', () => {
   for (const lang of LANGS) {
     const { lead, seo } = TEXTS[lang].about;
     assert.ok(lead.startsWith(LIGHTOR_IS[lang]), `${lang}: ${lead}`);
     // French makes it one sentence there: "Lightor, plateforme israélienne de création de sites ...".
     assert.ok(seo.description.startsWith(LIGHTOR_IS[lang]) || lang === 'fr', `${lang}: ${seo.description}`);
-    assert.equal(i18n.getFixedT(lang)('footer.ask'), `${LIGHTOR_IS[lang]}. ${ASK[lang]}`, lang);
+    assert.equal(i18n.getFixedT(lang)('footer.ask'), ASK[lang], lang);
   }
   assert.match(TEXTS.fr.about.seo.description, /^Lightor, plateforme israélienne de création de sites /);
   assert.match(readFileSync('public/llms.txt', 'utf8'), /^- Lightor is an Israeli website builder\.$/m);
@@ -334,7 +334,7 @@ test('the footer: its groups, every link it has a name for, these pages, and und
     const help = groups.at(-2);
     assert.deepEqual(hrefsOf(help.links), [helpUrl(lang, ORIGIN), aboutUrl(lang, ORIGIN), '/#faq', registerUrl(lang), dashboardUrl(lang)], lang);
     const [ask, copyright] = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([, words]) => shown(words));
-    assert.equal(ask, `${LIGHTOR_IS[lang]}. ${ASK[lang]} ${ADDRESS}`, lang);
+    assert.equal(ask, `${ASK[lang]} ${ADDRESS}`, lang);
     assert.match(copyright, /^© \d{4} /, lang);
     namesNoOne(html, `${lang} footer`);
   }

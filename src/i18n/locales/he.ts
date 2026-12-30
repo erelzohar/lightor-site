@@ -363,7 +363,7 @@ export default {
       accessibility: 'הצהרת נגישות'
     },
     // LT-1012: right before our address (Footer).
-    ask: 'Lightor היא מערכת ישראלית לבניית אתרים. שאלה?',
+    ask: 'לכל שאלה -',
     copyright: '© 2026 לייטור. כל הזכויות שמורות.'
   }
 };

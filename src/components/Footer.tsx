@@ -156,7 +156,7 @@ const Footer = ({ home = '', quiet = false }: { home?: string; quiet?: boolean }
             </nav>
           ))}
         </div>
-        {/* LT-1012: what Lightor is and the one way to reach us. It names no person and no company (Erel, 2026-12-28). */}
+        {/* LT-1012, LT-1032: the one way to reach us. It names no person and no company (Erel, 2026-12-28). */}
         <div className="mt-[1.6rem] border-t border-white/10 pt-[1.1rem] text-center leading-[1.7] text-gray-400">
           <p>
             {t('footer.ask')} <MailLink className="whitespace-nowrap py-2 underline underline-offset-4 transition-colors hover:text-white" />

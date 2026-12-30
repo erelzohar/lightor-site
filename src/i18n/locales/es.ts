@@ -349,7 +349,7 @@ export default {
       accessibility: 'Declaración de accesibilidad'
     },
     // LT-1012: right before our address (Footer).
-    ask: 'Lightor es una plataforma israelí para crear sitios web. ¿Alguna pregunta?',
+    ask: 'Para cualquier pregunta -',
     copyright: '© 2026 Lightor. Todos los derechos reservados.'
   }
 };
