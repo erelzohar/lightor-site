@@ -73,7 +73,7 @@ test('the footer links the profiles of the page language', async () => {
 test("the blog's publisher carries the profiles of the post's language", () => {
   for (const L of BLOG_LANGS) {
     assert.deepEqual(publisherFor(L).sameAs, [...profileUrls(L.code), ...STORES], L.code);
-    const post = { path: `${L.base}x/`, title: 'T', description: 'D', date: '2026-12-12', words: 1000 };
+    const post = { path: `${L.base}x/`, title: 'T', description: 'D', date: '2026-12-12', words: 1000, subject: 'site' };
     const head = articleHead(post, L) + landingHead({ ...post, path: `${L.home}x/` }, L);
     for (const url of expected(L.code)) assert.ok(head.includes(JSON.stringify(url)), `${L.code}: ${url}`);
     for (const url of others(L.code)) assert.ok(!head.includes(url), `${L.code}: no ${url}`);

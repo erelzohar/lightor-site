@@ -16,6 +16,8 @@ import { BLUR_SCRIPT, BLUR_SIDE, blurSize, blurStyle, blurWebp } from '../script
 
 /** A preview file's most bytes. */
 const MAX_BYTES = 2048;
+/** LT-1027: and those of the small picture of a post's row, 264x198. */
+const MAX_THUMB_BYTES = 14 * 1024;
 const COVER = { width: 1200, height: 675 };
 
 test('the preview keeps the picture shape, its long side 128', () => {
@@ -93,11 +95,19 @@ const blogPages = () => {
 test("a built post draws its cover and a guide's screenshots from preview files", { skip }, async () => {
   let covers = 0;
   let screenshots = 0;
+  let thumbs = 0;
   for (const page of blogPages()) {
     const html = readFileSync(page, 'utf8');
     for (const tag of imgs(html)) {
       assert.doesNotMatch(tag, /data:image/, `${page}: a data address in an <img>`);
-      if (tag.includes('src="/blog/img/')) {
+      // LT-1027: a row's small picture is light enough to need no preview: a soft colour keeps its place.
+      const thumb = tag.match(/ src="(\/blog\/img\/[^"]+-thumb\.webp)"/)?.[1];
+      if (thumb) {
+        const file = join('dist', thumb);
+        assert.ok(existsSync(file), `${page}: no ${file}`);
+        assert.ok(statSync(file).size < MAX_THUMB_BYTES, `${file} is ${statSync(file).size} bytes`);
+        thumbs++;
+      } else if (tag.includes('src="/blog/img/')) {
         const preview = previewOf(tag);
         assert.match(preview || '', /^\/blog\/img\/[a-z0-9-]+-[0-9a-f]{8}-blur\.webp$/, `${page}: a cover without its preview: ${tag.slice(0, 200)}`);
         await checkFile(preview, page);
@@ -112,6 +122,7 @@ test("a built post draws its cover and a guide's screenshots from preview files"
     }
   }
   assert.ok(covers > 50, `${covers} covers`);
+  assert.ok(thumbs > 50, `${thumbs} small pictures`);
   assert.ok(screenshots > 10, `${screenshots} screenshots`);
 });
 

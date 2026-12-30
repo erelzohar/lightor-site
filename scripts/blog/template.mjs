@@ -13,6 +13,7 @@
  */
 import { BLOG_LANG, ORIGIN, dateIn, registerUrlFor } from './languages.mjs';
 import { profileUrls } from '../../src/lib/socialProfiles.mjs';
+import { subjectOf } from '../../src/blog/subjects.mjs';
 
 export { ORIGIN };
 const HE = BLOG_LANG.he;
@@ -142,6 +143,8 @@ export const articleHead = (post, L = HE) => {
     publisher: publisherFor(L),
     image: [image.url, ...(post.image ? [`${ORIGIN}${post.image.src1200}`] : [])],
     wordCount: post.words,
+    // LT-1027: its subject on the blog's page.
+    articleSection: subjectOf(L.code, post.subject).name,
     ...(post.keyword ? { keywords: post.keyword } : {}),
     isPartOf: { '@type': 'Blog', name: L.blogName, url: `${ORIGIN}${L.base}` },
     ...(post.video

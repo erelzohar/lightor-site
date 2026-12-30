@@ -1,9 +1,12 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Pause, Play, RotateCcw } from 'lucide-react';
 import SiteShell from '../components/SiteShell';
 import { SITES, shotBlurSrc, shotSrc, type ShowcaseSite } from '../components/showcaseSites';
-import { BODY_ATTR, type ArticlePost, type BlogData, type BlogImage, type BlogLang, type BlogVideo, type LandingPage as Landing, type PostCard } from './types';
-import { WORDS, withEntry, type BlogWords } from './words';
+import SubjectIcon from './SubjectIcon';
+import { Cta, Forward, Picture, Rows, Words, kept, useWords } from './parts';
+import type { Subject } from './subjects.mjs';
+import { BODY_ATTR, type ArticlePost, type BlogData, type BlogLang, type BlogVideo, type LandingPage as Landing, type PostCard, type PostRow } from './types';
+import { WORDS, withEntry } from './words';
 
 /**
  * LT-430: the blog, inside the same frame as the home page (navbar, footer,
@@ -18,16 +21,11 @@ import { WORDS, withEntry, type BlogWords } from './words';
  * same script; LT-766: in English too (/en/ai-website-builder/), and their
  * buttons open the wizard in the page's language on the page's entry
  * (`?for=shop`, `?for=booking`).
+ *
+ * LT-1027: the blog's own page, by subjects, is drawn on the build machine
+ * alone (BlogIndex.tsx) and arrives here as HTML; an article is told the one
+ * subject it belongs to, and nothing of the others.
  */
-
-/** The page's words (LT-715). */
-const Words = createContext<BlogWords>(WORDS.he);
-const useWords = () => useContext(Words);
-/** "Forward" in the page's direction: left in Hebrew and Arabic, right in English. */
-const Forward = ({ className }: { className: string }) => {
-  const Arrow = useWords().dir === 'rtl' ? ArrowLeft : ArrowRight;
-  return <Arrow className={className} aria-hidden="true" />;
-};
 
 /**
  * The home page's two soft glows (Hero.tsx): radial gradients, never blur
@@ -39,25 +37,6 @@ const Glows = () => (
     <div className="absolute -top-56 start-[30%] h-[38rem] w-[38rem] bg-[radial-gradient(closest-side,rgba(167,139,250,0.32),rgba(167,139,250,0.176)_55%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(109,40,217,0.32),rgba(109,40,217,0.176)_55%,transparent)]" />
     <div className="absolute top-16 -end-48 h-[34rem] w-[34rem] bg-[radial-gradient(closest-side,rgba(221,214,254,0.45),rgba(221,214,254,0.248)_55%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(91,33,182,0.26),rgba(91,33,182,0.143)_55%,transparent)]" />
   </div>
-);
-
-const Picture = ({ image, sizes, eager, className }: { image: BlogImage; sizes: string; eager?: boolean; className: string }) => (
-  <img
-    src={image.src1200}
-    srcSet={`${image.src640} 640w, ${image.src1200} 1200w`}
-    sizes={sizes}
-    width={image.width}
-    height={image.height}
-    alt={image.alt}
-    loading={eager ? 'eager' : 'lazy'}
-    decoding="async"
-    {...(eager ? { fetchpriority: 'high' } : {})}
-    // LT-898: the photo's small blurred copy shows until it arrives (the head script in blog.html drops it).
-    {...(image.blur
-      ? { 'data-lt-blur': 'wait', style: { backgroundImage: `url(${image.blur})`, backgroundSize: 'cover', backgroundPosition: 'center' } }
-      : {})}
-    className={className}
-  />
 );
 
 const COVER = 'aspect-[16/9] w-full rounded-3xl bg-gray-100 object-cover shadow-[0_24px_60px_rgba(76,29,149,0.16)] dark:bg-gray-900';
@@ -150,18 +129,14 @@ const CardChip = ({ post }: { post: PostCard }) => {
   return post.kind === 'guide' ? <Chip guide>{w.guideChip}</Chip> : post.tag ? <Chip>{post.tag}</Chip> : null;
 };
 
-const Crumbs = ({ inArticle }: { inArticle?: boolean }) => {
+const Crumbs = () => {
   const w = useWords();
   return (
-  <nav aria-label={w.crumbs.label} className="text-sm text-gray-600 dark:text-gray-400">
-    <a href={w.home} className="hover:text-violet-700 hover:underline dark:hover:text-violet-300">{w.crumbs.home}</a>
-    <span aria-hidden="true" className="mx-2">/</span>
-    {inArticle ? (
+    <nav aria-label={w.crumbs.label} className="text-sm text-gray-600 dark:text-gray-400">
+      <a href={w.home} className="hover:text-violet-700 hover:underline dark:hover:text-violet-300">{w.crumbs.home}</a>
+      <span aria-hidden="true" className="mx-2">/</span>
       <a href={w.blog} className="hover:text-violet-700 hover:underline dark:hover:text-violet-300">{w.crumbs.blog}</a>
-    ) : (
-      <span aria-current="page">{w.crumbs.blog}</span>
-    )}
-  </nav>
+    </nav>
   );
 };
 
@@ -174,97 +149,87 @@ const Meta = ({ post }: { post: PostCard }) => {
   );
 };
 
-/**
- * A card with the article's photo on top. `wide` spans the row with the photo
- * beside the text; `large` is one of the two cards at the top of the page.
- */
-const Card = ({ post, layout, headingLevel: H = 'h3' }: { post: PostCard; layout?: 'wide' | 'large'; headingLevel?: 'h2' | 'h3' }) => {
-  const featured = layout === 'wide';
-  const big = layout === 'wide' || layout === 'large';
-  return (
-  <li className={featured ? 'sm:col-span-2 lg:col-span-3' : undefined}>
+/** A card with the article's photo on top. */
+const Card = ({ post }: { post: PostCard }) => (
+  <li>
     <a
       href={post.path}
-      className={`flex h-full overflow-hidden rounded-3xl border border-gray-200 bg-white transition-[border-color,box-shadow] duration-200 hover:border-violet-300 hover:shadow-[0_12px_40px_rgba(76,29,149,0.12)] dark:border-gray-800 dark:bg-black dark:hover:border-violet-500/50 ${
-        featured ? 'flex-col md:flex-row' : 'flex-col'
-      }`}
+      className="flex h-full overflow-hidden rounded-3xl border border-gray-200 bg-white transition-[border-color,box-shadow] duration-200 hover:border-violet-300 hover:shadow-[0_12px_40px_rgba(76,29,149,0.12)] dark:border-gray-800 dark:bg-black dark:hover:border-violet-500/50 flex-col"
     >
-      <div className={`bg-gray-100 dark:bg-gray-900 ${featured ? 'md:w-[55%] md:shrink-0' : ''}`}>
+      <div className="bg-gray-100 dark:bg-gray-900">
         <Picture
           image={post.image}
-          sizes={featured ? '(min-width: 768px) 55vw, 100vw' : layout === 'large' ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'}
-          eager={big}
-          className={`aspect-[16/9] w-full object-cover ${featured ? 'md:aspect-auto md:h-full md:min-h-[20rem]' : ''}`}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="aspect-[16/9] w-full object-cover"
         />
       </div>
-      <div className={`flex flex-1 flex-col gap-3 p-6 ${featured ? 'md:justify-center md:p-10' : ''}`}>
+      <div className="flex flex-1 flex-col gap-3 p-6">
         <div><CardChip post={post} /></div>
-        <H className={`text-balance font-bold leading-snug text-gray-950 dark:text-white ${big ? 'text-2xl sm:text-3xl' : 'text-lg'}`}>
+        <h3 className="text-balance font-bold leading-snug text-gray-950 dark:text-white text-lg">
           {post.title}
-        </H>
-        <p className={`flex-1 text-gray-600 dark:text-gray-400 ${big ? 'text-lg' : ''}`}>{post.description}</p>
+        </h3>
+        <p className="flex-1 text-gray-600 dark:text-gray-400">{post.description}</p>
         <Meta post={post} />
       </div>
     </a>
   </li>
-  );
-};
+);
 
-/** The closing call to action, in the home page's own style; on a landing page, on its entry (LT-766). */
-const Cta = ({ title, text, entry }: { title?: string; text?: string; entry?: Landing['entry'] }) => {
+/** Cards for posts to read next, under a landing page. */
+const Related = ({ posts }: { posts: PostCard[] }) => {
   const w = useWords();
   return (
-  <aside
-    aria-labelledby="blog-cta-title"
-    className="relative mt-14 grid items-center gap-6 overflow-hidden rounded-[2rem] bg-violet-600 px-6 py-10 text-white sm:px-10 md:grid-cols-[1fr_auto]"
-  >
-    <div className="text-center md:text-start">
-      <h2 id="blog-cta-title" className="text-balance text-2xl font-bold sm:text-3xl">
-        {title || w.cta.title}
-      </h2>
-      <p className="mt-3 text-lg text-white/90">
-        {text || w.cta.text}
-      </p>
-      <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row md:justify-start">
-        <a
-          href={withEntry(w.registerUrl, entry)}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-lg font-bold text-violet-700 shadow-lg transition hover:bg-violet-50 sm:w-auto"
-        >
-          {w.cta.button}
-          <Forward className="h-5 w-5" />
-        </a>
-        <a
-          href={w.sitesUrl}
-          className="inline-flex w-full items-center justify-center rounded-full border border-white/50 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10 sm:w-auto"
-        >
-          {w.cta.sites}
-        </a>
-      </div>
-    </div>
-    <img
-      src="/lighty-cheer.webp"
-      alt=""
-      width={800}
-      height={800}
-      loading="lazy"
-      className="mx-auto w-36 drop-shadow-[0_18px_30px_rgba(40,0,80,0.35)] sm:w-48"
-    />
-  </aside>
-  );
-};
-
-/** Cards for other posts under a page: an article's "more in the blog", a landing page's reading list. */
-const Related = ({ posts, title, className = 'pb-20 pt-12' }: { posts: PostCard[]; title: string; className?: string }) =>
-  posts.length > 0 ? (
-    <section aria-labelledby="related-title" className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${className}`}>
-      <h2 id="related-title" className="text-2xl font-bold text-gray-950 sm:text-3xl dark:text-white">{title}</h2>
+    <section aria-labelledby="related-title" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12">
+      <h2 id="related-title" className="text-2xl font-bold text-gray-950 sm:text-3xl dark:text-white">{w.landing.related}</h2>
       <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((p) => <Card key={p.slug} post={p} />)}
       </ul>
     </section>
-  ) : null;
+  );
+};
 
-const Article = ({ post, related, html }: { post: ArticlePost; related: PostCard[]; html: string }) => {
+/** LT-1027: where a subject stands on the blog's page. */
+const placeOf = (subject: Subject, blog: string): string => `${blog}#${subject.key}`;
+/** Its colour. The guides stand on that page with none, and are lavender here. */
+const tintOf = (subject: Subject): string => `pg-${subject.tint ?? 'lavender'}`;
+
+/** LT-1027: an article's subject over its headline, where its tags were: those led nowhere, this leads to the rest of it. */
+const SubjectChip = ({ subject }: { subject: Subject }) => {
+  const w = useWords();
+  return (
+    <div className="pg bl-in">
+      <a href={placeOf(subject, w.blog)} className={`bl-chip ${tintOf(subject)}`}>
+        <SubjectIcon icon={subject.icon} />
+        <span>{kept(subject.name)}</span>
+      </a>
+    </div>
+  );
+};
+
+/** LT-1027: an article's end, in its subject's colour: three posts to go on to, and the way to all of the subject. */
+const Next = ({ subject, posts }: { subject: Subject; posts: PostRow[] }) => {
+  const w = useWords();
+  return (
+    <div className="pg bl-in">
+      <section className="bl-next" aria-labelledby="next-title">
+        <div className={`bl-subject ${tintOf(subject)}`}>
+          <h2 id="next-title" className="pg-title bl-name">{w.related}</h2>
+          <div className="bl-box">
+            <Rows rows={posts} />
+          </div>
+          <a href={placeOf(subject, w.blog)} className="bl-all">
+            <span>{kept(subject.all)}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={w.dir === 'rtl' ? 'M14.5 6.5 9 12l5.5 5.5' : 'M9.5 6.5 15 12l-5.5 5.5'} />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+const Article = ({ post, related, html }: { post: ArticlePost; related: PostRow[]; html: string }) => {
   const w = useWords();
   return (
   <>
@@ -272,13 +237,8 @@ const Article = ({ post, related, html }: { post: ArticlePost; related: PostCard
       <header className="relative isolate pt-28 sm:pt-36">
         <Glows />
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <Crumbs inArticle />
-          {(post.kind === 'guide' || post.tags.length > 0) && (
-            <div className="mt-5 flex flex-wrap gap-2">
-              {post.kind === 'guide' && <Chip guide>{w.guideChip}</Chip>}
-              {post.tags.map((t) => <Chip key={t}>{t}</Chip>)}
-            </div>
-          )}
+          <Crumbs />
+          <SubjectChip subject={post.subject} />
           <h1 className="text-balance mt-4 text-3xl font-bold leading-tight text-gray-950 sm:text-5xl sm:leading-tight dark:text-white">
             {post.title}
           </h1>
@@ -330,10 +290,10 @@ const Article = ({ post, related, html }: { post: ArticlePost; related: PostCard
           </nav>
         )}
         <div className="blog-prose mt-10" {...{ [BODY_ATTR]: '' }} dangerouslySetInnerHTML={{ __html: html }} />
-        <Cta title={post.ctaTitle} text={post.ctaText} />
+        <Cta title={post.ctaTitle} text={post.ctaText} className="mt-14" />
       </div>
     </article>
-    <Related posts={related} title={w.related} />
+    {related.length > 0 && <Next subject={post.subject} posts={related} />}
   </>
   );
 };
@@ -415,83 +375,11 @@ const LandingPage = ({ page, related, html, lang }: { page: Landing; related: Po
         <div className="blog-prose mt-14 sm:mt-16" {...{ [BODY_ATTR]: '' }} dangerouslySetInnerHTML={{ __html: html }} />
       </div>
     </article>
-    <Related posts={related} title={w.landing.related} className="pt-12" />
+    {related.length > 0 && <Related posts={related} />}
     <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
-      <Cta title={page.ctaTitle} text={page.ctaText} entry={page.entry} />
+      <Cta title={page.ctaTitle} text={page.ctaText} entry={page.entry} className="mt-14" />
     </div>
   </>
-  );
-};
-
-/**
- * The top of the blog's page: up to two pinned posts (`featured: true`), or
- * else the newest guide and the newest article, so one niche article never
- * stands there alone.
- */
-const topOf = (posts: PostCard[]): PostCard[] => {
-  const pinned = posts.filter((p) => p.featured).slice(0, 2);
-  if (pinned.length) return pinned;
-  return [posts.find((p) => p.kind === 'guide'), posts.find((p) => p.kind !== 'guide')].filter((p): p is PostCard => !!p);
-};
-
-const Index = ({ posts }: { posts: PostCard[] }) => {
-  const w = useWords();
-  const top = topOf(posts);
-  const rest = posts.filter((p) => !top.includes(p));
-  const guides = rest.filter((p) => p.kind === 'guide');
-  const articles = rest.filter((p) => p.kind !== 'guide');
-  const guideCount = posts.filter((p) => p.kind === 'guide').length;
-  const articleCount = posts.length - guideCount;
-  const jump = 'inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white/70 px-4 py-2 font-semibold text-gray-800 transition-colors hover:border-violet-300 hover:text-violet-700 dark:border-gray-800 dark:bg-black/40 dark:text-gray-200 dark:hover:text-violet-300';
-  return (
-    <>
-      <section className="relative isolate pt-28 sm:pt-36" aria-labelledby="blog-title">
-        <Glows />
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div>
-            <Crumbs />
-            <h1 id="blog-title" className="text-balance mt-6 text-4xl font-bold text-gray-950 sm:text-6xl dark:text-white">
-              <span className="text-violet-600 dark:text-violet-400">{w.index.title}</span>
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg text-gray-600 sm:text-xl dark:text-gray-400">
-              {w.index.intro}
-            </p>
-            {/* LT-715: the jumps only where both parts have posts (an English or Arabic blog may have no guides). */}
-            {guideCount > 0 && articleCount > 0 && (
-              <nav aria-label={w.index.jump} className="mt-6 flex flex-wrap gap-3">
-                <a href="#guides" className={jump}>{`${w.index.guides} `}<span className="text-violet-600 dark:text-violet-400">{guideCount}</span></a>
-                <a href="#articles" className={jump}>{`${w.index.articles} `}<span className="text-violet-600 dark:text-violet-400">{articleCount}</span></a>
-              </nav>
-            )}
-          </div>
-        </div>
-      </section>
-      <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
-        <section aria-label={w.index.featured}>
-          <ul className={`grid gap-5 ${top.length > 1 ? 'lg:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
-            {top.map((p) => <Card key={p.slug} post={p} layout={top.length > 1 ? 'large' : 'wide'} headingLevel="h2" />)}
-          </ul>
-        </section>
-        {guides.length > 0 && (
-          <section id="guides" aria-labelledby="guides-title" className="mt-14">
-            <h2 id="guides-title" className="text-2xl font-bold text-gray-950 sm:text-3xl dark:text-white">{w.index.guides}</h2>
-            <p className="mt-2 text-gray-600 dark:text-gray-400">{w.index.guidesIntro}</p>
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {guides.map((p) => <Card key={p.slug} post={p} />)}
-            </ul>
-          </section>
-        )}
-        {articles.length > 0 && (
-          <section id="articles" aria-labelledby="articles-title" className="mt-14">
-            <h2 id="articles-title" className="text-2xl font-bold text-gray-950 sm:text-3xl dark:text-white">{w.index.articles}</h2>
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {articles.map((p) => <Card key={p.slug} post={p} />)}
-            </ul>
-          </section>
-        )}
-        <Cta />
-      </div>
-    </>
   );
 };
 
@@ -500,13 +388,19 @@ const BlogApp = ({ data, html }: { data: BlogData; html: string }) => {
   return (
     <Words.Provider value={words}>
       {/* A landing page is not part of the blog: the navbar marks no page as current. */}
-      <SiteShell home={words.home} current={data.kind === 'landing' ? undefined : 'blog'} entry={data.kind === 'landing' ? data.page.entry : undefined} openingStart={data.kind === 'landing'}>
+      <SiteShell
+        home={words.home}
+        current={data.kind === 'landing' ? undefined : 'blog'}
+        entry={data.kind === 'landing' ? data.page.entry : undefined}
+        openingStart={data.kind === 'landing'}
+        top={data.kind === 'index' ? 'violet' : undefined}
+      >
         {data.kind === 'article' ? (
           <Article post={data.post} related={data.related} html={html} />
         ) : data.kind === 'landing' ? (
           <LandingPage page={data.page} related={data.related} html={html} lang={data.lang ?? 'he'} />
         ) : (
-          <Index posts={data.posts} />
+          <div className="pg bl" {...{ [BODY_ATTR]: '' }} dangerouslySetInnerHTML={{ __html: html }} />
         )}
       </SiteShell>
     </Words.Provider>

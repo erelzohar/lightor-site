@@ -47,6 +47,7 @@ import { ORIGIN, TITLE_LIMIT, articleHead, charCount, dateLabel, docTitle, esc, 
 import { BLOG_LANG, BLOG_LANGS, ENTRIES, pagesDir, postsDir } from './languages.mjs';
 import { blurStyle, blurWebp } from '../blur.mjs';
 import { keepMail } from '../keep-mail.mjs';
+import { GUIDES_SUBJECT, SUBJECTS, subjectOf, titleLines } from '../../src/blog/subjects.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const HE = BLOG_LANG.he;
@@ -381,6 +382,12 @@ const loadPosts = (L = HE) => {
     if (!KINDS.includes(kind)) fail(file, `kind "${kind}" is not one of ${KINDS.join(', ')}`);
     if (kind === 'guide' && (!validDate(meta.verified || '') || meta.verified > today))
       fail(file, 'a guide needs "verified: YYYY-MM-DD", the day its steps were checked in the product');
+    // LT-1027: where it stands on the blog's page. The guides have a subject of their own.
+    const subjects = SUBJECTS[L.code].map(({ key }) => key).filter((key) => (key === GUIDES_SUBJECT) === (kind === 'guide'));
+    if (!subjects.includes(meta.subject)) fail(file, `"subject" is ${meta.subject ? `"${meta.subject}"` : 'missing'}: one of ${subjects.join(', ')} (src/blog/subjects.mjs, blog/README.md "Subjects")`);
+    if (meta.place && !/^[1-9]\d*$/.test(meta.place)) fail(file, `place "${meta.place}" is not a whole number from 1 (blog/README.md "Subjects")`);
+    const taken = meta.place && posts.find((p) => p.subject === meta.subject && p.place === Number(meta.place));
+    if (taken) fail(file, `"place: ${meta.place}" in "${meta.subject}" is taken by ${taken.file}; one post to a place (blog/README.md "Subjects")`);
     if (meta.video) {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.video)) fail(file, `video "${meta.video}" must be a file name in blog/videos, without its extension`);
       for (const ext of ['mp4', 'webm', 'jpg'])
@@ -406,7 +413,8 @@ const loadPosts = (L = HE) => {
       tags: list(meta.tags),
       relatedSlugs: list(meta.related),
       kind,
-      featured: meta.featured === 'true',
+      subject: meta.subject,
+      ...(meta.place ? { place: Number(meta.place) } : {}),
       verified: meta.verified || '',
       imageAlt: meta.image_alt || '',
       imageCredit: meta.image_credit || '',
@@ -554,14 +562,14 @@ const checkRoot = (pages) => {
   }
 };
 
-/** Up to three: the ones the article names, then those sharing most tags, then the newest. */
+/** Up to three: the ones the post names, then those of its subject (LT-1027), then those sharing most tags, then the newest. */
 const relatedFor = (post, posts) => {
   const bySlug = new Map(posts.map((p) => [p.slug, p]));
   const picked = post.relatedSlugs.map((s) => bySlug.get(s)).filter(Boolean);
   const rest = posts
     .filter((p) => p !== post && !picked.includes(p))
-    .map((p) => ({ p, shared: p.tags.filter((t) => post.tags.includes(t)).length }))
-    .sort((a, b) => b.shared - a.shared || b.p.date.localeCompare(a.p.date))
+    .map((p) => ({ p, own: p.subject === post.subject ? 1 : 0, shared: p.tags.filter((t) => post.tags.includes(t)).length }))
+    .sort((a, b) => b.own - a.own || b.shared - a.shared || b.p.date.localeCompare(a.p.date))
     .map(({ p }) => p);
   return [...picked, ...rest].slice(0, 3);
 };
@@ -694,9 +702,10 @@ const write = (rel, content) => {
 
 /**
  * Every article has a photo at blog/images/<slug>.jpg (landscape, at least
- * 1200x630). The build cuts it into two 16:9 webp sizes for the page and a
- * 1200x630 jpg for share previews, named by the photo's hash so a new photo
- * is never served from an old cache.
+ * 1200x630). The build cuts it into two 16:9 webp sizes for the page, a small
+ * 4:3 one for its row on the blog's page (LT-1027) and a 1200x630 jpg for
+ * share previews, named by the photo's hash so a new photo is never served
+ * from an old cache.
  */
 const preparePhotos = async (posts) => {
   const jobs = [];
@@ -712,11 +721,12 @@ const preparePhotos = async (posts) => {
     else if (width / height < 1.3) fail(`blog/images/${post.slug}.jpg`, `${width}x${height} is not landscape (at least 4:3)`);
     const base = `/blog/img/${post.slug}-${createHash('sha1').update(buf).digest('hex').slice(0, 8)}`;
     // LT-898: the blur preview, a file cut as the page's 16:9 sizes are (cover, centre), written by writePhotos.
-    post.image = { src640: `${base}-640.webp`, src1200: `${base}-1200.webp`, width: 1200, height: 675, alt: post.imageAlt, blur: `${base}-blur.webp` };
+    post.image = { src640: `${base}-640.webp`, src1200: `${base}-1200.webp`, width: 1200, height: 675, alt: post.imageAlt, blur: `${base}-blur.webp`, thumb: `${base}-thumb.webp` };
     post.og = { url: `${ORIGIN}${base}-og.jpg`, width: 1200, height: 630, alt: post.imageAlt };
     jobs.push(
       [buf, 640, 360, `${base}-640.webp`],
       [buf, 1200, 675, `${base}-1200.webp`],
+      [buf, 264, 198, `${base}-thumb.webp`],
       [buf, 1200, 630, `${base}-og.jpg`],
       [buf, 1200, 675, `${base}-blur.webp`],
     );
@@ -764,7 +774,7 @@ const writePhotos = (jobs) =>
       // LT-898: the blur preview (scripts/blur.mjs), cut as the 16:9 sizes are.
       if (path.endsWith('-blur.webp')) return writeFileSync(out, await blurWebp(buf, { width: w, height: h }));
       const img = sharp(buf).resize(w, h, { fit: 'cover', position: path.endsWith('-og.jpg') ? 'attention' : 'centre' });
-      return (path.endsWith('.jpg') ? img.jpeg({ quality: 82, mozjpeg: true }) : img.webp({ quality: 78 })).toFile(out);
+      return (path.endsWith('.jpg') ? img.jpeg({ quality: 82, mozjpeg: true }) : img.webp({ quality: path.endsWith('-thumb.webp') ? 72 : 78 })).toFile(out);
     }),
     // Screenshots keep every pixel of text sharp: a light resize, a high quality.
     ...shotJobs.map(([buf, w, h, path]) => {
@@ -780,20 +790,38 @@ const writePhotos = (jobs) =>
     }),
   ]);
 
-/** What the page's React code gets (src/blog/types.ts): dates already written out in the post's language. */
-const card = (p) => ({
-  slug: p.slug,
-  path: p.path,
+/** What the page's React code gets of a post (src/blog/types.ts): dates already written out in the post's language, and no small picture: that is a row's. */
+const textsOf = ({ image: { thumb, ...image }, ...p }) => ({
   title: p.title,
   description: p.description,
   date: p.date,
   dateLabel: dateLabel(p.date, BLOG_LANG[p.lang] || HE),
   minutes: p.minutes,
-  image: p.image,
+  image,
+});
+
+/** A post on a landing page. */
+const card = (p) => ({
+  slug: p.slug,
+  path: p.path,
+  ...textsOf(p),
   kind: p.kind,
-  ...(p.featured ? { featured: true } : {}),
   ...(p.tags[0] ? { tag: p.tags[0] } : {}),
 });
+
+/** LT-1027: a post at another one's end. */
+const row = (p) => ({ path: p.path, lines: titleLines(p.title), thumb: p.image.thumb });
+
+/** LT-1027: a post on the blog's page, and what its order there is made from. */
+const onIndex = (p) => ({ slug: p.slug, path: p.path, title: p.title, date: p.date, kind: p.kind, subject: p.subject, place: p.place, image: p.image });
+
+/** LT-1027: every post has its one link on the page of its language, so none is lost in the arranging. */
+const checkIndex = (html, posts, L) => {
+  for (const post of posts) {
+    const links = html.split(`href="${post.path}"`).length - 1;
+    if (links !== 1) fail(post.file, `${L.base} has ${links} links to it, not one`);
+  }
+};
 
 /** LT-698: what a landing page's React code gets: its own fields and its related posts as cards (LT-766: in its language). */
 const landingData = (lp, posts, L = HE, twin = null) => {
@@ -825,8 +853,8 @@ const articleData = (post, related, L = HE) => ({
   kind: 'article',
   ...langOf(L),
   post: {
-    ...card(post),
-    tags: post.tags,
+    ...textsOf(post),
+    subject: subjectOf(L.code, post.subject),
     ...(post.video ? { video: post.video } : {}),
     credit: post.imageCredit,
     ...(post.verified ? { verified: post.verified, verifiedLabel: dateLabel(post.verified, L) } : {}),
@@ -835,7 +863,7 @@ const articleData = (post, related, L = HE) => ({
     ...(post.ctaTitle ? { ctaTitle: post.ctaTitle } : {}),
     ...(post.ctaText ? { ctaText: post.ctaText } : {}),
   },
-  related: related.map(card),
+  related: related.map(row),
 });
 
 /** A shell vite built. It leaves dist (it is no page of its own); a second run uses the copy. */
@@ -868,7 +896,7 @@ const main = async () => {
     console.error('✗ blog: dist-ssr/entry-server.js is missing - run `npm run build`.');
     process.exit(1);
   }
-  const { render, showcaseSites, productPage } = await import(pathToFileURL(entry).href);
+  const { render, showcaseSites, productPage, blogIndex } = await import(pathToFileURL(entry).href);
   // LT-766: a language's showcase sites (the page's phones); an older entry knew Hebrew only.
   const showcaseOf = (L) => (typeof showcaseSites === 'function' ? showcaseSites(L.code) : []);
 
@@ -906,7 +934,10 @@ const main = async () => {
   if (!errors.length) {
     for (const [L, list] of blogs) {
       for (const post of list) pages.push([relOf(post), await page(articleHead(post, L), articleData(post, relatedFor(post, list), L), post.html, L)]);
-      if (list.length) pages.push([`${L.base.slice(1)}index.html`, await page(indexHead(list, L, withIndex), { kind: 'index', ...langOf(L), posts: list.map(card) }, '', L)]);
+      if (!list.length) continue;
+      const html = blogIndex(L.code, list.map(onIndex), todayIL());
+      checkIndex(html, list, L);
+      pages.push([`${L.base.slice(1)}index.html`, await page(indexHead(list, L, withIndex), { kind: 'index', ...langOf(L) }, html, L)]);
     }
     for (const lp of landing) {
       const L = BLOG_LANG[lp.lang];

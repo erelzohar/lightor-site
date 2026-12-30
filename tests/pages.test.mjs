@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import sharp from 'sharp';
+import { BLOG_LANGS } from '../scripts/blog/languages.mjs';
 import { keepMail } from '../scripts/keep-mail.mjs';
 import Footer from '../src/components/Footer.tsx';
 import Navbar from '../src/components/Navbar.tsx';
@@ -540,7 +541,9 @@ test('in the built site the bar is white on the pages that open on violet alone,
   const white = pages.filter(([, html]) => / data-on="violet"/.test(html)).map(([file]) => file);
   const documents = (names) => names.flatMap((name) => LANGS.map((lang) => legalUrl(name, lang)));
   const products = Object.entries(PRODUCTS).flatMap(([lang, pages]) => Object.keys(pages).map((slug) => `/${lang === 'he' ? '' : `${lang}/`}${slug}/`));
-  assert.deepEqual(white.sort(), [...PAGES.map(({ path }) => path), ...products, ...documents(DOCUMENTS), '/404.html'].map(fileOf).sort());
+  // LT-1027: and the blog's page, in each language that has one.
+  const blogs = BLOG_LANGS.map(({ base }) => base);
+  assert.deepEqual(white.sort(), [...PAGES.map(({ path }) => path), ...products, ...blogs, ...documents(DOCUMENTS), '/404.html'].map(fileOf).sort());
   const named = pages.filter(([, html]) => /EZ\s*Webs/i.test(html)).map(([file]) => file);
   const allowed = [...documents(DOCUMENTS.filter((name) => name !== 'data-deletion')), '/pricing.html', ...LANGS.filter((lang) => lang !== 'he').map((lang) => `/${lang}/pricing/`)].map(fileOf);
   assert.deepEqual(named.filter((file) => !allowed.includes(file)), []);
@@ -550,7 +553,7 @@ test('in the built site the bar is white on the pages that open on violet alone,
 /* ---------- the style ---------- */
 
 test('no size on these pages is in px, and nothing on them moves', () => {
-  for (const file of ['src/pages/pages.css', 'src/pages/agent.css', 'src/components/how-panel.css', 'src/components/question-lines.css', 'src/components/until-fonts.css']) {
+  for (const file of ['src/pages/pages.css', 'src/pages/agent.css', 'src/components/how-panel.css', 'src/components/question-lines.css', 'src/components/until-fonts.css', 'src/blog/subjects.css']) {
     const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     assert.doesNotMatch(css, /\d\s*px\b/, file);
     assert.doesNotMatch(css, /animation|transition|@keyframes/, file);
@@ -568,7 +571,7 @@ test("a question's line on the agent's page, which stands closer to the next one
   assert.ok(around + title + underOpen >= 2.75, `open: ${around + title + underOpen}rem`);
 });
 
-test("what stands in for the letters until they arrive is written once, comes from the device, and is on the home, on the agent's page, on the prices and on the product pages", { skip }, () => {
+test("what stands in for the letters until they arrive is written once, comes from the device, and is on the home, on the agent's page, on the prices, on the product pages and on the blog's page", { skip }, () => {
   const faces = readFileSync('src/components/until-fonts.css', 'utf8').match(/^@font-face .*$/gm);
   const written = new Set(faces.map((face) => face.match(/font-family: '(Until [^']+)'/)[1]));
   for (const face of faces) {
@@ -577,7 +580,7 @@ test("what stands in for the letters until they arrive is written once, comes fr
     // As wide as the letters it stands in for, and for no others: Arabic is the system's own before and after.
     assert.match(face, /size-adjust: [\d.]+%; unicode-range: (?:U\+0-4FF, U\+2000-206F|U\+590-5FF|U\+400-4FF|U\+20);/, face);
   }
-  for (const [file, path] of [['src/components/hero.css', '/'], ['src/pages/agent.css', agentUrl('en')], ['src/pricing/pricing.css', pricingUrl('en')], ['src/products/product.css', '/booking-system/']]) {
+  for (const [file, path] of [['src/components/hero.css', '/'], ['src/pages/agent.css', agentUrl('en')], ['src/pricing/pricing.css', pricingUrl('en')], ['src/products/product.css', '/booking-system/'], ['src/blog/subjects.css', '/blog/']]) {
     const css = readFileSync(file, 'utf8');
     assert.doesNotMatch(css, /@font-face/, file);
     const named = css.match(/'Until [^']+'/g).map((name) => name.slice(1, -1));

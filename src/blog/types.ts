@@ -6,6 +6,8 @@
  * Dates arrive already written out in the page's language, so the server and
  * the browser print the same text.
  */
+import type { Subject } from './subjects.mjs';
+
 /** An article's photo, cut by the build into two 16:9 sizes (blog/images/<slug>.jpg). */
 export interface BlogImage {
   src640: string;
@@ -17,21 +19,38 @@ export interface BlogImage {
   blur?: string;
 }
 
-export interface PostCard {
-  slug: string;
-  path: string;
+/** What a post says of itself, on a card and over its own text. */
+interface PostText {
   title: string;
   description: string;
   date: string;
   dateLabel: string;
   minutes: number;
   image: BlogImage;
+}
+
+export interface PostCard extends PostText {
+  slug: string;
+  path: string;
   /** A guide shows how to do something in Lightor itself; an article is general advice. */
   kind: 'article' | 'guide';
   /** The article's first tag, shown as a chip. */
   tag?: string;
-  /** Pinned to the top of the blog's page (`featured: true`). */
-  featured?: boolean;
+}
+
+/** LT-1027: a post as a row: a small picture, and its title in two lines (subjects.mjs, `titleLines`). */
+export interface PostRow {
+  path: string;
+  lines: [string, string];
+  thumb: string;
+}
+
+/** LT-1027: what the blog's page draws of a post, and what its order there is made from. */
+export interface IndexPost extends Pick<PostCard, 'slug' | 'path' | 'title' | 'date' | 'kind'> {
+  /** Its place on the page: subjects.mjs, blog/README.md "Subjects". */
+  subject: string;
+  place?: number;
+  image: BlogImage & { thumb: string };
 }
 
 /** A short silent clip shown instead of the photo at the top (blog/videos/<name>). */
@@ -46,8 +65,9 @@ export interface BlogVideo {
   alt: string;
 }
 
-export interface ArticlePost extends PostCard {
-  tags: string[];
+export interface ArticlePost extends PostText {
+  /** LT-1027: over the headline and at the end, each a way to the rest of the subject. */
+  subject: Subject;
   video?: BlogVideo;
   /** Who took the photo, as "Name / Unsplash". */
   credit: string;
@@ -90,11 +110,12 @@ export interface LandingPage {
 export type BlogLang = 'he' | 'en' | 'ar';
 
 export type BlogData = (
-  | { kind: 'article'; post: ArticlePost; related: PostCard[] }
-  | { kind: 'index'; posts: PostCard[] }
+  | { kind: 'article'; post: ArticlePost; related: PostRow[] }
+  /** LT-1027: the blog's page is all in its HTML (BlogIndex.tsx). */
+  | { kind: 'index' }
   | { kind: 'landing'; page: LandingPage; related: PostCard[] }
 ) & { lang?: Exclude<BlogLang, 'he'> };
 
-/** The element that holds an article's text, read back by the browser before it takes over. */
+/** The element that holds a page's HTML (an article's text, the whole of the blog's page), read back by the browser before it takes over. */
 export const BODY_ATTR = 'data-blog-body';
 export const DATA_ID = 'lt-blog-data';

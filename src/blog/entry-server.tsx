@@ -7,6 +7,7 @@ import { SITES } from '../components/showcaseSites';
 import ProductApp, { type ProductData } from '../products/ProductApp';
 
 export { productPage } from '../products/render';
+export { blogIndex } from './render';
 
 /**
  * LT-430: built by `vite build --ssr` into dist-ssr/ and called by

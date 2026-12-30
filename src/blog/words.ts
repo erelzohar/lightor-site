@@ -39,12 +39,27 @@ export interface BlogWords {
   cta: { title: string; text: string; button: string; sites: string };
   /** LT-698, LT-766: a landing page's own words around its text. */
   landing: { button: string; sites: string; phones: string; phoneAlt: (name: string) => string; related: string };
-  index: { title: string; intro: string; jump: string; guides: string; guidesIntro: string; articles: string; featured: string };
+  /** LT-1027: the blog's page, by subjects (BlogIndex.tsx). Their names are in subjects.mjs. */
+  index: {
+    title: string;
+    intro: string;
+    /** The tiles at the top, for a screen reader. */
+    board: string;
+    /** What a subject has, on its tile: articles, or guides. */
+    articles: (n: number) => string;
+    guides: (n: number) => string;
+    /** What a drawer keeps, on its line. */
+    more: (n: number) => string;
+    moreGuides: (n: number) => string;
+    guidesIntro: string;
+    /** On the pictures of the two newest articles. */
+    fresh: string;
+  };
 }
 
-/** Arabic counts minutes with the noun's dual and plural (one, two, 3-10, 11 and up). */
-const arMinutes = (n: number): string =>
-  n === 1 ? 'دقيقة واحدة' : n === 2 ? 'دقيقتان' : n % 100 >= 3 && n % 100 <= 10 ? `${n} دقائق` : `${n} دقيقة`;
+/** Arabic counts with the noun's dual and plural: one, two, 3-10, 11 and up. */
+const arCount = (n: number, one: string, two: string, few: string, many: string): string =>
+  n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? few : many}`;
 
 export const WORDS: Record<BlogLang, BlogWords> = {
   he: {
@@ -60,7 +75,7 @@ export const WORDS: Record<BlogLang, BlogWords> = {
     verified: ['כל שלב במדריך נבדק במערכת עצמה ב-', '.'],
     photoBy: 'צילום: ',
     toc: 'בכתבה',
-    related: 'עוד בבלוג',
+    related: 'להמשך קריאה',
     guideChip: 'מדריך ללייטור',
     video: { play: 'הפעלת הסרטון', pause: 'עצירת הסרטון', replay: 'הפעלה מההתחלה', caption: 'סרטון קצר, בלי קול, מהמסכים של Lightor' },
     cta: {
@@ -77,13 +92,15 @@ export const WORDS: Record<BlogLang, BlogWords> = {
       related: 'כתבות שכדאי לקרוא',
     },
     index: {
-      title: 'בלוג',
-      intro: 'מדריכים קצרים ומעשיים: איך בונים אתר, מקבלים תורים ולידים אונליין, שולחים תזכורות ללקוחות ומופיעים בגוגל.',
-      jump: 'בבלוג',
-      guides: 'מדריכים ללייטור',
+      title: 'הבלוג של Lightor',
+      intro: 'מדריכים קצרים ומעשיים. על מה תרצו לקרוא?',
+      board: 'נושאים',
+      articles: (n) => (n === 1 ? 'כתבה אחת' : `${n} כתבות`),
+      guides: (n) => (n === 1 ? 'מדריך אחד' : `${n} מדריכים`),
+      more: (n) => (n === 1 ? 'עוד כתבה אחת' : `עוד ${n} כתבות`),
+      moreGuides: (n) => (n === 1 ? 'עוד מדריך אחד' : `עוד ${n} מדריכים`),
       guidesIntro: 'צעד אחר צעד, עם צילומי מסך מהמערכת עצמה.',
-      articles: 'כתבות',
-      featured: 'מומלץ',
+      fresh: 'חדש',
     },
   },
   en: {
@@ -99,7 +116,7 @@ export const WORDS: Record<BlogLang, BlogWords> = {
     verified: ['Every step in this guide was checked in Lightor itself on ', '.'],
     photoBy: 'Photo: ',
     toc: 'In this article',
-    related: 'More from the blog',
+    related: 'Keep reading',
     guideChip: 'Lightor guide',
     video: { play: 'Play the video', pause: 'Pause the video', replay: 'Play from the start', caption: "A short silent clip of Lightor's screens" },
     cta: {
@@ -116,13 +133,15 @@ export const WORDS: Record<BlogLang, BlogWords> = {
       related: 'Worth reading next',
     },
     index: {
-      title: 'Blog',
-      intro: 'Short, practical guides: building a website, taking bookings and inquiries online, reminding customers and getting found on Google.',
-      jump: 'In the blog',
-      guides: 'Lightor guides',
+      title: 'The Lightor blog',
+      intro: 'Short, practical guides. What would you like to read about?',
+      board: 'Topics',
+      articles: (n) => (n === 1 ? '1 article' : `${n} articles`),
+      guides: (n) => (n === 1 ? '1 guide' : `${n} guides`),
+      more: (n) => (n === 1 ? '1 more article' : `${n} more articles`),
+      moreGuides: (n) => (n === 1 ? '1 more guide' : `${n} more guides`),
       guidesIntro: 'Step by step, with screenshots from Lightor itself.',
-      articles: 'Articles',
-      featured: 'Featured',
+      fresh: 'New',
     },
   },
   ar: {
@@ -132,13 +151,13 @@ export const WORDS: Record<BlogLang, BlogWords> = {
     registerUrl: 'https://register.lightor.app/?lang=ar',
     sitesUrl: '/ar/sites',
     crumbs: { label: 'مسار التنقل', home: 'لايتور', blog: 'المدونة' },
-    minutes: (n) => [`مدة القراءة: ${arMinutes(n)}`],
+    minutes: (n) => [`مدة القراءة: ${arCount(n, 'دقيقة واحدة', 'دقيقتان', 'دقائق', 'دقيقة')}`],
     byline: 'فريق لايتور',
     updated: ' · حُدّث في ',
     verified: ['جُرّبت كل خطوة في هذا الدليل في لايتور نفسه في ', '.'],
     photoBy: 'تصوير: ',
     toc: 'في هذا المقال',
-    related: 'المزيد من المدونة',
+    related: 'تابعوا القراءة',
     guideChip: 'دليل لايتور',
     video: { play: 'تشغيل الفيديو', pause: 'إيقاف الفيديو', replay: 'التشغيل من البداية', caption: 'فيديو قصير بلا صوت من شاشات Lightor' },
     cta: {
@@ -155,13 +174,15 @@ export const WORDS: Record<BlogLang, BlogWords> = {
       related: 'مقالات تستحق القراءة',
     },
     index: {
-      title: 'المدونة',
-      intro: 'أدلة قصيرة وعملية: كيف تبنون موقعًا، وتستقبلون الحجوزات والاستفسارات عبر الإنترنت، وتظهرون في Google.',
-      jump: 'في المدونة',
-      guides: 'أدلة لايتور',
+      title: 'مدونة لايتور',
+      intro: 'أدلة قصيرة وعملية. ماذا تودون أن تقرؤوا؟',
+      board: 'المواضيع',
+      articles: (n) => arCount(n, 'مقال واحد', 'مقالان', 'مقالات', 'مقالًا'),
+      guides: (n) => arCount(n, 'دليل واحد', 'دليلان', 'أدلة', 'دليلًا'),
+      more: (n) => arCount(n, 'مقال آخر', 'مقالان آخران', 'مقالات أخرى', 'مقالًا آخر'),
+      moreGuides: (n) => arCount(n, 'دليل آخر', 'دليلان آخران', 'أدلة أخرى', 'دليلًا آخر'),
       guidesIntro: 'خطوة بخطوة، مع صور شاشة من لايتور نفسه.',
-      articles: 'مقالات',
-      featured: 'مختارات',
+      fresh: 'جديد',
     },
   },
 };

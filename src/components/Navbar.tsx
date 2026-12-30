@@ -236,7 +236,8 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
                     href={l.href}
                     aria-current={l.current ? 'page' : undefined}
                     className={`whitespace-nowrap rounded-lg py-2 font-medium transition-colors ${bar.link} ${
-                      l.current ? 'text-violet-700 dark:text-violet-300' : look.link
+                      // LT-1027: over the violet it is white, as the others are.
+                      l.current && !onViolet ? 'text-violet-700 dark:text-violet-300' : look.link
                     }`}
                   >
                     {l.label}

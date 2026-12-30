@@ -1,0 +1,231 @@
+/*
+ * LT-1027: the blog by subjects: its page (BlogIndex.tsx), and in an article
+ * the subject over the headline and the card at the end (BlogApp.tsx), on top
+ * of what every inner page has (src/pages/pages.css). Written the same way:
+ * the phone's layout first, the page's own width decides (@container), whose
+ * rem grows with the accessibility menu's larger text; sizes are rem, % or a
+ * share of the screen, and nothing moves. An article's own text is blog.css.
+ * The built page has pages.css after this one, so what changes a rule of it
+ * names more than one class.
+ */
+.bl,
+.bl-in {
+  /* What is white on the page or on a subject's colour: the rows, the guides' tile and their drawer. */
+  --bl-box: #fff;
+  /* "New", on a picture. */
+  --bl-new: #6d28d9;
+}
+.dark :is(.bl, .bl-in) { --bl-box: #2a2145; }
+.a11y-contrast :is(.bl, .bl-in) { --bl-new: #4c1d95; }
+
+/* Until the page's letters arrive, others as wide stand in for them (src/components/until-fonts.css): a line ends where it will end, and nothing jumps. */
+.bl { font-family: Assistant, 'Source Sans 3', 'Until Assistant', 'Until Assistant in Hebrew', 'Until Assistant on Android', system-ui, sans-serif; }
+.bl .pg-h1:not(:lang(ar)) { font-family: Fredoka, 'Until Fredoka', 'Until Fredoka on Android', sans-serif; }
+.bl .pg-h1:lang(he) { font-family: Fredoka, 'Until Fredoka between Hebrew words', 'Until Fredoka', 'Until Fredoka in Hebrew', 'Until Fredoka on Android', sans-serif; }
+.bl .pg-lead:lang(he) { font-family: Assistant, 'Until Assistant between Hebrew words', 'Until Assistant', 'Until Assistant in a Hebrew opening', 'Until Assistant on Android', system-ui, sans-serif; }
+/* Arabic letters are the device's own (system-ui). While Arial stands in, Chrome on a Mac would take Arial's, which are narrower: so the Mac's are named after it. */
+.bl:lang(ar) { font-family: Assistant, 'Source Sans 3', 'Until Assistant', 'Until Assistant on Android', system-ui, 'Geeza Pro', sans-serif; }
+
+/* ─── The top, and a tile for each subject over its lower edge ──────── */
+/* How far the tiles rise over the violet: of three lines and more the first two, of two one and a half, and half of one. */
+.bl > * { --bl-over: 6rem; }
+.bl:has(.bl-tile:nth-child(5)) > * { --bl-over: 9.4rem; }
+.bl .pg-top { padding-bottom: var(--bl-over); }
+.bl .pg-lead { margin-top: 0.45rem; }
+.bl .pg-arch { width: min(10.4rem, 58vw); height: min(8rem, 45vw); margin-top: 1.1rem; padding: 0.8rem 0.9rem 0; }
+
+.bl-board { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: calc(-1 * var(--bl-over)); }
+.bl-tile { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 0.6rem; min-height: 4.1rem; padding: 0.6rem 0.7rem; border-radius: 1.2rem; box-shadow: 0 0.7rem 1.6rem -0.9rem rgb(50 20 120 / 0.55); }
+.bl-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.bl-tile.is-guides { background: var(--bl-box); }
+.bl-tile :is(svg, img) { grid-row: span 2; width: 1.75rem; height: 1.75rem; color: var(--pg-sign); }
+.bl-tile b { align-self: end; font-size: clamp(0.88rem, 4.4vw, 1.1rem); font-weight: 700; line-height: 1.15; }
+.bl-tile small { align-self: start; color: var(--pg-text); font-size: 0.95rem; }
+
+/* ─── A subject: the post that leads it, and the others as rows ─────── */
+.bl-subjects { display: grid; gap: 1rem; margin-top: 1.7rem; scroll-margin-top: 5.5rem; }
+.bl-subject { padding: 1.15rem min(1rem, 4.5vw) 1rem; border-radius: 1.6rem; }
+.bl-subject .bl-name { font-size: min(clamp(1.6rem, 1.3rem + 1.3vw, 2.15rem), 8.6vw); }
+
+.bl-lead { display: block; margin-top: 0.8rem; border-radius: 1.15rem; }
+.bl-pic { position: relative; display: block; }
+/* 16:9, and taller where its card is: the picture fills what there is. */
+.bl-lead .bl-pic::before { content: ''; display: block; aspect-ratio: 16 / 9; }
+.bl-lead img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 1.15rem; }
+.bl-pic em { position: absolute; inset-block-start: 0.3rem; inset-inline-start: 0.3rem; padding: 0 0.5rem; border-radius: 9rem; background: var(--bl-new); color: #fff; font-size: 0.9rem; font-style: normal; font-weight: 700; line-height: 1.55; }
+
+.bl-words { display: block; }
+.bl-words b { display: block; font-size: 1.1rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.bl-words > span { display: block; margin-top: 0.12rem; color: var(--pg-text); font-size: 1.02rem; line-height: 1.32; text-wrap: pretty; }
+.bl-lead .bl-words { margin-top: 0.75rem; }
+.bl-lead b { font-size: 1.32rem; }
+.bl-lead .bl-words > span { font-size: 1.1rem; }
+
+.bl-box { margin-top: 0.9rem; border-radius: 1.15rem; background: var(--bl-box); }
+.bl-box > * + *,
+.bl-rows li + li { border-top: 0.08rem solid var(--pg-line); }
+.bl-rows a { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); align-items: center; align-content: center; gap: 0.85rem; padding: 0.7rem 0.75rem; border-radius: 1.15rem; }
+/* Until a picture comes its place is a soft colour, not a hole. */
+.bl-rows img { width: 5.2rem; height: 3.9rem; object-fit: cover; border-radius: 0.75rem; background: var(--pg-lavender); }
+
+/* A drawer is its line alone, and what is in it stands after it on the page: so one list serves every width, and is read in its
+   order. A phone's drawer keeps all but the first three rows. A computer shows more of them, and has a drawer of its own
+   (is-wide) for the rest. */
+.bl-more summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; border-radius: 1.15rem; color: var(--pg-link); font-size: 1.1rem; font-weight: 700; list-style: none; cursor: pointer; }
+.bl-more summary::-webkit-details-marker { display: none; }
+.bl-more summary::after { content: ''; width: 0.8rem; height: 0.8rem; background: linear-gradient(var(--pg-sign) 0 0) center / 100% 0.12rem no-repeat, linear-gradient(var(--pg-sign) 0 0) center / 0.12rem 100% no-repeat; }
+.bl-more[open] summary::after { background-size: 100% 0.12rem, 0 0; }
+.bl-more.is-wide,
+.bl-more:not(.is-wide, [open]) ~ * { display: none; }
+
+/* ─── The photo guides, as on the help page ─────────────────────────── */
+.bl-guides { padding-top: 2.1rem; }
+.bl-guides h2 + p { margin-top: 0.3rem; color: var(--pg-text); font-size: 1.1rem; }
+.bl-guides .bl-more { margin-top: 0.9rem; border-radius: 1.15rem; background: var(--bl-box); box-shadow: inset 0 0 0 0.1rem var(--pg-line); }
+.bl-guides .is-more { margin-top: 0.8rem; }
+
+.bl-end { padding-block: 1.6rem 3.4rem; }
+
+/* ─── In an article ─────────────────────────────────────────────────── */
+.pg.bl-in { padding-bottom: 0; }
+.bl-chip { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; margin-top: 0.9rem; padding: 0.5rem 1rem 0.5rem 1.05rem; border-radius: 9rem; font-size: 1.08rem; font-weight: 700; line-height: 1.35; }
+.bl-chip :is(svg, img) { flex: none; width: 1.3rem; height: 1.3rem; color: var(--pg-sign); }
+
+/* The card stands between the edges of the article's cover. */
+.bl-next { max-width: 64rem; margin-inline: auto; padding: 1.5rem min(1rem, 5vw) 3.4rem; }
+.bl-all { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin-top: 0.7rem; padding-block: 0.7rem; border-radius: 1.15rem; color: var(--pg-link); font-size: 1.12rem; font-weight: 700; }
+.bl-all svg { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ─── A finger, a mouse and a keyboard ──────────────────────────────── */
+:is(.bl-tile, .bl-lead, .bl-rows a):hover b,
+.bl-more summary:hover,
+:is(.bl-chip, .bl-all):hover > span { text-decoration: underline; text-underline-offset: 0.2em; }
+/* The ring: inside its own edge, where it is on the tile's or the box's colour, whatever is behind them; and white on the violet card. */
+.pg :is(.bl-tile, .bl-rows a, .bl-more summary):focus-visible { outline-offset: -0.1875rem; }
+.pg .bl-end a:focus-visible { outline-color: #fff; }
+
+/* The system's own high contrast gives every box one colour, so here they have a line around them. */
+@media (forced-colors: active) {
+  .bl-tile,
+  .bl-subject,
+  .bl-box,
+  .bl-chip,
+  .bl-pic em,
+  .bl-guides .bl-more { outline: 0.08rem solid; outline-offset: -0.08rem; }
+  .bl-more summary::after { content: '+'; height: auto; background: none; line-height: 1; }
+  .bl-more[open] summary::after { content: '-'; }
+}
+
+/* Larger text on a phone: a tile needs the whole width, and a row's picture makes room for its words: smaller, and then over them. */
+@container (max-width: 19rem) {
+  .bl-board { grid-template-columns: 1fr; }
+  .bl-tile b { font-size: 1.1rem; }
+  .bl-rows a { grid-template-columns: 4rem minmax(0, 1fr); }
+  .bl-rows img { width: 4rem; height: 3rem; }
+}
+@container (max-width: 17rem) {
+  .bl-rows a { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+}
+
+/* ─── Wider ─────────────────────────────────────────────────────────── */
+@container (min-width: 40rem) {
+  .bl-next { padding-inline: 1.5rem; }
+}
+
+@container (min-width: 46rem) {
+  .bl > *,
+  .bl:has(.bl-tile:nth-child(5)) > * { --bl-over: 2.6rem; }
+  .bl:has(.bl-tile:nth-child(6)) > * { --bl-over: 6rem; }
+  /* Up to five tiles stand in one line. More stand in lines of four, and the last one fills its line. */
+  .bl-board { grid-template-columns: repeat(var(--tiles), 1fr); }
+  .bl-board:has(> :nth-child(6)) { grid-template-columns: repeat(4, 1fr); }
+  .bl-tile:last-child:nth-child(odd) { grid-column: auto; }
+  .bl-tile:last-child:nth-child(4n + 6) { grid-column: span 3; }
+  .bl-tile:last-child:nth-child(4n + 7) { grid-column: span 2; }
+  .bl-tile:last-child:nth-child(4n + 9) { grid-column: 1 / -1; }
+
+  /* The phone's cards, two in a line and of one height; with an odd number the first has a line to itself. */
+  .bl-subjects { grid-template-columns: 1fr 1fr; }
+  .bl-subject:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .bl-subjects > .bl-subject,
+  .bl-lead { display: flex; flex-direction: column; }
+  .bl-lead,
+  .bl-lead .bl-pic { flex: 1 0 auto; }
+
+  .bl-guides .bl-more { display: none; }
+  .bl-guides .bl-more ~ ul { display: grid; }
+  .bl-guides .bl-more ~ p { display: block; }
+}
+/* On a tablet Lighty takes less of the closing card, and the words on its two buttons stay in one line. */
+@container (min-width: 46rem) and (max-width: 56rem) {
+  .bl-end img { width: 8rem; }
+}
+
+@container (min-width: 60rem) {
+  .bl > *,
+  .bl:has(.bl-tile:nth-child(5)) > * { --bl-over: 5.6rem; }
+  .bl .pg-arch { width: 13.4rem; height: 10rem; margin-top: 1.3rem; border-radius: 6.7rem 6.7rem 0 0; }
+
+  /* The tiles in one line, whatever their number, and no wider than they need. */
+  .bl-board,
+  .bl-board:has(> :nth-child(6)) { grid-template-columns: repeat(var(--tiles), 1fr); gap: 0.8rem; width: min(100%, var(--tiles) * 11.4rem); margin-inline: auto; }
+  .bl-tile { grid-template-columns: 1fr; justify-items: center; align-content: start; gap: 0; min-height: 9.2rem; padding: 1.15rem 0.5rem 0.9rem; text-align: center; }
+  .bl-tile:last-child:nth-child(n) { grid-column: auto; }
+  .bl-tile :is(svg, img) { grid-row: auto; width: 2.3rem; height: 2.3rem; margin-bottom: 0.65rem; }
+  .bl-tile b { align-self: start; font-size: 1.2rem; text-wrap: balance; }
+  .bl-tile small { margin-top: 0.2rem; font-size: 1rem; }
+
+  /* The cards, in lines of twelve columns (subjects.mjs, shapesOf). */
+  .bl-subjects { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.6rem; }
+  .bl-subject { padding: 1.6rem; }
+  .bl-subject.is-big { grid-column: span 7; }
+  .bl-subject.is-small { grid-column: span 5; }
+  .bl-subject.is-half { grid-column: span 6; }
+
+  /* Two share a line: the lead's picture is beside its words, and in the shorter card it grows until both are of one height. */
+  .bl-subject:not(.is-wide) .bl-lead { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: 1.2rem; }
+  .bl-subject.is-small .bl-lead { grid-template-columns: 1fr 1.15fr; gap: 1rem; }
+  .bl-subject:not(.is-wide) .bl-pic { align-self: stretch; }
+  .bl-subject:not(.is-wide) .bl-words { margin-top: 0; }
+  .bl-lead b { font-size: 1.4rem; }
+  .is-small .bl-lead b { font-size: 1.28rem; }
+
+  /* One has a line to itself: the lead on one side, and beside it all the rows; or the other way round. */
+  .bl-subjects > .bl-subject.is-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.06fr 1fr; grid-template-rows: auto 1fr; gap: 0 1.6rem; }
+  .is-wide .bl-lead b { font-size: 1.6rem; }
+  .is-wide .bl-box { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
+  .bl-subjects > .bl-subject.is-turned { grid-template-columns: 1fr 1.06fr; }
+  .is-turned :is(.bl-name, .bl-lead) { grid-column: 2; }
+  .is-turned .bl-box { grid-column: 1; }
+
+  /* The rows. Beside a taller lead they share its height, each list by how many it has. */
+  .bl-box { display: flex; flex-direction: column; margin-top: 1.1rem; padding: 0.3rem 0.4rem; }
+  .bl-box > .bl-rows { flex: 1 0 auto; display: grid; grid-auto-rows: 1fr; }
+  .bl-box > .bl-rows:has(> :nth-child(2)) { flex-grow: 2; }
+  .bl-box > .bl-rows:has(> :nth-child(3)) { flex-grow: 3; }
+  .bl-rows li { display: grid; }
+  /* In the big card they stand in two columns of three, level with each other. */
+  .is-big .bl-box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .is-big .bl-rows:not(.is-rest) { grid-template-rows: repeat(3, 1fr); }
+  .is-big .is-more { border-top: 0; border-inline-start: 0.08rem solid var(--pg-line); }
+  .is-big :is(.bl-more, .is-rest) { grid-column: 1 / -1; }
+  .is-big .is-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .is-big .is-rest li:nth-child(2) { border-top: 0; }
+  .is-big .is-rest li:nth-child(even) { border-inline-start: 0.08rem solid var(--pg-line); }
+
+  /* The phone's drawer is gone and its rows are seen; what is over the number for this width is in a drawer of its own. */
+  .bl-box > .bl-more { display: none; }
+  .bl-box > .bl-more.is-wide { display: block; }
+  .bl-box > .bl-more.is-wide:not([open]) ~ .is-rest { display: none; }
+
+  .bl-guides { padding-top: 3rem; }
+  .bl-guides .is-more { margin-top: 1.2rem; }
+  .bl-end { padding-block: 2.6rem 4.4rem; }
+
+  /* An article's end: the name and the way to all of it on one line, and the three posts side by side. */
+  .bl-next .bl-subject { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1.6rem; }
+  .bl-next .bl-box { grid-area: 2 / 1 / 3 / 3; }
+  .bl-next .bl-all { grid-area: 1 / 2; margin-top: 0; }
+  .bl-next .bl-rows { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .bl-next li + li { border-top: 0; border-inline-start: 0.08rem solid var(--pg-line); }
+}
