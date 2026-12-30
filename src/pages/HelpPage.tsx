@@ -2,15 +2,13 @@ import MailLink from '../components/MailLink';
 import QuestionCard, { type QuestionLink } from '../components/QuestionCard';
 import { pathFor } from '../i18n/languages';
 import { dashboardUrl, legalUrl, pricingUrl, registerUrl } from '../lib/crossLinks';
+import GuideTiles, { GuideLinks, guideUrl } from './GuideTiles';
 import PageTop from './PageTop';
 import type { HelpData } from './data';
 import type { GuidesText } from './guides';
 import type { HelpLink, HelpText } from './types';
 
 const LIGHTY = { src: '/pages/lighty-cheer.webp', width: 547, height: 570 };
-
-/** A photo guide's address. The blog that has them is the Hebrew one. */
-const guideUrl = (slug: string): string => `/blog/${slug}/`;
 
 /** One of the two ways on, under the top: a coloured card with a link. */
 const Way = ({ look, href, title, text, link }: HelpText['start'] & { look: string; href: string }) => (
@@ -29,27 +27,8 @@ const Guides = ({ guides }: { guides: GuidesText }) => (
     <h2 id="pg-guides" className="pg-title">
       {guides.title}
     </h2>
-    <ul className="pg-guides">
-      {guides.cards.map(({ name, slug, tint, width, height }) => (
-        <li key={slug}>
-          <a href={guideUrl(slug)} className={`pg-guide pg-${tint}`}>
-            <b>{name}</b>
-            <span>
-              <img src={`/pages/${slug}.webp`} width={width} height={height} alt="" loading="lazy" decoding="async" />
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <p className="pg-more">
-      {guides.more}
-      {guides.links.map(({ name, slug }, at) => (
-        <span key={slug}>
-          {at ? ', ' : ' '}
-          <a href={guideUrl(slug)}>{name}</a>
-        </span>
-      ))}
-    </p>
+    <GuideTiles cards={guides.cards} />
+    <GuideLinks before={guides.more} links={guides.links.map(({ name, slug }) => ({ name, href: guideUrl(slug) }))} />
   </section>
 );
 
