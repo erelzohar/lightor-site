@@ -750,8 +750,11 @@ Paddle.
   again by itself every few seconds ("בדיקה עכשיו" checks at once), and names
   a date: a domain not connected by then (3 days) is released and can be
   connected again.
-- Once connected, the dashboard's own links carry the domain: the note under
-  "הלינק שלך" (Settings, "כללי"), the share buttons and the QR code.
+- The server looks at a waiting domain every three minutes by itself, also with
+  the screen closed (2026-12-30, LT-1031).
+- Once connected, the dashboard's own links carry the domain: "הלינק שלך"
+  (Settings, "כללי") shows it, with the lightor.app address on a line under it
+  behind "שינוי" (LT-1031); so do the share buttons and the QR code.
 - **Disconnecting** is a button on the same card, on any plan: the site stops
   answering on the domain and stays on its lightor.app address. The domain can
   be connected again.
