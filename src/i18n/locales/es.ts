@@ -216,7 +216,7 @@ export default {
       },
       {
         title: 'Comparte el enlace',
-        text: 'Envíalo a todos. Cada consulta y cada reserva te llega con un aviso.'
+        text: 'Envíalo a todos. Cada consulta y cada acción te llega con un aviso.'
       }
     ]
   },

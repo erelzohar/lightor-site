@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 const SUMMARY =
@@ -8,7 +8,7 @@ const Mark = () => <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 t
 /**
  * LT-1011 (Erel: drawers, so that the page is shorter and nothing is taken off
  * it): the handle of a card's drawer. In a section with room for one card in a
- * row, a phone's, the card's `lt-folded` part is closed until its handle is
+ * row, a phone's, what the card keeps (Folded) is closed until its handle is
  * tapped; in a wider one there is no handle, and all of it is open. The whole
  * mechanism is CSS (index.css, `.lt-folds`): the words are in the page from the
  * start, and a drawer opens before any script runs.
@@ -32,4 +32,9 @@ export const HeadFold = ({ titleId, open, className = '' }: { titleId: string; o
       <Mark />
     </summary>
   </details>
+);
+
+/** What a handle opens and closes. LT-1036: one element and no more, for its height is what moves; its margins are inside. */
+export const Folded = ({ className = '', children }: { className?: string; children: ReactElement }) => (
+  <div className={`lt-folded ${className}`.trim()}>{children}</div>
 );

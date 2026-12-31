@@ -228,6 +228,46 @@ html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-spacing) .grid > * { min
   -webkit-text-fill-color: transparent;
 }
 
+/* ─── LT-1036: how a drawer opens and closes ─────────────────────────
+   Softly, and alike on every page (Erel: they did it too sharply). Its words
+   grow out from under the handle and go back under it: what moves is the row
+   of a grid, from nothing to the words' own height, so nobody measures and no
+   script runs. The words keep their own height all the way (`start`), and are
+   cut at the row's edge only while it moves: an open drawer cuts nothing, a
+   link's focus ring included. A browser that knows too little of this opens and
+   closes at once. So does everyone's who asked for less motion: the rules for
+   `*` do not reach ::details-content, but its time is 0. */
+:root { --drawer: 0.35s; --drawer-way: cubic-bezier(0.4, 0, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { :root { --drawer: 0s; } }
+html.a11y-still { --drawer: 0s; }
+/* The words inside their <details>: one element after its <summary>. */
+details::details-content {
+  display: grid;
+  grid-template: minmax(0, 0fr) / minmax(0, 1fr);
+  align-items: start;
+  overflow: clip;
+  opacity: 0;
+  transition: grid-template-rows var(--drawer) var(--drawer-way), opacity var(--drawer), content-visibility var(--drawer) allow-discrete, overflow 0s allow-discrete;
+}
+details[open]::details-content { grid-template-rows: minmax(0, 1fr); overflow: visible; opacity: 1; transition-delay: 0s, 0s, 0s, var(--drawer); }
+/* Safari (seen in 26.4) stops drawing the words of a drawer that closes at once, whatever the line above says of `content-visibility`.
+   There a mark on the drawer keeps them drawn: it turns only when the drawer has closed. `:root`: stronger than a class of its own colours. */
+@supports (font: -apple-system-body) {
+  :root details { --shut: 1; transition: color 0.15s, background-color 0.15s, border-color 0.15s, --shut 0s var(--drawer) allow-discrete; }
+  :root details[open] { --shut: 0; transition-delay: 0s; }
+  @container style(--shut: 0) { details::details-content { content-visibility: visible; } }
+}
+/* The words beside their handle (Folded, components/ui/fold.tsx): one element again. Open; where it is closed is said with the handle. */
+.lt-folded {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  align-items: start;
+  transition: grid-template-rows var(--drawer) var(--drawer-way), opacity var(--drawer), visibility var(--drawer), overflow 0s var(--drawer) allow-discrete;
+}
+/* The handle: its padding, and the "+" that turns to a "-". */
+summary { transition: padding-bottom var(--drawer) var(--drawer-way); }
+summary::after { transition: background-size var(--drawer) var(--drawer-way); }
+
 /* ─── LT-1011: a phone's drawers (components/ui/fold.tsx) ────────────
    A section with `lt-folds` asks its own width: with room for one card in a
    row, a card's `lt-folded` part is closed until its handle is tapped; from
@@ -237,7 +277,7 @@ html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-spacing) .grid > * { min
 .lt-fold { display: none; }
 @container lt-folds (max-width: 47.99rem) {
   .lt-fold { display: block; }
-  .lt-fold-card:has(.lt-fold:not([open])) .lt-folded { display: none; }
+  .lt-fold-card:has(.lt-fold:not([open])) .lt-folded { grid-template-rows: minmax(0, 0fr); overflow: clip; opacity: 0; visibility: hidden; transition-delay: 0s; }
   /* A small card: its icon and its title in one row, and room at the end for the mark. */
   .lt-fold-title { display: flex; align-items: center; min-height: 3rem; padding-inline-end: 1.75rem; }
 }

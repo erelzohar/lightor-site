@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type ComponentProps, type 
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { MessagesSquare, MousePointerClick, Wand2 } from 'lucide-react';
-import { HeadFold } from './ui/fold';
+import { Folded, HeadFold } from './ui/fold';
 import { useStill } from '../hooks/useA11yPrefs';
 import { isRtl } from '../i18n/languages';
 
@@ -162,16 +162,20 @@ const LightySection = () => {
                     <div className="lt-fold-title">
                       <h3 id={`lighty-${id}`} className="text-xl font-bold">{t(`lighty.${id}.title`)}</h3>
                     </div>
-                    <p className="lt-folded mt-1.5 text-violet-100/85">{t(`lighty.${id}.text`)}</p>
-                    {id === 'ask' && (
-                      <ul className="lt-folded mt-4 flex flex-wrap gap-2" aria-label={t('lighty.ask.title')}>
-                        {examples.map((q) => (
-                          <li key={q} className="rounded-2xl rounded-ss-sm bg-white px-3.5 py-1.5 text-sm font-semibold text-violet-900">
-                            {q}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    <Folded>
+                      <div>
+                        <p className="mt-1.5 text-violet-100/85">{t(`lighty.${id}.text`)}</p>
+                        {id === 'ask' && (
+                          <ul className="mt-4 flex flex-wrap gap-2" aria-label={t('lighty.ask.title')}>
+                            {examples.map((q) => (
+                              <li key={q} className="rounded-2xl rounded-ss-sm bg-white px-3.5 py-1.5 text-sm font-semibold text-violet-900">
+                                {q}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </Folded>
                   </div>
                 </div>
                 {/* LT-1011: on a phone, drawers. What the opening has told by then is closed; what is new is open. */}

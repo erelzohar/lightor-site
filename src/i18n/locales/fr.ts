@@ -216,7 +216,7 @@ export default {
       },
       {
         title: 'Partagez le lien',
-        text: 'Envoyez-le à tout le monde. Chaque demande et chaque rendez-vous vous arrive avec une alerte.'
+        text: 'Envoyez-le à tout le monde. Chaque demande et chaque action vous arrive avec une alerte.'
       }
     ]
   },

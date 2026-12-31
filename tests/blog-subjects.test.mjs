@@ -36,8 +36,8 @@ const partsOf = (html) => ({
   tiles: [...html.matchAll(/<a href="#([a-z]+)" class="bl-tile[^"]*">([\s\S]*?)<\/a>/g)].map(([, key, inside]) => ({ key, name: textOf(inside.match(/<b>(.*?)<\/b>/)[1]), says: textOf(inside.match(/<small>(.*?)<\/small>/)[1]) })),
   cards: [...html.matchAll(/<section id="([a-z]+)" class="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)].map(([, key, look, inside]) => ({ key, look, html: inside })),
 });
-/** A list in a card, and the line of a drawer. */
-const rowsIn = (card, name) => card.html.match(new RegExp(`<ul class="${name}">[\\s\\S]*?</ul>`))?.[0] ?? '';
+/** A list in a card, the first or the one a drawer keeps, and the line of a drawer. */
+const rowsIn = (card, kept = '') => card.html.match(new RegExp(`${kept && `<div class="lt-folded ${kept}">`}<ul class="bl-rows">[\\s\\S]*?</ul>`))?.[0] ?? '';
 const drawerIn = (card, name) => textOf(card.html.match(new RegExp(`<details class="${name}"><summary>(.*?)</summary></details>`))?.[1] ?? '');
 
 /* ---------- the posts ---------- */
@@ -166,9 +166,9 @@ const checkPage = (html, posts, { code, base }, today) => {
     assert.equal(count(card.html, '<h2'), 1, where);
     assert.match(card.html, new RegExp(`<h2 id="${key}-title"`), where);
     // What each drawer says is what it keeps: a phone's all but the first three rows, a computer's the rows it has no room for.
-    const [more, rest] = ['bl-rows is-more', 'bl-rows is-rest'].map((name) => linked(rowsIn(card, name), base).length);
+    const [more, rest] = ['is-more', 'is-rest'].map((name) => linked(rowsIn(card, name), base).length);
     const drawer = drawerIn(card, 'bl-more');
-    assert.equal(linked(rowsIn(card, 'bl-rows'), base).length, Math.min(3, own.length - 1), where);
+    assert.equal(linked(rowsIn(card), base).length, Math.min(3, own.length - 1), where);
     assert.equal(drawer, own.length > 5 ? w.more(more + rest) : '', `${where}: the phone's drawer`);
     assert.equal(drawerIn(card, 'bl-more is-wide'), rest ? w.more(rest) : '', `${where}: the computer's drawer`);
     if (!drawer) assert.equal(rest, 0, `${where}: rows that a phone could not open`);

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { isRtl, type Lang } from '../i18n/languages';
 import { SceneBox, calendarScene, leadsScene, productsScene, siteScene } from './ui/feature';
-import { Fold } from './ui/fold';
+import { Fold, Folded } from './ui/fold';
 
 /** Each card's scene, and the ground behind it. The site's has none: its card's own violet shows. */
 const CARDS = [
@@ -122,33 +122,35 @@ const SiteKinds = () => {
                     <Fold of={t(`kinds.${id}.title`)} className={`mt-4 ${lead ? 'text-white [&>summary]:bg-white/15' : 'text-violet-800 [&>summary]:bg-violet-100/80 dark:text-violet-200 dark:[&>summary]:bg-violet-900/40'}`}>
                       {t('kinds.details')}
                     </Fold>
-                    <div className="lt-folded">
-                      <ul className="mt-6 grid gap-3 [@container_(min-width:58rem)]:grid-cols-2">
-                        {points.map((p) => (
-                          <li key={p} className={`flex items-start gap-3 ${lead ? '' : 'text-gray-800 dark:text-gray-200'}`}>
-                            <Check className={`mt-0.5 h-5 w-5 shrink-0 ${lead ? 'text-violet-200' : 'text-violet-600 dark:text-violet-400'}`} aria-hidden="true" />
-                            {p}
-                          </li>
-                        ))}
-                      </ul>
-                      {more.length > 0 && (
-                        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-                          {more.map(({ href, label }) => (
-                            <li key={href}>
-                              <a
-                                href={href}
-                                className={`inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline ${
-                                  lead ? 'text-white' : 'text-violet-700 dark:text-violet-300'
-                                }`}
-                              >
-                                {label}
-                                <Arrow className="h-4 w-4" aria-hidden="true" />
-                              </a>
+                    <Folded>
+                      <div>
+                        <ul className="mt-6 grid gap-3 [@container_(min-width:58rem)]:grid-cols-2">
+                          {points.map((p) => (
+                            <li key={p} className={`flex items-start gap-3 ${lead ? '' : 'text-gray-800 dark:text-gray-200'}`}>
+                              <Check className={`mt-0.5 h-5 w-5 shrink-0 ${lead ? 'text-violet-200' : 'text-violet-600 dark:text-violet-400'}`} aria-hidden="true" />
+                              {p}
                             </li>
                           ))}
                         </ul>
-                      )}
-                    </div>
+                        {more.length > 0 && (
+                          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                            {more.map(({ href, label }) => (
+                              <li key={href}>
+                                <a
+                                  href={href}
+                                  className={`inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline ${
+                                    lead ? 'text-white' : 'text-violet-700 dark:text-violet-300'
+                                  }`}
+                                >
+                                  {label}
+                                  <Arrow className="h-4 w-4" aria-hidden="true" />
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </Folded>
                   </div>
                 </div>
               </motion.article>

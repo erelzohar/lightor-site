@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import GuideTiles, { GuideLinks, guideUrl } from '../pages/GuideTiles';
 import PageTop from '../pages/PageTop';
 import { GUIDES } from '../pages/guides';
+import { Folded } from '../components/ui/fold';
 import SubjectIcon from './SubjectIcon';
 import { Cta, Framed, Lines, Picture, Rows, Words, kept, useWords } from './parts';
 import { GUIDES_SUBJECT, arrange, newestOf, shapesOf, splitRows, titleLines, type Shape, type Subject } from './subjects.mjs';
@@ -67,13 +68,21 @@ const SubjectCard = ({ part, shape, fresh, first, across }: { part: Part; shape:
               <summary>{w.index.more(rows.drawer)}</summary>
             </details>
           )}
-          <Rows rows={rows.more} className="bl-rows is-more" />
-          {rows.rest.length > 0 && (
-            <details className="bl-more is-wide">
-              <summary>{w.index.more(rows.rest.length)}</summary>
-            </details>
+          {rows.more.length > 0 && (
+            <Folded className="is-more">
+              <Rows rows={rows.more} />
+            </Folded>
           )}
-          <Rows rows={rows.rest} className="bl-rows is-rest" />
+          {rows.rest.length > 0 && (
+            <>
+              <details className="bl-more is-wide">
+                <summary>{w.index.more(rows.rest.length)}</summary>
+              </details>
+              <Folded className="is-rest">
+                <Rows rows={rows.rest} />
+              </Folded>
+            </>
+          )}
         </div>
       )}
     </section>
@@ -102,9 +111,13 @@ const Guides = ({ part: { key, name, posts } }: { part: Part }) => {
           <summary>{w.index.moreGuides(posts.length - first.length)}</summary>
         </details>
       )}
-      {later.length > 0 && <GuideTiles cards={later} className="pg-guides is-more" />}
-      {/* The cards are of the Hebrew guides, and so are the words before the links. */}
-      {links.length > 0 && <GuideLinks before={first.length > 0 ? GUIDES.more : undefined} links={links} />}
+      <Folded>
+        <div>
+          {later.length > 0 && <GuideTiles cards={later} className="pg-guides is-more" />}
+          {/* The cards are of the Hebrew guides, and so are the words before the links. */}
+          {links.length > 0 && <GuideLinks before={first.length > 0 ? GUIDES.more : undefined} links={links} />}
+        </div>
+      </Folded>
     </section>
   );
 };

@@ -107,9 +107,9 @@ export const Framed = ({ fresh, children }: { fresh?: boolean; children: ReactNo
 };
 
 /** LT-1027: posts as rows, in a subject's card and at an article's end. */
-export const Rows = ({ rows, className = 'bl-rows' }: { rows: (PostRow & { fresh?: boolean })[]; className?: string }) =>
+export const Rows = ({ rows }: { rows: (PostRow & { fresh?: boolean })[] }) =>
   rows.length > 0 ? (
-    <ul className={className}>
+    <ul className="bl-rows">
       {rows.map(({ path, lines, thumb, fresh }) => (
         <li key={path}>
           <a href={path}>

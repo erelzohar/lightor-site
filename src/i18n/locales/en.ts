@@ -222,7 +222,7 @@ export default {
       },
       {
         title: 'Share the link',
-        text: 'Send it to everyone. Every inquiry and booking reaches you with an alert.'
+        text: 'Send it to everyone. Every inquiry and every action reaches you with an alert.'
       }
     ]
   },

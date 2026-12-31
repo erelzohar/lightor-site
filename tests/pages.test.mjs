@@ -552,11 +552,13 @@ test('in the built site the bar is white on the pages that open on violet alone,
 
 /* ---------- the style ---------- */
 
-test('no size on these pages is in px, and nothing on them moves', () => {
+test('no size on these pages is in px, and nothing on them moves but the drawers', () => {
   for (const file of ['src/pages/pages.css', 'src/pages/agent.css', 'src/components/how-panel.css', 'src/components/question-lines.css', 'src/components/until-fonts.css', 'src/blog/subjects.css']) {
     const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     assert.doesNotMatch(css, /\d\s*px\b/, file);
-    assert.doesNotMatch(css, /animation|transition|@keyframes/, file);
+    // LT-1036: how a drawer moves is said once, in src/index.css (tests/drawers.test.mjs). Here only where it is closed, and that it begins to close at once.
+    const still = css.replace(/^ *\S[^{}\n]*:not\([^{}\n]*\[?open\]\)[^{}\n]* \{ grid-template-rows: minmax\(0, 0fr\);[^{}]*\}$/gm, (rule) => rule.replace('transition-delay: 0s;', ''));
+    assert.doesNotMatch(still, /animation|transition|@keyframes/, file);
   }
 });
 

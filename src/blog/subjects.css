@@ -62,27 +62,35 @@
 .bl-lead .bl-words > span { font-size: 1.1rem; }
 
 .bl-box { margin-top: 0.9rem; border-radius: 1.15rem; background: var(--bl-box); }
-.bl-box > * + *,
+.bl-box > * + :not(.lt-folded),
+.bl-box > .lt-folded > .bl-rows,
 .bl-rows li + li { border-top: 0.08rem solid var(--pg-line); }
 .bl-rows a { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); align-items: center; align-content: center; gap: 0.85rem; padding: 0.7rem 0.75rem; border-radius: 1.15rem; }
 /* Until a picture comes its place is a soft colour, not a hole. */
 .bl-rows img { width: 5.2rem; height: 3.9rem; object-fit: cover; border-radius: 0.75rem; background: var(--pg-lavender); }
 
-/* A drawer is its line alone, and what is in it stands after it on the page: so one list serves every width, and is read in its
-   order. A phone's drawer keeps all but the first three rows. A computer shows more of them, and has a drawer of its own
-   (is-wide) for the rest. */
+/* A drawer is its line alone, and what is in it stands after it on the page (Folded; index.css has how it moves): so one list
+   serves every width, and is read in its order. A phone's drawer keeps all but the first three rows. A computer shows more of
+   them, and has a drawer of its own (is-wide) for the rest. A line is seen only at the widths where it closes something. */
+.bl-more { display: none; }
 .bl-more summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; border-radius: 1.15rem; color: var(--pg-link); font-size: 1.1rem; font-weight: 700; list-style: none; cursor: pointer; }
 .bl-more summary::-webkit-details-marker { display: none; }
 .bl-more summary::after { content: ''; width: 0.8rem; height: 0.8rem; background: linear-gradient(var(--pg-sign) 0 0) center / 100% 0.12rem no-repeat, linear-gradient(var(--pg-sign) 0 0) center / 0.12rem 100% no-repeat; }
 .bl-more[open] summary::after { background-size: 100% 0.12rem, 0 0; }
-.bl-more.is-wide,
-.bl-more:not(.is-wide, [open]) ~ * { display: none; }
+@container (max-width: 59.99rem) {
+  .bl-box > .bl-more:not(.is-wide) { display: block; }
+  .bl-box > .bl-more:not(.is-wide, [open]) ~ .lt-folded { grid-template-rows: minmax(0, 0fr); overflow: clip; opacity: 0; visibility: hidden; transition-delay: 0s; }
+}
 
 /* ─── The photo guides, as on the help page ─────────────────────────── */
 .bl-guides { padding-top: 2.1rem; }
 .bl-guides h2 + p { margin-top: 0.3rem; color: var(--pg-text); font-size: 1.1rem; }
 .bl-guides .bl-more { margin-top: 0.9rem; border-radius: 1.15rem; background: var(--bl-box); box-shadow: inset 0 0 0 0.1rem var(--pg-line); }
 .bl-guides .is-more { margin-top: 0.8rem; }
+@container (max-width: 45.99rem) {
+  .bl-guides > .bl-more { display: block; }
+  .bl-guides > .bl-more:not([open]) ~ .lt-folded { grid-template-rows: minmax(0, 0fr); overflow: clip; opacity: 0; visibility: hidden; transition-delay: 0s; }
+}
 
 .bl-end { padding-block: 1.6rem 3.4rem; }
 
@@ -151,10 +159,6 @@
   .bl-lead { display: flex; flex-direction: column; }
   .bl-lead,
   .bl-lead .bl-pic { flex: 1 0 auto; }
-
-  .bl-guides .bl-more { display: none; }
-  .bl-guides .bl-more ~ ul { display: grid; }
-  .bl-guides .bl-more ~ p { display: block; }
 }
 /* On a tablet Lighty takes less of the closing card, and the words on its two buttons stay in one line. */
 @container (min-width: 46rem) and (max-width: 56rem) {
@@ -200,23 +204,23 @@
 
   /* The rows. Beside a taller lead they share its height, each list by how many it has. */
   .bl-box { display: flex; flex-direction: column; margin-top: 1.1rem; padding: 0.3rem 0.4rem; }
-  .bl-box > .bl-rows { flex: 1 0 auto; display: grid; grid-auto-rows: 1fr; }
-  .bl-box > .bl-rows:has(> :nth-child(2)) { flex-grow: 2; }
-  .bl-box > .bl-rows:has(> :nth-child(3)) { flex-grow: 3; }
+  .bl-box .bl-rows { flex: 1 0 auto; display: grid; grid-auto-rows: 1fr; }
+  .bl-box .bl-rows:has(> :nth-child(2)) { flex-grow: 2; }
+  .bl-box .bl-rows:has(> :nth-child(3)) { flex-grow: 3; }
   .bl-rows li { display: grid; }
   /* In the big card they stand in two columns of three, level with each other. */
   .is-big .bl-box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .is-big .bl-rows:not(.is-rest) { grid-template-rows: repeat(3, 1fr); }
-  .is-big .is-more { border-top: 0; border-inline-start: 0.08rem solid var(--pg-line); }
+  .is-big :is(.bl-box, .is-more) > .bl-rows { grid-template-rows: repeat(3, 1fr); }
+  .is-big .is-more > .bl-rows { border-top: 0; border-inline-start: 0.08rem solid var(--pg-line); }
   .is-big :is(.bl-more, .is-rest) { grid-column: 1 / -1; }
-  .is-big .is-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .is-big .is-rest > .bl-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .is-big .is-rest li:nth-child(2) { border-top: 0; }
   .is-big .is-rest li:nth-child(even) { border-inline-start: 0.08rem solid var(--pg-line); }
 
   /* The phone's drawer is gone and its rows are seen; what is over the number for this width is in a drawer of its own. */
-  .bl-box > .bl-more { display: none; }
+  .bl-box > .is-more { display: contents; }
   .bl-box > .bl-more.is-wide { display: block; }
-  .bl-box > .bl-more.is-wide:not([open]) ~ .is-rest { display: none; }
+  .bl-box > .bl-more.is-wide:not([open]) ~ .is-rest { grid-template-rows: minmax(0, 0fr); overflow: clip; opacity: 0; visibility: hidden; transition-delay: 0s; }
 
   .bl-guides { padding-top: 3rem; }
   .bl-guides .is-more { margin-top: 1.2rem; }

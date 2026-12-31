@@ -165,8 +165,9 @@ test('the drawers are closed on a phone alone: anywhere else, and in a browser t
   const style = readFileSync('src/index.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const phone = style.match(/@container lt-folds \(max-width: 47\.99rem\) \{[\s\S]*?\n\}/)[0];
   const rest = style.replace(phone, '');
-  assert.match(phone, /\.lt-fold-card:has\(\.lt-fold:not\(\[open\]\)\) \.lt-folded \{ display: none; \}/);
+  assert.match(phone, /\.lt-fold-card:has\(\.lt-fold:not\(\[open\]\)\) \.lt-folded \{ grid-template-rows: minmax\(0, 0fr\); /);
   assert.match(phone, /\.lt-fold \{ display: block; \}/);
   assert.match(rest, /\.lt-fold \{ display: none; \}/);
-  assert.doesNotMatch(rest, /\.lt-folded/);
+  // LT-1036: how it moves is said for every width (tests/drawers.test.mjs), and there it is open.
+  assert.deepEqual([...rest.matchAll(/\.lt-folded \{([^}]*)\}/g)].map(([, look]) => /grid-template: minmax\(0, 1fr\)/.test(look) && !/0fr|hidden|none/.test(look)), [true]);
 });

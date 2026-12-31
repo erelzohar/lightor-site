@@ -6,7 +6,7 @@ import MailLink from '../components/MailLink';
 import QuestionCard, { type QuestionLink } from '../components/QuestionCard';
 import SiteShell from '../components/SiteShell';
 import { shotBlurSrc, shotSrc } from '../components/showcaseSites';
-import { HeadFold } from '../components/ui/fold';
+import { Folded, HeadFold } from '../components/ui/fold';
 import { whole } from '../components/whole';
 import { useCountryPrices } from '../hooks/useLocalPrices';
 import { isRtl, pathFor, type Lang } from '../i18n/languages';
@@ -141,20 +141,22 @@ const PlanCard = ({ id, text, lang, plans }: { id: PlanId; text: PricingText; la
         )}
         <HeadFold titleId={`pr-${id}`} open={isMain(id)} className="pr-fold" />
       </div>
-      <div className="pr-inside lt-folded">
-        <div className="pr-gets">
-          {more && <p className="pr-more">{whole(more)}</p>}
-          <ul className="pr-points">
-            {points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
+      <Folded>
+        <div className="pr-inside">
+          <div className="pr-gets">
+            {more && <p className="pr-more">{whole(more)}</p>}
+            <ul className="pr-points">
+              {points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
+          <a href={registerUrl(lang)} className="pr-button">
+            {button}
+          </a>
+          <p className="pr-next">{next}</p>
         </div>
-        <a href={registerUrl(lang)} className="pr-button">
-          {button}
-        </a>
-        <p className="pr-next">{next}</p>
-      </div>
+      </Folded>
     </section>
   );
 };

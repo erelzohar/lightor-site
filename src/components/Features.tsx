@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Accessibility, Check, CreditCard, ImagePlus, LayoutDashboard, PenLine, Smartphone, TrendingUp, Users } from 'lucide-react';
 import { CardTitle, FeatureCard, addressScene, chatScene, languagesScene, visitorScene } from './ui/feature';
-import { Fold, HeadFold } from './ui/fold';
+import { Fold, Folded, HeadFold } from './ui/fold';
 
 /** What a feature comes with: an add-on, in the page's language, or a plan, by its name. */
 type Tag = 'addon' | 'Lightor+' | 'Pro';
@@ -99,7 +99,9 @@ const Features = () => {
                     {t(`features.items.${id}.title`)}
                   </CardTitle>
                 </div>
-                <p className="lt-folded mt-1 text-gray-600 [@container_(min-width:48rem)]:mt-2 dark:text-gray-400">{t(`features.items.${id}.text`)}</p>
+                <Folded>
+                  <p className="mt-1 text-gray-600 [@container_(min-width:48rem)]:mt-2 dark:text-gray-400">{t(`features.items.${id}.text`)}</p>
+                </Folded>
               </div>
               <HeadFold titleId={`feature-${id}`} className="text-violet-600 dark:text-violet-400" />
             </motion.article>
@@ -127,14 +129,16 @@ const Features = () => {
               <Fold of={t('features.seo.title')} className="text-violet-800 [&>summary]:bg-white/80 dark:text-violet-200 dark:[&>summary]:bg-black/40">
                 {t('kinds.details')}
               </Fold>
-              <ul className="lt-folded mt-3 grid gap-3 [@container_(min-width:48rem)]:mt-0">
-                {seoPoints.map((p) => (
-                  <li key={p} className="flex items-start gap-3 rounded-2xl bg-white/80 px-4 py-3 font-medium text-gray-800 dark:bg-black/40 dark:text-gray-200">
-                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-violet-600 dark:text-violet-400" aria-hidden="true" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
+              <Folded>
+                <ul className="mt-3 grid gap-3 [@container_(min-width:48rem)]:mt-0">
+                  {seoPoints.map((p) => (
+                    <li key={p} className="flex items-start gap-3 rounded-2xl bg-white/80 px-4 py-3 font-medium text-gray-800 dark:bg-black/40 dark:text-gray-200">
+                      <Check className="mt-0.5 h-5 w-5 shrink-0 text-violet-600 dark:text-violet-400" aria-hidden="true" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </Folded>
             </div>
             <img
               src="/lighty-growth.webp"
