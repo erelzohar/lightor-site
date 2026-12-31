@@ -28,7 +28,7 @@ test('a drawer moves for as long as one line says, and not at all for whoever as
 
 test('what stands beside its handle is closed in one way everywhere: no height, not seen, and no Tab comes into it', () => {
   const closed = [...every.matchAll(/:not\(\[?[^{}]*open\]\)[^{}]*\.(?:lt-folded|is-rest) \{([^}]*)\}/g)].map(([, look]) => look.trim());
-  assert.equal(closed.length, 4, 'the cards of the home and of the prices, the lists of the blog on a phone and on a computer, and its guides');
+  assert.equal(closed.length, 5, "the cards of the home and of the prices, the lists of the blog on a phone and on a computer, its guides, and the phone's main menu");
   assert.equal(new Set(closed).size, 1, closed.join('\n'));
   for (const part of ['grid-template-rows: minmax(0, 0fr)', 'overflow: clip', 'visibility: hidden']) assert.ok(closed[0].includes(part), part);
   // Safari stops drawing what is `content-visibility: hidden` at once, and the words would be gone before the drawer has closed.

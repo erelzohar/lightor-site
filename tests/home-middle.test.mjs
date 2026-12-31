@@ -164,7 +164,8 @@ test('each long card has one drawer, called by its title, and only Lighty\'s new
 test('the drawers are closed on a phone alone: anywhere else, and in a browser that does not know how, all is open', () => {
   const style = readFileSync('src/index.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const phone = style.match(/@container lt-folds \(max-width: 47\.99rem\) \{[\s\S]*?\n\}/)[0];
-  const rest = style.replace(phone, '');
+  // LT-1037: the bar's menu is closed by a line of its own, at every width that has it.
+  const rest = style.replace(phone, '').replace(/^\.nav-phone-menu:not\(\[data-open\]\) \.lt-folded \{[^}]*\}$/m, '');
   assert.match(phone, /\.lt-fold-card:has\(\.lt-fold:not\(\[open\]\)\) \.lt-folded \{ grid-template-rows: minmax\(0, 0fr\); /);
   assert.match(phone, /\.lt-fold \{ display: block; \}/);
   assert.match(rest, /\.lt-fold \{ display: none; \}/);

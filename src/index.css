@@ -163,7 +163,7 @@ html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-spacing) .grid > * { min
 @media (min-width: 1024px) and (max-width: 1535px) {
   html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-spacing) .nav-desktop { display: none !important; }
   html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-spacing) .nav-phone { display: flex !important; }
-  html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-spacing) .nav-phone-menu:not([hidden]) { display: block !important; }
+  html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-spacing) .nav-phone-menu { display: block !important; }
 }
 /* On a narrow phone the enlarged navbar keeps the logo and its buttons and
    drops the word beside the logo (the link is named anyway). */
@@ -264,6 +264,8 @@ details[open]::details-content { grid-template-rows: minmax(0, 1fr); overflow: v
   align-items: start;
   transition: grid-template-rows var(--drawer) var(--drawer-way), opacity var(--drawer), visibility var(--drawer), overflow 0s var(--drawer) allow-discrete;
 }
+/* LT-1037: the phone's main menu, under the bar (components/Navbar.tsx). */
+.nav-phone-menu:not([data-open]) .lt-folded { grid-template-rows: minmax(0, 0fr); overflow: clip; opacity: 0; visibility: hidden; transition-delay: 0s; }
 /* The handle: its padding, and the "+" that turns to a "-". */
 summary { transition: padding-bottom var(--drawer) var(--drawer-way); }
 summary::after { transition: background-size var(--drawer) var(--drawer-way); }

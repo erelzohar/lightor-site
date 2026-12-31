@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { LanguageLinks, LanguageMenu } from './LanguageMenu';
 import AccessibilityMenu from './AccessibilityMenu';
+import { Folded } from './ui/fold';
 import { aboutUrl, agentUrl, dashboardUrl, helpUrl, isDocument, legalUrl, pricingUrl, registerUrl, type DocumentName } from '../lib/crossLinks';
 import { blogPath, sitesUrl } from '../lib/siteLinks';
 import { pathFor, type Lang } from '../i18n/languages';
@@ -95,6 +96,8 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
   const bar = BARS[BAR_OF[lang]];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // LT-1037: the menu is on the screen: open, or on its way back up. The bar keeps the open menu's solid look till it is up.
+  const [shown, setShown] = useState(false);
   const barRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -149,6 +152,17 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
   }, [waiting]);
 
   useEffect(() => {
+    if (open) {
+      setShown(true);
+      return;
+    }
+    const folded = menuRef.current?.firstElementChild;
+    const seconds = folded ? parseFloat(getComputedStyle(folded).transitionDuration) : 0;
+    const up = window.setTimeout(() => setShown(false), seconds * 1000);
+    return () => window.clearTimeout(up);
+  }, [open]);
+
+  useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => {
       const target = e.target as Node;
@@ -184,7 +198,8 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
   // LT-1012: the bar is white over a violet top until it has a background of
   // its own: scrolled, or with the menu open. The drawn HTML is neither.
   const overViolet = top === 'violet' && !scrolled;
-  const onViolet = overViolet && !open;
+  const solid = open || shown;
+  const onViolet = overViolet && !solid;
   const look = LOOKS[onViolet ? 'violet' : 'plain'];
 
   return (
@@ -198,7 +213,7 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
         aria-label={t('nav.main')}
         data-on={onViolet ? 'violet' : undefined}
         className={`mx-auto max-w-7xl rounded-2xl transition-[background-color,box-shadow] duration-300 ${
-          open
+          solid
             ? 'bg-white shadow-[0_8px_30px_rgba(0,0,0,0.08)] dark:bg-gray-950'
             : scrolled
               ? 'bg-white/85 shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-lg dark:bg-black/80'
@@ -286,42 +301,41 @@ const Navbar = ({ darkMode, toggleDarkMode, home = '', current, entry, openingSt
         </div>
 
         {!quiet && (
-          <div
-            ref={menuRef}
-            id="mobile-menu"
-            hidden={!open}
-            className={`nav-phone-menu border-t border-gray-200/70 px-4 pb-4 pt-2 dark:border-gray-800 ${bar.phone}`}
-          >
-            <ul className="space-y-1">
-              {links.map((l) => (
-                <li key={l.href}>
+          <div ref={menuRef} id="mobile-menu" data-open={open || undefined} className={`nav-phone-menu ${bar.phone}`}>
+            <Folded>
+              <div className="border-t border-gray-200/70 px-4 pb-4 pt-2 dark:border-gray-800">
+                <ul className="space-y-1">
+                  {links.map((l) => (
+                    <li key={l.href}>
+                      <a
+                        href={l.href}
+                        aria-current={l.current ? 'page' : undefined}
+                        onClick={() => setOpen(false)}
+                        className="block rounded-lg px-3 py-2.5 text-base font-medium text-gray-800 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10"
+                      >
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                  <li>
+                    <a href={DASHBOARD_URL} className="block rounded-lg px-3 py-2.5 text-base font-medium text-gray-800 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10">
+                      {t('nav.signIn')}
+                    </a>
+                  </li>
+                </ul>
+                <div className="mt-3 flex items-center gap-2">
                   <a
-                    href={l.href}
-                    aria-current={l.current ? 'page' : undefined}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-base font-medium text-gray-800 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10"
+                    href={REGISTER_URL}
+                    className="flex-1 rounded-full bg-violet-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-violet-700"
                   >
-                    {l.label}
+                    {t('nav.start')}
                   </a>
-                </li>
-              ))}
-              <li>
-                <a href={DASHBOARD_URL} className="block rounded-lg px-3 py-2.5 text-base font-medium text-gray-800 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10">
-                  {t('nav.signIn')}
-                </a>
-              </li>
-            </ul>
-            <div className="mt-3 flex items-center gap-2">
-              <a
-                href={REGISTER_URL}
-                className="flex-1 rounded-full bg-violet-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-violet-700"
-              >
-                {t('nav.start')}
-              </a>
-              {/* On the open menu's own background, never on violet. */}
-              <DarkButton darkMode={darkMode} toggleDarkMode={toggleDarkMode} className={LOOKS.plain.icon} />
-            </div>
-            <LanguageLinks pathOf={pathOf} />
+                  {/* On the open menu's own background, never on violet. */}
+                  <DarkButton darkMode={darkMode} toggleDarkMode={toggleDarkMode} className={LOOKS.plain.icon} />
+                </div>
+                <LanguageLinks pathOf={pathOf} />
+              </div>
+            </Folded>
           </div>
         )}
       </nav>
