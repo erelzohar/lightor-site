@@ -78,7 +78,7 @@ const text: PricingText = {
       {
         id: 'whatsapp',
         title: 'Agente de WhatsApp',
-        text: 'Responde a tus clientes en WhatsApp a cualquier hora, desde un número propio. Les agenda citas y te pasa las consultas.',
+        text: 'Responde a tus clientes en WhatsApp a cualquier hora, desde un número nuevo o el que ya tienes. Les agenda citas y te pasa las consultas.',
         note: 'Incluido en el precio de Lightor Max. Por ahora, para negocios en Estados Unidos, Canadá e Israel.',
         link: 'Todo lo que sabe hacer el agente',
         chat: {
@@ -139,7 +139,7 @@ const text: PricingText = {
           { label: 'Editar y hablar con Lighty', why: 'Cuánto puedes pedirle al mes', cells: { free: 'Básico', plus: 'El doble', pro: '5 veces más', max: '10 veces más' } },
           { label: 'Modelo de IA', why: 'Lo que hace funcionar a Lighty', cells: { free: 'Básico', plus: 'Más avanzado', pro: 'Más avanzado', max: 'Más avanzado' } },
           { label: 'Lighty responde a tus visitantes', cells: { free: false, plus: true, pro: true, max: 'El doble de chats' } },
-          { label: 'Un agente de WhatsApp con número propio', cells: { free: 'Extra de pago', plus: 'Extra de pago', pro: 'Extra de pago', max: true } },
+          { label: 'Un agente de WhatsApp, con un número nuevo o el tuyo', cells: { free: 'Extra de pago', plus: 'Extra de pago', pro: 'Extra de pago', max: true } },
           { label: 'Borradores de blog al mes', cells: { free: false, plus: false, pro: '10', max: '30' } },
           { label: 'Soporte prioritario', cells: { free: false, plus: true, pro: true, max: 'Primeros en la fila' } },
           { label: 'Traslado de clientes y reservas desde otro sistema', cells: { free: false, plus: false, pro: false, max: 'Una vez, con el plan anual' } },
@@ -218,7 +218,7 @@ const text: PricingText = {
       {
         q: '¿Qué hace el agente de WhatsApp y cuánto cuesta?',
         a: [
-          'Responde a tus clientes en WhatsApp a cualquier hora, desde un número propio y según los datos de tu negocio: contesta preguntas, agenda y cancela citas, envía un enlace para cambiarlas y te pasa las consultas. En Israel, en un sitio que cobra, también toma pedidos y envía un enlace de pago. Todas las conversaciones están en tu panel, donde puedes entrar y responder tú.',
+          'Responde a tus clientes en WhatsApp a cualquier hora, desde un número nuevo o el que ya tienes, y según los datos de tu negocio: contesta preguntas, agenda y cancela citas, envía un enlace para cambiarlas y te pasa las consultas. En Israel, en un sitio que cobra, también toma pedidos y envía un enlace de pago. Todas las conversaciones están en tu panel, donde puedes entrar y responder tú.',
           'Es un extra mensual para cualquier plan, también el gratuito: {us.agentMonth} en Estados Unidos, {ca.agentMonth} dólares canadienses en Canadá y {il.agentMonth} en Israel. En Lightor Max está incluido en el precio. Por ahora está disponible solo para negocios de estos tres países, también en Lightor Max.',
           'Lo añades en el panel, desde un navegador o desde la app para Android, y confirmas el número una sola vez desde un navegador, en la ventana de Meta (necesitas una cuenta de Facebook). Se cobra desde el primer día, también durante los 60 días gratis. El extra incluye hasta 1.000 mensajes al mes desde el número; después, el agente vuelve a responder el mes siguiente. Puedes cancelar en cualquier momento, y sigue hasta el final del mes pagado.',
         ],

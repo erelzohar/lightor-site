@@ -127,7 +127,7 @@ test('the six languages have the same answers, facts, promises and links', () =>
     assert.equal(new Set(help.faq.items.map(({ q }) => q)).size, help.faq.items.length, `${lang}: no question twice`);
     assert.equal(about.promises.items.length, 4, lang);
     const { chat, acts, owner, how, price, faq } = agent;
-    assert.deepEqual([chat.times, acts.items, owner.items, how.steps, price.points, faq.items].map((items) => items.length), [3, 6, 3, 3, 4, 7], `${lang}: the agent's page`);
+    assert.deepEqual([chat.times, acts.items, owner.items, how.steps, price.points, faq.items].map((items) => items.length), [3, 6, 3, 3, 4, 8], `${lang}: the agent's page`);
     // Only the last customer writes in another language than the page's.
     assert.deepEqual(acts.items.map((act) => act.lang), [undefined, undefined, undefined, undefined, undefined, lang === 'en' ? 'es' : 'en'], lang);
     assert.equal(new Set(faq.items.map(({ q }) => q)).size, faq.items.length, `${lang}: no question about the agent twice`);
@@ -231,7 +231,7 @@ test("the links of the agent's page: a site to begin with twice, the dashboard's
     assert.deepEqual([registerUrl(lang), agentAddUrl(lang)], [`https://register.lightor.app/?lang=${lang}`, `https://dashboard.lightor.app/whatsapp?lang=${lang}`]);
     // The button in the opening: the bar's own on a phone waits for it to leave the screen.
     assert.match(main, new RegExp(`<a id="opening-start" href="${registerUrl(lang).replace(/[.?]/g, '\\$&')}"`), lang);
-    assert.deepEqual([...main.matchAll(/<details\b([^>]*)>/g)].map(([, attributes]) => / open=""/.test(attributes)), [true, false, false, false, false, false, false], lang);
+    assert.deepEqual([...main.matchAll(/<details\b([^>]*)>/g)].map(([, attributes]) => / open=""/.test(attributes)), [true, false, false, false, false, false, false, false], lang);
   }
 });
 
@@ -259,12 +259,14 @@ test("the agent's price is the one of the visitor's country, twice, and says whi
   }
 });
 
-test("the agent's page never says that he answers from the owner's own number, writes first, or costs something else in the stores", async () => {
+test("the agent's page says he can answer on the owner's own number, and never that he writes first or costs something else in the stores", async () => {
+  const yes = { he: 'כן, ', en: 'Yes, ', ar: 'نعم، ', fr: 'Oui, ', es: 'Sí, ', ru: 'Да, ' };
   const no = { he: 'לא. ', en: 'No. ', ar: 'لا. ', fr: 'Non. ', es: 'No. ', ru: 'Нет. ' };
   for (const lang of LANGS) {
     const { faq } = TEXTS[lang].agent;
-    // Can I connect the number I already have; does it write to customers first.
-    for (const at of [0, 4]) assert.ok(faq.items[at].a[0].startsWith(no[lang]), `${lang}: ${faq.items[at].q} ${faq.items[at].a[0]}`);
+    // LT-1035: can I connect the number I already have (the one in WhatsApp Business), and what changes in that app; does it write to customers first.
+    for (const [at, start] of [[0, yes[lang]], [5, no[lang]]]) assert.ok(faq.items[at].a[0].startsWith(start), `${lang}: ${faq.items[at].q} ${faq.items[at].a[0]}`);
+    for (const at of [0, 1]) assert.ok(faq.items[at].a[0].includes('WhatsApp Business'), `${lang}: ${faq.items[at].q} ${faq.items[at].a[0]}`);
     assert.doesNotMatch(shown(mainOf(await render(pageData('agent', lang))), ' '), /App Store|Google Play|74[.,]90|24[.,]99|32[.,]99/, lang);
   }
 });

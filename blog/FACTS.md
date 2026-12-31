@@ -655,9 +655,24 @@ Paddle.
   `/ru/whatsapp-agent/`. Its words are in `src/pages/text/<lang>.ts`: what
   changes here changes there too.
 - **What it is**: an AI agent that answers the business's customers on WhatsApp
-  at any hour, in the business's name, **on a number of its own** that Lightor
-  supplies with the business's name and picture. Not on a number the owner
-  already has, and the number cannot be moved to another provider.
+  at any hour, in the business's name, on one of two numbers, **at the same
+  price**: **a new number** that Lightor supplies with the business's name and
+  picture (the owner's own number then stays exactly as it is, and the new one
+  cannot be moved to another provider), or **the number the owner already uses
+  in the WhatsApp Business app** (not regular WhatsApp). Existing number: open
+  to every owner since 2026-12-31 (LT-1021, LT-1035).
+- **On the owner's existing number**: they keep using WhatsApp Business on the
+  phone as usual, and the agent answers customers on that same number. By
+  default it answers only people **not saved in the phone's contacts**; a
+  switch in the number's settings makes it answer everyone. When the owner
+  answers someone from the phone, it stays quiet in that conversation for 12
+  hours. Chat history is not taken and not kept.
+- **What changes in their app** (Meta's rules): linked devices are unlinked
+  once and can be linked again; WhatsApp for Windows does not work with it; in
+  one-to-one chats disappearing messages, view-once and live location are
+  turned off; broadcast lists become read-only. The app must be opened at least
+  once every 14 days. The owner disconnects from the WhatsApp Business app; the
+  agent then stops, and an email with a button to connect again goes out.
 - **What it does**: answers questions from the business's details; offers free
   times as buttons and books once the customer taps to confirm; cancels a
   booking the same way; sends a link to move one; passes an inquiry on to the
@@ -684,14 +699,19 @@ Paddle.
   owner's own replies count, the customers' messages do not). The owner gets an
   email when most are used and when all are; then the agent is quiet until the
   next month. On the free plan its bookings count in the plan's 15 a month.
-- **How it starts**: pay (or ask for the number, on Lightor Max), then confirm
-  the number once in Meta's window, which needs a Facebook account. When no
-  number is free in the country, the owner is put in line and gets an email.
+- **How it starts**: pay (or, on Lightor Max, just ask for the number), choose
+  a new number or the existing one, and confirm it once in Meta's window, which
+  needs a Facebook account. The existing number: a few minutes, from a browser (not
+  inside the phone apps), by scanning a code with WhatsApp Business 2.24.17 or
+  newer. A new number: when none is free in the country, the owner is put in
+  line and gets an email.
 - **Leaving**: cancel at any time, and it answers to the end of the paid month.
-  The number is kept for 60 days, and coming back in them brings the agent back
-  on it; then it is released.
-- Never write that it runs on the owner's own number, sends campaigns, or
-  writes to customers first.
+  A number from Lightor is kept for 60 days, and coming back in them brings the
+  agent back on it; then it is released.
+- Never write that it sends campaigns or writes to customers first; that the
+  owner's number moves to Lightor; that Lightor reads old chats; that it works
+  with regular (non-Business) WhatsApp; or that a number that is not on
+  WhatsApp can be brought.
 
 ## The blog on the business's site (בלוג)
 - **Lightor Pro and Lightor Max only.** Not in the free plan, Lightor+ or the 60 free days

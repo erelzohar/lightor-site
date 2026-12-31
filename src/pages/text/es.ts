@@ -125,10 +125,10 @@ const es: PagesText = {
   agent: {
     seo: {
       title: 'Agente de WhatsApp que responde y agenda citas | Lightor',
-      description: 'Un agente de IA que responde a tus clientes en WhatsApp a cualquier hora, les agenda citas y te pasa las consultas. Con un número propio, {us.agentMonth} al mes.',
+      description: 'Un agente de IA que responde a tus clientes en WhatsApp a cualquier hora, les agenda citas y te pasa las consultas. Con un número nuevo o el que ya tienes, {us.agentMonth} al mes.',
     },
     h1: 'Un agente de WhatsApp que responde a tus clientes',
-    lead: 'A cualquier hora, en nombre de tu negocio y desde un número propio. Contesta preguntas, agenda citas y te pasa las consultas.',
+    lead: 'A cualquier hora, en nombre de tu negocio, desde un número nuevo o el que ya tienes. Contesta preguntas, agenda citas y te pasa las consultas.',
     cost: { any: 'al mes, con cualquier plan.', max: 'Incluido en Lightor Max.' },
     month: 'al mes',
     cad: 'en dólares canadienses',
@@ -166,7 +166,7 @@ const es: PagesText = {
       lead: 'Tres pasos, una sola vez',
       steps: [
         { title: 'Añade el agente', text: 'En el panel, con un pago mensual. En Lightor Max ya está incluido.' },
-        { title: 'Confirma el número', text: 'Una sola vez, en la ventana de Meta. Necesitas una cuenta de Facebook.' },
+        { title: 'Elige un número', text: 'Uno nuevo de Lightor, o el que ya tienes en WhatsApp Business. Lo confirmas una sola vez, en la ventana de Meta, con una cuenta de Facebook.' },
         { title: 'El agente empieza a responder', text: 'Los botones de WhatsApp de tu sitio llevan a él.' },
       ],
     },
@@ -185,7 +185,14 @@ const es: PagesText = {
       items: [
         {
           q: '¿Puedo usar el número que ya tengo?',
-          a: ['No. El agente responde desde un número nuevo que Lightor le da, con el nombre y la foto de tu negocio. Tu número sigue siendo tuyo, tal como está.'],
+          a: [
+            'Sí, si está en la app WhatsApp Business. Sigues usando la app en tu teléfono como siempre, y el agente responde a los clientes en el mismo número. Solo responde a quienes no están guardados en los contactos de tu teléfono, a menos que elijas que responda a todos, y cuando respondes tú a alguien, no interviene en esa conversación durante 12 horas.',
+            'Lo conectas una sola vez, desde un navegador, escaneando un código con tu teléfono. ¿Prefieres dejar tu número como está? El agente recibe entonces un número nuevo de Lightor, al mismo precio.',
+          ],
+        },
+        {
+          q: '¿Qué cambia en mi app WhatsApp Business cuando conecto mi número?',
+          a: ['Los dispositivos vinculados se desconectan una vez, y puedes volver a vincularlos. WhatsApp para Windows no funciona con esta conexión. En los chats individuales se desactivan los mensajes temporales, la visualización única y la ubicación en tiempo real, y las listas de difusión quedan en solo lectura. Lightor no se lleva tu historial de chats. Necesitas WhatsApp Business 2.24.17 o una versión más reciente, y abrir la app al menos una vez cada 14 días.'],
         },
         {
           q: '¿Qué pasa cuando un cliente envía un mensaje de voz o una foto?',
@@ -208,7 +215,7 @@ const es: PagesText = {
         },
         {
           q: '¿Qué pasa con el número si cancelo?',
-          a: ['El agente responde hasta el final del mes pagado. El número se guarda 60 días, y si vuelves en ese tiempo recuperas el agente en el mismo número. Después el número se libera. No se puede pasar a otro proveedor.'],
+          a: ['El agente responde hasta el final del mes pagado. Un número de Lightor se guarda 60 días, y si vuelves en ese tiempo recuperas el agente en el mismo número. Después el número se libera. No se puede pasar a otro proveedor.'],
         },
         {
           q: '¿Cuánto tiempo se guardan las conversaciones?',

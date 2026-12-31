@@ -129,10 +129,10 @@ const fr: PagesText = {
   agent: {
     seo: {
       title: 'Agent WhatsApp\u00a0: répond et fixe les rendez-vous | Lightor',
-      description: 'Un agent IA qui répond à vos clients sur WhatsApp à toute heure, fixe leurs rendez-vous et vous transmet les demandes. Sur son propre numéro, {us.agentMonth} par mois.',
+      description: 'Un agent IA qui répond à vos clients sur WhatsApp à toute heure, fixe leurs rendez-vous et vous transmet les demandes. {us.agentMonth} par mois.',
     },
     h1: 'Un agent WhatsApp qui répond à vos clients',
-    lead: 'À toute heure, au nom de votre entreprise et depuis son propre numéro. Il répond aux questions, fixe des rendez-vous et vous transmet les demandes.',
+    lead: 'À toute heure, au nom de votre entreprise, depuis un nouveau numéro ou celui que vous avez déjà. Il répond aux questions, fixe des rendez-vous et vous transmet les demandes.',
     cost: { any: 'par mois, avec tous les forfaits.', max: 'Compris dans Lightor Max.' },
     month: 'par mois',
     cad: 'en dollars canadiens',
@@ -170,7 +170,7 @@ const fr: PagesText = {
       lead: 'Trois étapes, une seule fois',
       steps: [
         { title: 'Ajoutez l’agent', text: 'Dans le tableau de bord, avec un paiement mensuel. Avec Lightor Max, il est déjà compris.' },
-        { title: 'Confirmez le numéro', text: 'Une seule fois, dans la fenêtre de Meta. Il faut un compte Facebook.' },
+        { title: 'Choisissez un numéro', text: 'Un nouveau de Lightor, ou celui que vous avez déjà dans WhatsApp Business. Vous le confirmez une seule fois, dans la fenêtre de Meta, avec un compte Facebook.' },
         { title: 'L’agent commence à répondre', text: 'Les boutons WhatsApp de votre site mènent à lui.' },
       ],
     },
@@ -189,7 +189,14 @@ const fr: PagesText = {
       items: [
         {
           q: 'Puis-je utiliser le numéro que j’ai déjà\u00a0?',
-          a: ['Non. L’agent répond depuis un nouveau numéro que Lightor lui donne, avec le nom et la photo de votre entreprise. Votre numéro reste à vous, exactement comme il est.'],
+          a: [
+            'Oui, s’il est dans l’application WhatsApp Business. Vous continuez à utiliser l’application sur votre téléphone comme d’habitude, et l’agent répond aux clients sur le même numéro. Il ne répond qu’aux personnes qui ne sont pas enregistrées dans les contacts de votre téléphone, sauf si vous choisissez qu’il réponde à tout le monde, et quand vous répondez vous-même à quelqu’un, il se tait dans cette conversation pendant 12 heures.',
+            'Vous le connectez une seule fois, depuis un navigateur, en scannant un code avec votre téléphone. Vous préférez garder votre numéro tel quel\u00a0? L’agent reçoit alors un nouveau numéro de Lightor, au même prix.',
+          ],
+        },
+        {
+          q: 'Qu’est-ce qui change dans mon application WhatsApp Business quand je connecte mon numéro\u00a0?',
+          a: ['Les appareils connectés sont déconnectés une fois, et vous pouvez les connecter de nouveau. WhatsApp pour Windows ne fonctionne pas avec cette connexion. Dans les discussions individuelles, les messages éphémères, la vue unique et la localisation en direct sont désactivés, et les listes de diffusion passent en lecture seule. Lightor ne récupère pas l’historique de vos discussions. Il faut WhatsApp Business 2.24.17 ou une version plus récente, et ouvrir l’application au moins une fois tous les 14 jours.'],
         },
         {
           q: 'Que se passe-t-il quand un client envoie un message vocal ou une photo\u00a0?',
@@ -212,7 +219,7 @@ const fr: PagesText = {
         },
         {
           q: 'Que devient le numéro si je résilie\u00a0?',
-          a: ['L’agent répond jusqu’à la fin du mois payé. Le numéro est gardé 60 jours, et si vous revenez pendant ce temps, vous retrouvez l’agent sur le même numéro. Ensuite, le numéro est libéré. Il ne peut pas être transféré chez un autre fournisseur.'],
+          a: ['L’agent répond jusqu’à la fin du mois payé. Un numéro fourni par Lightor est gardé 60 jours, et si vous revenez pendant ce temps, vous retrouvez l’agent sur le même numéro. Ensuite, le numéro est libéré. Il ne peut pas être transféré chez un autre fournisseur.'],
         },
         {
           q: 'Combien de temps les conversations sont-elles gardées\u00a0?',

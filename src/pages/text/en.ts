@@ -125,10 +125,10 @@ const en: PagesText = {
   agent: {
     seo: {
       title: 'WhatsApp agent for business: answers and books | Lightor',
-      description: 'An AI agent that answers your customers on WhatsApp at any hour, books their appointments and passes inquiries on to you. On its own number, {us.agentMonth} a month in the US.',
+      description: 'An AI agent that answers your customers on WhatsApp at any hour, books their appointments and passes inquiries on to you. {us.agentMonth} a month in the US.',
     },
     h1: 'A WhatsApp agent that answers your customers',
-    lead: "At any hour, in your business's name and on a number of its own. It answers questions, books appointments and passes inquiries on to you.",
+    lead: "At any hour, in your business's name, on a new number or the one you already have. It answers questions, books appointments and passes inquiries on to you.",
     cost: { any: 'a month, on any plan.', max: 'Included in Lightor Max.' },
     month: 'a month',
     cad: 'in Canadian dollars',
@@ -166,7 +166,7 @@ const en: PagesText = {
       lead: 'Three steps, once',
       steps: [
         { title: 'Add the agent', text: 'In your dashboard, for a monthly payment. In Lightor Max it is already included.' },
-        { title: 'Confirm the number', text: "Once, in Meta's window. You need a Facebook account." },
+        { title: 'Choose a number', text: "A new one from Lightor, or the one you already have in WhatsApp Business. You confirm it once in Meta's window, with a Facebook account." },
         { title: 'The agent starts answering', text: 'The WhatsApp buttons on your site lead to it.' },
       ],
     },
@@ -185,7 +185,14 @@ const en: PagesText = {
       items: [
         {
           q: 'Can I use the number I already have?',
-          a: ['No. The agent answers on a new number that Lightor gives it, with the name and picture of your business. Your own number stays with you, exactly as it is.'],
+          a: [
+            "Yes, if it is in the WhatsApp Business app. You keep using the app on your phone as usual, and the agent answers customers on the same number. It answers only people who are not saved in your phone's contacts, unless you choose that it answers everyone, and when you answer someone yourself it stays quiet in that conversation for 12 hours.",
+            'You connect it once, from a browser, by scanning a code with your phone. Prefer to keep your number as it is? The agent gets a new number from Lightor instead, at the same price.',
+          ],
+        },
+        {
+          q: 'What changes in my WhatsApp Business app when I connect my number?',
+          a: ['Linked devices are disconnected once, and you can link them again; WhatsApp for Windows does not work with this connection. In one-to-one chats, disappearing messages, view-once and live location are turned off, and broadcast lists become read-only. Lightor does not take your chat history. You need WhatsApp Business 2.24.17 or newer, and to open the app at least once every 14 days.'],
         },
         {
           q: 'What happens when a customer sends a voice message or a picture?',
@@ -208,7 +215,7 @@ const en: PagesText = {
         },
         {
           q: 'What happens to the number if I cancel?',
-          a: ['The agent answers until the end of the paid month. The number is kept for 60 days, and if you come back in that time you get the agent on the same number. After that the number is released. It cannot be moved to another provider.'],
+          a: ['The agent answers until the end of the paid month. A number from Lightor is kept for 60 days, and if you come back in that time you get the agent on the same number. After that the number is released. It cannot be moved to another provider.'],
         },
         {
           q: 'How long are conversations kept?',

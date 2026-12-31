@@ -114,7 +114,7 @@ export default {
     items: {
       agent: {
         title: 'Agent WhatsApp',
-        text: 'Un agent IA qui répond à vos clients sur WhatsApp à toute heure, depuis son propre numéro. Il fixe leurs rendez-vous et vous transmet les demandes. Pour l\'instant, pour les entreprises aux États-Unis, au Canada et en Israël.'
+        text: 'Un agent IA qui répond à vos clients sur WhatsApp à toute heure, depuis un nouveau numéro ou celui que vous avez déjà. Il fixe leurs rendez-vous et vous transmet les demandes. Pour l\'instant, pour les entreprises aux États-Unis, au Canada et en Israël.'
       },
       address: {
         title: 'Votre propre adresse',

@@ -114,7 +114,7 @@ export default {
     items: {
       agent: {
         title: 'Agente de WhatsApp',
-        text: 'Un agente de IA que responde a tus clientes en WhatsApp a cualquier hora, desde un número propio. Les agenda citas y te pasa las consultas. Por ahora, para negocios en Estados Unidos, Canadá e Israel.'
+        text: 'Un agente de IA que responde a tus clientes en WhatsApp a cualquier hora, desde un número nuevo o el que ya tienes. Les agenda citas y te pasa las consultas. Por ahora, para negocios en Estados Unidos, Canadá e Israel.'
       },
       address: {
         title: 'Tu propia dirección',

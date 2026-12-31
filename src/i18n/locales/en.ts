@@ -120,7 +120,7 @@ export default {
     items: {
       agent: {
         title: 'WhatsApp agent',
-        text: 'An AI agent that answers your customers on WhatsApp at any hour, on a number of its own. It books their appointments and passes inquiries on to you. For businesses in the United States, Canada and Israel for now.'
+        text: 'An AI agent that answers your customers on WhatsApp at any hour, on a new number or the one you already have. It books their appointments and passes inquiries on to you. For businesses in the United States, Canada and Israel for now.'
       },
       address: {
         title: 'Your own address',

@@ -78,7 +78,7 @@ const text: PricingText = {
       {
         id: 'whatsapp',
         title: 'Agent WhatsApp',
-        text: 'Il répond à vos clients sur WhatsApp à toute heure, depuis son propre numéro. Il fixe leurs rendez-vous et vous transmet les demandes.',
+        text: 'Il répond à vos clients sur WhatsApp à toute heure, depuis un nouveau numéro ou celui que vous avez déjà. Il fixe leurs rendez-vous et vous transmet les demandes.',
         note: 'Compris dans le prix de Lightor Max. Pour l’instant, pour les entreprises aux États-Unis, au Canada et en Israël.',
         link: 'Tout ce que l’agent sait faire',
         chat: {
@@ -139,7 +139,7 @@ const text: PricingText = {
           { label: 'Modifier et discuter avec Lighty', why: 'Tout ce que vous pouvez lui demander en un mois', cells: { free: 'De base', plus: '2 fois plus', pro: '5 fois plus', max: '10 fois plus' } },
           { label: 'Modèle d’IA', why: 'Ce qui fait fonctionner Lighty', cells: { free: 'De base', plus: 'Plus avancé', pro: 'Plus avancé', max: 'Plus avancé' } },
           { label: 'Lighty répond aux visiteurs du site', cells: { free: false, plus: true, pro: true, max: '2 fois plus d’échanges' } },
-          { label: 'Un agent WhatsApp avec son propre numéro', cells: { free: 'En option', plus: 'En option', pro: 'En option', max: true } },
+          { label: 'Un agent WhatsApp, sur un nouveau numéro ou le vôtre', cells: { free: 'En option', plus: 'En option', pro: 'En option', max: true } },
           { label: 'Brouillons de blog par mois', cells: { free: false, plus: false, pro: '10', max: '30' } },
           { label: 'Assistance prioritaire', cells: { free: false, plus: true, pro: true, max: 'En tête de file' } },
           { label: 'Reprise des clients et rendez-vous d’un autre système', cells: { free: false, plus: false, pro: false, max: 'Une fois, avec l’abonnement annuel' } },
@@ -218,7 +218,7 @@ const text: PricingText = {
       {
         q: 'Que fait l’agent WhatsApp, et combien coûte-t-il ?',
         a: [
-          'Il répond à vos clients sur WhatsApp à toute heure, depuis son propre numéro et d’après les informations de votre entreprise : il répond aux questions, fixe et annule des rendez-vous, envoie un lien pour les déplacer et vous transmet les demandes. En Israël, sur un site qui encaisse des paiements, il prend aussi les commandes et envoie un lien de paiement. Toutes les conversations sont dans votre tableau de bord, où vous pouvez intervenir et répondre vous-même.',
+          'Il répond à vos clients sur WhatsApp à toute heure, depuis un nouveau numéro ou celui que vous avez déjà, et d’après les informations de votre entreprise : il répond aux questions, fixe et annule des rendez-vous, envoie un lien pour les déplacer et vous transmet les demandes. En Israël, sur un site qui encaisse des paiements, il prend aussi les commandes et envoie un lien de paiement. Toutes les conversations sont dans votre tableau de bord, où vous pouvez intervenir et répondre vous-même.',
           'C’est une option mensuelle à ajouter à tout forfait, même gratuit : {us.agentMonth} aux États-Unis, {ca.agentMonth} dollars canadiens au Canada et {il.agentMonth} en Israël. Avec Lightor Max, elle est comprise dans le prix. Pour l’instant, elle est réservée aux entreprises de ces trois pays, avec Lightor Max aussi.',
           'Vous l’ajoutez dans le tableau de bord, depuis un navigateur ou dans l’application Android, et vous confirmez le numéro une seule fois depuis un navigateur, dans la fenêtre de Meta (un compte Facebook est nécessaire). Elle est facturée dès le premier jour, même pendant les 60 jours offerts. L’option comprend jusqu’à 1 000 messages par mois envoyés depuis le numéro ; au-delà, l’agent répond de nouveau le mois suivant. Vous pouvez annuler à tout moment, et il continue jusqu’à la fin du mois payé.',
         ],
