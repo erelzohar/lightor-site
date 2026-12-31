@@ -170,7 +170,7 @@ const fr: PagesText = {
       lead: 'Trois étapes, une seule fois',
       steps: [
         { title: 'Ajoutez l’agent', text: 'Dans le tableau de bord, avec un paiement mensuel. Avec Lightor Max, il est déjà compris.' },
-        { title: 'Choisissez un numéro', text: 'Un nouveau de Lightor, ou celui que vous avez déjà dans WhatsApp Business. Vous le confirmez une seule fois, dans la fenêtre de Meta, avec un compte Facebook.' },
+        { title: 'Choisissez un numéro', text: 'Un nouveau numéro de Lightor, ou celui que vous avez déjà dans WhatsApp Business. Vous le confirmez une seule fois, dans la fenêtre de Meta, avec un compte Facebook.' },
         { title: 'L’agent commence à répondre', text: 'Les boutons WhatsApp de votre site mènent à lui.' },
       ],
     },
@@ -210,7 +210,7 @@ const fr: PagesText = {
           q: 'Que se passe-t-il après 1\u00a0000 messages\u00a0?',
           a: [
             'Vous recevez un e-mail quand la plupart des messages sont utilisés, et un autre quand ils le sont tous. L’agent se tait ensuite jusqu’au mois suivant. Les messages des clients continuent d’arriver dans le tableau de bord, et vous pouvez y répondre vous-même.',
-            'Les messages envoyés depuis le numéro comptent, vos réponses aussi. Ceux des clients ne comptent pas.',
+            'Les messages envoyés depuis le numéro comptent, vos réponses aussi. Sur votre propre numéro, ce que vous envoyez depuis votre téléphone ne compte pas. Les messages des clients ne comptent pas.',
           ],
         },
         {

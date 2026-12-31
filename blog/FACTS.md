@@ -696,9 +696,11 @@ Paddle.
   2026-12-27; in the iPhone app from the day Apple approves it (sent to Apple on
   2026-12-27).
 - **Up to 1,000 messages a month** from the number (a calendar month; the
-  owner's own replies count, the customers' messages do not). The owner gets an
-  email when most are used and when all are; then the agent is quiet until the
-  next month. On the free plan its bookings count in the plan's 15 a month.
+  owner's own replies count, the customers' messages do not; on the owner's
+  existing number, messages they send from the phone do not count, replies from
+  the dashboard do). The owner gets an email when most are used and when all
+  are; then the agent is quiet until the next month. On the free plan its
+  bookings count in the plan's 15 a month.
 - **How it starts**: pay (or, on Lightor Max, just ask for the number), choose
   a new number or the existing one, and confirm it once in Meta's window, which
   needs a Facebook account. The existing number: a few minutes, from a browser (not

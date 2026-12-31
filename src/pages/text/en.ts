@@ -206,7 +206,7 @@ const en: PagesText = {
           q: 'What happens after 1,000 messages?',
           a: [
             "You get an email when most of them are used, and another when all of them are. The agent then stays quiet until the next month. Your customers' messages keep arriving in the dashboard, and you can answer them yourself.",
-            'The messages sent from the number count, your own replies too. The messages your customers send do not.',
+            'The messages sent from the number count, your own replies too. On your own number, what you send from your phone does not count. The messages your customers send do not.',
           ],
         },
         {

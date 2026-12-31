@@ -206,7 +206,7 @@ const es: PagesText = {
           q: '¿Qué pasa después de 1.000 mensajes?',
           a: [
             'Recibes un correo cuando se ha usado la mayor parte de los mensajes, y otro cuando se han usado todos. Después el agente deja de responder hasta el mes siguiente. Los mensajes de los clientes siguen llegando al panel, y puedes contestarlos tú.',
-            'Cuentan los mensajes que salen del número, también tus respuestas. Los de los clientes no cuentan.',
+            'Cuentan los mensajes que salen del número, también tus respuestas. En tu propio número, lo que envías desde tu teléfono no cuenta. Los mensajes de los clientes no cuentan.',
           ],
         },
         {
